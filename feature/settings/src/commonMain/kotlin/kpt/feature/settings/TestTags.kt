@@ -23,6 +23,15 @@ object TestTags {
 
         /** The Privacy row that opens [PrivacySheet]. */
         const val PRIVACY_ROW: String = "settings_privacy_row"
+
+        /** The Licenses row that opens [LicensesScreen]. */
+        const val LICENSES_ROW: String = "settings_licenses_row"
+    }
+
+    /** Tags for [LicensesScreen]. */
+    object Licenses {
+        /** Root scaffold of the third-party licences list. */
+        const val SCREEN: String = "licenses_screen"
     }
 
     /** Tags for [PrivacySheet]. */

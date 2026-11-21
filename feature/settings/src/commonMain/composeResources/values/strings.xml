@@ -14,6 +14,7 @@
     <string name="feature_settings_title">Settings</string>
     <string name="feature_settings_loading">Loading…</string>
     <string name="feature_settings_privacy_policy">Privacy policy</string>
+    <string name="feature_settings_licenses">Licenses</string>
     <string name="feature_settings_brand_guidelines">Brand Guidelines</string>
     <string name="feature_settings_feedback">Feedback</string>
     <string name="feature_settings_theme">Theme</string>

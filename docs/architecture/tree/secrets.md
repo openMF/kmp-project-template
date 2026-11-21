@@ -1,14 +1,14 @@
 # `secrets/`
 
 > **Kind:** Secret material (gitignored live values)  
-> **Measured:** 56 tracked files — 14× `.md`, 3× `.json`, 2× `.gitkeep`, 2× `.yaml`, 2× `.p8`
+> **Measured:** 57 tracked files — 14× `.md`, 3× `.yaml`, 3× `.json`, 2× `.gitkeep`, 2× `.p8`
 
 ## Shape
 
 | Path | Files |
 |---|---:|
 | `secrets/sample/` | 54 |
-| (files at the root) | 2 |
+| (files at the root) | 3 |
 
 ## Subsections
 

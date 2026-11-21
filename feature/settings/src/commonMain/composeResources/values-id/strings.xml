@@ -14,6 +14,7 @@
     <string name="feature_settings_title">Pengaturan</string>
     <string name="feature_settings_loading">Memuat…</string>
     <string name="feature_settings_privacy_policy">Kebijakan privasi</string>
+    <string name="feature_settings_licenses">Lisensi</string>
     <string name="feature_settings_brand_guidelines">Panduan merek</string>
     <string name="feature_settings_feedback">Masukan</string>
     <string name="feature_settings_theme">Tema</string>

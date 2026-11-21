@@ -14,6 +14,7 @@
     <string name="feature_settings_title">सेटिंग्स</string>
     <string name="feature_settings_loading">लोड हो रहा है…</string>
     <string name="feature_settings_privacy_policy">गोपनीयता नीति</string>
+    <string name="feature_settings_licenses">लाइसेंस</string>
     <string name="feature_settings_brand_guidelines">ब्रांड दिशानिर्देश</string>
     <string name="feature_settings_feedback">फ़ीडबैक</string>
     <string name="feature_settings_theme">थीम</string>

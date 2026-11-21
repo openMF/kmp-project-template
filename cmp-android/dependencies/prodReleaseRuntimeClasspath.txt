@@ -238,6 +238,8 @@ co.touchlab:stately-concurrent-collections-jvm:2.1.0
 co.touchlab:stately-concurrent-collections:2.1.0
 co.touchlab:stately-strict-jvm:2.1.0
 co.touchlab:stately-strict:2.1.0
+com.github.skydoves:compose-stability-runtime-android:0.10.0
+com.github.skydoves:compose-stability-runtime:0.10.0
 com.google.accompanist:accompanist-drawablepainter:0.37.3
 com.google.android.datatransport:transport-api:3.2.0
 com.google.android.datatransport:transport-backend-cct:3.3.0
@@ -281,6 +283,12 @@ com.google.guava:failureaccess:1.0.1
 com.google.guava:guava:31.1-android
 com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava
 com.google.j2objc:j2objc-annotations:1.3
+com.mikepenz:aboutlibraries-compose-core-android:15.0.3
+com.mikepenz:aboutlibraries-compose-core:15.0.3
+com.mikepenz:aboutlibraries-compose-m3-android:15.0.3
+com.mikepenz:aboutlibraries-compose-m3:15.0.3
+com.mikepenz:aboutlibraries-core-android:15.0.3
+com.mikepenz:aboutlibraries-core:15.0.3
 com.mohamedrejeb.calf:calf-permissions-android:0.12.0
 com.mohamedrejeb.calf:calf-permissions-background-location-android:0.12.0
 com.mohamedrejeb.calf:calf-permissions-background-location:0.12.0

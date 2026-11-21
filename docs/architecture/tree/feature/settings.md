@@ -1,11 +1,11 @@
 # `feature/settings/`
 
 > Part of [`feature/`](../feature.md)  
-> **Measured:** 76 tracked files — 31× `.kt`, 21× `.png`, 20× `.xml`, 1× `.gitignore`, 1× `.md`
+> **Measured:** 78 tracked files — 33× `.kt`, 21× `.png`, 20× `.xml`, 1× `.gitignore`, 1× `.md`
 
-**31 Kotlin files** — 3 screen(s), 3 ViewModel(s).
+**33 Kotlin files** — 4 screen(s), 3 ViewModel(s).
 
-Screens: `NotificationScreen`, `SettingsScreen`, `SyncAndDraftsScreen`
+Screens: `LicensesScreen`, `NotificationScreen`, `SettingsScreen`, `SyncAndDraftsScreen`
 
 ViewModels: `ConflictInboxViewModel`, `SettingsViewModel`, `SyncAndDraftsViewModel`
 
@@ -28,13 +28,18 @@ surface for a human to resolve — without it, a server-wins resolution silently
 The **sync-and-drafts** screen makes the offline write queue visible, which is the difference between
 "the app lost my change" and "the app is holding my change until it can send it".
 
+The **Licenses** screen lists every shipped library with its copyright and licence text, read from
+the list `cmp-navigation` exports from the dependency graph on every build. Its settings row is
+optional (`SettingsBody#onLicensesClick`). The whole flow, including the committed inventory, is in
+[third-party licences](../../cross-cutting/third-party-licences.md).
+
 `UserEditableSettings` is deliberately narrower than `UserData`, so a settings screen cannot write a
 session or lock field it has no business touching.
 
-<!-- api-docs:begin module=feature/settings sha=eb64d6ee14bb9a2d9b6b8c834e91113d75c77507 -->
+<!-- api-docs:begin module=feature/settings sha=c930d49dc5965905ba7cbdf131a62d6ff79e07e7 -->
 ## API reference
 
-_Generated from `feature/settings` at tree `eb64d6ee14bb` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/settings` at tree `c930d49dc596` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published
@@ -94,16 +99,16 @@ data class DevMenuEntry(
 ```
 DevMenuEntry — a generic row in the Settings screen's "Developer" section.
 
-<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/demo/SettingsDemoBody.kt:55</code></summary>
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/demo/SettingsBody.kt:55</code></summary>
 
 ```kotlin
     onSyncAndDraftsClick: () -> Unit,
     modifier: Modifier = Modifier,
     devMenuEntries: List<DevMenuEntry> = emptyList(),
     onRateAppClick: (() -> Unit)? = null,
+    onLicensesClick: (() -> Unit)? = null,
 ) {
     val analyticsHelper = rememberAnalyticsHelper()
-    var showSettingsDialog by rememberSaveable { mutableStateOf(false) }
 ```
 
 </details>
@@ -115,7 +120,7 @@ fun LanguageDialog(onDismiss: () -> Unit, viewModel: SettingsViewModel = koinVie
 ```
 Language picker, resolving its own ViewModel. The entry point a screen calls.
 
-<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/demo/SettingsDemoBody.kt:60</code></summary>
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/demo/SettingsBody.kt:61</code></summary>
 
 ```kotlin
     val analyticsHelper = rememberAnalyticsHelper()
@@ -134,7 +139,7 @@ fun LanguageDialog(
 ```
 Language picker over explicit state — the testable overload, and what the stateful one delegates to.
 
-<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/demo/SettingsDemoBody.kt:60</code></summary>
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/demo/SettingsBody.kt:61</code></summary>
 
 ```kotlin
     val analyticsHelper = rememberAnalyticsHelper()
@@ -191,7 +196,7 @@ fun PrivacySheet(onDismiss: () -> Unit, viewModel: SettingsViewModel = koinViewM
 ```
 Settings → Privacy, as a bottom sheet: the user's consent to usage analytics and crash reporting, each one switch, plus the link to the hosted privacy policy.
 
-<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/demo/SettingsDemoBody.kt:61</code></summary>
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/demo/SettingsBody.kt:62</code></summary>
 
 ```kotlin
     var showSettingsDialog by rememberSaveable { mutableStateOf(false) }
@@ -210,7 +215,7 @@ fun PrivacySheet(
 ```
 Privacy sheet over explicit state — the testable overload.
 
-<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/demo/SettingsDemoBody.kt:61</code></summary>
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/demo/SettingsBody.kt:62</code></summary>
 
 ```kotlin
     var showSettingsDialog by rememberSaveable { mutableStateOf(false) }
@@ -231,7 +236,7 @@ fun SettingsDialog(onDismiss: () -> Unit, viewModel: SettingsViewModel = koinVie
 ```
 Settings dialog, resolving its own ViewModel. The entry point a screen calls.
 
-<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/demo/SettingsDemoBody.kt:59</code></summary>
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/demo/SettingsBody.kt:60</code></summary>
 
 ```kotlin
 ) {
@@ -249,7 +254,7 @@ fun SettingsDialog(
 ```
 Settings dialog over explicit state — the testable overload.
 
-<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/demo/SettingsDemoBody.kt:59</code></summary>
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/demo/SettingsBody.kt:60</code></summary>
 
 ```kotlin
 ) {
@@ -285,6 +290,11 @@ data object SyncAndDraftsRoute
 Route for the sync-and-drafts screen — pending writes and saved drafts.
 
 ```kotlin
+data object LicensesRoute
+```
+Route for the third-party licence notices.
+
+```kotlin
 fun NavController.navigateToSettings(navOptions: NavOptions? = null) = navigate(SettingsRoute, navOptions)
 ```
 Navigates to settings.
@@ -313,6 +323,16 @@ Registers the notification-settings destination.
 fun NavGraphBuilder.syncAndDraftsDestination(
 ```
 `draftExtras` lets the app name its drafts and reopen their forms (`DraftRowExtras`): called once per screen, it returns the per-row lookup. Default = the template's raw form-key rows.
+
+```kotlin
+fun NavController.navigateToLicenses(navOptions: NavOptions? = null) = navigate(LicensesRoute, navOptions)
+```
+Navigates to the third-party licence notices.
+
+```kotlin
+fun NavGraphBuilder.licensesDestination(librariesJson: suspend () -> String, onBackClick: () -> Unit)
+```
+Registers the third-party licence notices destination.
 
 ### `feature/settings/src/commonMain/kotlin/kpt/feature/settings/SettingsViewModel.kt`
 
@@ -366,7 +386,7 @@ data class DraftRowExtras(
 ```
 What an app adds to one draft row: a readable `title` / `subtitle` in place of the raw form key, and `onOpen` — reopen the form the draft came from, so it can be resumed.
 
-<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/SettingsRoute.kt:89</code></summary>
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/SettingsRoute.kt:93</code></summary>
 
 ```kotlin
 fun NavGraphBuilder.syncAndDraftsDestination(
@@ -448,6 +468,8 @@ Append-only test-tag registry for the settings feature. Consumed by Compose UI t
 
 - `const val SCREEN: String = "settings_screen"` — Root scaffold — always rendered regardless of dialog state.
 - `const val PRIVACY_ROW: String = "settings_privacy_row"` — The Privacy row that opens `PrivacySheet`.
+- `const val LICENSES_ROW: String = "settings_licenses_row"` — The Licenses row that opens `LicensesScreen`.
+- `const val SCREEN: String = "licenses_screen"` — Root scaffold of the third-party licences list.
 - `const val SHEET: String = "privacy_sheet"` — The bottom sheet itself.
 - `const val ANALYTICS_SWITCH: String = "privacy_analytics_switch"` — The usage-analytics consent switch row.
 - `const val CRASH_REPORTS_SWITCH: String = "privacy_crash_reports_switch"` — The crash-reporting consent switch row.
@@ -457,19 +479,19 @@ Append-only test-tag registry for the settings feature. Consumed by Compose UI t
 - `const val PRUNE: String = "sync_and_drafts_prune"` — The manual "Prune expired" button (rendered only when there is content).
 - `const val OPEN: String = "sync_and_drafts_open"` — A draft row's "Open" button, which resumes the draft in its form.
 
-### `feature/settings/src/commonMain/kotlin/kpt/feature/settings/demo/SettingsDemoBody.kt`
+### `feature/settings/src/commonMain/kotlin/kpt/feature/settings/demo/SettingsBody.kt`
 
 ```kotlin
-fun SettingsDemoBody(
+fun SettingsBody(
 ```
 The settings tab's fork-owned INNER content (the default demo body).
 
-<details><summary>Used in the template — <code>feature/settings/src/commonTest/kotlin/kpt/feature/settings/SettingsScreenUiTest.kt:37</code></summary>
+<details><summary>Used in the template — <code>feature/settings/src/commonTest/kotlin/kpt/feature/settings/SettingsScreenUiTest.kt:39</code></summary>
 
 ```kotlin
             KptTheme {
                 // In production cmp-navigation's ForkBackboneRegistry.settingsBody supplies this body.
-                SettingsDemoBody(
+                SettingsBody(
                     onBackClick = {},
                     onSyncAndDraftsClick = {},
                 )
@@ -487,5 +509,5 @@ Koin bindings for the settings feature.
 
 ---
 
-_16 type(s), 28 function(s)/property(ies); 44 carry KDoc at source; 0 authored example(s); 17 live call site(s)._
+_17 type(s), 32 function(s)/property(ies); 49 carry KDoc at source; 0 authored example(s); 17 live call site(s)._
 <!-- api-docs:end -->

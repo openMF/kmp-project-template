@@ -14,6 +14,7 @@
     <string name="feature_settings_title">Налаштування</string>
     <string name="feature_settings_loading">Завантаження…</string>
     <string name="feature_settings_privacy_policy">Політика конфіденційності</string>
+    <string name="feature_settings_licenses">Ліцензії</string>
     <string name="feature_settings_brand_guidelines">Правила бренду</string>
     <string name="feature_settings_feedback">Відгук</string>
     <string name="feature_settings_theme">Тема</string>

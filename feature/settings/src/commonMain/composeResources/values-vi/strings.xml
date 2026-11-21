@@ -14,6 +14,7 @@
     <string name="feature_settings_title">Cài đặt</string>
     <string name="feature_settings_loading">Đang tải…</string>
     <string name="feature_settings_privacy_policy">Chính sách quyền riêng tư</string>
+    <string name="feature_settings_licenses">Giấy phép</string>
     <string name="feature_settings_brand_guidelines">Nguyên tắc thương hiệu</string>
     <string name="feature_settings_feedback">Phản hồi</string>
     <string name="feature_settings_theme">Giao diện</string>

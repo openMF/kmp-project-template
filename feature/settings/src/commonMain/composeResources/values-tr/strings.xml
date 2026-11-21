@@ -14,6 +14,7 @@
     <string name="feature_settings_title">Ayarlar</string>
     <string name="feature_settings_loading">Yükleniyor…</string>
     <string name="feature_settings_privacy_policy">Gizlilik politikası</string>
+    <string name="feature_settings_licenses">Lisanslar</string>
     <string name="feature_settings_brand_guidelines">Marka kılavuzu</string>
     <string name="feature_settings_feedback">Geri bildirim</string>
     <string name="feature_settings_theme">Tema</string>

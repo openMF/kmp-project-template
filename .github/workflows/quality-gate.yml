@@ -114,6 +114,8 @@ jobs:
         with: { distribution: zulu, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v5
       - run: ./gradlew dependencyGuard
+      # THIRD_PARTY_LICENSES.md must match the dependency graph (docs/architecture/cross-cutting/third-party-licences.md).
+      - run: ./gradlew checkThirdPartyLicenses
 
   coverage:
     name: Kover Coverage

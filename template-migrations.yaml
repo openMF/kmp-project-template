@@ -234,3 +234,29 @@ migrations:
       or the PROXY_ALLOWED_HOSTS Pages variable (still honoured, as an addition). Run syncForkConfig after
       the sync and commit the regenerated relay-allowlist.json files.
     blocking: true    # the merge drops a custom web_cors_proxy value; it must be moved before the sync
+
+  - id: third-party-licence-notices
+    order: 100
+    title: third-party licences are exported, shown in the app and inventoried
+    why: >
+      Apache-2.0, MIT and BSD dependencies ask for their licence and copyright notice to travel with
+      every binary copy, and a store build is a binary copy. The template shipped none. cmp-navigation
+      now exports the dependency list on every build (`exportLibraryDefinitions`, gitignored),
+      `feature/settings` can render it (`LicensesScreen`), and `THIRD_PARTY_LICENSES.md` is the
+      committed inventory CI keeps current (`checkThirdPartyLicenses`). The export and the tasks reach
+      a fork through the synced cmp-navigation/build.gradle.kts; `feature/settings`,
+      `ForkBackboneRegistry` and the inventory file are fork-owned and do not arrive by sync. The
+      settings body is also renamed `SettingsDemoBody` → `SettingsBody`.
+    detect: >-
+      ! test -f "$SRC/THIRD_PARTY_LICENSES.md"
+    migrate: >
+      Run `./gradlew thirdPartyLicenses` and commit THIRD_PARTY_LICENSES.md; read its "By licence"
+      table once. Showing the list in the app is the fork's choice: to adopt the template's screen,
+      copy feature/settings LicensesScreen.kt, the `LicensesRoute` / `navigateToLicenses` /
+      `licensesDestination` block of SettingsRoute.kt, `LicensesCard`, the `feature_settings_licenses`
+      string and the `implementation(libs.aboutlibraries.compose.m3)` line, then register
+      `licensesDestination(...)` in ForkBackboneRegistry and pass
+      `onLicensesClick = { navController.navigateToLicenses() }` to the settings body. A fork that
+      still calls `SettingsDemoBody` keeps working until it takes the template's settings code; rename
+      to `SettingsBody` when it does. See docs/architecture/cross-cutting/third-party-licences.md.
+    blocking: false   # nothing is lost by syncing first; CI's checkThirdPartyLicenses fails until the file is committed

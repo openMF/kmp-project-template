@@ -14,6 +14,7 @@
     <string name="feature_settings_title">設定</string>
     <string name="feature_settings_loading">載入中…</string>
     <string name="feature_settings_privacy_policy">隱私權政策</string>
+    <string name="feature_settings_licenses">授權</string>
     <string name="feature_settings_brand_guidelines">品牌準則</string>
     <string name="feature_settings_feedback">意見回饋</string>
     <string name="feature_settings_theme">主題</string>

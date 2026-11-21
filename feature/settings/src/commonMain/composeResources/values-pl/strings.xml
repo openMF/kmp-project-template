@@ -14,6 +14,7 @@
     <string name="feature_settings_title">Ustawienia</string>
     <string name="feature_settings_loading">Ładowanie…</string>
     <string name="feature_settings_privacy_policy">Polityka prywatności</string>
+    <string name="feature_settings_licenses">Licencje</string>
     <string name="feature_settings_brand_guidelines">Wytyczne marki</string>
     <string name="feature_settings_feedback">Opinie</string>
     <string name="feature_settings_theme">Motyw</string>

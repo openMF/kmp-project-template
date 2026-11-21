@@ -14,6 +14,7 @@
     <string name="feature_settings_title">Настройки</string>
     <string name="feature_settings_loading">Загрузка…</string>
     <string name="feature_settings_privacy_policy">Политика конфиденциальности</string>
+    <string name="feature_settings_licenses">Лицензии</string>
     <string name="feature_settings_brand_guidelines">Руководство по бренду</string>
     <string name="feature_settings_feedback">Обратная связь</string>
     <string name="feature_settings_theme">Тема</string>

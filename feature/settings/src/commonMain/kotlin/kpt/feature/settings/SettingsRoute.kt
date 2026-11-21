@@ -29,6 +29,10 @@ data object NotificationRoute
 @Serializable
 data object SyncAndDraftsRoute
 
+/** Route for the third-party licence notices. */
+@Serializable
+data object LicensesRoute
+
 /**
  * Navigates to settings.
  *
@@ -93,5 +97,20 @@ fun NavGraphBuilder.syncAndDraftsDestination(
             onBackClick = onBackClick,
             draftExtras = draftExtras,
         )
+    }
+}
+
+/** Navigates to the third-party licence notices. */
+fun NavController.navigateToLicenses(navOptions: NavOptions? = null) = navigate(LicensesRoute, navOptions)
+
+/**
+ * Registers the third-party licence notices destination.
+ *
+ * @param librariesJson loads the dependency list `cmp-navigation` exports at build time.
+ * @param onBackClick invoked to leave the screen.
+ */
+fun NavGraphBuilder.licensesDestination(librariesJson: suspend () -> String, onBackClick: () -> Unit) {
+    composableWithPushTransitions<LicensesRoute> {
+        LicensesScreen(librariesJson = librariesJson, onBackClick = onBackClick)
     }
 }

@@ -969,7 +969,7 @@ $(SRCROOT)/../feature/settings/src/commonMain/kotlin/kpt/feature/settings/SyncAn
 $(SRCROOT)/../feature/settings/src/commonMain/kotlin/kpt/feature/settings/SyncAndDraftsScreenPreview.kt
 $(SRCROOT)/../feature/settings/src/commonMain/kotlin/kpt/feature/settings/SyncAndDraftsViewModel.kt
 $(SRCROOT)/../feature/settings/src/commonMain/kotlin/kpt/feature/settings/TestTags.kt
-$(SRCROOT)/../feature/settings/src/commonMain/kotlin/kpt/feature/settings/demo/SettingsDemoBody.kt
+$(SRCROOT)/../feature/settings/src/commonMain/kotlin/kpt/feature/settings/demo/SettingsBody.kt
 $(SRCROOT)/../feature/settings/src/commonMain/kotlin/kpt/feature/settings/di/SettingsModule.kt
 $(SRCROOT)/../feature/settings/src/commonTest/kotlin/kpt/feature/settings/ConflictInboxViewModelTest.kt
 $(SRCROOT)/../feature/settings/src/commonTest/kotlin/kpt/feature/settings/NotificationScreenUiTest.kt

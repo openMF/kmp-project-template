@@ -14,6 +14,7 @@
     <string name="feature_settings_title">الإعدادات</string>
     <string name="feature_settings_loading">جارٍ التحميل…</string>
     <string name="feature_settings_privacy_policy">سياسة الخصوصية</string>
+    <string name="feature_settings_licenses">التراخيص</string>
     <string name="feature_settings_brand_guidelines">إرشادات العلامة التجارية</string>
     <string name="feature_settings_feedback">ملاحظات</string>
     <string name="feature_settings_theme">المظهر</string>

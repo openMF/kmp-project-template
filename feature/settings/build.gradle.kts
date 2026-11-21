@@ -31,6 +31,8 @@ kotlin {
             // AppReviewManager + the generated AppReviewConfig for the "Rate this app" row. Same rule
             // as core/store above: depend on core/platform, which `api`-re-exposes core-base/platform.
             implementation(projects.core.platform)
+            // LicensesScreen — renders the third-party licence list cmp-navigation exports.
+            implementation(libs.aboutlibraries.compose.m3)
 
             implementation(compose.ui)
             implementation(compose.foundation)

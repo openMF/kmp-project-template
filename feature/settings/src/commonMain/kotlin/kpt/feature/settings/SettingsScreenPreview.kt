@@ -37,6 +37,7 @@ internal fun SettingsScreenContentPreview() {
             onThemeCardClick = {},
             onLanguageCardClick = {},
             onSyncAndDraftsClick = {},
+            onLicensesClick = {},
         )
     }
 }
@@ -54,6 +55,7 @@ internal fun SettingsScreenContentWithRateAppPreview() {
             onThemeCardClick = {},
             onLanguageCardClick = {},
             onSyncAndDraftsClick = {},
+            onLicensesClick = {},
             onRateAppClick = {},
         )
     }
@@ -71,6 +73,7 @@ internal fun SettingsRowsPreview() {
             PrivacyCard(onClick = {})
             SyncAndDraftsCard(onClick = {})
             RateAppCard(onClick = {})
+            LicensesCard(onClick = {})
         }
     }
 }

@@ -138,6 +138,9 @@ kermit = "2.1.0"
 # `kotlin` version above; bump in lock-step with a Kotlin upgrade (SKIE gates the
 # compiler version and fails fast on a mismatch). See 07-ios-swiftpm.md.
 skie = "0.10.4"
+# AboutLibraries — collects every dependency's licence + copyright into the JSON the in-app Licenses screen
+# renders (cmp-navigation exports it at build time; feature/settings shows it).
+aboutLibraries = "15.0.3"
 fileKit = "0.14.2"
 uiBackhandler = "1.11.1"
 wire = "6.2.0"
@@ -402,6 +405,7 @@ cmp-network-monitor-compose = { module = "io.github.mobilebytelabs:cmp-network-m
 # ActivityLifecycleCallbacks, zero Activity wiring); RootNavScreen collects DeepLinkHandler.lastReceived and
 # routes via the fork-owned ForkDeepLinkRegistry seam. A fork with home-screen widgets / OS deep links fills the seam.
 cmp-deep-link = { module = "io.github.mobilebytelabs:cmp-deep-link", version.ref = "kmptoolkit" }
+aboutlibraries-compose-m3 = { module = "com.mikepenz:aboutlibraries-compose-m3", version.ref = "aboutLibraries" }
 # cmp-firebase — unified Firebase (Analytics + Crashlytics) engine + Compose companion.
 cmp-firebase = { module = "io.github.mobilebytelabs:cmp-firebase", version.ref = "kmptoolkit" }
 cmp-firebase-compose = { module = "io.github.mobilebytelabs:cmp-firebase-compose", version.ref = "kmptoolkit" }
@@ -495,6 +499,7 @@ kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 # SKIE — applied in cmp-shared/build.gradle.kts to Swift-enhance the exported
 # ComposeApp framework/XCFramework (E6). iOS integration is SwiftPM/XCFramework.
 skie = { id = "co.touchlab.skie", version.ref = "skie" }
+aboutLibraries = { id = "com.mikepenz.aboutlibraries.plugin", version.ref = "aboutLibraries" }
 
 android-application-convention = { id = "org.convention.android.application" }
 android-application-compose-convention = { id = "org.convention.android.application.compose" }

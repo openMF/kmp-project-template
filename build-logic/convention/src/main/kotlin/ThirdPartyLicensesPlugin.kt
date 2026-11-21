@@ -55,18 +55,23 @@ class ThirdPartyLicensesPlugin : Plugin<Project> {
     }
 }
 
+/** Writes the licence inventory from an AboutLibraries export, or checks the committed copy against it. */
 @UntrackedTask(because = "Rewrites or compares a committed file; it has to run every time it is asked")
 abstract class ThirdPartyLicensesTask : DefaultTask() {
+    /** The AboutLibraries export (`exportLibraryDefinitions`) the inventory is rendered from. */
     @get:InputFile
     @get:PathSensitive(PathSensitivity.NONE)
     abstract val librariesJson: RegularFileProperty
 
+    /** The committed inventory: written by `thirdPartyLicenses`, compared by `checkThirdPartyLicenses`. */
     @get:Internal
     abstract val report: RegularFileProperty
 
+    /** `true` compares [report] with the current export and fails on a difference; `false` rewrites it. */
     @get:Input
     abstract val verifyOnly: Property<Boolean>
 
+    /** Renders the inventory, then writes it or fails naming the lines that differ. */
     @TaskAction
     fun run() {
         val text = renderThirdPartyLicenses(librariesJson.get().asFile.readText())
@@ -76,22 +81,44 @@ abstract class ThirdPartyLicensesTask : DefaultTask() {
         } else if (!file.exists() || file.readText() != text) {
             throw GradleException(
                 "${file.name} is behind the dependency graph — a library was added or removed, or a licence " +
-                    "changed. Run ./gradlew thirdPartyLicenses, review the diff and commit it.",
+                    "changed. Run ./gradlew thirdPartyLicenses, review the diff and commit it.\n" +
+                    inventoryDifference(if (file.exists()) file.readText() else "", text),
             )
         }
     }
 }
 
+/** The lines only one side has (`-` committed, `+` current), so a CI failure says what moved. */
+internal fun inventoryDifference(committed: String, current: String, limit: Int = 40): String {
+    val old = committed.lines().toSet()
+    val new = current.lines().toSet()
+    val moved = (old - new).map { "- $it" } + (new - old).map { "+ $it" }
+    return moved.take(limit).joinToString("\n") + if (moved.size > limit) "\n… ${moved.size - limit} more" else ""
+}
+
+// Compose Desktop depends on a runtime for the machine running the build (`compose.desktop.currentOs`).
+private val HOST_ARTIFACT = Regex("-(macos|linux|windows)-(arm64|x64)$")
+private val HOST_NAME = Regex(" for (MacOS|Linux|Windows) (Arm64|X64)$", RegexOption.IGNORE_CASE)
+
 /**
  * The inventory for one AboutLibraries export. Versions are left out on purpose: the text changes only
  * when a library is added or removed or its licence changes — the diff a reviewer needs to see, and
- * nothing a routine version bump would touch.
+ * nothing a routine version bump would touch. A runtime resolved for the build machine is listed once
+ * as `…-<host>`, so the file reads the same wherever it is generated.
  */
 @Suppress("UNCHECKED_CAST")
 internal fun renderThirdPartyLicenses(exportJson: String): String {
     val root = JsonSlurper().parseText(exportJson) as Map<String, Any?>
     val licences = root["licenses"] as Map<String, Map<String, Any?>>
-    val libraries = (root["libraries"] as List<Map<String, Any?>>).sortedBy { it["uniqueId"] as String }
+    val libraries = (root["libraries"] as List<Map<String, Any?>>)
+        .map {
+            it + mapOf(
+                "uniqueId" to (it["uniqueId"] as String).replace(HOST_ARTIFACT, "-<host>"),
+                "name" to it["name"].toString().replace(HOST_NAME, ""),
+            )
+        }
+        .distinctBy { it["uniqueId"] }
+        .sortedBy { it["uniqueId"] as String }
     fun licenceLink(id: String): String {
         val licence = licences[id]
         val name = licence?.get("name") as? String ?: id

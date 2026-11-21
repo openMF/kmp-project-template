@@ -57,4 +57,32 @@ class ThirdPartyLicensesTest {
         assertEquals(renderThirdPartyLicenses(export("1.0.0")), renderThirdPartyLicenses(export("2.0.0")))
         assertFalse("1.0.0" in renderThirdPartyLicenses(export()))
     }
+
+    // Compose Desktop resolves a runtime for the machine running the build. The inventory must read
+    // the same on a macOS laptop and the Linux CI runner, or the check can only pass on one of them.
+    @Test
+    fun hostSpecificDesktopRuntimeReadsTheSameOnEveryBuildMachine() {
+        fun export(os: String, osName: String) = """
+            {
+              "libraries": [
+                { "uniqueId": "org.jetbrains.skiko:skiko-awt-runtime-$os", "name": "Skiko JVM Runtime for $osName",
+                  "licenses": ["Apache-2.0"] },
+                { "uniqueId": "org.jetbrains.compose.desktop:desktop-jvm-$os", "name": "Compose Desktop",
+                  "licenses": ["Apache-2.0"] }
+              ],
+              "licenses": { "Apache-2.0": { "name": "Apache License 2.0" } }
+            }
+        """
+        val mac = renderThirdPartyLicenses(export("macos-arm64", "MacOS Arm64"))
+        assertEquals(mac, renderThirdPartyLicenses(export("linux-x64", "Linux X64")))
+        assertEquals(mac, renderThirdPartyLicenses(export("windows-x64", "Windows X64")))
+        assertTrue("| Skiko JVM Runtime | `org.jetbrains.skiko:skiko-awt-runtime-<host>` |" in mac)
+    }
+
+    @Test
+    fun differenceNamesTheLinesThatMoved() {
+        val text = inventoryDifference(committed = "a\nold\nb\n", current = "a\nnew\nb\n")
+        assertTrue("- old" in text && "+ new" in text)
+        assertFalse("a" in text.lines())
+    }
 }

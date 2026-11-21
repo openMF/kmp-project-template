@@ -342,7 +342,7 @@ A library listed under two licences is offered under either.
 | collections | `org.jetbrains.compose.collection-internal:collection` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | Resources for Compose JB | `org.jetbrains.compose.components:components-resources-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | Experimental Compose Multiplatform tooling library API. This library provides the API required to declare @Preview composables in user apps. | `org.jetbrains.compose.components:components-ui-tooling-preview-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
-| Compose Desktop | `org.jetbrains.compose.desktop:desktop-jvm-macos-arm64` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
+| Compose Desktop | `org.jetbrains.compose.desktop:desktop-jvm-<host>` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | Compose Foundation | `org.jetbrains.compose.foundation:foundation-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | Compose Layouts | `org.jetbrains.compose.foundation:foundation-layout-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | hot-reload-annotations | `org.jetbrains.compose.hot-reload:hot-reload-annotations-jvm` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
@@ -401,7 +401,7 @@ A library listed under two licences is offered under either.
 | jbr-api | `org.jetbrains.runtime:jbr-api` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | Skiko KMP | `org.jetbrains.skiko:skiko` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | Skiko Awt | `org.jetbrains.skiko:skiko-awt` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
-| Skiko JVM Runtime for MacOS Arm64 | `org.jetbrains.skiko:skiko-awt-runtime-macos-arm64` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
+| Skiko JVM Runtime | `org.jetbrains.skiko:skiko-awt-runtime-<host>` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | Skiko Js | `org.jetbrains.skiko:skiko-js` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | Skiko WASM Runtime | `org.jetbrains.skiko:skiko-js-wasm-runtime` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | Skiko WasmJs | `org.jetbrains.skiko:skiko-wasm-js` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |

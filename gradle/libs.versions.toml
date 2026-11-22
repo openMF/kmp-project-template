@@ -107,6 +107,10 @@ koinAnnotationsVersion = "4.2.2"
 
 
 # KMP Toolkit Libraries
+# 3.5.41: cmp-pdf-generator no longer brings OpenHTMLToPDF (LGPL) onto the desktop classpath; with it
+#         go Batik and xml-apis. HTML → PDF on desktop is opt-in: a fork that wants it adds
+#         com.openhtmltopdf:openhtmltopdf-pdfbox and openhtmltopdf-svg-support itself. The pdf { }
+#         DSL is unaffected.
 # 3.5.39: cmp-in-app-update finally shows Play's update on Android — its init provider was never
 #         registered (context always null) and startUpdate never launched the flow. The update
 #         only appears for a Play-installed build with a newer version on its track.
@@ -121,7 +125,7 @@ koinAnnotationsVersion = "4.2.2"
 #         (the same `web` entry as js) and needs applicationId/apiKey/projectId/authDomain populated.
 #         Also: cmp-share direct-to-app share (ShareOptions.targetPackage) + file:// → FileProvider
 #         content:// resolution; cmp-remote-config min/max app-version gate.
-kmptoolkit = "3.5.39"
+kmptoolkit = "3.5.41"
 
 # CMP Libraries
 compose-plugin = "1.12.0"

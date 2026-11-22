@@ -12,19 +12,16 @@ How this file is produced and kept current: `docs/architecture/cross-cutting/thi
 | Licence | Libraries |
 |---|---|
 | [Android Software Development Kit License](https://developer.android.com/studio/terms.html) | 13 |
-| [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) | 351 |
+| [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) | 325 |
 | [Bouncy Castle Licence](https://www.bouncycastle.org/licence.html) | 1 |
 | [BSD 3-Clause "New" or "Revised" License](https://spdx.org/licenses/BSD-3-Clause.html) | 1 |
-| [GNU Lesser General Public License (LGPL), version 2.1 or later](http://www.gnu.org/licenses/lgpl.html) | 3 |
 | [GNU Lesser General Public License v2.1 or later](https://spdx.org/licenses/LGPL-2.1-or-later.html) | 2 |
 | [MIT License](https://spdx.org/licenses/MIT.html) | 12 |
 | [Play Core Software Development Kit Terms of Service](https://developer.android.com/guide/playcore/license) | 5 |
-| [The SAX License](http://www.saxproject.org/copying.html) | 1 |
-| [The W3C License](http://www.w3.org/TR/2004/REC-DOM-Level-3-Core-20040407/java-binding.zip) | 1 |
 
 A library listed under two licences is offered under either.
 
-## Libraries (386)
+## Libraries (357)
 
 | Library | Artifact | Licence |
 |---|---|---|
@@ -197,17 +194,12 @@ A library listed under two licences is offered under either.
 | AboutLibraries Compose Material 3 Library | `com.mikepenz:aboutlibraries-compose-m3-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | AboutLibraries Core Library | `com.mikepenz:aboutlibraries-core-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | Calf - Compose Adaptive Look & Feel | `com.mohamedrejeb.calf:calf-permissions-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
-| Openhtmltopdf Core Renderer | `com.openhtmltopdf:openhtmltopdf-core` | [GNU Lesser General Public License (LGPL), version 2.1 or later](http://www.gnu.org/licenses/lgpl.html) |
-| Openhtmltopdf PDF Rendering (Apache PDF-BOX 2) | `com.openhtmltopdf:openhtmltopdf-pdfbox` | [GNU Lesser General Public License (LGPL), version 2.1 or later](http://www.gnu.org/licenses/lgpl.html) |
-| Openhtmltopdf SVG Support | `com.openhtmltopdf:openhtmltopdf-svg-support` | [GNU Lesser General Public License (LGPL), version 2.1 or later](http://www.gnu.org/licenses/lgpl.html) |
 | Multiplatform Settings | `com.russhwolf:multiplatform-settings-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | okhttp | `com.squareup.okhttp3:okhttp-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | okio | `com.squareup.okio:okio-jvm` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | config | `com.typesafe:config` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
-| IO | `commons-io:commons-io` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | Apache Commons Logging | `commons-logging:commons-logging` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | Ktorfit | `de.jensklingenberg.ktorfit:ktorfit-annotations-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
-| PDFBox-Graphics2d | `de.rototor.pdfbox:graphics2d` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | firebase-kotlin-sdk | `dev.gitlive:firebase-analytics-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | cryptography-bigint | `dev.whyoleg.cryptography:cryptography-bigint-jvm` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | cryptography-bom | `dev.whyoleg.cryptography:cryptography-bom` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
@@ -300,26 +292,6 @@ A library listed under two licences is offered under either.
 | Java Native Access Platform | `net.java.dev.jna:jna-platform` | [GNU Lesser General Public License v2.1 or later](https://spdx.org/licenses/LGPL-2.1-or-later.html) or [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | Apache FontBox | `org.apache.pdfbox:fontbox` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | Apache PDFBox | `org.apache.pdfbox:pdfbox` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
-| Apache XmpBox | `org.apache.pdfbox:xmpbox` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
-| org.apache.xmlgraphics:batik-anim | `org.apache.xmlgraphics:batik-anim` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
-| org.apache.xmlgraphics:batik-awt-util | `org.apache.xmlgraphics:batik-awt-util` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
-| org.apache.xmlgraphics:batik-bridge | `org.apache.xmlgraphics:batik-bridge` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
-| org.apache.xmlgraphics:batik-codec | `org.apache.xmlgraphics:batik-codec` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
-| org.apache.xmlgraphics:batik-constants | `org.apache.xmlgraphics:batik-constants` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
-| org.apache.xmlgraphics:batik-css | `org.apache.xmlgraphics:batik-css` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
-| org.apache.xmlgraphics:batik-dom | `org.apache.xmlgraphics:batik-dom` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
-| org.apache.xmlgraphics:batik-ext | `org.apache.xmlgraphics:batik-ext` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
-| org.apache.xmlgraphics:batik-gvt | `org.apache.xmlgraphics:batik-gvt` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
-| org.apache.xmlgraphics:batik-i18n | `org.apache.xmlgraphics:batik-i18n` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
-| org.apache.xmlgraphics:batik-parser | `org.apache.xmlgraphics:batik-parser` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
-| org.apache.xmlgraphics:batik-script | `org.apache.xmlgraphics:batik-script` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
-| org.apache.xmlgraphics:batik-shared-resources | `org.apache.xmlgraphics:batik-shared-resources` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
-| org.apache.xmlgraphics:batik-svg-dom | `org.apache.xmlgraphics:batik-svg-dom` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
-| org.apache.xmlgraphics:batik-svggen | `org.apache.xmlgraphics:batik-svggen` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
-| org.apache.xmlgraphics:batik-transcoder | `org.apache.xmlgraphics:batik-transcoder` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
-| org.apache.xmlgraphics:batik-util | `org.apache.xmlgraphics:batik-util` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
-| org.apache.xmlgraphics:batik-xml | `org.apache.xmlgraphics:batik-xml` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
-| Apache XML Graphics Commons | `org.apache.xmlgraphics:xmlgraphics-commons` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | Bouncy Castle Provider | `org.bouncycastle:bcprov-jdk18on` | [Bouncy Castle Licence](https://www.bouncycastle.org/licence.html) |
 | Checker Qual | `org.checkerframework:checker-qual` | [MIT License](https://spdx.org/licenses/MIT.html) |
 | androidx.core:core-bundle | `org.jetbrains.androidx.core:core-bundle-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
@@ -410,7 +382,3 @@ A library listed under two licences is offered under either.
 | JSpecify annotations | `org.jspecify:jspecify` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | org.mobilenativefoundation.store | `org.mobilenativefoundation.store:cache5-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | SLF4J API Module | `org.slf4j:slf4j-api` | [MIT License](https://spdx.org/licenses/MIT.html) |
-| Xalan Java Serializer | `xalan:serializer` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
-| Xalan Java | `xalan:xalan` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
-| XML Commons External Components XML APIs | `xml-apis:xml-apis` | [The W3C License](http://www.w3.org/TR/2004/REC-DOM-Level-3-Core-20040407/java-binding.zip) or [The SAX License](http://www.saxproject.org/copying.html) or [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
-| XML Commons External Components XML APIs Extensions | `xml-apis:xml-apis-ext` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |

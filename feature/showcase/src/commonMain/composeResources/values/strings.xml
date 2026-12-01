@@ -27,6 +27,11 @@
     <string name="screens_showcase_state_gallery_content">Content</string>
     <string name="screens_showcase_state_gallery_preview_empty">Empty (defaults — title + message)</string>
     <string name="screens_showcase_state_gallery_preview_error">Error full-screen</string>
+    <string name="screens_showcase_state_gallery_preview_error_404">Error — HTTP 404 (not found)</string>
+    <string name="screens_showcase_state_gallery_preview_error_502">Error — HTTP 502 (bad gateway)</string>
+    <string name="screens_showcase_state_gallery_preview_error_401">Error — HTTP 401 (unauthorized)</string>
+    <string name="screens_showcase_state_gallery_preview_error_403">Error — HTTP 403 (forbidden)</string>
+    <string name="screens_showcase_state_gallery_preview_error_broken_lottie">Error — animation fails to load</string>
     <string name="screens_showcase_state_gallery_preview_nonet_captive">NoNetwork — captive portal CTA</string>
     <string name="screens_showcase_state_gallery_preview_nonet_offline">NoNetwork — plain offline</string>
 

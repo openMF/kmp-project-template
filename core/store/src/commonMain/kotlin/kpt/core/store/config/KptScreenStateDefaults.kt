@@ -11,6 +11,8 @@ package kpt.core.store.config
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import kpt.core.base.store.error.ErrorCategory
+import kpt.core.base.store.error.categorize
 import kpt.core.base.ui.screen.DefaultLottieAnimations
 import kpt.core.base.ui.screen.ScreenStateDefaults
 import kpt.core.base.ui.screen.ScreenStateEmpty
@@ -18,6 +20,7 @@ import kpt.core.base.ui.screen.ScreenStateError
 import kpt.core.base.ui.screen.ScreenStateLoading
 import kpt.core.base.ui.screen.ScreenStateNoNetwork
 import kpt.core.base.ui.screen.ScreenStateVisual
+import kpt.core.base.ui.screen.defaultErrorVisual
 import kpt.core.store.generated.resources.Res
 import kpt.core.store.generated.resources.screenstate_captive_action
 import kpt.core.store.generated.resources.screenstate_captive_message
@@ -68,6 +71,7 @@ fun appScreenStateDefaults(): ScreenStateDefaults {
     val captiveAction = stringResource(Res.string.screenstate_captive_action)
 
     val errorMessageFor = rememberAppErrorMessageFor()
+    val errorTitleFor = rememberAppErrorTitleFor()
 
     return remember(
         emptyTitle,
@@ -79,6 +83,7 @@ fun appScreenStateDefaults(): ScreenStateDefaults {
         captiveMessage,
         captiveAction,
         errorMessageFor,
+        errorTitleFor,
     ) {
         ScreenStateDefaults(
             loading = ScreenStateLoading.Skeleton(rowCount = 5),
@@ -88,9 +93,11 @@ fun appScreenStateDefaults(): ScreenStateDefaults {
                 message = emptyMessage,
             ),
             error = ScreenStateError(
-                visual = ScreenStateVisual.Lottie(spec = DefaultLottieAnimations.error),
+                visual = DefaultLottieAnimations.errorVisual,
                 title = errorTitle,
                 messageFor = errorMessageFor,
+                visualFor = ::appErrorVisual,
+                titleFor = errorTitleFor,
                 retryText = errorRetry,
             ),
             noNetwork = ScreenStateNoNetwork(
@@ -101,6 +108,13 @@ fun appScreenStateDefaults(): ScreenStateDefaults {
             ),
         ).let(ForkScreenStateDefaults::customize)
     }
+}
+
+/** Network failures reuse the bundled offline animation; every other category keeps its library icon. */
+private fun appErrorVisual(error: Throwable): ScreenStateVisual? = if (categorize(error) == ErrorCategory.Network) {
+    DefaultLottieAnimations.noNetworkVisual
+} else {
+    defaultErrorVisual(error)
 }
 
 /**

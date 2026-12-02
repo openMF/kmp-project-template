@@ -357,7 +357,7 @@ fun CardLoadingSkeleton(modifier: Modifier = Modifier)
 ```
 Whole-card shimmer placeholder. Drop in for `AppCard` / `Card` while the underlying data loads. Renders 3 stacked shimmer bars to suggest a typical card layout (title + 2 body lines).
 
-<details><summary>Used in the template — <code>feature/showcase/src/commonMain/kotlin/kpt/feature/showcase/stategallery/StateGalleryScreen.kt:128</code></summary>
+<details><summary>Used in the template — <code>feature/showcase/src/commonMain/kotlin/kpt/feature/showcase/stategallery/StateGalleryScreen.kt:137</code></summary>
 
 ```kotlin
 
@@ -378,7 +378,7 @@ fun <T> CardStateBox(
 ```
 State-aware Card wrapper. Renders the right component-scale UI for each `ScreenState` variant *inside* the Card bounds — no full-screen overlay. Use for individual cards on a dashboard, where each card resolves its own data independently.
 
-<details><summary>Used in the template — <code>feature/showcase/src/commonMain/kotlin/kpt/feature/showcase/stategallery/StateGalleryScreen.kt:132</code></summary>
+<details><summary>Used in the template — <code>feature/showcase/src/commonMain/kotlin/kpt/feature/showcase/stategallery/StateGalleryScreen.kt:141</code></summary>
 
 ```kotlin
 
@@ -399,7 +399,7 @@ fun ErrorChip(message: String, modifier: Modifier = Modifier, onClick: (() -> Un
 ```
 M3 AssistChip styled for error reporting. Slightly more prominent than `InlineErrorPill` — adds an icon and uses chip semantics (clickable by default if `onClick` is non-null).
 
-<details><summary>Used in the template — <code>feature/showcase/src/commonMain/kotlin/kpt/feature/showcase/stategallery/StateGalleryScreen.kt:103</code></summary>
+<details><summary>Used in the template — <code>feature/showcase/src/commonMain/kotlin/kpt/feature/showcase/stategallery/StateGalleryScreen.kt:112</code></summary>
 
 ```kotlin
             // interactive rather than a dead placeholder.
@@ -420,7 +420,7 @@ fun InlineErrorPill(message: String, modifier: Modifier = Modifier, onRetry: (()
 ```
 Pill-shaped inline error chip — for component-scale failures (a single row failing in an otherwise-loaded list, a stale field in a form, a card-local fetch failure).
 
-<details><summary>Used in the template — <code>feature/showcase/src/commonMain/kotlin/kpt/feature/showcase/stategallery/StateGalleryScreen.kt:91</code></summary>
+<details><summary>Used in the template — <code>feature/showcase/src/commonMain/kotlin/kpt/feature/showcase/stategallery/StateGalleryScreen.kt:100</code></summary>
 
 ```kotlin
 
@@ -441,7 +441,7 @@ fun RowLoadingShimmer(modifier: Modifier = Modifier)
 ```
 Single-row shimmer placeholder. Use inside LazyColumn `items()` while paged data loads, or as a one-off row placeholder for a single record waiting on a network response. Layout: circle avatar + 2 stacked text bars (title + subtitle).
 
-<details><summary>Used in the template — <code>feature/showcase/src/commonMain/kotlin/kpt/feature/showcase/stategallery/StateGalleryScreen.kt:117</code></summary>
+<details><summary>Used in the template — <code>feature/showcase/src/commonMain/kotlin/kpt/feature/showcase/stategallery/StateGalleryScreen.kt:126</code></summary>
 
 ```kotlin
 

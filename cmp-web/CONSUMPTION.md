@@ -5,7 +5,7 @@ that both call `initKoin()` and render `cmp-shared`'s `SharedApp` into the page.
 
 ## What's here
 
-- **`src/jsMain/kotlin/Application.kt`** — the classic Kotlin/JS entry (`js(IR)` target, output
+- **`src/jsMain/kotlin/Application.kt`** — the classic Kotlin/JS entry (`js` target, output
   `cmp-web.js`). Calls `initKoin()`, restores a `localStorage`-persisted `app_language`, then
   `onWasmReady { ComposeViewport(document.body!!) { ... } }` rendering `SharedApp`. Locale changes
   persist to `localStorage` and reload the page.

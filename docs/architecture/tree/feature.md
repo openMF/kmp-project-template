@@ -1,13 +1,13 @@
 # `feature/`
 
 > **Kind:** Kotlin Multiplatform module group  
-> **Measured:** 702 tracked files — 363× `.xml`, 267× `.kt`, 31× `.png`, 18× `.kts`, 16× `.md`
+> **Measured:** 705 tracked files — 363× `.xml`, 268× `.kt`, 33× `.png`, 18× `.kts`, 16× `.md`
 
 ## Shape
 
 | Path | Files |
 |---|---:|
-| `feature/settings/` | 78 |
+| `feature/settings/` | 81 |
 | `feature/calculators/` | 49 |
 | `feature/loans/` | 48 |
 | `feature/macro/` | 44 |
@@ -46,7 +46,7 @@
 | `feature:onboarding` | 9 Kotlin files — [guide](feature/onboarding.md) |
 | `feature:profile` | 10 Kotlin files — [guide](feature/profile.md) |
 | `feature:rates` | 17 Kotlin files — [guide](feature/rates.md) |
-| `feature:settings` | 33 Kotlin files — [guide](feature/settings.md) |
+| `feature:settings` | 34 Kotlin files — [guide](feature/settings.md) |
 | `feature:showcase` | 9 Kotlin files — [guide](feature/showcase.md) |
 | `feature:watchlist` | 9 Kotlin files — [guide](feature/watchlist.md) |
 
@@ -69,7 +69,7 @@
 | `feature/onboarding/` | 41 | [onboarding](feature/onboarding.md) |
 | `feature/profile/` | 35 | [profile](feature/profile.md) |
 | `feature/rates/` | 39 | [rates](feature/rates.md) |
-| `feature/settings/` | 78 | [settings](feature/settings.md) |
+| `feature/settings/` | 81 | [settings](feature/settings.md) |
 | `feature/showcase/` | 31 | [showcase](feature/showcase.md) |
 | `feature/watchlist/` | 31 | [watchlist](feature/watchlist.md) |
 

@@ -32,14 +32,14 @@ class DeepLinkValidator(
         val scheme = uri.substringBefore("://", "").lowercase()
         val schemeValid = scheme in allowedSchemes
         if (!schemeValid) {
-            Logger.w(tag = "DeepLinkValidator") { "Rejected scheme: $scheme" }
+            Logger.w("DeepLinkValidator") { "Rejected scheme: $scheme" }
         }
 
         val hostValid = if (schemeValid && allowedHosts.isNotEmpty()) {
             val hostPart = uri.substringAfter("://", "").substringBefore("/").substringBefore("?")
             val host = hostPart.substringBefore(":").lowercase()
             val allowed = host in allowedHosts
-            if (!allowed) Logger.w(tag = "DeepLinkValidator") { "Rejected host: $host" }
+            if (!allowed) Logger.w("DeepLinkValidator") { "Rejected host: $host" }
             allowed
         } else {
             true

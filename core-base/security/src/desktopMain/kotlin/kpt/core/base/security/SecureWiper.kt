@@ -18,7 +18,7 @@ actual class SecureWiper actual constructor() {
 
     /** `wipeSecureStorage` on Desktop (JVM). */
     actual fun wipeSecureStorage() {
-        Logger.w(tag = "SecureWiper") { "Secure storage wipe triggered" }
+        Logger.w("SecureWiper") { "Secure storage wipe triggered" }
         val secureDir = File(System.getProperty("user.home"), ".mifos-secure")
         if (secureDir.exists()) {
             secureDir.listFiles()?.forEach { file ->

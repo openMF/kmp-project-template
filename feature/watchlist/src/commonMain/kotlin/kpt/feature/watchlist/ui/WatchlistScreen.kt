@@ -89,7 +89,6 @@ internal fun WatchlistRow(
 ) {
     ListItem(
         modifier = modifier.fillMaxWidth().testTag(TestTags.Watchlist.ROW_PREFIX + item.coinId),
-        headlineContent = { Text(item.coinId) },
         trailingContent = {
             IconButton(
                 onClick = onRemove,
@@ -101,5 +100,7 @@ internal fun WatchlistRow(
                 )
             }
         },
-    )
+    ) {
+        Text(item.coinId)
+    }
 }

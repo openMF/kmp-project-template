@@ -52,10 +52,10 @@ private class FakeAlertDao : AlertDao {
             .plus(alert)
     }
 
-    override suspend fun upsertAll(items: List<AlertEntity>) {
-        val existing = alerts.value.associateBy { it.id }.toMutableMap()
-        items.forEach { existing[it.id] = it }
-        alerts.value = existing.values.toList()
+    override suspend fun upsertAll(alerts: List<AlertEntity>) {
+        val existing = this.alerts.value.associateBy { it.id }.toMutableMap()
+        alerts.forEach { existing[it.id] = it }
+        this.alerts.value = existing.values.toList()
     }
 
     override suspend fun deleteById(id: String) {

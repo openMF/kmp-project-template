@@ -16,10 +16,10 @@
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core/ui sha=ee58cb194e7b09cfb99f066c4dcd1b36fff87749 -->
+<!-- api-docs:begin module=core/ui sha=d59c0ff64f443e9127949b145574a31fe0a09908 -->
 ## API reference
 
-_Generated from `core/ui` at tree `ee58cb194e7b` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/ui` at tree `d59c0ff64f44` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/ui/src/commonMain/kotlin/kpt/core/ui/bottombar/KptBottomBar.kt`

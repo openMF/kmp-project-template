@@ -166,8 +166,8 @@ fun RateHistoryScreen(
                             text = stringResource(
                                 Res.string.screens_currencyrates_history_to_label,
                                 history.to,
-                                history.startDate.toString(),
-                                history.endDate.toString(),
+                                history.startDate,
+                                history.endDate,
                             ),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -182,7 +182,7 @@ fun RateHistoryScreen(
                                 modifier = Modifier.padding(vertical = sp.sm),
                             ) {
                                 Text(
-                                    text = point.date.toString(),
+                                    text = point.date,
                                     style = MaterialTheme.typography.bodyMedium,
                                 )
                                 Icon(

@@ -20,13 +20,13 @@ kotlin {
             // MutationResult / BlockReason types this screen renders exhaustively.
             implementation(projects.core.store)
 
-            implementation(compose.ui)
-            implementation(compose.material3)
-            implementation(compose.foundation)
-            implementation(compose.materialIconsExtended)
+            implementation(libs.jb.compose.ui)
+            implementation(libs.jb.compose.material3)
+            implementation(libs.jb.compose.foundation)
+            implementation(libs.jb.compose.materialIconsExtended)
             // compose-resources — stringResource()-based UI copy (i18n) per
             // RULE-IMPL-NO-HARDCODED-STRING-001.
-            implementation(compose.components.resources)
+            implementation(libs.jb.compose.componentsResources)
         }
 
         commonTest.dependencies {

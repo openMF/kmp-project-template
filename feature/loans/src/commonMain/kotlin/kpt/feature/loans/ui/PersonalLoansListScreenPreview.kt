@@ -10,9 +10,9 @@
 package kpt.feature.loans.ui
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.tooling.preview.Preview
 import kpt.core.designsystem.theme.KptTheme
 import kpt.core.model.banking.LoanKind
-import org.jetbrains.compose.ui.tooling.preview.Preview
 
 /*
  * @Preview siblings for the device-free CMP render tier — see LoanDetailScreenPreview.kt for the

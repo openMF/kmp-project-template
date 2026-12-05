@@ -51,7 +51,7 @@ class ChargeTypeConverters {
         return try {
             ENC_PREFIX + enc.encrypt(value)
         } catch (e: Exception) {
-            Logger.d("ChargeTypeConverters") { "Encryption failed, storing plaintext: ${e.message}" }
+            Logger.d(tag = "ChargeTypeConverters") { "Encryption failed, storing plaintext: ${e.message}" }
             value
         }
     }
@@ -60,7 +60,7 @@ class ChargeTypeConverters {
         if (!value.startsWith(ENC_PREFIX)) return value
         val raw = value.removePrefix(ENC_PREFIX)
         return encryptor?.runCatching { decrypt(raw) }
-            ?.onFailure { Logger.d("ChargeTypeConverters") { "Decryption failed: ${it.message}" } }
+            ?.onFailure { Logger.d(tag = "ChargeTypeConverters") { "Decryption failed: ${it.message}" } }
             ?.getOrDefault(raw)
             ?: raw
     }
@@ -71,7 +71,7 @@ class ChargeTypeConverters {
         return try {
             Json.decodeFromString(decryptString(value))
         } catch (e: Exception) {
-            Logger.d("ChargeTypeConverters") { "Failed to decode int list: ${e.message}" }
+            Logger.d(tag = "ChargeTypeConverters") { "Failed to decode int list: ${e.message}" }
             arrayListOf()
         }
     }

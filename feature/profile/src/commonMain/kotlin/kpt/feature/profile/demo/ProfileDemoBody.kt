@@ -32,7 +32,7 @@ import kpt.feature.profile.generated.resources.Res
 import kpt.feature.profile.generated.resources.screens_profile_local_message
 import kpt.feature.profile.generated.resources.screens_profile_local_title
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.viewmodel.koinNavViewModel as retainedKoinViewModel
+import org.koin.compose.viewmodel.koinViewModel as retainedKoinViewModel
 
 /**
  * The profile tab's fork-owned INNER content (the default demo body). `ProfileScreen` (the

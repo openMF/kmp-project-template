@@ -1,9 +1,9 @@
 # `build-logic/convention/`
 
 > Part of [`build-logic/`](../build-logic.md)  
-> **Measured:** 43 tracked files — 41× `.kt`, 1× `.kts`, 1× `.gitkeep`
+> **Measured:** 46 tracked files — 44× `.kt`, 1× `.kts`, 1× `.gitkeep`
 
-43 tracked files.
+46 tracked files.
 
 <!-- tree-scaffold:end -->
 ## Significance

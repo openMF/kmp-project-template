@@ -4,7 +4,7 @@
 # Fork-owned SoT — syncForkConfig / the release readiness gate reads this file; it does not
 # itself submit to ASC.
 #
-# App Toolkit posture: fully original app (Your Organization Name, MIT licensed, source on GitHub).
+# App Toolkit posture: fully original app (Your Organization Name, MPL-2.0 licensed, source on GitHub).
 # No third-party media, no licensed content, no user-generated content.
 
 contains_third_party_content: false

@@ -76,7 +76,7 @@ fun provideBillReminderDetailStore(dao: BillReminderDao): Store<String, BillRemi
             reader = { id: String ->
                 dao.observeById(id).map { it?.toDomain() }
             },
-            writer = { _: String, _: BillReminder -> Unit },
+            writer = { _: String, _: BillReminder -> },
             delete = { id: String -> dao.deleteById(id) },
             deleteAll = { dao.deleteAll() },
         ),

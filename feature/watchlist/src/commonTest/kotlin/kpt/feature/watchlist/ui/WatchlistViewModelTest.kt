@@ -7,6 +7,8 @@
  *
  * See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
  */
+@file:OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+
 package kpt.feature.watchlist.ui
 
 import kotlinx.coroutines.Dispatchers

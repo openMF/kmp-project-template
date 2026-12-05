@@ -14,6 +14,9 @@ androidDesugarJdkLibs = "2.1.5"
 androidGradlePlugin = "9.4.0"
 androidTools = "32.3.1"
 compileSdk = "37"
+# Minor API level of compileSdk (37.2). Compose Multiplatform 1.13's AndroidX artifacts require compiling
+# against 37.1 or later. This changes the API surface compiled against only — not targetSdk / runtime behaviour.
+compileSdkMinor = "2"
 minSdk = "26"
 targetSdk = "37"
 javaVersion = "17"
@@ -49,7 +52,7 @@ junitPlatformLauncherVersion = "1.14.4"
 okhttp = "5.4.0"
 robolectric = "4.16.1"
 roborazzi = "1.67.0"
-composablePreviewScanner = "0.9.1"
+composablePreviewScanner = "0.9.3"
 
 # Testing Dependencies
 junitVersion = "4.13.2"
@@ -64,8 +67,6 @@ dependencyGuard = "0.5.0"
 # 17.5.1 pulled androidx material3 1.5.0-alpha17, built against an older compose-foundation `style` API than
 # CMP 1.12's foundation 1.12.0: every OutlinedTextField crashed with AbstractMethodError CustomStyle.applyStyle
 # (mbs/reels-downloader, Settings → Request Feature). 17.5.3 depends on material3 1.4.0 (stable).
-googleOss = "17.5.3"
-googleOssPlugin = "0.12.0"
 appUpdate = "2.1.0"
 integrity = "1.6.0"
 
@@ -109,6 +110,13 @@ koinAnnotationsVersion = "4.2.2"
 
 
 # KMP Toolkit Libraries
+# 3.5.41: cmp-pdf-generator no longer brings OpenHTMLToPDF (LGPL) onto the desktop classpath; with it
+#         go Batik and xml-apis. HTML → PDF on desktop is opt-in: a fork that wants it adds
+#         com.openhtmltopdf:openhtmltopdf-pdfbox and openhtmltopdf-svg-support itself. The pdf { }
+#         DSL is unaffected.
+# 3.5.39: cmp-in-app-update finally shows Play's update on Android — its init provider was never
+#         registered (context always null) and startUpdate never launched the flow. The update
+#         only appears for a Play-installed build with a newer version on its track.
 # 3.5.28: adds cmp-app-review, cmp-clipboard, cmp-app-intents, cmp-bubble, cmp-pdf-generator and
 #         cmp-toast to this template. Also drops nine transitive artifacts (firebase-perf,
 #         firebase-config, firebase-abt, protobuf-javalite, dagger and friends): cmp-observe no
@@ -120,11 +128,11 @@ koinAnnotationsVersion = "4.2.2"
 #         (the same `web` entry as js) and needs applicationId/apiKey/projectId/authDomain populated.
 #         Also: cmp-share direct-to-app share (ShareOptions.targetPackage) + file:// → FileProvider
 #         content:// resolution; cmp-remote-config min/max app-version gate.
-kmptoolkit = "3.5.34"
+kmptoolkit = "3.5.41"
 
 # CMP Libraries
-compose-plugin = "1.12.0"
-coil = "3.5.0"
+compose-plugin = "1.13.0"
+coil = "3.6.3"
 backHandlerVersion = "2.5.0"
 constraintLayout = "0.8.0"
 multiplatformSettings = "1.3.0"
@@ -137,19 +145,28 @@ kermit = "2.1.0"
 # `kotlin` version above; bump in lock-step with a Kotlin upgrade (SKIE gates the
 # compiler version and fails fast on a mismatch). See 07-ios-swiftpm.md.
 skie = "0.10.4"
+# AboutLibraries — collects every dependency's licence + copyright into the JSON the in-app Licenses screen
+# renders (cmp-navigation exports it at build time; feature/settings shows it).
+aboutLibraries = "15.0.3"
 fileKit = "0.14.2"
-uiBackhandler = "1.11.1"
+# System back / predictive back in common code (NavigationBackHandler), replacing the deprecated ui-backhandler BackHandler.
+jbNavigationEvent = "1.1.0"
 wire = "6.2.0"
-compottie = "2.2.4"
+compottie = "2.4.0"
 
 # Jetbrains CMP
-composeJB = "1.11.1"
-composeLifecycle = "2.11.0-beta01"
+composeJB = "1.13.0"
+composeLifecycle = "2.11.0"
 composeNavigation = "2.9.2"
 jbCoreBundle = "1.0.1"
 jbSavedState = "1.4.0"
-material3adaptive = "1.2.0"
-aboutLibraries = "15.0.3"
+material3adaptive = "1.3.0"
+# Compose Multiplatform artifacts the plugin's `compose.*` accessors used to supply (deprecated since
+# 1.12: "Specify dependency directly"). Compose libraries follow `compose-plugin`; Material3 and the icons
+# are versioned on their own: material3 1.13.0 is the release built for Compose 1.13 (the plugin's own
+# default is still 1.9.0); the extended icons artifact is pinned at 1.7.3 and no longer updated.
+jbMaterial3 = "1.13.0"
+jbMaterialIconsExtended = "1.7.3"
 
 # Desktop Version
 desktopPackageVersion = "1.0.0"
@@ -251,8 +268,6 @@ kover-gradlePlugin = { group = "org.jetbrains.kotlinx", name = "kover-gradle-plu
 turbine = { module = "app.cash.turbine:turbine", version.ref = "turbine" }
 twitter-detekt-compose = { group = "com.twitter.compose.rules", name = "detekt", version.ref = "twitter-detekt-compose" }
 
-google-oss-licenses = { group = "com.google.android.gms", name = "play-services-oss-licenses", version.ref = "googleOss" }
-google-oss-licenses-plugin = { group = "com.google.android.gms", name = "oss-licenses-plugin", version.ref = "googleOssPlugin" }
 
 junit = { group = "junit", name = "junit", version.ref = "junitVersion" }
 
@@ -272,6 +287,17 @@ jb-kotlin-stdlib = { group = "org.jetbrains.kotlin", name = "kotlin-stdlib", ver
 jb-kotlin-stdlib-js = { group = "org.jetbrains.kotlin", name = "kotlin-stdlib-js", version.ref = "kotlin" }
 jb-kotlin-dom = { group = "org.jetbrains.kotlin", name = "kotlin-dom-api-compat", version.ref = "kotlin" }
 jb-composeRuntime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "composeJB" }
+jb-compose-componentsResources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "compose-plugin" }
+jb-compose-desktop = { module = "org.jetbrains.compose.desktop:desktop", version.ref = "compose-plugin" }
+jb-compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose-plugin" }
+jb-compose-material = { module = "org.jetbrains.compose.material:material", version.ref = "compose-plugin" }
+jb-compose-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "jbMaterial3" }
+jb-compose-material3AdaptiveNavigationSuite = { module = "org.jetbrains.compose.material3:material3-adaptive-navigation-suite", version.ref = "jbMaterial3" }
+jb-compose-materialIconsExtended = { module = "org.jetbrains.compose.material:material-icons-extended", version.ref = "jbMaterialIconsExtended" }
+jb-compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "compose-plugin" }
+jb-compose-uiTooling = { module = "org.jetbrains.compose.ui:ui-tooling", version.ref = "compose-plugin" }
+jb-compose-uiToolingPreview = { module = "org.jetbrains.compose.ui:ui-tooling-preview", version.ref = "compose-plugin" }
+jb-compose-uiUtil = { module = "org.jetbrains.compose.ui:ui-util", version.ref = "compose-plugin" }
 jb-lifecycle-compose = { group = "org.jetbrains.androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "composeLifecycle" }
 jb-composeViewmodel = { module = "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "composeLifecycle" }
 jb-lifecycleViewmodel = { module = "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel", version.ref = "composeLifecycle" }
@@ -384,7 +410,7 @@ multiplatform-settings-test = { group = "com.russhwolf", name = "multiplatform-s
 moko-permission = { group = "dev.icerock.moko", name = "permissions", version.ref = "mokoPermission" }
 moko-permission-compose = { group = "dev.icerock.moko", name = "permissions-compose", version.ref = "mokoPermission" }
 
-ui-backhandler = { module = "org.jetbrains.compose.ui:ui-backhandler", version.ref = "uiBackhandler" }
+jb-navigationevent-compose = { module = "org.jetbrains.androidx.navigationevent:navigationevent-compose", version.ref = "jbNavigationEvent" }
 
 
 cmp-intent-launcher = { module = "io.github.mobilebytelabs:cmp-intent-launcher", version.ref = "kmptoolkit" }
@@ -404,6 +430,7 @@ cmp-network-monitor-compose = { module = "io.github.mobilebytelabs:cmp-network-m
 # ActivityLifecycleCallbacks, zero Activity wiring); RootNavScreen collects DeepLinkHandler.lastReceived and
 # routes via the fork-owned ForkDeepLinkRegistry seam. A fork with home-screen widgets / OS deep links fills the seam.
 cmp-deep-link = { module = "io.github.mobilebytelabs:cmp-deep-link", version.ref = "kmptoolkit" }
+aboutlibraries-compose-m3 = { module = "com.mikepenz:aboutlibraries-compose-m3", version.ref = "aboutLibraries" }
 # cmp-firebase — unified Firebase (Analytics + Crashlytics) engine + Compose companion.
 cmp-firebase = { module = "io.github.mobilebytelabs:cmp-firebase", version.ref = "kmptoolkit" }
 cmp-firebase-compose = { module = "io.github.mobilebytelabs:cmp-firebase-compose", version.ref = "kmptoolkit" }
@@ -451,10 +478,11 @@ roborazzi = { group = "io.github.takahirom.roborazzi", name = "roborazzi", versi
 roborazzi-accessibility-check = { group = "io.github.takahirom.roborazzi", name = "roborazzi-accessibility-check", version.ref = "roborazzi" }
 # Device-free CMP render tier (SCREENSHOT_TEST.md CMP-PRIMARY path): roborazzi-compose-desktop renders
 # commonMain @Preview from desktopTest (JVM, no Robolectric/emulator); NEVER the plain `roborazzi` AAR
-# (no JVM variant) and NEVER commonTest (breaks js/wasm). CommonComposablePreviewScanner auto-discovers previews.
+# (no JVM variant) and NEVER commonTest (breaks js/wasm). AndroidComposablePreviewScanner auto-discovers previews.
 roborazzi-composeDesktop = { group = "io.github.takahirom.roborazzi", name = "roborazzi-compose-desktop", version.ref = "roborazzi" }
-composablePreviewScanner-common = { group = "io.github.sergio-sastre.ComposablePreviewScanner", name = "common", version.ref = "composablePreviewScanner" }
-composablePreviewScanner-jvm = { group = "io.github.sergio-sastre.ComposablePreviewScanner", name = "jvm", version.ref = "composablePreviewScanner" }
+# The `android` scanner is a plain JVM library (ClassGraph, no Android dependency) that finds the common
+# `androidx.compose.ui.tooling.preview.Preview`; its `common`/`jvm` modules are deprecated with the old annotation.
+composablePreviewScanner-android = { group = "io.github.sergio-sastre.ComposablePreviewScanner", name = "android", version.ref = "composablePreviewScanner" }
 # Gradle-plugin marker so CMPFeatureConventionPlugin can pluginManager.apply("io.github.takahirom.roborazzi")
 # — must be `implementation` on build-logic/convention (like worker-app-plugin), not compileOnly.
 roborazzi-gradlePlugin = { group = "io.github.takahirom.roborazzi", name = "roborazzi-gradle-plugin", version.ref = "roborazzi" }
@@ -462,9 +490,6 @@ roborazzi-gradlePlugin = { group = "io.github.takahirom.roborazzi", name = "robo
 store5 = { group = "org.mobilenativefoundation.store", name = "store5", version.ref = "store" }
 store5-cache = { group = "org.mobilenativefoundation.store", name = "cache5", version.ref = "store" }
 
-aboutlibraries-core = { module = "com.mikepenz:aboutlibraries-core", version.ref = "aboutLibraries" }
-aboutlibraries-compose-core = { module = "com.mikepenz:aboutlibraries-compose", version.ref = "aboutLibraries" }
-aboutlibraries-compose-m3 = { module = "com.mikepenz:aboutlibraries-compose-m3", version.ref = "aboutLibraries" }
 
 # worker-kmp
 worker-kmp         = { module = "io.github.mobilebytelabs:worker-kmp",         version.ref = "worker-version" }
@@ -500,6 +525,7 @@ kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 # SKIE — applied in cmp-shared/build.gradle.kts to Swift-enhance the exported
 # ComposeApp framework/XCFramework (E6). iOS integration is SwiftPM/XCFramework.
 skie = { id = "co.touchlab.skie", version.ref = "skie" }
+aboutLibraries = { id = "com.mikepenz.aboutlibraries.plugin", version.ref = "aboutLibraries" }
 
 android-application-convention = { id = "org.convention.android.application" }
 android-application-compose-convention = { id = "org.convention.android.application.compose" }
@@ -521,7 +547,6 @@ firebase-perf = { id = "com.google.firebase.firebase-perf", version.ref = "fireb
 gms = { id = "com.google.gms.google-services", version.ref = "gmsPlugin" }
 roborazzi = { id = "io.github.takahirom.roborazzi", version.ref = "roborazzi" }
 baselineprofile = { id = "androidx.baselineprofile", version.ref = "androidxMacroBenchmark" }
-aboutLibraries = { id = "com.mikepenz.aboutlibraries.plugin", version.ref = "aboutLibraries" }
 
 cmp-feature-convention = { id = "org.convention.cmp.feature" }
 kmp-koin-convention = { id = "org.convention.kmp.koin" }

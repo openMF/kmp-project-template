@@ -63,7 +63,7 @@ fun provideLoansStore(dao: LoanDao): Store<Unit, List<Loan>> = StoreFactory.crea
 fun provideLoanDetailStore(dao: LoanDao): Store<String, Loan> = StoreFactory.createOfflineStore(
     sourceOfTruth = SourceOfTruth.of(
         reader = { id: String -> dao.observeById(id).map { it?.toDomain() } },
-        writer = { _: String, _: Loan -> Unit },
+        writer = { _: String, _: Loan -> },
         delete = { id: String -> dao.deleteById(id) },
         deleteAll = { dao.deleteAll() },
     ),

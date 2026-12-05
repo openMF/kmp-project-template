@@ -12,13 +12,15 @@ package kpt.feature.settings
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
 import kpt.core.designsystem.theme.KptTheme
-import kpt.feature.settings.demo.SettingsDemoBody
+import kpt.feature.settings.demo.SettingsBody
 import kotlin.test.Test
+import kotlin.test.assertTrue
 
 /**
- * Compose Multiplatform UI test for the settings inner body [SettingsDemoBody] (the fork-owned seam
+ * Compose Multiplatform UI test for the settings inner body [SettingsBody] (the fork-owned seam
  * rendered by `cmp-navigation`'s `ForkBackboneRegistry.settingsBody` inside the template `SettingsScreen`
  * shell).
  *
@@ -34,12 +36,29 @@ class SettingsScreenUiTest {
         setContent {
             KptTheme {
                 // In production cmp-navigation's ForkBackboneRegistry.settingsBody supplies this body.
-                SettingsDemoBody(
+                SettingsBody(
                     onBackClick = {},
                     onSyncAndDraftsClick = {},
                 )
             }
         }
         onNodeWithTag(TestTags.Settings.SCREEN).assertIsDisplayed()
+    }
+
+    // The Licenses row appears when the caller wires it, and opens the third-party notices.
+    @Test
+    fun licensesRowOpensLicenses() = runComposeUiTest {
+        var opened = false
+        setContent {
+            KptTheme {
+                SettingsBody(
+                    onBackClick = {},
+                    onSyncAndDraftsClick = {},
+                    onLicensesClick = { opened = true },
+                )
+            }
+        }
+        onNodeWithTag(TestTags.Settings.LICENSES_ROW).performClick()
+        assertTrue(opened)
     }
 }

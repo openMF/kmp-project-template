@@ -2,7 +2,7 @@
 # feeds App Store Connect "App Information" → "Content Rights" declaration. Folds 1:1 into
 # app-profile/platforms/apple/ios/app-content/content-rights.yaml on `--sync`.
 #
-# App Toolkit posture: fully original app (Your Organization Name, MIT licensed, source on GitHub).
+# App Toolkit posture: fully original app (Your Organization Name, MPL-2.0 licensed, source on GitHub).
 # No third-party media, no licensed content, no user-generated content.
 
 contains_third_party_content: false

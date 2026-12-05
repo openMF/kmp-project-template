@@ -34,11 +34,11 @@ kotlin {
             // LicensesScreen — renders the third-party licence list cmp-navigation exports.
             implementation(libs.aboutlibraries.compose.m3)
 
-            implementation(compose.ui)
-            implementation(compose.foundation)
-            implementation(compose.material3)
-            implementation(compose.components.resources)
-            implementation(compose.components.uiToolingPreview)
+            implementation(libs.jb.compose.ui)
+            implementation(libs.jb.compose.foundation)
+            implementation(libs.jb.compose.material3)
+            implementation(libs.jb.compose.componentsResources)
+            implementation(libs.jb.compose.uiToolingPreview)
         }
     }
 }

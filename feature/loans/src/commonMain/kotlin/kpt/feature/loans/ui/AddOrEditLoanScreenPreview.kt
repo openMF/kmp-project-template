@@ -11,12 +11,12 @@ package kpt.feature.loans.ui
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.tooling.preview.Preview
 import kotlinx.datetime.LocalDate
 import kpt.core.base.store.error.ErrorCategory
 import kpt.core.base.store.submit.SubmitState
 import kpt.core.designsystem.theme.KptTheme
 import kpt.core.model.banking.LoanKind
-import org.jetbrains.compose.ui.tooling.preview.Preview
 
 /*
  * @Preview siblings for the device-free CMP render tier — see LoanDetailScreenPreview.kt for the

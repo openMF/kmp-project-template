@@ -38,11 +38,11 @@ class FailedAttemptTracker(
      */
     fun recordFailure(): FailureAction {
         failedCount++
-        Logger.d("FailedAttemptTracker") { "Failed attempt $failedCount/${policy.wipeAfterFailedAttempts}" }
+        Logger.d(tag = "FailedAttemptTracker") { "Failed attempt $failedCount/${policy.wipeAfterFailedAttempts}" }
 
         return when {
             failedCount >= policy.wipeAfterFailedAttempts -> {
-                Logger.w("FailedAttemptTracker") { "Wipe threshold reached — wiping secure storage" }
+                Logger.w(tag = "FailedAttemptTracker") { "Wipe threshold reached — wiping secure storage" }
                 secureWiper.wipeSecureStorage()
                 failedCount = 0
                 FailureAction.DATA_WIPED

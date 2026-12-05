@@ -17,7 +17,7 @@ actual class SecureWiper actual constructor() {
 
     /** `wipeSecureStorage` on Android. */
     actual fun wipeSecureStorage() {
-        Logger.w("SecureWiper") { "Secure storage wipe triggered" }
+        Logger.w(tag = "SecureWiper") { "Secure storage wipe triggered" }
         // Consumer apps should clear EncryptedSharedPreferences,
         // delete encryption keys from Android Keystore, and
         // clear Room database here.

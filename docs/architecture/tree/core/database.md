@@ -24,10 +24,10 @@ Declared in [`../../CONTRACT.yaml`](../../CONTRACT.yaml); that file is the machi
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core/database sha=ddf1b5db258c965c142ed4a57045d86d0e61cea9 -->
+<!-- api-docs:begin module=core/database sha=9338cc14ae81cd46141fb20ce90fa940f1384e9f -->
 ## API reference
 
-_Generated from `core/database` at tree `ddf1b5db258c` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/database` at tree `9338cc14ae81` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/database/src/commonMain/kotlin/kpt/core/database/alerts/AlertDao.kt`

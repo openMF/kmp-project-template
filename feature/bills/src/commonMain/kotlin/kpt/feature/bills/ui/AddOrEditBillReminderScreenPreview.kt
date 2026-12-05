@@ -10,12 +10,12 @@
 package kpt.feature.bills.ui
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.tooling.preview.Preview
 import kpt.core.base.store.error.ErrorCategory
 import kpt.core.base.store.submit.SubmitState
 import kpt.core.designsystem.theme.KptTheme
 import kpt.core.model.banking.BillCategory
 import kpt.core.model.banking.Recurrence
-import org.jetbrains.compose.ui.tooling.preview.Preview
 
 /*
  * @Preview siblings for the device-free CMP render tier — see BillRemindersListScreenPreview.kt for

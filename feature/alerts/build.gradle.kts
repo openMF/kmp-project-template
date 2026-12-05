@@ -20,11 +20,11 @@ kotlin {
             implementation(projects.core.model)
             implementation(projects.core.store)
 
-            implementation(compose.ui)
-            implementation(compose.material3)
-            implementation(compose.foundation)
-            implementation(compose.materialIconsExtended)
-            implementation(compose.components.resources)
+            implementation(libs.jb.compose.ui)
+            implementation(libs.jb.compose.material3)
+            implementation(libs.jb.compose.foundation)
+            implementation(libs.jb.compose.materialIconsExtended)
+            implementation(libs.jb.compose.componentsResources)
         }
 
         commonTest.dependencies {

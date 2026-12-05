@@ -131,7 +131,7 @@ import kpt.feature.home.generated.resources.screens_home_total_outstanding_label
 import kpt.feature.home.generated.resources.screens_home_usd_label
 import kpt.feature.home.ui.TestTags
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.viewmodel.koinNavViewModel as retainedKoinViewModel
+import org.koin.compose.viewmodel.koinViewModel as retainedKoinViewModel
 
 // public (not internal): rendered as the default home body by cmp-navigation's fork-owned
 // ForkBackboneRegistry.homeBody seam (epic pure-white-label-store5-network, T7). Lives in the

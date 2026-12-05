@@ -75,7 +75,7 @@ fun SecurityGate(
         val compromised = tamperDetector.isDeviceCompromised()
         securityState.isCompromised = compromised
         if (compromised) {
-            Logger.w("SecurityGate") { "Device integrity check failed" }
+            Logger.w(tag = "SecurityGate") { "Device integrity check failed" }
         }
     }
 

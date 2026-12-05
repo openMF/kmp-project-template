@@ -16,7 +16,7 @@ actual class SecureWiper actual constructor() {
 
     /** `wipeSecureStorage` on Web (JS/WasmJS). */
     actual fun wipeSecureStorage() {
-        Logger.w("SecureWiper") { "Secure storage wipe triggered" }
+        Logger.w(tag = "SecureWiper") { "Secure storage wipe triggered" }
         // Clear localStorage/sessionStorage in browser context.
     }
 

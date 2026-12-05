@@ -17,13 +17,13 @@ kotlin {
             implementation(projects.core.common)
             implementation(projects.core.domain)
 
-            implementation(compose.ui)
-            implementation(compose.material3)
-            implementation(compose.foundation)
-            implementation(compose.materialIconsExtended)
+            implementation(libs.jb.compose.ui)
+            implementation(libs.jb.compose.material3)
+            implementation(libs.jb.compose.foundation)
+            implementation(libs.jb.compose.materialIconsExtended)
             // compose-resources — for stringResource()-based UI copy (i18n) per
             // RULE-IMPL-NO-HARDCODED-STRING-001 (W2 of store5-superbrain-v2).
-            implementation(compose.components.resources)
+            implementation(libs.jb.compose.componentsResources)
         }
 
         commonTest.dependencies {

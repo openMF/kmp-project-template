@@ -30,10 +30,10 @@ It is also a **fork seam**. `HomeDashboard` is public rather than internal becau
 package so `--clean` removes it together with that default. A fork replaces the body without touching
 the shell.
 
-<!-- api-docs:begin module=feature/home sha=00fda340cf66ea61c4824eb5c3b70fbf059f8733 -->
+<!-- api-docs:begin module=feature/home sha=2e47eb9b21e47eca862995f73cfb042a5655be58 -->
 ## API reference
 
-_Generated from `feature/home` at tree `00fda340cf66` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/home` at tree `2e47eb9b21e4` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published

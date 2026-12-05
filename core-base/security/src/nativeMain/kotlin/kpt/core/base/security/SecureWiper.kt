@@ -21,7 +21,7 @@ actual class SecureWiper actual constructor() {
 
     /** `wipeSecureStorage` on Apple/native. */
     actual fun wipeSecureStorage() {
-        Logger.w("SecureWiper") { "Secure storage wipe triggered" }
+        Logger.w(tag = "SecureWiper") { "Secure storage wipe triggered" }
         // Consumer apps should delete Keychain items for service
         // "kpt.secure" and clear UserDefaults.
     }

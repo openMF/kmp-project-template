@@ -14,6 +14,9 @@ androidDesugarJdkLibs = "2.1.5"
 androidGradlePlugin = "9.4.0"
 androidTools = "32.3.1"
 compileSdk = "37"
+# Minor API level of compileSdk (37.2). Compose Multiplatform 1.13's AndroidX artifacts require compiling
+# against 37.1 or later. This changes the API surface compiled against only — not targetSdk / runtime behaviour.
+compileSdkMinor = "2"
 minSdk = "26"
 targetSdk = "37"
 javaVersion = "17"
@@ -49,7 +52,7 @@ junitPlatformLauncherVersion = "1.14.4"
 okhttp = "5.4.0"
 robolectric = "4.16.1"
 roborazzi = "1.67.0"
-composablePreviewScanner = "0.9.1"
+composablePreviewScanner = "0.9.3"
 
 # Testing Dependencies
 junitVersion = "4.13.2"
@@ -128,8 +131,8 @@ koinAnnotationsVersion = "4.2.2"
 kmptoolkit = "3.5.41"
 
 # CMP Libraries
-compose-plugin = "1.12.0"
-coil = "3.5.0"
+compose-plugin = "1.13.0"
+coil = "3.6.3"
 backHandlerVersion = "2.5.0"
 constraintLayout = "0.8.0"
 multiplatformSettings = "1.3.0"
@@ -146,17 +149,24 @@ skie = "0.10.4"
 # renders (cmp-navigation exports it at build time; feature/settings shows it).
 aboutLibraries = "15.0.3"
 fileKit = "0.14.2"
-uiBackhandler = "1.11.1"
+# System back / predictive back in common code (NavigationBackHandler), replacing the deprecated ui-backhandler BackHandler.
+jbNavigationEvent = "1.1.0"
 wire = "6.2.0"
-compottie = "2.2.4"
+compottie = "2.4.0"
 
 # Jetbrains CMP
-composeJB = "1.11.1"
-composeLifecycle = "2.11.0-beta01"
+composeJB = "1.13.0"
+composeLifecycle = "2.11.0"
 composeNavigation = "2.9.2"
 jbCoreBundle = "1.0.1"
 jbSavedState = "1.4.0"
 material3adaptive = "1.3.0"
+# Compose Multiplatform artifacts the plugin's `compose.*` accessors used to supply (deprecated since
+# 1.12: "Specify dependency directly"). Compose libraries follow `compose-plugin`; Material3 and the icons
+# are versioned on their own: material3 1.13.0 is the release built for Compose 1.13 (the plugin's own
+# default is still 1.9.0); the extended icons artifact is pinned at 1.7.3 and no longer updated.
+jbMaterial3 = "1.13.0"
+jbMaterialIconsExtended = "1.7.3"
 
 # Desktop Version
 desktopPackageVersion = "1.0.0"
@@ -277,6 +287,17 @@ jb-kotlin-stdlib = { group = "org.jetbrains.kotlin", name = "kotlin-stdlib", ver
 jb-kotlin-stdlib-js = { group = "org.jetbrains.kotlin", name = "kotlin-stdlib-js", version.ref = "kotlin" }
 jb-kotlin-dom = { group = "org.jetbrains.kotlin", name = "kotlin-dom-api-compat", version.ref = "kotlin" }
 jb-composeRuntime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "composeJB" }
+jb-compose-componentsResources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "compose-plugin" }
+jb-compose-desktop = { module = "org.jetbrains.compose.desktop:desktop", version.ref = "compose-plugin" }
+jb-compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose-plugin" }
+jb-compose-material = { module = "org.jetbrains.compose.material:material", version.ref = "compose-plugin" }
+jb-compose-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "jbMaterial3" }
+jb-compose-material3AdaptiveNavigationSuite = { module = "org.jetbrains.compose.material3:material3-adaptive-navigation-suite", version.ref = "jbMaterial3" }
+jb-compose-materialIconsExtended = { module = "org.jetbrains.compose.material:material-icons-extended", version.ref = "jbMaterialIconsExtended" }
+jb-compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "compose-plugin" }
+jb-compose-uiTooling = { module = "org.jetbrains.compose.ui:ui-tooling", version.ref = "compose-plugin" }
+jb-compose-uiToolingPreview = { module = "org.jetbrains.compose.ui:ui-tooling-preview", version.ref = "compose-plugin" }
+jb-compose-uiUtil = { module = "org.jetbrains.compose.ui:ui-util", version.ref = "compose-plugin" }
 jb-lifecycle-compose = { group = "org.jetbrains.androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "composeLifecycle" }
 jb-composeViewmodel = { module = "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "composeLifecycle" }
 jb-lifecycleViewmodel = { module = "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel", version.ref = "composeLifecycle" }
@@ -389,7 +410,7 @@ multiplatform-settings-test = { group = "com.russhwolf", name = "multiplatform-s
 moko-permission = { group = "dev.icerock.moko", name = "permissions", version.ref = "mokoPermission" }
 moko-permission-compose = { group = "dev.icerock.moko", name = "permissions-compose", version.ref = "mokoPermission" }
 
-ui-backhandler = { module = "org.jetbrains.compose.ui:ui-backhandler", version.ref = "uiBackhandler" }
+jb-navigationevent-compose = { module = "org.jetbrains.androidx.navigationevent:navigationevent-compose", version.ref = "jbNavigationEvent" }
 
 
 cmp-intent-launcher = { module = "io.github.mobilebytelabs:cmp-intent-launcher", version.ref = "kmptoolkit" }
@@ -457,10 +478,11 @@ roborazzi = { group = "io.github.takahirom.roborazzi", name = "roborazzi", versi
 roborazzi-accessibility-check = { group = "io.github.takahirom.roborazzi", name = "roborazzi-accessibility-check", version.ref = "roborazzi" }
 # Device-free CMP render tier (SCREENSHOT_TEST.md CMP-PRIMARY path): roborazzi-compose-desktop renders
 # commonMain @Preview from desktopTest (JVM, no Robolectric/emulator); NEVER the plain `roborazzi` AAR
-# (no JVM variant) and NEVER commonTest (breaks js/wasm). CommonComposablePreviewScanner auto-discovers previews.
+# (no JVM variant) and NEVER commonTest (breaks js/wasm). AndroidComposablePreviewScanner auto-discovers previews.
 roborazzi-composeDesktop = { group = "io.github.takahirom.roborazzi", name = "roborazzi-compose-desktop", version.ref = "roborazzi" }
-composablePreviewScanner-common = { group = "io.github.sergio-sastre.ComposablePreviewScanner", name = "common", version.ref = "composablePreviewScanner" }
-composablePreviewScanner-jvm = { group = "io.github.sergio-sastre.ComposablePreviewScanner", name = "jvm", version.ref = "composablePreviewScanner" }
+# The `android` scanner is a plain JVM library (ClassGraph, no Android dependency) that finds the common
+# `androidx.compose.ui.tooling.preview.Preview`; its `common`/`jvm` modules are deprecated with the old annotation.
+composablePreviewScanner-android = { group = "io.github.sergio-sastre.ComposablePreviewScanner", name = "android", version.ref = "composablePreviewScanner" }
 # Gradle-plugin marker so CMPFeatureConventionPlugin can pluginManager.apply("io.github.takahirom.roborazzi")
 # — must be `implementation` on build-logic/convention (like worker-app-plugin), not compileOnly.
 roborazzi-gradlePlugin = { group = "io.github.takahirom.roborazzi", name = "roborazzi-gradle-plugin", version.ref = "roborazzi" }

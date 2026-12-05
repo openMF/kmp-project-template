@@ -14,10 +14,10 @@
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core-base/security sha=8984236171d796e28cd9e5638a7b190a12719798 -->
+<!-- api-docs:begin module=core-base/security sha=4929e5bda054237ebede4dfc1e4e4fae16164bf7 -->
 ## API reference
 
-_Generated from `core-base/security` at tree `8984236171d7` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/security` at tree `4929e5bda054` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is
@@ -223,7 +223,7 @@ actual class SecureWiper actual constructor() {
 
     /** `wipeSecureStorage` on Android. */
     actual fun wipeSecureStorage() {
-        Logger.w("SecureWiper") { "Secure storage wipe triggered" }
+        Logger.w(tag = "SecureWiper") { "Secure storage wipe triggered" }
 ```
 
 </details>

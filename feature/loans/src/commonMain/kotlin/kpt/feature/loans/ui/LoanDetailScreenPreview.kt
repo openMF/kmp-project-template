@@ -11,15 +11,15 @@ package kpt.feature.loans.ui
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.tooling.preview.Preview
 import kotlinx.datetime.LocalDate
 import kpt.core.designsystem.theme.KptTheme
 import kpt.core.model.banking.Loan
 import kpt.core.model.banking.LoanKind
-import org.jetbrains.compose.ui.tooling.preview.Preview
 
 /*
  * @Preview siblings for the device-free CMP render tier (SCREENSHOT_TEST.md CMP-PRIMARY).
- * `CommonComposablePreviewScanner` auto-discovers these from commonMain and renders them off
+ * the render tier's `AndroidComposablePreviewScanner` auto-discovers these from commonMain and renders them off
  * `desktopTest` — no emulator, no Robolectric.
  *
  * `LoanDetailScreen` is not previewed: it resolves its ViewModel through Koin.

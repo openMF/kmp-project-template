@@ -23,10 +23,10 @@ Declared in [`../../CONTRACT.yaml`](../../CONTRACT.yaml); that file is the machi
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core/store sha=ade3a46bdfa8f30eb12a974685872b38d571a64b -->
+<!-- api-docs:begin module=core/store sha=b887b20ed98f4036cdc19d0e5b4829caa44e9334 -->
 ## API reference
 
-_Generated from `core/store` at tree `ade3a46bdfa8` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/store` at tree `b887b20ed98f` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/store/src/commonMain/kotlin/kpt/core/store/alerts/impl/AlertMappers.kt`
@@ -277,16 +277,15 @@ object ForkScreenStateDefaults : ScreenStateOverrides {
 
 </details>
 
-<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/config/KptScreenStateDefaults.kt:109</code></summary>
+<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/config/KptScreenStateDefaults.kt:110</code></summary>
 
 ```kotlin
-                retryText = nonetRetry,
             ),
-        ).let(ForkScreenStateDefaults::customize)
+        ).let { defaults ->
+            ForkScreenStateDefaults.customize(defaults).keepForkErrorOverrides(defaults.error)
+        }
     }
 }
-
-/** Network failures reuse the bundled offline animation; every other category keeps its library icon. */
 ```
 
 </details>

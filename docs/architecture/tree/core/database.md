@@ -2,7 +2,7 @@
 
 > **Layer:** core — fork-owned; a codegen target
 > **Corpus surface:** `CORE_DATABASE.md`
-> **Measured:** 55 Kotlin files, 12 test files
+> **Measured:** 56 Kotlin files, 13 test files
 
 ## Codegen contracts owned here
 
@@ -24,10 +24,10 @@ Declared in [`../../CONTRACT.yaml`](../../CONTRACT.yaml); that file is the machi
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core/database sha=9338cc14ae81cd46141fb20ce90fa940f1384e9f -->
+<!-- api-docs:begin module=core/database sha=8012fc730795a99eabb68837306008d133b04408 -->
 ## API reference
 
-_Generated from `core/database` at tree `9338cc14ae81` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/database` at tree `8012fc730795` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/database/src/commonMain/kotlin/kpt/core/database/alerts/AlertDao.kt`

@@ -40,7 +40,7 @@ fun provideWatchlistStore(dao: WatchlistDao): Store<Unit, List<WatchlistItem>> =
         },
         // Offline-local writes go through the repository's DAO path, not the Store writer;
         // this writer keeps the SourceOfTruth complete for any direct store.write().
-        writer = { _: Unit, _: List<WatchlistItem> -> Unit },
+        writer = { _: Unit, _: List<WatchlistItem> -> },
         delete = { _: Unit -> dao.deleteAll() },
         deleteAll = { dao.deleteAll() },
     ),

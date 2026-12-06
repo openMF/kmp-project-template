@@ -48,12 +48,13 @@ import org.jetbrains.compose.resources.stringResource
  * this demo body drops out. (WS01 base-feature seam, epic AC7.)
  */
 @Composable
-fun SettingsDemoBody(
+fun SettingsBody(
     onBackClick: () -> Unit,
     onSyncAndDraftsClick: () -> Unit,
     modifier: Modifier = Modifier,
     devMenuEntries: List<DevMenuEntry> = emptyList(),
     onRateAppClick: (() -> Unit)? = null,
+    onLicensesClick: (() -> Unit)? = null,
 ) {
     val analyticsHelper = rememberAnalyticsHelper()
     var showSettingsDialog by rememberSaveable { mutableStateOf(false) }
@@ -112,6 +113,7 @@ fun SettingsDemoBody(
             showLanguageDialog = true
         },
         onSyncAndDraftsClick = onSyncAndDraftsClick,
+        onLicensesClick = onLicensesClick,
         onFooterLongClick = onFooterLongClick,
         // Not tracked as an analytics event: opening the place where consent is WITHDRAWN must not itself be
         // something the app records.

@@ -28,10 +28,10 @@ _Authored prose below this marker is preserved by the scaffolder._
 point is enough to put its host on the web relay allowlist. How the relay works and when to choose
 `direct`: [`core-base/network`](../core-base/network.md#web-cors--relay-by-default-direct-as-an-opt-in).
 
-<!-- api-docs:begin module=core/network sha=97a6f6fb388682e47299c8dc523db880f568bf6a -->
+<!-- api-docs:begin module=core/network sha=1c3ef50c473f3892d8434c3c8aa7941c3f165c64 -->
 ## API reference
 
-_Generated from `core/network` at tree `97a6f6fb3886` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/network` at tree `1c3ef50c473f` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/network/src/commonMain/kotlin/kpt/core/network/coingecko/api/CoinGeckoApi.kt`
@@ -449,16 +449,13 @@ single { FredApiConfig(apiKey = "deadbeef...") }
 
 </details>
 
-<details><summary>Used in the template — <code>core/network/src/commonMain/kotlin/kpt/core/network/di/ForkNetworkModule.kt:114</code></summary>
+<details><summary>Used in the template — <code>core/model/src/commonMain/kotlin/kpt/core/model/economic/FredApiKeyMissingException.kt:20</code></summary>
 
 ```kotlin
-    // derived from the access-point declaration the way a base URL or a publishable key can. Fenced, so
-    // `remove-demo.sh` drops it together with the `fred` package and its access point.
-    single<kpt.core.network.fred.config.FredApiConfig> {
-        kpt.core.network.fred.config.FredApiConfig(
-            apiKey = BuildKonfig.FRED_API_KEY.takeIf { it.isNotBlank() },
-        )
-    }
+ */
+class FredApiKeyMissingException : IllegalStateException(
+    "FRED_API_KEY is not configured — supply a key via FredApiConfig before requesting interest-rate data.",
+)
 ```
 
 </details>

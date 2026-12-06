@@ -147,7 +147,7 @@ fun CurrencyRatesScreen(
                             text = stringResource(
                                 Res.string.screens_currencyrates_list_base_label,
                                 data.base,
-                                data.date.toString(),
+                                data.date,
                             ),
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,

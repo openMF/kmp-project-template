@@ -23,10 +23,10 @@ Their value is regression-catching. A state gallery makes a broken empty state v
 instead of requiring a specific data condition, and the transition gallery is how a motion change is
 reviewed before it ships across every navigation edge. `--clean` removes them with the rest of the demo.
 
-<!-- api-docs:begin module=feature/showcase sha=23dddf03dadd1b5ca40750db3d1a12c5becf3f8a -->
+<!-- api-docs:begin module=feature/showcase sha=0d6f18009327550e5e690813031f7d34e6afbafc -->
 ## API reference
 
-_Generated from `feature/showcase` at tree `23dddf03dadd` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/showcase` at tree `0d6f18009327` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published

@@ -26,7 +26,7 @@ kotlin {
             // `api`, and deliberately from here: core:platform api-exposes core-base:platform, and
             // every feature module already receives core:designsystem from CMPFeatureConventionPlugin.
             // Routing it through this module means a feature can read the platform CompositionLocals
-            // — LocalShareManager, LocalUrlLauncher, LocalClipboardManager, LocalPdfManager and the
+            // — LocalShareManager, LocalUrlLauncher, LocalPdfManager, LocalBubbleManager and the
             // rest — without declaring anything, and without adding another line to the convention
             // plugin for every capability the toolkit grows.
             //
@@ -37,14 +37,14 @@ kotlin {
             // wrapped by KptTheme picks up the app's branded ScreenState defaults.
             implementation(projects.core.store)
 
-            implementation(compose.ui)
-            implementation(compose.uiUtil)
-            implementation(compose.runtime)
-            implementation(compose.foundation)
-            implementation(compose.material3)
-            implementation(compose.materialIconsExtended)
-            implementation(compose.components.resources)
-            implementation(compose.components.uiToolingPreview)
+            implementation(libs.jb.compose.ui)
+            implementation(libs.jb.compose.uiUtil)
+            implementation(libs.jb.composeRuntime)
+            implementation(libs.jb.compose.foundation)
+            implementation(libs.jb.compose.material3)
+            implementation(libs.jb.compose.materialIconsExtended)
+            implementation(libs.jb.compose.componentsResources)
+            implementation(libs.jb.compose.uiToolingPreview)
 
             implementation(libs.coil.kt.compose)
         }

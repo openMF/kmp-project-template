@@ -2,11 +2,11 @@
 
 > **Layer:** core — fork-owned; a codegen target
 > **Corpus surface:** `CORE_DESIGNSYSTEM.md`
-> **Measured:** 38 Kotlin files, 4 test files
+> **Measured:** 38 Kotlin files, 5 test files
 
 ## Principal types
 
-`AppIcons`, `BarDatum`, `Candle`, `ChartTokens`, `DonutSlice`, `Elevation`, `FinanceColors`, `MoneyTone`, `NonLetterColorVisualTransformation`, `RateColors`, `RateDirection`, `Spacing`, `StatusChipIntent`, `Urgency`
+`AppIcons`, `BarDatum`, `Candle`, `ChartTokens`, `DonutSlice`, `Elevation`, `FinanceColors`, `MoneyTone`, `RateColors`, `RateDirection`, `Spacing`, `StatusChipIntent`, `Urgency`
 
 <!-- scaffold:end -->
 
@@ -14,10 +14,10 @@
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core/designsystem sha=fb1b3ccecf6c061951e769371e0df2f8de760f47 -->
+<!-- api-docs:begin module=core/designsystem sha=96fa60271cd71959cd6c9100fdbc5c2a7c14de34 -->
 ## API reference
 
-_Generated from `core/designsystem` at tree `fb1b3ccecf6c` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/designsystem` at tree `96fa60271cd7` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/designsystem/src/commonMain/kotlin/kpt/core/designsystem/chart/ChartTokens.kt`
@@ -56,7 +56,7 @@ fun KptAreaChart(
 ```
 Filled area chart for the detail-screen Hero. Same geometry contract as `KptSparkline` but adds a gradient fill under the line via `ChartTokens.areaFillBrush`.
 
-<details><summary>Used in the template — <code>feature/rates/src/commonMain/kotlin/kpt/feature/rates/ui/InterestRateDetailScreen.kt:182</code></summary>
+<details><summary>Used in the template — <code>feature/rates/src/commonMain/kotlin/kpt/feature/rates/ui/InterestRateDetailScreen.kt:183</code></summary>
 
 ```kotlin
     AppCard {
@@ -127,7 +127,7 @@ fun KptSparkline(
 ```
 Minimal Canvas-based sparkline — a one-pass connected polyline whose y-axis is normalized to the series's own `[min, max]` range. No external chart dependency.
 
-<details><summary>Used in the template — <code>feature/rates/src/commonMain/kotlin/kpt/feature/rates/ui/InterestRatesScreen.kt:231</code></summary>
+<details><summary>Used in the template — <code>feature/rates/src/commonMain/kotlin/kpt/feature/rates/ui/InterestRatesScreen.kt:232</code></summary>
 
 ```kotlin
         }
@@ -210,7 +210,7 @@ fun RateBadge(delta: String, direction: RateDirection, modifier: Modifier = Modi
 ```
 Compact rate-change indicator — directional icon + percentage / delta text, both colored from `MaterialTheme.finance` (rateUp / rateDown / rateFlat). Renders inside a tinted container so it reads as a single visual unit.
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:721</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:742</code></summary>
 
 ```kotlin
         )
@@ -231,7 +231,7 @@ enum class RateDirection
 ```
 Direction of a rate / price / metric change relative to the prior period.
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:564</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:585</code></summary>
 
 ```kotlin
                         rates.fedFundsPercent.formatDecimal(2),
@@ -252,7 +252,7 @@ fun SectionHeader(
 ```
 Section header — title (+ optional supporting text) + optional trailing action button. Use to break dashboards into scannable groups (Loans, Bills, Rates, Currencies).
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:200</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:207</code></summary>
 
 ```kotlin
 
@@ -462,7 +462,7 @@ object AppIcons
 ```
 The app's icon set, named by ROLE rather than by glyph.
 
-<details><summary>Used in the template — <code>feature/onboarding/src/commonMain/kotlin/kpt/feature/onboarding/ui/OnboardingScreen.kt:557</code></summary>
+<details><summary>Used in the template — <code>feature/onboarding/src/commonMain/kotlin/kpt/feature/onboarding/ui/OnboardingScreen.kt:561</code></summary>
 
 ```kotlin
         ) {
@@ -1061,14 +1061,7 @@ fun Modifier.onClick(
 ```
 Click handling with the app's ripple and accessibility semantics already attached, so a clickable element is announced correctly without each call site remembering to say so.
 
-### `core/designsystem/src/commonMain/kotlin/kpt/core/designsystem/utils/NonLetterColorVisualTransformation.kt`
-
-```kotlin
-fun nonLetterColorVisualTransformation(): VisualTransformation
-```
-Tints digits and symbols differently from letters in a text field — used for passwords and codes, where character class is hard to read at a glance. Presentation only: it never alters the field's value.
-
 ---
 
-_12 type(s), 124 function(s)/property(ies); 135 carry KDoc at source; 1 authored example(s); 27 live call site(s)._
+_12 type(s), 123 function(s)/property(ies); 134 carry KDoc at source; 1 authored example(s); 27 live call site(s)._
 <!-- api-docs:end -->

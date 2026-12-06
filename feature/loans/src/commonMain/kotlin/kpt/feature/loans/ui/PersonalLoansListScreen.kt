@@ -60,7 +60,7 @@ import kpt.feature.loans.generated.resources.screens_loans_list_new_fab_text
 import kpt.feature.loans.generated.resources.screens_loans_list_title
 import kpt.feature.loans.generated.resources.screens_loans_list_total_outstanding_label
 import org.jetbrains.compose.resources.stringResource
-import org.koin.compose.viewmodel.koinNavViewModel as retainedKoinViewModel
+import org.koin.compose.viewmodel.koinViewModel as retainedKoinViewModel
 
 /** The loan list, with per-row swipe actions and a summary header. */
 @OptIn(ExperimentalMaterial3Api::class)

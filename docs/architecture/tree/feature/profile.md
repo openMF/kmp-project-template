@@ -25,10 +25,10 @@ only the app's display name, yet it is a real domain model rather than a raw `St
 replaces the *fetcher*, not the screen. Swapping in a signed-in user means widening the model and
 returning it from the store, with the ViewModel and composable untouched.
 
-<!-- api-docs:begin module=feature/profile sha=0791750954a03de476cb426679115007f5bdfe06 -->
+<!-- api-docs:begin module=feature/profile sha=693606cea2ceb89e52b11573cad5c1b9e8818867 -->
 ## API reference
 
-_Generated from `feature/profile` at tree `0791750954a0` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/profile` at tree `693606cea2ce` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published

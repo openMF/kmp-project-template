@@ -46,10 +46,10 @@ swipes move between pages; back on the first page leaves without saving.
 
 Like the other `feature/` starters, this module is fork-owned once forked: a template sync never overwrites it.
 
-<!-- api-docs:begin module=feature/onboarding sha=fd3898a9c2c309d5f95e67e295b10ee522ecbf5d -->
+<!-- api-docs:begin module=feature/onboarding sha=45a16f4aa90aefbb78ca2bd620e22fab7e01a903 -->
 ## API reference
 
-_Generated from `feature/onboarding` at tree `fd3898a9c2c3` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/onboarding` at tree `45a16f4aa90a` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published
@@ -88,7 +88,7 @@ object OnboardingTestTags
 ```
 Stable handles for the onboarding screen — the Preview, the Compose UI test and the Maestro flow (idea-layer/screens/onboarding/maestro) all read these, never a hand-typed string.
 
-<details><summary>Used in the template — <code>feature/onboarding/src/commonMain/kotlin/kpt/feature/onboarding/ui/OnboardingScreen.kt:172</code></summary>
+<details><summary>Used in the template — <code>feature/onboarding/src/commonMain/kotlin/kpt/feature/onboarding/ui/OnboardingScreen.kt:176</code></summary>
 
 ```kotlin
             .background(MaterialTheme.colorScheme.background)
@@ -140,14 +140,14 @@ enum class OnboardingPage
 ```
 The four onboarding pages, in order.
 
-<details><summary>Used in the template — <code>feature/onboarding/src/commonMain/kotlin/kpt/feature/onboarding/ui/OnboardingScreen.kt:142</code></summary>
+<details><summary>Used in the template — <code>feature/onboarding/src/commonMain/kotlin/kpt/feature/onboarding/ui/OnboardingScreen.kt:146</code></summary>
 
 ```kotlin
-    // System back steps to the previous page; on the first page it falls through to the system, which leaves
-    // without saving — both choices stay off and onboarding shows again next launch.
-    BackHandler(enabled = state.page != OnboardingPage.Overview) {
-        viewModel.trySendAction(OnboardingAction.Previous)
-    }
+    NavigationBackHandler(
+        state = rememberNavigationEventState(NavigationEventInfo.None),
+        isBackEnabled = state.page != OnboardingPage.Overview,
+        onBackCompleted = { viewModel.trySendAction(OnboardingAction.Previous) },
+    )
 
     OnboardingScreenContent(
 ```
@@ -159,7 +159,7 @@ data class OnboardingState(
 ```
 What the onboarding screen renders.
 
-<details><summary>Used in the template — <code>feature/onboarding/src/commonMain/kotlin/kpt/feature/onboarding/ui/OnboardingScreen.kt:159</code></summary>
+<details><summary>Used in the template — <code>feature/onboarding/src/commonMain/kotlin/kpt/feature/onboarding/ui/OnboardingScreen.kt:163</code></summary>
 
 ```kotlin
 @Composable
@@ -178,13 +178,13 @@ sealed interface OnboardingAction
 ```
 Intents accepted by `OnboardingViewModel`.
 
-<details><summary>Used in the template — <code>feature/onboarding/src/commonMain/kotlin/kpt/feature/onboarding/ui/OnboardingScreen.kt:143</code></summary>
+<details><summary>Used in the template — <code>feature/onboarding/src/commonMain/kotlin/kpt/feature/onboarding/ui/OnboardingScreen.kt:147</code></summary>
 
 ```kotlin
-    // without saving — both choices stay off and onboarding shows again next launch.
-    BackHandler(enabled = state.page != OnboardingPage.Overview) {
-        viewModel.trySendAction(OnboardingAction.Previous)
-    }
+        state = rememberNavigationEventState(NavigationEventInfo.None),
+        isBackEnabled = state.page != OnboardingPage.Overview,
+        onBackCompleted = { viewModel.trySendAction(OnboardingAction.Previous) },
+    )
 
     OnboardingScreenContent(
         state = state,

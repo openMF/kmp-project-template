@@ -2,7 +2,7 @@
 
 > **Layer:** core — fork-owned; a codegen target
 > **Corpus surface:** `CORE_DATABASE.md`
-> **Measured:** 55 Kotlin files, 12 test files
+> **Measured:** 56 Kotlin files, 13 test files
 
 ## Codegen contracts owned here
 
@@ -24,10 +24,10 @@ Declared in [`../../CONTRACT.yaml`](../../CONTRACT.yaml); that file is the machi
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core/database sha=fb73d2ca03b7f10585e653f710b96d9b2c24f9ae -->
+<!-- api-docs:begin module=core/database sha=8012fc730795a99eabb68837306008d133b04408 -->
 ## API reference
 
-_Generated from `core/database` at tree `fb73d2ca03b7` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/database` at tree `8012fc730795` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/database/src/commonMain/kotlin/kpt/core/database/alerts/AlertDao.kt`
@@ -641,7 +641,7 @@ interface InterestRateSeriesDao
 ```
 Data-access object for the `interest_rate_series` table. All reads return reactive `Flow`s; all writes are `suspend` one-shots.
 
-<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/economic/impl/InterestRateSeriesStore.kt:55</code></summary>
+<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/economic/impl/InterestRateSeriesStore.kt:56</code></summary>
 
 ```kotlin
     config: FredApiConfig,

@@ -39,6 +39,7 @@ import kpt.feature.settings.generated.resources.feature_settings_change_language
 import kpt.feature.settings.generated.resources.feature_settings_change_language_text
 import kpt.feature.settings.generated.resources.feature_settings_change_theme_placeholder_text
 import kpt.feature.settings.generated.resources.feature_settings_change_theme_text
+import kpt.feature.settings.generated.resources.feature_settings_licenses
 import kpt.feature.settings.generated.resources.feature_settings_privacy
 import kpt.feature.settings.generated.resources.feature_settings_privacy_row_description
 import kpt.feature.settings.generated.resources.feature_settings_rate_app_row
@@ -54,7 +55,7 @@ import org.jetbrains.compose.resources.stringResource
  * callbacks and no state.
  *
  * The stateful shell/seam split (WS01 base-feature seam, epic AC7): the dialog state + dev-menu now live
- * in the fork-owned [kpt.feature.settings.demo.SettingsDemoBody] (rendered via `cmp-navigation`'s
+ * in the fork-owned [kpt.feature.settings.demo.SettingsBody] (rendered via `cmp-navigation`'s
  * `ForkBackboneRegistry.settingsBody`), which wires those callbacks to THIS content. A template sync
  * full-copies this content shell while the fork's `settingsBody` seam survives.
  */
@@ -68,6 +69,7 @@ internal fun SettingsScreenContent(
     onFooterLongClick: (() -> Unit)? = null,
     onRateAppClick: (() -> Unit)? = null,
     onPrivacyCardClick: () -> Unit = {},
+    onLicensesClick: (() -> Unit)? = null,
 ) {
     val sp = MaterialTheme.spacing
     KptScaffold(
@@ -90,6 +92,8 @@ internal fun SettingsScreenContent(
             // target with neither a native review flow nor a configured store listing, and a
             // greyed-out row there would advertise a capability the build genuinely does not have.
             onRateAppClick?.let { RateAppCard(onClick = it) }
+            // Absent when the caller wires no licences destination — a fork chooses whether to show it.
+            onLicensesClick?.let { LicensesCard(onClick = it) }
             Spacer(modifier = Modifier.fillMaxWidth().padding(sp.sm))
             VersionLabel(onLongClick = onFooterLongClick)
         }
@@ -110,7 +114,7 @@ internal fun SyncAndDraftsCard(onClick: () -> Unit, modifier: Modifier = Modifie
 
 /**
  * "Rate this app" row. Rendered only when the caller resolved that a review can actually be
- * requested — see [kpt.feature.settings.demo.SettingsDemoBody].
+ * requested — see [kpt.feature.settings.demo.SettingsBody].
  */
 @Composable
 internal fun RateAppCard(onClick: () -> Unit, modifier: Modifier = Modifier) {
@@ -126,7 +130,7 @@ internal fun RateAppCard(onClick: () -> Unit, modifier: Modifier = Modifier) {
 
 /**
  * Static version footer label. When the caller supplies a non-empty dev-menu list (via
- * [kpt.feature.settings.demo.SettingsDemoBody]), long-pressing opens the Dev tools menu. When the list
+ * [kpt.feature.settings.demo.SettingsBody]), long-pressing opens the Dev tools menu. When the list
  * is empty (release builds / neutralized forks) the long-press handler is `null`, so the label behaves
  * as a plain text footer.
  */
@@ -189,6 +193,20 @@ internal fun PrivacyCard(onClick: () -> Unit, modifier: Modifier = Modifier) {
         accentColor = MaterialTheme.colorScheme.secondary,
         onClick = onClick,
         modifier = modifier.testTag(TestTags.Settings.PRIVACY_ROW),
+    )
+}
+
+/** "Licenses" row — opens [LicensesScreen], the third-party licence notices. */
+@Composable
+internal fun LicensesCard(onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val title = stringResource(Res.string.feature_settings_licenses)
+    SettingsRowCard(
+        icon = AppIcons.OutlinedInfo,
+        title = title,
+        contentDescription = title,
+        accentColor = MaterialTheme.colorScheme.outline,
+        onClick = onClick,
+        modifier = modifier.testTag(TestTags.Settings.LICENSES_ROW),
     )
 }
 

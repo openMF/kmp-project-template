@@ -95,7 +95,7 @@ class HomeDashboardViewModelTest {
         )
         assertEquals(
             HomeViewModel.EXCHANGE_RATE_REFRESH_INTERVAL_MS,
-            (policy as FetchPolicy.PERIODIC).intervalMillis,
+            policy.intervalMillis,
             "Periodic interval must be exactly ${HomeViewModel.EXCHANGE_RATE_REFRESH_INTERVAL_MS} ms (5 minutes).",
         )
     }

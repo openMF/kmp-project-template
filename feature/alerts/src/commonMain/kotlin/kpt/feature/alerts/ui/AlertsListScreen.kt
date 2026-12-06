@@ -110,7 +110,6 @@ internal fun AlertRow(
     }
     ListItem(
         modifier = modifier.fillMaxWidth(),
-        headlineContent = { Text(alert.coinId) },
         supportingContent = {
             Text(
                 stringResource(
@@ -131,5 +130,7 @@ internal fun AlertRow(
                 )
             }
         },
-    )
+    ) {
+        Text(alert.coinId)
+    }
 }

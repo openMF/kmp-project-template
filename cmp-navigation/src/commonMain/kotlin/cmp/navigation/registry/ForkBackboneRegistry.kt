@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
+import cmp.navigation.generated.resources.Res
 import kotlinx.coroutines.launch
 import kpt.core.base.platform.review.AppReviewManager
 import kpt.core.base.ui.nav.popBackStackSafely
@@ -32,7 +33,9 @@ import kpt.feature.loans.navigation.navigateToLoans
 import kpt.feature.macro.navigation.navigateToMacroGraph
 import kpt.feature.profile.demo.ProfileDemoBody
 import kpt.feature.rates.navigation.navigateToRates
-import kpt.feature.settings.demo.SettingsDemoBody
+import kpt.feature.settings.demo.SettingsBody
+import kpt.feature.settings.licensesDestination
+import kpt.feature.settings.navigateToLicenses
 import kpt.feature.settings.navigateToSettings
 import kpt.feature.settings.navigateToSyncAndDrafts
 import kpt.feature.settings.notificationDestination
@@ -83,7 +86,7 @@ object ForkBackboneRegistry {
     /**
      * The settings tab's INNER content. The template-owned `SettingsScreen` shell (via
      * `settingsDestination`) forwards this opaque seam; the fork owns this body. It wires the
-     * back / sync-and-drafts / dev-menu callbacks into the demo [SettingsDemoBody], so the
+     * back / sync-and-drafts / dev-menu callbacks into the demo [SettingsBody], so the
      * merge-owned shell carries no `kpt.feature.settings.*` content wiring. `customizer --clean`
      * strips the fenced block, leaving `{ }` for the fork to fill (mirrors `homeBody`). WS01 / AC7.
      */
@@ -92,9 +95,10 @@ object ForkBackboneRegistry {
         val reviewManager = koinInject<AppReviewManager>()
         val promptStore = koinInject<AppReviewPromptStore>()
         val scope = rememberCoroutineScope()
-        SettingsDemoBody(
+        SettingsBody(
             onBackClick = { navController.popBackStackSafely() },
             onSyncAndDraftsClick = { navController.navigateToSyncAndDrafts() },
+            onLicensesClick = { navController.navigateToLicenses() },
             devMenuEntries = ForkShowcaseRegistry.devSettingsEntries(navController),
             // Null hides the "Rate this app" row. Two independent reasons to hide it: the fork
             // switched the feature off in app-profile, or this target can reach no review at all
@@ -150,6 +154,12 @@ object ForkBackboneRegistry {
     val backboneDestinations: NavGraphBuilder.(NavController) -> Unit = { navController ->
         notificationDestination(onBackClick = { navController.popBackStackSafely() })
         syncAndDraftsDestination(onBackClick = { navController.popBackStackSafely() })
+        // Third-party licence notices. The list is exported into this module's resources on every build
+        // (cmp-navigation/build.gradle.kts → exportLibraryDefinitions); keep this destination reachable.
+        licensesDestination(
+            librariesJson = { Res.readBytes("files/aboutlibraries.json").decodeToString() },
+            onBackClick = { navController.popBackStackSafely() },
+        )
         // Settings inner content flows through the fork-owned `settingsBody` seam (WS01 / AC7); the
         // template `settingsDestination` shell forwards this opaque body, carrying no demo wiring.
         settingsDestination(settingsBody = { ForkBackboneRegistry.settingsBody(navController) })

@@ -16,13 +16,20 @@ import kpt.core.base.store.error.categorize
 import kpt.core.store.generated.resources.Res
 import kpt.core.store.generated.resources.error_category_auth
 import kpt.core.store.generated.resources.error_category_client
+import kpt.core.store.generated.resources.error_category_forbidden
 import kpt.core.store.generated.resources.error_category_generic
 import kpt.core.store.generated.resources.error_category_network
+import kpt.core.store.generated.resources.error_category_not_found
 import kpt.core.store.generated.resources.error_category_quota
 import kpt.core.store.generated.resources.error_category_ratelimit
 import kpt.core.store.generated.resources.error_category_server
 import kpt.core.store.generated.resources.error_category_timeout_connect
 import kpt.core.store.generated.resources.error_category_timeout_read
+import kpt.core.store.generated.resources.error_title_auth
+import kpt.core.store.generated.resources.error_title_forbidden
+import kpt.core.store.generated.resources.error_title_network
+import kpt.core.store.generated.resources.error_title_not_found
+import kpt.core.store.generated.resources.error_title_server
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -97,6 +104,8 @@ fun rememberAppErrorMessageFor(): (Throwable) -> String {
     val quotaCopy = stringResource(Res.string.error_category_quota)
     val serverCopy = stringResource(Res.string.error_category_server)
     val clientCopy = stringResource(Res.string.error_category_client)
+    val notFoundCopy = stringResource(Res.string.error_category_not_found)
+    val forbiddenCopy = stringResource(Res.string.error_category_forbidden)
     val genericCopy = stringResource(Res.string.error_category_generic)
     val projectCopy = ForkErrorMapper::message
     return remember(
@@ -108,10 +117,12 @@ fun rememberAppErrorMessageFor(): (Throwable) -> String {
         quotaCopy,
         serverCopy,
         clientCopy,
+        notFoundCopy,
+        forbiddenCopy,
         genericCopy,
     ) {
         { error: Throwable ->
-            projectCopy(error) ?: when (categorize(error)) {
+            projectCopy(error) ?: when (val cat = categorize(error)) {
                 ErrorCategory.Network -> networkCopy
                 ErrorCategory.Timeout.Connect -> connectTimeoutCopy
                 ErrorCategory.Timeout.Read -> readTimeoutCopy
@@ -124,8 +135,41 @@ fun rememberAppErrorMessageFor(): (Throwable) -> String {
                 // query, then the raw response body), so echoing it shows users server JSON and can
                 // grow tall enough to push the retry button off screen. Copy that an exception
                 // genuinely carries for users belongs in ForkErrorMapper, consulted first above.
-                is ErrorCategory.ClientError -> clientCopy
+                is ErrorCategory.ClientError -> when (cat.httpCode) {
+                    404 -> notFoundCopy
+                    403 -> forbiddenCopy
+                    else -> clientCopy
+                }
                 ErrorCategory.Generic -> genericCopy
+            }
+        }
+    }
+}
+
+/**
+ * Composable factory for [kpt.core.base.ui.screen.ScreenStateError.titleFor]: a localized headline
+ * per [ErrorCategory], so a 404 does not read "Something went wrong" above a not-found message.
+ * Returns null for categories without their own headline, which keeps the default error title.
+ */
+@Composable
+fun rememberAppErrorTitleFor(): (Throwable) -> String? {
+    val networkTitle = stringResource(Res.string.error_title_network)
+    val authTitle = stringResource(Res.string.error_title_auth)
+    val serverTitle = stringResource(Res.string.error_title_server)
+    val notFoundTitle = stringResource(Res.string.error_title_not_found)
+    val forbiddenTitle = stringResource(Res.string.error_title_forbidden)
+    return remember(networkTitle, authTitle, serverTitle, notFoundTitle, forbiddenTitle) {
+        { error: Throwable ->
+            when (val cat = categorize(error)) {
+                ErrorCategory.Network, ErrorCategory.Timeout.Connect -> networkTitle
+                ErrorCategory.Timeout.Read, is ErrorCategory.Server -> serverTitle
+                ErrorCategory.Auth -> authTitle
+                is ErrorCategory.ClientError -> when (cat.httpCode) {
+                    404 -> notFoundTitle
+                    403 -> forbiddenTitle
+                    else -> null
+                }
+                else -> null
             }
         }
     }

@@ -9,11 +9,13 @@
  */
 package kpt.core.store.config
 
+import kpt.core.base.ui.screen.DefaultLottieAnimations
 import kpt.core.base.ui.screen.ScreenStateDefaults
 import kpt.core.base.ui.screen.ScreenStateEmpty
 import kpt.core.base.ui.screen.ScreenStateError
 import kpt.core.base.ui.screen.ScreenStateLoading
 import kpt.core.base.ui.screen.ScreenStateNoNetwork
+import kpt.core.base.ui.screen.ScreenStateVisual
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -96,5 +98,27 @@ class KptSeamContractTest {
         assertEquals("fork-empty", branded.empty.title, "the fork's override must win")
         assertEquals("framework-error", branded.error.title, "everything else must be inherited")
         assertEquals("m", branded.empty.message, "untouched fields of an overridden block survive")
+    }
+
+    @Test
+    fun a_fork_visual_or_title_wins_over_the_category_defaults() {
+        val template = ScreenStateError(
+            title = "framework-error",
+            visualFor = { DefaultLottieAnimations.errorVisual },
+            titleFor = { "Session expired" },
+        )
+        val defaults = ScreenStateDefaults(error = template)
+        val forkVisual = ScreenStateVisual.Lottie(spec = DefaultLottieAnimations.empty)
+        val err = RuntimeException("HTTP 401")
+
+        assertSame(defaults, defaults.keepForkErrorOverrides(template), "no fork change keeps the category defaults")
+
+        val visualOnly = defaults.copy(error = template.copy(visual = forkVisual)).keepForkErrorOverrides(template)
+        assertNull(visualOnly.error.visualFor(err), "the fork visual must show")
+        assertEquals("Session expired", visualOnly.error.titleFor?.invoke(err), "the title resolver stays")
+
+        val titleOnly = defaults.copy(error = template.copy(title = "fork-error")).keepForkErrorOverrides(template)
+        assertNull(titleOnly.error.titleFor, "the fork title must show")
+        assertEquals(template.visualFor, titleOnly.error.visualFor, "the visual resolver stays")
     }
 }

@@ -10,9 +10,14 @@
 package kpt.core.base.ui.screen
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Block
 import androidx.compose.material.icons.filled.CloudOff
+import androidx.compose.material.icons.filled.Dns
 import androidx.compose.material.icons.filled.Error
+import androidx.compose.material.icons.filled.HourglassEmpty
 import androidx.compose.material.icons.filled.Inbox
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.SearchOff
 import androidx.compose.material.icons.filled.WifiOff
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
@@ -99,6 +104,13 @@ data class ScreenStateError(
     val retryText: String = "Try again",
     /** Optional analytics callback fired exactly once per distinct error rendered. */
     val onShown: ((Throwable) -> Unit)? = null,
+    /**
+     * Picks the illustration for a given error. Returning null falls back to [visual]. The default
+     * gives each [ErrorCategory] its own icon, so a 404, a 502 and a 401 no longer look the same.
+     */
+    val visualFor: (Throwable) -> ScreenStateVisual? = DefaultErrorVisualFor,
+    /** Picks the headline for a given error. Null, or a null result, falls back to [title]. */
+    val titleFor: ((Throwable) -> String?)? = null,
 )
 
 /**
@@ -124,6 +136,31 @@ fun defaultErrorMessage(error: Throwable): String = when (val cat = categorize(e
     ErrorCategory.QuotaExceeded -> "You've reached your quota. Upgrade or wait to continue."
     is ErrorCategory.ClientError -> error.message ?: "Request failed (${cat.httpCode})."
     ErrorCategory.Generic -> error.message ?: "Something went wrong"
+}
+
+/** Default for [ScreenStateError.visualFor]; a val for the same equality reason as [DefaultErrorMessageFor]. */
+val DefaultErrorVisualFor: (Throwable) -> ScreenStateVisual? = ::defaultErrorVisual
+
+/**
+ * Library default for [ScreenStateError.visualFor]: one icon per [ErrorCategory]. Returns null for
+ * [ErrorCategory.Generic] and unlisted client errors, so the configured [ScreenStateError.visual]
+ * (often a branded animation) still shows when the failure has no better-known cause.
+ */
+fun defaultErrorVisual(error: Throwable): ScreenStateVisual? {
+    val icon = when (val cat = categorize(error)) {
+        ErrorCategory.Network -> Icons.Default.WifiOff
+        ErrorCategory.Timeout.Connect, ErrorCategory.Timeout.Read -> Icons.Default.HourglassEmpty
+        ErrorCategory.Auth -> Icons.Default.Lock
+        is ErrorCategory.Server -> if (cat.httpCode == 502) Icons.Default.Dns else Icons.Default.CloudOff
+        ErrorCategory.RateLimit, ErrorCategory.QuotaExceeded -> Icons.Default.Block
+        is ErrorCategory.ClientError -> when (cat.httpCode) {
+            404 -> Icons.Default.SearchOff
+            403 -> Icons.Default.Block
+            else -> null
+        }
+        ErrorCategory.Generic -> null
+    }
+    return icon?.let { ScreenStateVisual.Vector(it) }
 }
 
 /**
@@ -217,11 +254,14 @@ sealed interface ScreenStateVisual {
      * @property spec Suspend factory for the [LottieCompositionSpec] (composeResources, JSON, etc.).
      * @property iterations Loop count; defaults to [Compottie.IterateForever].
      * @property speed Playback speed multiplier; 1f is real-time.
+     * @property fallback Icon drawn while the animation loads and if it fails to load. Null draws
+     *   nothing in that gap, which is the old behaviour.
      */
     data class Lottie(
         val spec: suspend () -> LottieCompositionSpec,
         val iterations: Int = Compottie.IterateForever,
         val speed: Float = 1f,
+        val fallback: ImageVector? = null,
     ) : ScreenStateVisual
 
     /**

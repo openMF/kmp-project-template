@@ -23,10 +23,10 @@ Declared in [`../../CONTRACT.yaml`](../../CONTRACT.yaml); that file is the machi
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core/store sha=4222ce76b2e4deffa9ebc166e72b71e1b23b0054 -->
+<!-- api-docs:begin module=core/store sha=6d7ec3a9f3af0b5e302adb0578b91f7ec945f6c5 -->
 ## API reference
 
-_Generated from `core/store` at tree `4222ce76b2e4` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/store` at tree `6d7ec3a9f3af` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/store/src/commonMain/kotlin/kpt/core/store/alerts/impl/AlertMappers.kt`
@@ -243,10 +243,10 @@ object ForkErrorMapper : ErrorMessageOverrides {
 
 </details>
 
-<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/config/KptErrorMapper.kt:101</code></summary>
+<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/config/KptErrorMapper.kt:110</code></summary>
 
 ```kotlin
-    val clientCopy = stringResource(Res.string.error_category_client)
+    val forbiddenCopy = stringResource(Res.string.error_category_forbidden)
     val genericCopy = stringResource(Res.string.error_category_generic)
     val projectCopy = ForkErrorMapper::message
     return remember(
@@ -277,12 +277,12 @@ object ForkScreenStateDefaults : ScreenStateOverrides {
 
 </details>
 
-<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/config/KptScreenStateDefaults.kt:102</code></summary>
+<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/config/KptScreenStateDefaults.kt:110</code></summary>
 
 ```kotlin
                 retryText = nonetRetry,
             ),
-        ).let(ForkScreenStateDefaults::customize)
+        ).let(ForkScreenStateDefaults::customize).keepForkErrorOverrides(errorConfig)
     }
 }
 
@@ -319,6 +319,11 @@ object ForkErrorMapper : ErrorMessageOverrides
 fun rememberAppErrorMessageFor(): (Throwable) -> String
 ```
 Composable factory that resolves per-category copy via `stringResource(...)`, returning a pure-Kotlin `(Throwable) -> String` lambda safe to pass through to `kpt.core.base.ui.screen.ScreenStateError.messageFor` (which is invoked from inside composition where these strings are already memoised). Reuses `categorize` to bucket the error, then picks the localized string.
+
+```kotlin
+fun rememberAppErrorTitleFor(): (Throwable) -> String?
+```
+Composable factory for `kpt.core.base.ui.screen.ScreenStateError.titleFor`: a localized headline per `ErrorCategory`, so a 404 does not read "Something went wrong" above a not-found message.
 
 ### `core/store/src/commonMain/kotlin/kpt/core/store/config/KptScreenStateDefaults.kt`
 
@@ -542,5 +547,5 @@ Per-item WRITE store for the watchlist (keyed by coin id).
 
 ---
 
-_11 type(s), 41 function(s)/property(ies); 52 carry KDoc at source; 4 authored example(s); 11 live call site(s)._
+_11 type(s), 42 function(s)/property(ies); 53 carry KDoc at source; 4 authored example(s); 11 live call site(s)._
 <!-- api-docs:end -->

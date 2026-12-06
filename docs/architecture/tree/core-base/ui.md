@@ -16,10 +16,10 @@
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core-base/ui sha=1e6d13186f9309d0459d894a373b0f20aa6c943b -->
+<!-- api-docs:begin module=core-base/ui sha=a4b8474e740f8eed3c1ca1a336d3c4ef2a458685 -->
 ## API reference
 
-_Generated from `core-base/ui` at tree `1e6d13186f93` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/ui` at tree `a4b8474e740f` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is
@@ -805,16 +805,16 @@ ScreenStateVisual.Lottie(spec = {
 
 </details>
 
-<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/config/KptScreenStateDefaults.kt:86</code></summary>
+<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/config/KptScreenStateDefaults.kt:89</code></summary>
 
 ```kotlin
-            loading = ScreenStateLoading.Skeleton(rowCount = 5),
-            empty = ScreenStateEmpty(
-                visual = ScreenStateVisual.Lottie(spec = DefaultLottieAnimations.empty),
-                title = emptyTitle,
-                message = emptyMessage,
-            ),
-            error = ScreenStateError(
+    ) {
+        val errorConfig = ScreenStateError(
+            visual = DefaultLottieAnimations.errorVisual,
+            title = errorTitle,
+            messageFor = errorMessageFor,
+            visualFor = ::appErrorVisual,
+            titleFor = errorTitleFor,
 ```
 
 </details>
@@ -823,6 +823,8 @@ ScreenStateVisual.Lottie(spec = {
 - `val error: suspend () -> LottieCompositionSpec = { loadJson("files/screenstate/error.json") }` — Animation for the error state.
 - `val noNetwork: suspend () -> LottieCompositionSpec = { loadJson("files/screenstate/no_network.json") }` — Animation for the no-network state.
 - `val loading: suspend () -> LottieCompositionSpec = { loadJson("files/screenstate/loading.json") }` — Animation for the loading state.
+- `val errorVisual = ScreenStateVisual.Lottie(spec = error, fallback = Icons.Default.Error)` — `error` as a ready-made visual, with the error icon drawn if the animation cannot load.
+- `val noNetworkVisual = ScreenStateVisual.Lottie(spec = noNetwork, fallback = Icons.Default.WifiOff)` — `noNetwork` as a ready-made visual, with the offline icon drawn if the animation cannot load.
 
 ### `core-base/ui/src/commonMain/kotlin/kpt/core/base/ui/screen/RefreshableScreenContent.kt`
 
@@ -986,7 +988,7 @@ fun DefaultNoNetworkContent(
 ```
 The framework's offline rendering, shown when the failure was connectivity rather than the request.
 
-<details><summary>Used in the template — <code>feature/showcase/src/commonMain/kotlin/kpt/feature/showcase/stategallery/StateGalleryScreen.kt:191</code></summary>
+<details><summary>Used in the template — <code>feature/showcase/src/commonMain/kotlin/kpt/feature/showcase/stategallery/StateGalleryScreen.kt:230</code></summary>
 
 ```kotlin
 
@@ -1071,7 +1073,7 @@ data class ScreenStateEmpty(
 ```
 Configuration for the empty state.
 
-<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/config/KptScreenStateDefaults.kt:85</code></summary>
+<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/config/KptScreenStateDefaults.kt:98</code></summary>
 
 ```kotlin
         ScreenStateDefaults(
@@ -1090,16 +1092,16 @@ data class ScreenStateError(
 ```
 Configuration for the error state.
 
-<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/config/KptScreenStateDefaults.kt:90</code></summary>
+<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/config/KptScreenStateDefaults.kt:88</code></summary>
 
 ```kotlin
-                message = emptyMessage,
-            ),
-            error = ScreenStateError(
-                visual = ScreenStateVisual.Lottie(spec = DefaultLottieAnimations.error),
-                title = errorTitle,
-                messageFor = errorMessageFor,
-                retryText = errorRetry,
+        errorTitleFor,
+    ) {
+        val errorConfig = ScreenStateError(
+            visual = DefaultLottieAnimations.errorVisual,
+            title = errorTitle,
+            messageFor = errorMessageFor,
+            visualFor = ::appErrorVisual,
 ```
 
 </details>
@@ -1115,15 +1117,39 @@ fun defaultErrorMessage(error: Throwable): String = when (val cat = categorize(e
 Library default for `ScreenStateError.messageFor`. Routes through `categorize` so apps that don't supply a custom mapper still get sensible category-specific copy out of the box.
 
 ```kotlin
+val DefaultErrorVisualFor: (Throwable) -> ScreenStateVisual? = ::defaultErrorVisual
+```
+Default for `ScreenStateError.visualFor`; a val for the same equality reason as `DefaultErrorMessageFor`.
+
+<details><summary>Used in the template — <code>core-base/ui/src/commonTest/kotlin/kpt/core/base/ui/screen/ScreenStateDefaultsTest.kt:264</code></summary>
+
+```kotlin
+    fun screenStateError_defaultsDoNotOverrideTheTitle() {
+        assertNull(ScreenStateError().titleFor)
+        assertSame(DefaultErrorVisualFor, ScreenStateError().visualFor)
+    }
+
+    @Test
+    fun lottieVisual_hasNoFallbackUnlessAsked() {
+```
+
+</details>
+
+```kotlin
+fun defaultErrorVisual(error: Throwable): ScreenStateVisual?
+```
+Library default for `ScreenStateError.visualFor`: one icon per `ErrorCategory`.
+
+```kotlin
 data class ScreenStateNoNetwork(
 ```
 Configuration for the no-network state, including captive-portal variant. When the rendered state is `isCaptivePortal == true`, `DefaultNoNetworkContent` surfaces a primary CTA button labelled `captivePortalActionText`.
 
-<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/config/KptScreenStateDefaults.kt:96</code></summary>
+<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/config/KptScreenStateDefaults.kt:104</code></summary>
 
 ```kotlin
-                retryText = errorRetry,
             ),
+            error = errorConfig,
             noNetwork = ScreenStateNoNetwork(
                 message = nonetMessage,
                 captivePortalMessage = captiveMessage,
@@ -1138,7 +1164,7 @@ data class ScreenStateCta(
 ```
 A primary call-to-action shown alongside an empty/error state.
 
-<details><summary>Used in the template — <code>core-base/ui/src/commonTest/kotlin/kpt/core/base/ui/screen/ScreenStateDefaultsTest.kt:88</code></summary>
+<details><summary>Used in the template — <code>core-base/ui/src/commonTest/kotlin/kpt/core/base/ui/screen/ScreenStateDefaultsTest.kt:94</code></summary>
 
 ```kotlin
     @Test
@@ -1156,10 +1182,10 @@ sealed interface ScreenStateLoading
 ```
 Loading-state strategy. Library ships `Spinner` and `Skeleton`; consumers can supply `Custom`.
 
-<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/config/KptScreenStateDefaults.kt:84</code></summary>
+<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/config/KptScreenStateDefaults.kt:97</code></summary>
 
 ```kotlin
-    ) {
+        )
         ScreenStateDefaults(
             loading = ScreenStateLoading.Skeleton(rowCount = 5),
             empty = ScreenStateEmpty(
@@ -1944,5 +1970,5 @@ How a `BaseMutationViewModel` handles its submit — the single knob that replac
 
 ---
 
-_27 type(s), 147 function(s)/property(ies); 169 carry KDoc at source; 32 authored example(s); 57 live call site(s)._
+_27 type(s), 151 function(s)/property(ies); 173 carry KDoc at source; 32 authored example(s); 58 live call site(s)._
 <!-- api-docs:end -->

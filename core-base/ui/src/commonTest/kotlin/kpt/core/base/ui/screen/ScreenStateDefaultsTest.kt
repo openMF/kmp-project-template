@@ -9,6 +9,12 @@
  */
 package kpt.core.base.ui.screen
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Block
+import androidx.compose.material.icons.filled.CloudOff
+import androidx.compose.material.icons.filled.Dns
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.SearchOff
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
@@ -232,4 +238,34 @@ class ScreenStateDefaultsTest {
 
     /** Throwable whose simpleName matches the network heuristic ("IOException"). */
     private class IOExceptionLike(message: String) : RuntimeException(message)
+
+    // ── Per-category error visual ─────────────────────────────────────────
+
+    @Test
+    fun defaultErrorVisual_givesEachKnownCategoryItsOwnIcon() {
+        fun iconFor(status: String) = (defaultErrorVisual(RuntimeException(status)) as ScreenStateVisual.Vector).image
+
+        assertEquals(Icons.Default.SearchOff, iconFor("HTTP 404"))
+        assertEquals(Icons.Default.Dns, iconFor("HTTP 502"))
+        assertEquals(Icons.Default.CloudOff, iconFor("HTTP 500"))
+        assertEquals(Icons.Default.Lock, iconFor("HTTP 401"))
+        assertEquals(Icons.Default.Block, iconFor("HTTP 403"))
+    }
+
+    @Test
+    fun defaultErrorVisual_genericFailure_fallsBackToConfiguredVisual() {
+        assertNull(defaultErrorVisual(IllegalStateException("boom")))
+        assertNull(defaultErrorVisual(RuntimeException("HTTP 422")))
+    }
+
+    @Test
+    fun screenStateError_defaultsDoNotOverrideTheTitle() {
+        assertNull(ScreenStateError().titleFor)
+        assertSame(DefaultErrorVisualFor, ScreenStateError().visualFor)
+    }
+
+    @Test
+    fun lottieVisual_hasNoFallbackUnlessAsked() {
+        assertNull(ScreenStateVisual.Lottie(spec = DefaultLottieAnimations.error).fallback)
+    }
 }

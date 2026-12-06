@@ -100,6 +100,10 @@ data class ScreenStateError(
      * Override per app via `ScreenStateError(messageFor = ::myMapper)`.
      */
     val messageFor: (Throwable) -> String = DefaultErrorMessageFor,
+    /** Label on the retry button. */
+    val retryText: String = "Try again",
+    /** Optional analytics callback fired exactly once per distinct error rendered. */
+    val onShown: ((Throwable) -> Unit)? = null,
     /**
      * Picks the illustration for a given error. Returning null falls back to [visual]. The default
      * gives each [ErrorCategory] its own icon, so a 404, a 502 and a 401 no longer look the same.
@@ -107,10 +111,6 @@ data class ScreenStateError(
     val visualFor: (Throwable) -> ScreenStateVisual? = DefaultErrorVisualFor,
     /** Picks the headline for a given error. Null, or a null result, falls back to [title]. */
     val titleFor: ((Throwable) -> String?)? = null,
-    /** Label on the retry button. */
-    val retryText: String = "Try again",
-    /** Optional analytics callback fired exactly once per distinct error rendered. */
-    val onShown: ((Throwable) -> Unit)? = null,
 )
 
 /**

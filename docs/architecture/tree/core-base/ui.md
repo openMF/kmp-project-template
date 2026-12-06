@@ -805,16 +805,16 @@ ScreenStateVisual.Lottie(spec = {
 
 </details>
 
-<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/config/KptScreenStateDefaults.kt:91</code></summary>
+<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/config/KptScreenStateDefaults.kt:89</code></summary>
 
 ```kotlin
-            loading = ScreenStateLoading.Skeleton(rowCount = 5),
-            empty = ScreenStateEmpty(
-                visual = ScreenStateVisual.Lottie(spec = DefaultLottieAnimations.empty),
-                title = emptyTitle,
-                message = emptyMessage,
-            ),
-            error = ScreenStateError(
+    ) {
+        val errorConfig = ScreenStateError(
+            visual = DefaultLottieAnimations.errorVisual,
+            title = errorTitle,
+            messageFor = errorMessageFor,
+            visualFor = ::appErrorVisual,
+            titleFor = errorTitleFor,
 ```
 
 </details>
@@ -1073,7 +1073,7 @@ data class ScreenStateEmpty(
 ```
 Configuration for the empty state.
 
-<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/config/KptScreenStateDefaults.kt:90</code></summary>
+<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/config/KptScreenStateDefaults.kt:98</code></summary>
 
 ```kotlin
         ScreenStateDefaults(
@@ -1092,16 +1092,16 @@ data class ScreenStateError(
 ```
 Configuration for the error state.
 
-<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/config/KptScreenStateDefaults.kt:95</code></summary>
+<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/config/KptScreenStateDefaults.kt:88</code></summary>
 
 ```kotlin
-                message = emptyMessage,
-            ),
-            error = ScreenStateError(
-                visual = DefaultLottieAnimations.errorVisual,
-                title = errorTitle,
-                messageFor = errorMessageFor,
-                visualFor = ::appErrorVisual,
+        errorTitleFor,
+    ) {
+        val errorConfig = ScreenStateError(
+            visual = DefaultLottieAnimations.errorVisual,
+            title = errorTitle,
+            messageFor = errorMessageFor,
+            visualFor = ::appErrorVisual,
 ```
 
 </details>
@@ -1145,11 +1145,11 @@ data class ScreenStateNoNetwork(
 ```
 Configuration for the no-network state, including captive-portal variant. When the rendered state is `isCaptivePortal == true`, `DefaultNoNetworkContent` surfaces a primary CTA button labelled `captivePortalActionText`.
 
-<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/config/KptScreenStateDefaults.kt:103</code></summary>
+<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/config/KptScreenStateDefaults.kt:104</code></summary>
 
 ```kotlin
-                retryText = errorRetry,
             ),
+            error = errorConfig,
             noNetwork = ScreenStateNoNetwork(
                 message = nonetMessage,
                 captivePortalMessage = captiveMessage,
@@ -1182,10 +1182,10 @@ sealed interface ScreenStateLoading
 ```
 Loading-state strategy. Library ships `Spinner` and `Skeleton`; consumers can supply `Custom`.
 
-<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/config/KptScreenStateDefaults.kt:89</code></summary>
+<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/config/KptScreenStateDefaults.kt:97</code></summary>
 
 ```kotlin
-    ) {
+        )
         ScreenStateDefaults(
             loading = ScreenStateLoading.Skeleton(rowCount = 5),
             empty = ScreenStateEmpty(

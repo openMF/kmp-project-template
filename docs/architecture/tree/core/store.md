@@ -23,10 +23,10 @@ Declared in [`../../CONTRACT.yaml`](../../CONTRACT.yaml); that file is the machi
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core/store sha=b887b20ed98f4036cdc19d0e5b4829caa44e9334 -->
+<!-- api-docs:begin module=core/store sha=6d7ec3a9f3af0b5e302adb0578b91f7ec945f6c5 -->
 ## API reference
 
-_Generated from `core/store` at tree `b887b20ed98f` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/store` at tree `6d7ec3a9f3af` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/store/src/commonMain/kotlin/kpt/core/store/alerts/impl/AlertMappers.kt`
@@ -280,12 +280,13 @@ object ForkScreenStateDefaults : ScreenStateOverrides {
 <details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/config/KptScreenStateDefaults.kt:110</code></summary>
 
 ```kotlin
+                retryText = nonetRetry,
             ),
-        ).let { defaults ->
-            ForkScreenStateDefaults.customize(defaults).keepForkErrorOverrides(defaults.error)
-        }
+        ).let(ForkScreenStateDefaults::customize).keepForkErrorOverrides(errorConfig)
     }
 }
+
+/**
 ```
 
 </details>

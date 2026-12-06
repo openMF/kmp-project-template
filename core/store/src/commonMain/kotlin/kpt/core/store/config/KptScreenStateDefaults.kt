@@ -85,6 +85,14 @@ fun appScreenStateDefaults(): ScreenStateDefaults {
         errorMessageFor,
         errorTitleFor,
     ) {
+        val errorConfig = ScreenStateError(
+            visual = DefaultLottieAnimations.errorVisual,
+            title = errorTitle,
+            messageFor = errorMessageFor,
+            visualFor = ::appErrorVisual,
+            titleFor = errorTitleFor,
+            retryText = errorRetry,
+        )
         ScreenStateDefaults(
             loading = ScreenStateLoading.Skeleton(rowCount = 5),
             empty = ScreenStateEmpty(
@@ -92,23 +100,14 @@ fun appScreenStateDefaults(): ScreenStateDefaults {
                 title = emptyTitle,
                 message = emptyMessage,
             ),
-            error = ScreenStateError(
-                visual = DefaultLottieAnimations.errorVisual,
-                title = errorTitle,
-                messageFor = errorMessageFor,
-                visualFor = ::appErrorVisual,
-                titleFor = errorTitleFor,
-                retryText = errorRetry,
-            ),
+            error = errorConfig,
             noNetwork = ScreenStateNoNetwork(
                 message = nonetMessage,
                 captivePortalMessage = captiveMessage,
                 captivePortalActionText = captiveAction,
                 retryText = nonetRetry,
             ),
-        ).let { defaults ->
-            ForkScreenStateDefaults.customize(defaults).keepForkErrorOverrides(defaults.error)
-        }
+        ).let(ForkScreenStateDefaults::customize).keepForkErrorOverrides(errorConfig)
     }
 }
 

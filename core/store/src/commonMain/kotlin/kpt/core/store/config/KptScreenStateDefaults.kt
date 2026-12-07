@@ -21,6 +21,7 @@ import kpt.core.base.ui.screen.ScreenStateLoading
 import kpt.core.base.ui.screen.ScreenStateNoNetwork
 import kpt.core.base.ui.screen.ScreenStateVisual
 import kpt.core.base.ui.screen.defaultErrorVisual
+import kpt.core.base.ui.screen.keepStaticOverrides
 import kpt.core.store.generated.resources.Res
 import kpt.core.store.generated.resources.screenstate_captive_action
 import kpt.core.store.generated.resources.screenstate_captive_message
@@ -113,20 +114,12 @@ fun appScreenStateDefaults(): ScreenStateDefaults {
 
 /**
  * A fork that swaps only the error [ScreenStateError.visual] or [ScreenStateError.title] expects to
- * see it on every error. Drop the per-category resolver in that case, so the fork's choice is not
- * hidden behind a category icon or headline. A fork that sets its own resolver keeps it, and so does
- * one that builds a fresh [ScreenStateError]: both resolvers are off by default in `core-base`.
+ * see it on every error, so the per-category resolver it inherited from [template] is dropped. The
+ * same rule `core-base` applies to screen overrides; see [keepStaticOverrides].
  */
 internal fun ScreenStateDefaults.keepForkErrorOverrides(template: ScreenStateError): ScreenStateDefaults {
-    val visualChanged = error.visual != template.visual && error.visualFor == template.visualFor
-    val titleChanged = error.title != template.title && error.titleFor == template.titleFor
-    if (!visualChanged && !titleChanged) return this
-    return copy(
-        error = error.copy(
-            visualFor = if (visualChanged) null else error.visualFor,
-            titleFor = if (titleChanged) null else error.titleFor,
-        ),
-    )
+    val kept = error.keepStaticOverrides(template)
+    return if (kept === error) this else copy(error = kept)
 }
 
 /** Network failures reuse the bundled offline animation; every other category keeps its library icon. */

@@ -378,9 +378,12 @@ fun DefaultErrorContent(
 ) {
     LaunchedEffect(error) { config.onShown?.invoke(error) }
     val spacing = KptTheme.spacing
-    val message = config.messageFor(error)
-    val title = config.titleFor?.invoke(error) ?: config.title
-    val visual = config.visualFor?.invoke(error) ?: config.visual
+    // An explicit config is usually `LocalScreenStateDefaults.current.error.copy(...)`: let its own
+    // visual or title beat the per-category resolver it carried over.
+    val effective = config.keepStaticOverrides(LocalScreenStateDefaults.current.error)
+    val message = effective.messageFor(error)
+    val title = effective.titleFor?.invoke(error) ?: effective.title
+    val visual = effective.visualFor?.invoke(error) ?: effective.visual
     Column(
         modifier = modifier
             .fillMaxSize()

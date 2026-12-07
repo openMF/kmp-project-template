@@ -48,6 +48,8 @@ class KptSeamContractTest {
         // Declining is what lets the framework's categorised copy through.
         assertNull(ForkErrorMapper.message(RuntimeException("boom")))
         assertNull(ForkErrorMapper.message(IllegalStateException()))
+        // Same for the headline: declining keeps the framework's per-category title.
+        assertNull(ForkErrorMapper.title(RuntimeException("HTTP 404")))
     }
 
     @Test

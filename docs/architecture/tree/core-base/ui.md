@@ -16,10 +16,10 @@
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core-base/ui sha=87baadf12839b87206d5fffda483ddd68353efc4 -->
+<!-- api-docs:begin module=core-base/ui sha=d80e13c9d29949d8904bc4b652a1992d8b4b024a -->
 ## API reference
 
-_Generated from `core-base/ui` at tree `87baadf12839` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/ui` at tree `d80e13c9d299` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is
@@ -805,7 +805,7 @@ ScreenStateVisual.Lottie(spec = {
 
 </details>
 
-<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/config/KptScreenStateDefaults.kt:89</code></summary>
+<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/config/KptScreenStateDefaults.kt:90</code></summary>
 
 ```kotlin
     ) {
@@ -1073,7 +1073,7 @@ data class ScreenStateEmpty(
 ```
 Configuration for the empty state.
 
-<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/config/KptScreenStateDefaults.kt:98</code></summary>
+<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/config/KptScreenStateDefaults.kt:99</code></summary>
 
 ```kotlin
         ScreenStateDefaults(
@@ -1092,7 +1092,7 @@ data class ScreenStateError(
 ```
 Configuration for the error state.
 
-<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/config/KptScreenStateDefaults.kt:88</code></summary>
+<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/config/KptScreenStateDefaults.kt:89</code></summary>
 
 ```kotlin
         errorTitleFor,
@@ -1117,9 +1117,28 @@ fun defaultErrorMessage(error: Throwable): String = when (val cat = categorize(e
 Library default for `ScreenStateError.messageFor`. Routes through `categorize` so apps that don't supply a custom mapper still get sensible category-specific copy out of the box.
 
 ```kotlin
+fun ScreenStateError.keepStaticOverrides(base: ScreenStateError): ScreenStateError
+```
+Lets a plain `ScreenStateError.visual` or `ScreenStateError.title` override beat the per-category resolver it inherited from `base`.
+
+```kotlin
 val DefaultErrorVisualFor: (Throwable) -> ScreenStateVisual? = ::defaultErrorVisual
 ```
 Opt-in value for `ScreenStateError.visualFor`; a val for the same equality reason as `DefaultErrorMessageFor`.
+
+<details><summary>Used in the template — <code>core-base/ui/src/commonTest/kotlin/kpt/core/base/ui/screen/ScreenStateDefaultsTest.kt:280</code></summary>
+
+```kotlin
+    private val categorized = ScreenStateError(
+        title = "Something went wrong",
+        visualFor = DefaultErrorVisualFor,
+        titleFor = { "Session expired" },
+    )
+
+    @Test
+```
+
+</details>
 
 ```kotlin
 fun defaultErrorVisual(error: Throwable): ScreenStateVisual?
@@ -1131,7 +1150,7 @@ data class ScreenStateNoNetwork(
 ```
 Configuration for the no-network state, including captive-portal variant. When the rendered state is `isCaptivePortal == true`, `DefaultNoNetworkContent` surfaces a primary CTA button labelled `captivePortalActionText`.
 
-<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/config/KptScreenStateDefaults.kt:104</code></summary>
+<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/config/KptScreenStateDefaults.kt:105</code></summary>
 
 ```kotlin
             ),
@@ -1168,7 +1187,7 @@ sealed interface ScreenStateLoading
 ```
 Loading-state strategy. Library ships `Spinner` and `Skeleton`; consumers can supply `Custom`.
 
-<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/config/KptScreenStateDefaults.kt:97</code></summary>
+<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/config/KptScreenStateDefaults.kt:98</code></summary>
 
 ```kotlin
         )
@@ -1245,6 +1264,20 @@ WithScreenStateDefaults(
 ) {
     ScreenContent(state = state, onRetry = ::onRetry) { bills -> /* ... */ }
 }
+```
+
+</details>
+
+<details><summary>Used in the template — <code>core-base/ui/src/commonTest/kotlin/kpt/core/base/ui/screen/ErrorStateVisualUiTest.kt:108</code></summary>
+
+```kotlin
+        setContent {
+            CompositionLocalProvider(LocalScreenStateDefaults provides app) {
+                WithScreenStateDefaults(app.copy(error = app.error.copy(title = "Account unavailable"))) {
+                    DefaultErrorContent(error = RuntimeException("HTTP 401"), onRetry = {})
+                }
+            }
+        }
 ```
 
 </details>
@@ -1956,5 +1989,5 @@ How a `BaseMutationViewModel` handles its submit — the single knob that replac
 
 ---
 
-_27 type(s), 151 function(s)/property(ies); 173 carry KDoc at source; 32 authored example(s); 57 live call site(s)._
+_27 type(s), 152 function(s)/property(ies); 174 carry KDoc at source; 32 authored example(s); 59 live call site(s)._
 <!-- api-docs:end -->

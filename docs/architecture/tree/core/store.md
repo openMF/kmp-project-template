@@ -23,10 +23,10 @@ Declared in [`../../CONTRACT.yaml`](../../CONTRACT.yaml); that file is the machi
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core/store sha=3fa667bb9a4ed7a925825404eb17ddea849ebd1e -->
+<!-- api-docs:begin module=core/store sha=625e8305ec1666eab50a20f3e6cb892b4c192601 -->
 ## API reference
 
-_Generated from `core/store` at tree `3fa667bb9a4e` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/store` at tree `625e8305ec16` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/store/src/commonMain/kotlin/kpt/core/store/alerts/impl/AlertMappers.kt`
@@ -243,7 +243,7 @@ object ForkErrorMapper : ErrorMessageOverrides {
 
 </details>
 
-<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/config/KptErrorMapper.kt:111</code></summary>
+<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/config/KptErrorMapper.kt:118</code></summary>
 
 ```kotlin
     val forbiddenCopy = stringResource(Res.string.error_category_forbidden)
@@ -277,7 +277,7 @@ object ForkScreenStateDefaults : ScreenStateOverrides {
 
 </details>
 
-<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/config/KptScreenStateDefaults.kt:110</code></summary>
+<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/config/KptScreenStateDefaults.kt:111</code></summary>
 
 ```kotlin
                 retryText = nonetRetry,
@@ -314,6 +314,7 @@ object ForkErrorMapper : ErrorMessageOverrides
 </details>
 
 - `fun message(error: Throwable): String? = null` — Fork copy for `error`, or null to fall through to the framework's categorised message.
+- `fun title(error: Throwable): String? = null` — Fork headline for `error`, or null to fall through to the framework's per-category headline (and, for categories without one, the configured error title).
 
 ```kotlin
 fun rememberAppErrorMessageFor(): (Throwable) -> String
@@ -547,5 +548,5 @@ Per-item WRITE store for the watchlist (keyed by coin id).
 
 ---
 
-_11 type(s), 42 function(s)/property(ies); 53 carry KDoc at source; 4 authored example(s); 11 live call site(s)._
+_11 type(s), 43 function(s)/property(ies); 54 carry KDoc at source; 4 authored example(s); 11 live call site(s)._
 <!-- api-docs:end -->

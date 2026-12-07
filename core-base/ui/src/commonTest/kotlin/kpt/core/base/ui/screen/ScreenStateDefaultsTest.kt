@@ -273,6 +273,51 @@ class ScreenStateDefaultsTest {
         assertNull(ScreenStateError(visual = branded).visualFor, "a caller's visual stays in charge")
     }
 
+    // ── Static overrides beat inherited per-category resolvers ────────────
+
+    private val categorized = ScreenStateError(
+        title = "Something went wrong",
+        visualFor = DefaultErrorVisualFor,
+        titleFor = { "Session expired" },
+    )
+
+    @Test
+    fun keepStaticOverrides_unchangedConfig_isReturnedAsIs() {
+        assertSame(categorized, categorized.keepStaticOverrides(categorized))
+    }
+
+    @Test
+    fun keepStaticOverrides_titleOnlyOverride_dropsTheInheritedTitleResolver() {
+        val screen = categorized.copy(title = "Account unavailable").keepStaticOverrides(categorized)
+        assertNull(screen.titleFor, "the screen's title must show on a 401")
+        assertSame(DefaultErrorVisualFor, screen.visualFor, "the visual resolver is untouched")
+    }
+
+    @Test
+    fun keepStaticOverrides_visualOnlyOverride_dropsTheInheritedVisualResolver() {
+        val brand = ScreenStateVisual.Vector(Icons.Default.Inbox)
+        val screen = categorized.copy(visual = brand).keepStaticOverrides(categorized)
+        assertNull(screen.visualFor, "the screen's visual must show on a 404")
+        assertNotNull(screen.titleFor, "the title resolver is untouched")
+    }
+
+    @Test
+    fun keepStaticOverrides_aResolverTheCallerSetIsKept() {
+        val own: (Throwable) -> String? = { "Mine" }
+        val screen = categorized.copy(title = "Account unavailable", titleFor = own)
+            .keepStaticOverrides(categorized)
+        assertSame(own, screen.titleFor)
+    }
+
+    @Test
+    fun mergeWith_screenTitleOverride_beatsTheAppCategoryTitle() {
+        // The WithScreenStateDefaults path: copy the app defaults, change only the error title.
+        val app = ScreenStateDefaults(error = categorized)
+        val merged = app.mergeWith(app.copy(error = app.error.copy(title = "Account unavailable")))
+        assertNull(merged.error.titleFor)
+        assertEquals("Account unavailable", merged.error.title)
+    }
+
     @Test
     fun unauthenticatedError_categorizesAsAuth_byItsStatusCode() {
         // ScreenState.Unauthenticated renders through this; Auth is what picks the sign-in copy.

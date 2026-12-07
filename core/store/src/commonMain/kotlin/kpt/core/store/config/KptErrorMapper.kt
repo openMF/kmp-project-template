@@ -85,6 +85,13 @@ fun errorCategoryToken(error: Throwable): String = when (val cat = categorize(er
 interface ErrorMessageOverrides {
     /** Fork copy for [error], or null to fall through to the framework's categorised message. */
     fun message(error: Throwable): String? = null
+
+    /**
+     * Fork headline for [error], or null to fall through to the framework's per-category headline
+     * (and, for categories without one, the configured error title). Pairs with [message], so a
+     * domain error with its own copy can carry a matching headline.
+     */
+    fun title(error: Throwable): String? = null
 }
 
 /**
@@ -150,7 +157,9 @@ fun rememberAppErrorMessageFor(): (Throwable) -> String {
 /**
  * Composable factory for [kpt.core.base.ui.screen.ScreenStateError.titleFor]: a localized headline
  * per [ErrorCategory], so a 404 does not read "Something went wrong" above a not-found message.
- * Returns null for categories without their own headline, which keeps the default error title.
+ * [ForkErrorMapper.title] is consulted first, the same way [rememberAppErrorMessageFor] consults
+ * [ForkErrorMapper.message]. Returns null for categories without their own headline, which keeps the
+ * default error title.
  */
 @Composable
 fun rememberAppErrorTitleFor(): (Throwable) -> String? {
@@ -160,9 +169,10 @@ fun rememberAppErrorTitleFor(): (Throwable) -> String? {
     val serverTitle = stringResource(Res.string.error_title_server)
     val notFoundTitle = stringResource(Res.string.error_title_not_found)
     val forbiddenTitle = stringResource(Res.string.error_title_forbidden)
+    val projectTitle = ForkErrorMapper::title
     return remember(networkTitle, timeoutTitle, authTitle, serverTitle, notFoundTitle, forbiddenTitle) {
         { error: Throwable ->
-            when (errorHeadline(error)) {
+            projectTitle(error) ?: when (errorHeadline(error)) {
                 ErrorHeadline.Network -> networkTitle
                 ErrorHeadline.Timeout -> timeoutTitle
                 ErrorHeadline.Auth -> authTitle

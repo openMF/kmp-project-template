@@ -139,6 +139,29 @@ fun defaultErrorMessage(error: Throwable): String = when (val cat = categorize(e
     ErrorCategory.Generic -> error.message ?: "Something went wrong"
 }
 
+/**
+ * Lets a plain [ScreenStateError.visual] or [ScreenStateError.title] override beat the per-category
+ * resolver it inherited from [base].
+ *
+ * Overriding is done with `copy()`, which carries [base]'s [ScreenStateError.visualFor] and
+ * [ScreenStateError.titleFor] along. Left as is, the resolver keeps winning for every categorized
+ * error, so a screen that sets its own visual still shows a library icon on a 404. When the static
+ * field changed but the resolver is the inherited one, the resolver is dropped and the override shows
+ * on every error. A resolver the caller set itself is kept. Returns `this` when nothing changed.
+ *
+ * Applied at each place a config is overridden: the app's fork seam, [mergeWith] (and so
+ * [WithScreenStateDefaults]), and an explicit `config` passed to [DefaultErrorContent].
+ */
+fun ScreenStateError.keepStaticOverrides(base: ScreenStateError): ScreenStateError {
+    val visualOverridden = visual != base.visual && visualFor != null && visualFor == base.visualFor
+    val titleOverridden = title != base.title && titleFor != null && titleFor == base.titleFor
+    if (!visualOverridden && !titleOverridden) return this
+    return copy(
+        visualFor = if (visualOverridden) null else visualFor,
+        titleFor = if (titleOverridden) null else titleFor,
+    )
+}
+
 /** Opt-in value for [ScreenStateError.visualFor]; a val for the same equality reason as [DefaultErrorMessageFor]. */
 val DefaultErrorVisualFor: (Throwable) -> ScreenStateVisual? = ::defaultErrorVisual
 

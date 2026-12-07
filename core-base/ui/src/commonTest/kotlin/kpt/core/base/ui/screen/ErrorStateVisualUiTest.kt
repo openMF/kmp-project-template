@@ -12,6 +12,7 @@ package kpt.core.base.ui.screen
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Error
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -98,6 +99,52 @@ class ErrorStateVisualUiTest {
         onNodeWithText("Not found").assertExists()
         onNodeWithText("Something went wrong").assertDoesNotExist()
     }
+
+    @Test
+    fun aScreensOwnTitle_beatsTheAppCategoryTitle_throughWithScreenStateDefaults() = runComposeUiTest {
+        val app = categorizedApp
+        setContent {
+            CompositionLocalProvider(LocalScreenStateDefaults provides app) {
+                WithScreenStateDefaults(app.copy(error = app.error.copy(title = "Account unavailable"))) {
+                    DefaultErrorContent(error = RuntimeException("HTTP 401"), onRetry = {})
+                }
+            }
+        }
+        onNodeWithText("Account unavailable").assertExists()
+        onNodeWithText("Session expired").assertDoesNotExist()
+    }
+
+    @Test
+    fun anExplicitConfigTitle_beatsTheAppCategoryTitle() = runComposeUiTest {
+        val app = categorizedApp
+        setContent {
+            CompositionLocalProvider(LocalScreenStateDefaults provides app) {
+                DefaultErrorContent(
+                    error = RuntimeException("HTTP 401"),
+                    onRetry = {},
+                    config = app.error.copy(title = "Account unavailable"),
+                )
+            }
+        }
+        onNodeWithText("Account unavailable").assertExists()
+        onNodeWithText("Session expired").assertDoesNotExist()
+    }
+
+    @Test
+    fun theAppDefaultsAlone_stillShowTheCategoryTitle() = runComposeUiTest {
+        val app = categorizedApp
+        setContent {
+            CompositionLocalProvider(LocalScreenStateDefaults provides app) {
+                DefaultErrorContent(error = RuntimeException("HTTP 401"), onRetry = {})
+            }
+        }
+        onNodeWithText("Session expired").assertExists()
+    }
+
+    /** App defaults whose error state has a per-category title, as `appScreenStateDefaults()` sets up. */
+    private val categorizedApp = ScreenStateDefaults(
+        error = ScreenStateError(title = "Something went wrong", titleFor = { "Session expired" }),
+    )
 
     /** True once the tagged visual has drawn at least one non-transparent pixel. */
     private fun androidx.compose.ui.test.ComposeUiTest.hasInk(): Boolean {

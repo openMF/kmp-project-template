@@ -17,6 +17,11 @@
     <string name="screens_showcase_state_gallery_content">Content</string>
     <string name="screens_showcase_state_gallery_preview_empty">Empty (padrões — título + mensagem)</string>
     <string name="screens_showcase_state_gallery_preview_error">Error em tela cheia</string>
+    <string name="screens_showcase_state_gallery_preview_error_404">Error — HTTP 404 (não encontrado)</string>
+    <string name="screens_showcase_state_gallery_preview_error_502">Error — HTTP 502 (gateway inválido)</string>
+    <string name="screens_showcase_state_gallery_preview_error_401">Error — HTTP 401 (não autorizado)</string>
+    <string name="screens_showcase_state_gallery_preview_error_403">Error — HTTP 403 (proibido)</string>
+    <string name="screens_showcase_state_gallery_preview_error_broken_lottie">Error — a animação não carrega</string>
     <string name="screens_showcase_state_gallery_preview_nonet_captive">NoNetwork — CTA de portal cativo</string>
     <string name="screens_showcase_state_gallery_preview_nonet_offline">NoNetwork — offline simples</string>
     <string name="screens_showcase_state_gallery_error_chip_tapped">tocado ×%1$d</string>

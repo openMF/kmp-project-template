@@ -17,6 +17,11 @@
     <string name="screens_showcase_state_gallery_content">Content</string>
     <string name="screens_showcase_state_gallery_preview_empty">Empty (domyślne — tytuł + komunikat)</string>
     <string name="screens_showcase_state_gallery_preview_error">Error pełnoekranowy</string>
+    <string name="screens_showcase_state_gallery_preview_error_404">Error — HTTP 404 (nie znaleziono)</string>
+    <string name="screens_showcase_state_gallery_preview_error_502">Error — HTTP 502 (błędna brama)</string>
+    <string name="screens_showcase_state_gallery_preview_error_401">Error — HTTP 401 (brak autoryzacji)</string>
+    <string name="screens_showcase_state_gallery_preview_error_403">Error — HTTP 403 (zabronione)</string>
+    <string name="screens_showcase_state_gallery_preview_error_broken_lottie">Error — animacja się nie wczytuje</string>
     <string name="screens_showcase_state_gallery_preview_nonet_captive">NoNetwork — CTA portalu przechwytującego</string>
     <string name="screens_showcase_state_gallery_preview_nonet_offline">NoNetwork — zwykły offline</string>
     <string name="screens_showcase_state_gallery_error_chip_tapped">dotknięto ×%1$d</string>

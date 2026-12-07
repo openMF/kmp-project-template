@@ -18,6 +18,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Error
 import androidx.compose.material3.Card
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -31,10 +33,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import io.github.alexzhirkevich.compottie.LottieCompositionSpec
 import kpt.core.base.store.screen.ScreenState
 import kpt.core.base.ui.screen.DefaultErrorContent
 import kpt.core.base.ui.screen.DefaultNoNetworkContent
 import kpt.core.base.ui.screen.LocalScreenStateDefaults
+import kpt.core.base.ui.screen.ScreenStateVisual
 import kpt.core.designsystem.component.state.CardLoadingSkeleton
 import kpt.core.designsystem.component.state.CardStateBox
 import kpt.core.designsystem.component.state.ErrorChip
@@ -53,6 +57,11 @@ import kpt.feature.showcase.generated.resources.screens_showcase_state_gallery_l
 import kpt.feature.showcase.generated.resources.screens_showcase_state_gallery_nonet
 import kpt.feature.showcase.generated.resources.screens_showcase_state_gallery_preview_empty
 import kpt.feature.showcase.generated.resources.screens_showcase_state_gallery_preview_error
+import kpt.feature.showcase.generated.resources.screens_showcase_state_gallery_preview_error_401
+import kpt.feature.showcase.generated.resources.screens_showcase_state_gallery_preview_error_403
+import kpt.feature.showcase.generated.resources.screens_showcase_state_gallery_preview_error_404
+import kpt.feature.showcase.generated.resources.screens_showcase_state_gallery_preview_error_502
+import kpt.feature.showcase.generated.resources.screens_showcase_state_gallery_preview_error_broken_lottie
 import kpt.feature.showcase.generated.resources.screens_showcase_state_gallery_preview_nonet_captive
 import kpt.feature.showcase.generated.resources.screens_showcase_state_gallery_preview_nonet_offline
 import org.jetbrains.compose.resources.stringResource
@@ -184,6 +193,36 @@ fun StateGalleryScreen(onBackClick: () -> Unit, modifier: Modifier = Modifier) {
                     error = RuntimeException("Demo error: server unreachable"),
                     onRetry = {},
                     modifier = Modifier.fillMaxWidth().height(280.dp),
+                )
+            }
+
+            // One preview per HTTP status the error state tells apart, so each look can be checked here.
+            listOf(
+                Res.string.screens_showcase_state_gallery_preview_error_404 to "HTTP 404",
+                Res.string.screens_showcase_state_gallery_preview_error_502 to "HTTP 502",
+                Res.string.screens_showcase_state_gallery_preview_error_401 to "HTTP 401",
+                Res.string.screens_showcase_state_gallery_preview_error_403 to "HTTP 403",
+            ).forEach { (label, status) ->
+                PreviewBox(label = stringResource(label)) {
+                    DefaultErrorContent(
+                        error = RuntimeException(status),
+                        onRetry = {},
+                        modifier = Modifier.fillMaxWidth().height(280.dp),
+                    )
+                }
+            }
+
+            PreviewBox(label = stringResource(Res.string.screens_showcase_state_gallery_preview_error_broken_lottie)) {
+                DefaultErrorContent(
+                    error = RuntimeException("Demo error: server unreachable"),
+                    onRetry = {},
+                    modifier = Modifier.fillMaxWidth().height(280.dp),
+                    config = defaults.error.copy(
+                        visual = ScreenStateVisual.Lottie(
+                            spec = { LottieCompositionSpec.JsonString("not a lottie file") },
+                            fallback = Icons.Default.Error,
+                        ),
+                    ),
                 )
             }
 

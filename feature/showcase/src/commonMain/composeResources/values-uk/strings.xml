@@ -17,6 +17,11 @@
     <string name="screens_showcase_state_gallery_content">Content</string>
     <string name="screens_showcase_state_gallery_preview_empty">Empty (типові значення — заголовок + повідомлення)</string>
     <string name="screens_showcase_state_gallery_preview_error">Error на весь екран</string>
+    <string name="screens_showcase_state_gallery_preview_error_404">Error — HTTP 404 (не знайдено)</string>
+    <string name="screens_showcase_state_gallery_preview_error_502">Error — HTTP 502 (помилка шлюзу)</string>
+    <string name="screens_showcase_state_gallery_preview_error_401">Error — HTTP 401 (не авторизовано)</string>
+    <string name="screens_showcase_state_gallery_preview_error_403">Error — HTTP 403 (заборонено)</string>
+    <string name="screens_showcase_state_gallery_preview_error_broken_lottie">Error — анімація не завантажується</string>
     <string name="screens_showcase_state_gallery_preview_nonet_captive">NoNetwork — CTA перехоплювального порталу</string>
     <string name="screens_showcase_state_gallery_preview_nonet_offline">NoNetwork — звичайний офлайн</string>
     <string name="screens_showcase_state_gallery_error_chip_tapped">натиснуто ×%1$d</string>

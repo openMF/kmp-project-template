@@ -17,6 +17,11 @@
     <string name="screens_showcase_state_gallery_content">Content</string>
     <string name="screens_showcase_state_gallery_preview_empty">Empty （默认值：标题 + 消息）</string>
     <string name="screens_showcase_state_gallery_preview_error">Error 全屏</string>
+    <string name="screens_showcase_state_gallery_preview_error_404">Error — HTTP 404（未找到）</string>
+    <string name="screens_showcase_state_gallery_preview_error_502">Error — HTTP 502（网关错误）</string>
+    <string name="screens_showcase_state_gallery_preview_error_401">Error — HTTP 401（未授权）</string>
+    <string name="screens_showcase_state_gallery_preview_error_403">Error — HTTP 403（禁止访问）</string>
+    <string name="screens_showcase_state_gallery_preview_error_broken_lottie">Error — 动画加载失败</string>
     <string name="screens_showcase_state_gallery_preview_nonet_captive">NoNetwork — 强制门户 CTA</string>
     <string name="screens_showcase_state_gallery_preview_nonet_offline">NoNetwork — 普通离线</string>
     <string name="screens_showcase_state_gallery_error_chip_tapped">已点击 ×%1$d</string>

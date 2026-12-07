@@ -17,6 +17,11 @@
     <string name="screens_showcase_state_gallery_content">Content</string>
     <string name="screens_showcase_state_gallery_preview_empty">Empty (varsayılanlar — başlık + mesaj)</string>
     <string name="screens_showcase_state_gallery_preview_error">Error tam ekran</string>
+    <string name="screens_showcase_state_gallery_preview_error_404">Error — HTTP 404 (bulunamadı)</string>
+    <string name="screens_showcase_state_gallery_preview_error_502">Error — HTTP 502 (hatalı ağ geçidi)</string>
+    <string name="screens_showcase_state_gallery_preview_error_401">Error — HTTP 401 (yetkisiz)</string>
+    <string name="screens_showcase_state_gallery_preview_error_403">Error — HTTP 403 (yasak)</string>
+    <string name="screens_showcase_state_gallery_preview_error_broken_lottie">Error — animasyon yüklenemiyor</string>
     <string name="screens_showcase_state_gallery_preview_nonet_captive">NoNetwork — captive portal CTA</string>
     <string name="screens_showcase_state_gallery_preview_nonet_offline">NoNetwork — düz çevrimdışı</string>
     <string name="screens_showcase_state_gallery_error_chip_tapped">dokunuldu ×%1$d</string>

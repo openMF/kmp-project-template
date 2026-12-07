@@ -17,6 +17,11 @@
     <string name="screens_showcase_state_gallery_content">Content</string>
     <string name="screens_showcase_state_gallery_preview_empty">Empty (기본값 — 제목 + 메시지)</string>
     <string name="screens_showcase_state_gallery_preview_error">Error 전체 화면</string>
+    <string name="screens_showcase_state_gallery_preview_error_404">Error — HTTP 404 (찾을 수 없음)</string>
+    <string name="screens_showcase_state_gallery_preview_error_502">Error — HTTP 502 (잘못된 게이트웨이)</string>
+    <string name="screens_showcase_state_gallery_preview_error_401">Error — HTTP 401 (인증되지 않음)</string>
+    <string name="screens_showcase_state_gallery_preview_error_403">Error — HTTP 403 (금지됨)</string>
+    <string name="screens_showcase_state_gallery_preview_error_broken_lottie">Error — 애니메이션 로드 실패</string>
     <string name="screens_showcase_state_gallery_preview_nonet_captive">NoNetwork — 캡티브 포털 CTA</string>
     <string name="screens_showcase_state_gallery_preview_nonet_offline">NoNetwork — 일반 오프라인</string>
     <string name="screens_showcase_state_gallery_error_chip_tapped">탭 ×%1$d</string>

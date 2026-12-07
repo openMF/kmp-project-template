@@ -17,6 +17,11 @@
     <string name="screens_showcase_state_gallery_content">Content</string>
     <string name="screens_showcase_state_gallery_preview_empty">Empty (डिफ़ॉल्ट — शीर्षक + संदेश)</string>
     <string name="screens_showcase_state_gallery_preview_error">Error पूर्ण-स्क्रीन</string>
+    <string name="screens_showcase_state_gallery_preview_error_404">Error — HTTP 404 (नहीं मिला)</string>
+    <string name="screens_showcase_state_gallery_preview_error_502">Error — HTTP 502 (खराब गेटवे)</string>
+    <string name="screens_showcase_state_gallery_preview_error_401">Error — HTTP 401 (अनधिकृत)</string>
+    <string name="screens_showcase_state_gallery_preview_error_403">Error — HTTP 403 (निषिद्ध)</string>
+    <string name="screens_showcase_state_gallery_preview_error_broken_lottie">Error — एनिमेशन लोड नहीं होता</string>
     <string name="screens_showcase_state_gallery_preview_nonet_captive">NoNetwork — कैप्टिव पोर्टल CTA</string>
     <string name="screens_showcase_state_gallery_preview_nonet_offline">NoNetwork — सामान्य ऑफ़लाइन</string>
     <string name="screens_showcase_state_gallery_error_chip_tapped">टैप ×%1$d</string>

@@ -105,10 +105,11 @@ data class ScreenStateError(
     /** Optional analytics callback fired exactly once per distinct error rendered. */
     val onShown: ((Throwable) -> Unit)? = null,
     /**
-     * Picks the illustration for a given error. Returning null falls back to [visual]. The default
-     * gives each [ErrorCategory] its own icon, so a 404, a 502 and a 401 no longer look the same.
+     * Picks the illustration for a given error. Null, or a null result, falls back to [visual].
+     * Off by default so a caller's own [visual] is never replaced; pass [DefaultErrorVisualFor] to
+     * give each [ErrorCategory] its own icon, so a 404, a 502 and a 401 no longer look the same.
      */
-    val visualFor: (Throwable) -> ScreenStateVisual? = DefaultErrorVisualFor,
+    val visualFor: ((Throwable) -> ScreenStateVisual?)? = null,
     /** Picks the headline for a given error. Null, or a null result, falls back to [title]. */
     val titleFor: ((Throwable) -> String?)? = null,
 )
@@ -138,11 +139,11 @@ fun defaultErrorMessage(error: Throwable): String = when (val cat = categorize(e
     ErrorCategory.Generic -> error.message ?: "Something went wrong"
 }
 
-/** Default for [ScreenStateError.visualFor]; a val for the same equality reason as [DefaultErrorMessageFor]. */
+/** Opt-in value for [ScreenStateError.visualFor]; a val for the same equality reason as [DefaultErrorMessageFor]. */
 val DefaultErrorVisualFor: (Throwable) -> ScreenStateVisual? = ::defaultErrorVisual
 
 /**
- * Library default for [ScreenStateError.visualFor]: one icon per [ErrorCategory]. Returns null for
+ * Ready-made [ScreenStateError.visualFor]: one icon per [ErrorCategory]. Returns null for
  * [ErrorCategory.Generic] and unlisted client errors, so the configured [ScreenStateError.visual]
  * (often a branded animation) still shows when the failure has no better-known cause.
  */
@@ -152,7 +153,9 @@ fun defaultErrorVisual(error: Throwable): ScreenStateVisual? {
         ErrorCategory.Timeout.Connect, ErrorCategory.Timeout.Read -> Icons.Default.HourglassEmpty
         ErrorCategory.Auth -> Icons.Default.Lock
         is ErrorCategory.Server -> if (cat.httpCode == 502) Icons.Default.Dns else Icons.Default.CloudOff
-        ErrorCategory.RateLimit, ErrorCategory.QuotaExceeded -> Icons.Default.Block
+        // A 429 clears on its own, so it reads as "wait", not as the "not allowed" of a 403.
+        ErrorCategory.RateLimit -> Icons.Default.HourglassEmpty
+        ErrorCategory.QuotaExceeded -> Icons.Default.Block
         is ErrorCategory.ClientError -> when (cat.httpCode) {
             404 -> Icons.Default.SearchOff
             403 -> Icons.Default.Block
@@ -254,8 +257,9 @@ sealed interface ScreenStateVisual {
      * @property spec Suspend factory for the [LottieCompositionSpec] (composeResources, JSON, etc.).
      * @property iterations Loop count; defaults to [Compottie.IterateForever].
      * @property speed Playback speed multiplier; 1f is real-time.
-     * @property fallback Icon drawn while the animation loads and if it fails to load. Null draws
-     *   nothing in that gap, which is the old behaviour.
+     * @property fallback Icon drawn if the animation fails to load, so the state is never left with
+     *   an empty gap. Not drawn while it is still loading: the bundled files load in a few frames,
+     *   and an icon there would flash before every animation. Null keeps the gap, the old behaviour.
      */
     data class Lottie(
         val spec: suspend () -> LottieCompositionSpec,

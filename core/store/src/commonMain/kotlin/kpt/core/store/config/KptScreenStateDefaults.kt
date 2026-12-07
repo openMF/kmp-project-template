@@ -114,7 +114,8 @@ fun appScreenStateDefaults(): ScreenStateDefaults {
 /**
  * A fork that swaps only the error [ScreenStateError.visual] or [ScreenStateError.title] expects to
  * see it on every error. Drop the per-category resolver in that case, so the fork's choice is not
- * hidden behind a category icon or headline. A fork that sets its own resolver keeps it.
+ * hidden behind a category icon or headline. A fork that sets its own resolver keeps it, and so does
+ * one that builds a fresh [ScreenStateError]: both resolvers are off by default in `core-base`.
  */
 internal fun ScreenStateDefaults.keepForkErrorOverrides(template: ScreenStateError): ScreenStateDefaults {
     val visualChanged = error.visual != template.visual && error.visualFor == template.visualFor
@@ -122,13 +123,11 @@ internal fun ScreenStateDefaults.keepForkErrorOverrides(template: ScreenStateErr
     if (!visualChanged && !titleChanged) return this
     return copy(
         error = error.copy(
-            visualFor = if (visualChanged) NoCategoryVisual else error.visualFor,
+            visualFor = if (visualChanged) null else error.visualFor,
             titleFor = if (titleChanged) null else error.titleFor,
         ),
     )
 }
-
-private val NoCategoryVisual: (Throwable) -> ScreenStateVisual? = { null }
 
 /** Network failures reuse the bundled offline animation; every other category keeps its library icon. */
 private fun appErrorVisual(error: Throwable): ScreenStateVisual? = if (categorize(error) == ErrorCategory.Network) {

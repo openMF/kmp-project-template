@@ -17,6 +17,11 @@
     <string name="screens_showcase_state_gallery_content">Content</string>
     <string name="screens_showcase_state_gallery_preview_empty">Empty (valeurs par défaut – titre + message)</string>
     <string name="screens_showcase_state_gallery_preview_error">Error en plein écran</string>
+    <string name="screens_showcase_state_gallery_preview_error_404">Error – HTTP 404 (introuvable)</string>
+    <string name="screens_showcase_state_gallery_preview_error_502">Error – HTTP 502 (passerelle incorrecte)</string>
+    <string name="screens_showcase_state_gallery_preview_error_401">Error – HTTP 401 (non autorisé)</string>
+    <string name="screens_showcase_state_gallery_preview_error_403">Error – HTTP 403 (interdit)</string>
+    <string name="screens_showcase_state_gallery_preview_error_broken_lottie">Error – l'animation ne se charge pas</string>
     <string name="screens_showcase_state_gallery_preview_nonet_captive">NoNetwork – CTA de portail captif</string>
     <string name="screens_showcase_state_gallery_preview_nonet_offline">NoNetwork – hors ligne simple</string>
     <string name="screens_showcase_state_gallery_error_chip_tapped">appuyé ×%1$d</string>

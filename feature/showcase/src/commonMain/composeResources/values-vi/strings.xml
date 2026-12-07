@@ -17,6 +17,11 @@
     <string name="screens_showcase_state_gallery_content">Content</string>
     <string name="screens_showcase_state_gallery_preview_empty">Empty (mặc định — tiêu đề + thông báo)</string>
     <string name="screens_showcase_state_gallery_preview_error">Error toàn màn hình</string>
+    <string name="screens_showcase_state_gallery_preview_error_404">Error — HTTP 404 (không tìm thấy)</string>
+    <string name="screens_showcase_state_gallery_preview_error_502">Error — HTTP 502 (cổng không hợp lệ)</string>
+    <string name="screens_showcase_state_gallery_preview_error_401">Error — HTTP 401 (chưa xác thực)</string>
+    <string name="screens_showcase_state_gallery_preview_error_403">Error — HTTP 403 (bị cấm)</string>
+    <string name="screens_showcase_state_gallery_preview_error_broken_lottie">Error — không tải được hoạt ảnh</string>
     <string name="screens_showcase_state_gallery_preview_nonet_captive">NoNetwork — CTA cổng bắt buộc</string>
     <string name="screens_showcase_state_gallery_preview_nonet_offline">NoNetwork — ngoại tuyến thường</string>
     <string name="screens_showcase_state_gallery_error_chip_tapped">đã chạm ×%1$d</string>

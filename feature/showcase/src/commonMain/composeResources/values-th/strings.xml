@@ -17,6 +17,11 @@
     <string name="screens_showcase_state_gallery_content">Content</string>
     <string name="screens_showcase_state_gallery_preview_empty">Empty (ค่าเริ่มต้น — ชื่อเรื่อง + ข้อความ)</string>
     <string name="screens_showcase_state_gallery_preview_error">Error เต็มหน้าจอ</string>
+    <string name="screens_showcase_state_gallery_preview_error_404">Error — HTTP 404 (ไม่พบ)</string>
+    <string name="screens_showcase_state_gallery_preview_error_502">Error — HTTP 502 (เกตเวย์ไม่ถูกต้อง)</string>
+    <string name="screens_showcase_state_gallery_preview_error_401">Error — HTTP 401 (ไม่ได้รับอนุญาต)</string>
+    <string name="screens_showcase_state_gallery_preview_error_403">Error — HTTP 403 (ถูกห้าม)</string>
+    <string name="screens_showcase_state_gallery_preview_error_broken_lottie">Error — โหลดแอนิเมชันไม่สำเร็จ</string>
     <string name="screens_showcase_state_gallery_preview_nonet_captive">NoNetwork — CTA แบบ captive portal</string>
     <string name="screens_showcase_state_gallery_preview_nonet_offline">NoNetwork — ออฟไลน์ธรรมดา</string>
     <string name="screens_showcase_state_gallery_error_chip_tapped">แตะ ×%1$d</string>

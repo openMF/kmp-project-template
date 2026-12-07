@@ -17,6 +17,11 @@
     <string name="screens_showcase_state_gallery_content">Content</string>
     <string name="screens_showcase_state_gallery_preview_empty">Empty (القيم الافتراضية — عنوان + رسالة)</string>
     <string name="screens_showcase_state_gallery_preview_error">Error بملء الشاشة</string>
+    <string name="screens_showcase_state_gallery_preview_error_404">Error — HTTP 404 (غير موجود)</string>
+    <string name="screens_showcase_state_gallery_preview_error_502">Error — HTTP 502 (بوابة غير صالحة)</string>
+    <string name="screens_showcase_state_gallery_preview_error_401">Error — HTTP 401 (غير مصرّح)</string>
+    <string name="screens_showcase_state_gallery_preview_error_403">Error — HTTP 403 (محظور)</string>
+    <string name="screens_showcase_state_gallery_preview_error_broken_lottie">Error — فشل تحميل الرسوم المتحركة</string>
     <string name="screens_showcase_state_gallery_preview_nonet_captive">NoNetwork — دعوة إجراء لبوابة مقيّدة</string>
     <string name="screens_showcase_state_gallery_preview_nonet_offline">NoNetwork — دون اتصال عادي</string>
     <string name="screens_showcase_state_gallery_error_chip_tapped">نُقر ×%1$d</string>

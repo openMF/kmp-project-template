@@ -17,6 +17,11 @@
     <string name="screens_showcase_state_gallery_content">Content</string>
     <string name="screens_showcase_state_gallery_preview_empty">Empty (Standardwerte – Titel + Nachricht)</string>
     <string name="screens_showcase_state_gallery_preview_error">Error im Vollbild</string>
+    <string name="screens_showcase_state_gallery_preview_error_404">Error – HTTP 404 (nicht gefunden)</string>
+    <string name="screens_showcase_state_gallery_preview_error_502">Error – HTTP 502 (Bad Gateway)</string>
+    <string name="screens_showcase_state_gallery_preview_error_401">Error – HTTP 401 (nicht autorisiert)</string>
+    <string name="screens_showcase_state_gallery_preview_error_403">Error – HTTP 403 (verboten)</string>
+    <string name="screens_showcase_state_gallery_preview_error_broken_lottie">Error – Animation lädt nicht</string>
     <string name="screens_showcase_state_gallery_preview_nonet_captive">NoNetwork – Captive-Portal-CTA</string>
     <string name="screens_showcase_state_gallery_preview_nonet_offline">NoNetwork – einfach offline</string>
     <string name="screens_showcase_state_gallery_error_chip_tapped">getippt ×%1$d</string>

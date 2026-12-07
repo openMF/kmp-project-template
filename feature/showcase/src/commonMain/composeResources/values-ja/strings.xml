@@ -17,6 +17,11 @@
     <string name="screens_showcase_state_gallery_content">Content</string>
     <string name="screens_showcase_state_gallery_preview_empty">Empty （デフォルト — タイトル + メッセージ）</string>
     <string name="screens_showcase_state_gallery_preview_error">Error 全画面</string>
+    <string name="screens_showcase_state_gallery_preview_error_404">Error — HTTP 404（見つかりません）</string>
+    <string name="screens_showcase_state_gallery_preview_error_502">Error — HTTP 502（不正なゲートウェイ）</string>
+    <string name="screens_showcase_state_gallery_preview_error_401">Error — HTTP 401（未認証）</string>
+    <string name="screens_showcase_state_gallery_preview_error_403">Error — HTTP 403（禁止）</string>
+    <string name="screens_showcase_state_gallery_preview_error_broken_lottie">Error — アニメーションの読み込みに失敗</string>
     <string name="screens_showcase_state_gallery_preview_nonet_captive">NoNetwork — キャプティブポータルの CTA</string>
     <string name="screens_showcase_state_gallery_preview_nonet_offline">NoNetwork — 通常のオフライン</string>
     <string name="screens_showcase_state_gallery_error_chip_tapped">タップ ×%1$d</string>

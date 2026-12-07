@@ -111,8 +111,7 @@ fun <T> ScreenContent(
             is ScreenState.Empty -> empty()
             is ScreenState.NoNetwork -> noNetwork(current.isCaptivePortal)
             is ScreenState.Error -> error(current.error)
-            // "Unauthorized" so categorize() reads it as Auth and the sign-in visual and copy are used.
-            is ScreenState.Unauthenticated -> error(IllegalStateException("Unauthorized"))
+            is ScreenState.Unauthenticated -> error(UnauthenticatedError)
             is ScreenState.Content -> {
                 // fillMaxSize so Content (refreshing indicator + caller's content)
                 // gets the full available height — otherwise this Column wraps and
@@ -189,6 +188,14 @@ private fun ScreenState<*>.transitionKey(): String = when (this) {
     is ScreenState.Unauthenticated -> "unauthenticated"
     is ScreenState.Content -> "content"
 }
+
+/**
+ * The error [ScreenState.Unauthenticated] renders through the error slot. [ScreenState.Unauthenticated]
+ * carries no throwable, so this stands in for one. Its message names the status, so `categorize()`
+ * reads it as Auth through the HTTP-code rule instead of a keyword match, and the sign-in visual,
+ * title and copy are used. A single instance, so `onShown` fires once rather than per recomposition.
+ */
+internal object UnauthenticatedError : IllegalStateException("HTTP 401 Unauthorized")
 
 // ── Default state composables ─────────────────────────────────────────────
 //
@@ -373,7 +380,7 @@ fun DefaultErrorContent(
     val spacing = KptTheme.spacing
     val message = config.messageFor(error)
     val title = config.titleFor?.invoke(error) ?: config.title
-    val visual = config.visualFor(error) ?: config.visual
+    val visual = config.visualFor?.invoke(error) ?: config.visual
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -466,10 +473,13 @@ internal fun ScreenStateVisualRenderer(
             modifier = modifier,
         )
         is ScreenStateVisual.Lottie -> {
-            val result = rememberLottieComposition { visual.spec() }
+            // Keyed on the spec: with ScreenStateError.visualFor the visual can change while this call
+            // site stays composed (every ScreenState.Error shares one AnimatedContent slot), and an
+            // unkeyed composition would keep playing the first animation under the new error's copy.
+            val result = rememberLottieComposition(visual.spec) { visual.spec() }
             val fallback = visual.fallback
-            if (fallback != null && !result.isSuccess) {
-                // Still loading, or the asset failed to load: show the icon so the state is never blank.
+            if (fallback != null && result.isFailure) {
+                // The asset failed to load: show the icon so the state is never left blank.
                 Icon(
                     imageVector = fallback,
                     contentDescription = null,

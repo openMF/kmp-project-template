@@ -17,6 +17,11 @@
     <string name="screens_showcase_state_gallery_content">Content</string>
     <string name="screens_showcase_state_gallery_preview_empty">Empty (standaardwaarden — titel + bericht)</string>
     <string name="screens_showcase_state_gallery_preview_error">Error schermvullend</string>
+    <string name="screens_showcase_state_gallery_preview_error_404">Error — HTTP 404 (niet gevonden)</string>
+    <string name="screens_showcase_state_gallery_preview_error_502">Error — HTTP 502 (bad gateway)</string>
+    <string name="screens_showcase_state_gallery_preview_error_401">Error — HTTP 401 (niet geautoriseerd)</string>
+    <string name="screens_showcase_state_gallery_preview_error_403">Error — HTTP 403 (verboden)</string>
+    <string name="screens_showcase_state_gallery_preview_error_broken_lottie">Error — animatie laadt niet</string>
     <string name="screens_showcase_state_gallery_preview_nonet_captive">NoNetwork — captive portal-CTA</string>
     <string name="screens_showcase_state_gallery_preview_nonet_offline">NoNetwork — gewoon offline</string>
     <string name="screens_showcase_state_gallery_error_chip_tapped">getikt ×%1$d</string>

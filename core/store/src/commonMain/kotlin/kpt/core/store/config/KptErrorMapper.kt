@@ -30,6 +30,7 @@ import kpt.core.store.generated.resources.error_title_forbidden
 import kpt.core.store.generated.resources.error_title_network
 import kpt.core.store.generated.resources.error_title_not_found
 import kpt.core.store.generated.resources.error_title_server
+import kpt.core.store.generated.resources.error_title_timeout
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -154,23 +155,45 @@ fun rememberAppErrorMessageFor(): (Throwable) -> String {
 @Composable
 fun rememberAppErrorTitleFor(): (Throwable) -> String? {
     val networkTitle = stringResource(Res.string.error_title_network)
+    val timeoutTitle = stringResource(Res.string.error_title_timeout)
     val authTitle = stringResource(Res.string.error_title_auth)
     val serverTitle = stringResource(Res.string.error_title_server)
     val notFoundTitle = stringResource(Res.string.error_title_not_found)
     val forbiddenTitle = stringResource(Res.string.error_title_forbidden)
-    return remember(networkTitle, authTitle, serverTitle, notFoundTitle, forbiddenTitle) {
+    return remember(networkTitle, timeoutTitle, authTitle, serverTitle, notFoundTitle, forbiddenTitle) {
         { error: Throwable ->
-            when (val cat = categorize(error)) {
-                ErrorCategory.Network, ErrorCategory.Timeout.Connect -> networkTitle
-                ErrorCategory.Timeout.Read, is ErrorCategory.Server -> serverTitle
-                ErrorCategory.Auth -> authTitle
-                is ErrorCategory.ClientError -> when (cat.httpCode) {
-                    404 -> notFoundTitle
-                    403 -> forbiddenTitle
-                    else -> null
-                }
-                else -> null
+            when (errorHeadline(error)) {
+                ErrorHeadline.Network -> networkTitle
+                ErrorHeadline.Timeout -> timeoutTitle
+                ErrorHeadline.Auth -> authTitle
+                ErrorHeadline.Server -> serverTitle
+                ErrorHeadline.NotFound -> notFoundTitle
+                ErrorHeadline.Forbidden -> forbiddenTitle
+                null -> null
             }
         }
     }
+}
+
+/** The per-category headlines [rememberAppErrorTitleFor] can show. */
+internal enum class ErrorHeadline { Network, Timeout, Auth, Server, NotFound, Forbidden }
+
+/**
+ * Which headline [error] gets, or null to keep the configured title. Kept out of the composable so
+ * the mapping is testable without Compose, which `core/store` tests do not carry.
+ *
+ * Both timeouts share one "taking too long" headline: a 408 means the server answered, so "No
+ * connection" would be wrong, and a 504 is slow rather than broken, so "Server error" would be too.
+ */
+internal fun errorHeadline(error: Throwable): ErrorHeadline? = when (val cat = categorize(error)) {
+    ErrorCategory.Network -> ErrorHeadline.Network
+    ErrorCategory.Timeout.Connect, ErrorCategory.Timeout.Read -> ErrorHeadline.Timeout
+    ErrorCategory.Auth -> ErrorHeadline.Auth
+    is ErrorCategory.Server -> ErrorHeadline.Server
+    is ErrorCategory.ClientError -> when (cat.httpCode) {
+        404 -> ErrorHeadline.NotFound
+        403 -> ErrorHeadline.Forbidden
+        else -> null
+    }
+    ErrorCategory.RateLimit, ErrorCategory.QuotaExceeded, ErrorCategory.Generic -> null
 }

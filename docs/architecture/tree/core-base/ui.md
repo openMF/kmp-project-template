@@ -2,13 +2,13 @@
 
 > **Layer:** core-base — framework-shared; generators CONSUME, never write
 > **Corpus surface:** `CORE_BASE_UI.md`
-> **Measured:** 80 Kotlin files, 14 test files
+> **Measured:** 81 Kotlin files, 15 test files
 
 **Defines annotations:** `@FeatureDestination`
 
 ## Principal types
 
-`AppInfo`, `BackgroundEvent`, `BaseMutationViewModel`, `BaseViewModel`, `DashboardProgressState`, `DefaultLottieAnimations`, `DisplayState`, `DraftPickerItem`, `FeatureDestination`, `FormDraftTestTags`, `FreshnessTint`, `FreshnessVisual`, `KptFadeThrough`, `KptSharedAxis`  …and 16 more
+`AppInfo`, `BackgroundEvent`, `BaseMutationViewModel`, `BaseViewModel`, `DashboardProgressState`, `DefaultLottieAnimations`, `DisplayState`, `DraftPickerItem`, `FeatureDestination`, `FormDraftTestTags`, `FreshnessTint`, `FreshnessVisual`, `KptFadeThrough`, `KptSharedAxis`  …and 17 more
 
 <!-- scaffold:end -->
 
@@ -16,10 +16,10 @@
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core-base/ui sha=a4b8474e740f8eed3c1ca1a336d3c4ef2a458685 -->
+<!-- api-docs:begin module=core-base/ui sha=87baadf12839b87206d5fffda483ddd68353efc4 -->
 ## API reference
 
-_Generated from `core-base/ui` at tree `a4b8474e740f` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/ui` at tree `87baadf12839` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is
@@ -1119,26 +1119,12 @@ Library default for `ScreenStateError.messageFor`. Routes through `categorize` s
 ```kotlin
 val DefaultErrorVisualFor: (Throwable) -> ScreenStateVisual? = ::defaultErrorVisual
 ```
-Default for `ScreenStateError.visualFor`; a val for the same equality reason as `DefaultErrorMessageFor`.
-
-<details><summary>Used in the template — <code>core-base/ui/src/commonTest/kotlin/kpt/core/base/ui/screen/ScreenStateDefaultsTest.kt:264</code></summary>
-
-```kotlin
-    fun screenStateError_defaultsDoNotOverrideTheTitle() {
-        assertNull(ScreenStateError().titleFor)
-        assertSame(DefaultErrorVisualFor, ScreenStateError().visualFor)
-    }
-
-    @Test
-    fun lottieVisual_hasNoFallbackUnlessAsked() {
-```
-
-</details>
+Opt-in value for `ScreenStateError.visualFor`; a val for the same equality reason as `DefaultErrorMessageFor`.
 
 ```kotlin
 fun defaultErrorVisual(error: Throwable): ScreenStateVisual?
 ```
-Library default for `ScreenStateError.visualFor`: one icon per `ErrorCategory`.
+Ready-made `ScreenStateError.visualFor`: one icon per `ErrorCategory`.
 
 ```kotlin
 data class ScreenStateNoNetwork(
@@ -1164,7 +1150,7 @@ data class ScreenStateCta(
 ```
 A primary call-to-action shown alongside an empty/error state.
 
-<details><summary>Used in the template — <code>core-base/ui/src/commonTest/kotlin/kpt/core/base/ui/screen/ScreenStateDefaultsTest.kt:94</code></summary>
+<details><summary>Used in the template — <code>core-base/ui/src/commonTest/kotlin/kpt/core/base/ui/screen/ScreenStateDefaultsTest.kt:98</code></summary>
 
 ```kotlin
     @Test
@@ -1970,5 +1956,5 @@ How a `BaseMutationViewModel` handles its submit — the single knob that replac
 
 ---
 
-_27 type(s), 151 function(s)/property(ies); 173 carry KDoc at source; 32 authored example(s); 58 live call site(s)._
+_27 type(s), 151 function(s)/property(ies); 173 carry KDoc at source; 32 authored example(s); 57 live call site(s)._
 <!-- api-docs:end -->

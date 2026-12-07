@@ -13,8 +13,12 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Block
 import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material.icons.filled.Dns
+import androidx.compose.material.icons.filled.HourglassEmpty
+import androidx.compose.material.icons.filled.Inbox
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.SearchOff
+import kpt.core.base.store.error.ErrorCategory
+import kpt.core.base.store.error.categorize
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
@@ -250,6 +254,8 @@ class ScreenStateDefaultsTest {
         assertEquals(Icons.Default.CloudOff, iconFor("HTTP 500"))
         assertEquals(Icons.Default.Lock, iconFor("HTTP 401"))
         assertEquals(Icons.Default.Block, iconFor("HTTP 403"))
+        // A 429 clears on its own: it must not share the "not allowed" icon of a 403.
+        assertEquals(Icons.Default.HourglassEmpty, iconFor("HTTP 429"))
     }
 
     @Test
@@ -259,13 +265,17 @@ class ScreenStateDefaultsTest {
     }
 
     @Test
-    fun screenStateError_defaultsDoNotOverrideTheTitle() {
+    fun screenStateError_perCategoryResolversAreOptIn() {
+        // Off by default, so a caller's own `visual` and `title` are never replaced by a library one.
         assertNull(ScreenStateError().titleFor)
-        assertSame(DefaultErrorVisualFor, ScreenStateError().visualFor)
+        assertNull(ScreenStateError().visualFor)
+        val branded = ScreenStateVisual.Vector(Icons.Default.Inbox)
+        assertNull(ScreenStateError(visual = branded).visualFor, "a caller's visual stays in charge")
     }
 
     @Test
-    fun lottieVisual_hasNoFallbackUnlessAsked() {
-        assertNull(ScreenStateVisual.Lottie(spec = DefaultLottieAnimations.error).fallback)
+    fun unauthenticatedError_categorizesAsAuth_byItsStatusCode() {
+        // ScreenState.Unauthenticated renders through this; Auth is what picks the sign-in copy.
+        assertEquals(ErrorCategory.Auth, categorize(UnauthenticatedError))
     }
 }

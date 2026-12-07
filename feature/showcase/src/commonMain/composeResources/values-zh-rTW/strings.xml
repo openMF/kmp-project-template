@@ -17,6 +17,11 @@
     <string name="screens_showcase_state_gallery_content">Content</string>
     <string name="screens_showcase_state_gallery_preview_empty">Empty （預設值：標題 + 訊息）</string>
     <string name="screens_showcase_state_gallery_preview_error">Error 全螢幕</string>
+    <string name="screens_showcase_state_gallery_preview_error_404">Error — HTTP 404（找不到）</string>
+    <string name="screens_showcase_state_gallery_preview_error_502">Error — HTTP 502（閘道錯誤）</string>
+    <string name="screens_showcase_state_gallery_preview_error_401">Error — HTTP 401（未授權）</string>
+    <string name="screens_showcase_state_gallery_preview_error_403">Error — HTTP 403（禁止存取）</string>
+    <string name="screens_showcase_state_gallery_preview_error_broken_lottie">Error — 動畫載入失敗</string>
     <string name="screens_showcase_state_gallery_preview_nonet_captive">NoNetwork — 強制入口網站 CTA</string>
     <string name="screens_showcase_state_gallery_preview_nonet_offline">NoNetwork — 一般離線</string>
     <string name="screens_showcase_state_gallery_error_chip_tapped">已點擊 ×%1$d</string>

@@ -15,7 +15,7 @@ Declared in [`../../CONTRACT.yaml`](../../CONTRACT.yaml); that file is the machi
 
 ## Principal types
 
-`AmortizationCalcParams`, `AmortizationCompute`, `CloudTodoConflictResolver`, `CloudTodoKey`, `CloudTodoSyncOrchestrator`, `EmiCompute`, `EmiParams`, `ErrorMessageOverrides`, `ForkErrorMapper`, `ForkScreenStateDefaults`, `InterestRateSeriesKey`, `MacroIndicatorKey`, `ProfileInfoSource`, `ScreenStateOverrides`  …and 1 more
+`AmortizationCalcParams`, `AmortizationCompute`, `CloudTodoConflictResolver`, `CloudTodoKey`, `CloudTodoSyncOrchestrator`, `EmiCompute`, `EmiParams`, `ErrorHeadline`, `ErrorMessageOverrides`, `ForkErrorMapper`, `ForkScreenStateDefaults`, `InterestRateSeriesKey`, `MacroIndicatorKey`, `ProfileInfoSource`  …and 2 more
 
 <!-- scaffold:end -->
 
@@ -23,10 +23,10 @@ Declared in [`../../CONTRACT.yaml`](../../CONTRACT.yaml); that file is the machi
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core/store sha=6d7ec3a9f3af0b5e302adb0578b91f7ec945f6c5 -->
+<!-- api-docs:begin module=core/store sha=3fa667bb9a4ed7a925825404eb17ddea849ebd1e -->
 ## API reference
 
-_Generated from `core/store` at tree `6d7ec3a9f3af` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/store` at tree `3fa667bb9a4e` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/store/src/commonMain/kotlin/kpt/core/store/alerts/impl/AlertMappers.kt`
@@ -243,7 +243,7 @@ object ForkErrorMapper : ErrorMessageOverrides {
 
 </details>
 
-<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/config/KptErrorMapper.kt:110</code></summary>
+<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/config/KptErrorMapper.kt:111</code></summary>
 
 ```kotlin
     val forbiddenCopy = stringResource(Res.string.error_category_forbidden)

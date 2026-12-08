@@ -49,6 +49,7 @@ class SecureWiper(private val targets: List<WipeTarget>) {
  * empty means nothing was registered to wipe, which is itself a failure.
  */
 class WipeIncompleteException(
+    /** Names of the targets whose wipe failed; empty when no target was registered. */
     val failedTargets: List<String>,
     cause: Throwable?,
 ) : IllegalStateException(

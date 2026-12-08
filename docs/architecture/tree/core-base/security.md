@@ -14,10 +14,10 @@
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core-base/security sha=3168546efab529f63cca99d17677f80f0ad33641 -->
+<!-- api-docs:begin module=core-base/security sha=be136f7c74cb333e51eb39a20ba8fbcb1b26cc19 -->
 ## API reference
 
-_Generated from `core-base/security` at tree `3168546efab5` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/security` at tree `be136f7c74cb` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is

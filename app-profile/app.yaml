@@ -283,6 +283,8 @@ module_packages:
 # reads it so it never has to guess whether a missing package was stripped on purpose or lost.
 
 org:
+  # syncForkConfig generates core/model/.../config/AppOrg.kt (`AppOrg.NAME`) for brand lines such as
+  # "{app} · {organisation}". Empty → screens show the app name alone.
   name: Mifos Initiative
   email: team@mifos.org
   first_name: Mifos

@@ -87,16 +87,29 @@ if [ "$stage" = files ]; then
 fi
 
 if [ "$stage" = pre-commit ]; then
-  # Legal outputs (privacy policy, terms, Play + App Store privacy answers) are DERIVED from app-profile.
-  # A commit that changes what they are rendered from regenerates and stages them, so a stale policy or
-  # store answer is never committed; product-health PI-10 fails CI if anything bypassed this hook.
-  if [ -f legal/privacy/inventory.rb ] && command -v ruby >/dev/null 2>&1 \
-     && git diff --cached --name-only | grep -qE '^(app-profile/|legal/(privacy|privacy-policy|terms)/|gradle\.properties$)'; then
-    changed="$(ruby legal/privacy/inventory.rb sync . 2>&1)" \
-      || { echo "💥 legal outputs could not be regenerated: $changed" >&2; exit 1; }
-    while IFS= read -r line; do
-      f="${line#*✅ }"; [ "$f" != "$line" ] && git add -- "$f"
-    done <<< "$changed"
+  # Files DERIVED from app-profile (Kotlin config, the version catalog, Config.xcconfig, the web relay
+  # allowlist, legal documents and store privacy answers, deployment/ copies) are committed, so they go
+  # stale silently when app-profile changes without a sync. A commit that changes their sources
+  # regenerates and stages them here; quality-gate's "Derived files match app-profile" job fails CI if
+  # anything bypassed this hook. Only that case touches Gradle — every other commit stays Gradle-free.
+  staged="$(git diff --cached --name-only)"
+  if printf '%s\n' "$staged" | grep -qE '^(app-profile/|legal/(privacy|privacy-policy|terms)/|gradle\.properties$)'; then
+    before_dirty="$(git diff --name-only; git ls-files --others --exclude-standard)"
+    if printf '%s\n' "$staged" | grep -qE '^(app-profile/|gradle\.properties$)' && [ -x ./gradlew ]; then
+      echo "▶ app-profile changed — ./gradlew syncForkConfig"
+      ./gradlew syncForkConfig --daemon -q \
+        || { echo "💥 syncForkConfig failed — fix app-profile, then commit again." >&2; exit 1; }
+    elif [ -f legal/privacy/inventory.rb ] && command -v ruby >/dev/null 2>&1; then
+      out="$(ruby legal/privacy/inventory.rb sync . 2>&1)" \
+        || { echo "💥 legal outputs could not be regenerated: $out" >&2; exit 1; }
+    fi
+    # Stage exactly what the regeneration changed — never a file that already had unstaged edits.
+    after_dirty="$(git diff --name-only; git ls-files --others --exclude-standard)"
+    regenerated="$(comm -13 <(printf '%s\n' "$before_dirty" | sort -u) <(printf '%s\n' "$after_dirty" | sort -u))"
+    if [ -n "$regenerated" ]; then
+      echo "▶ staging $(printf '%s\n' "$regenerated" | grep -c .) regenerated file(s)"
+      printf '%s\n' "$regenerated" | while IFS= read -r f; do [ -n "$f" ] && git add -- "$f"; done
+    fi
   fi
   tree="$(git write-tree)"
   checked "$tree" && exit 0

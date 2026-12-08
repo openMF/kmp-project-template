@@ -38,11 +38,14 @@ three places:
 | When | What runs it |
 |---|---|
 | `./gradlew syncForkConfig` | step 6d2, before the store answers are copied into `deployment/` |
-| a commit that stages `app-profile/**`, `legal/privacy*/**`, `legal/terms/**` or `gradle.properties` | the pre-commit hook (`scripts/ci/kotlin-checks.sh`), which stages the result |
+| a commit that stages `app-profile/**` or `gradle.properties` | the pre-commit hook (`scripts/ci/kotlin-checks.sh`) runs `syncForkConfig` — so every derived file, not only the legal ones — and stages what it regenerated |
+| a commit that stages only `legal/privacy*/**` or `legal/terms/**` | the same hook, through the Ruby generator alone (no Gradle) |
 | by hand, rarely | `bash legal/generate.sh` |
 
-And product-health's PI-10 fails CI on any output that is not a fresh render, so a commit that skipped
-the hook (`--no-verify`, no Ruby) is caught there.
+Two CI checks catch a commit that skipped the hook (`--no-verify`, no Ruby): product-health's PI-10
+fails on any legal output that is not a fresh render, and quality-gate's **Derived files match
+app-profile** job runs `syncForkConfig` and fails on any tracked file it changes — the Kotlin config,
+version catalog and `Config.xcconfig` included.
 
 `${VAR}` placeholders in the fork-owned `legal/*/template.md` texts are replaced only for the known
 identity names. A blanket substitution would also expand anything else in the legal text that

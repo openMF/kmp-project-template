@@ -25,10 +25,10 @@ Declared in [`../../CONTRACT.yaml`](../../CONTRACT.yaml); that file is the machi
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core/data sha=e76e8f8220cd2ac4c2522e9cb4b2441b9cb35c7d -->
+<!-- api-docs:begin module=core/data sha=8dd501a757994c2dac75bd876042503fa6236aa5 -->
 ## API reference
 
-_Generated from `core/data` at tree `e76e8f8220cd` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/data` at tree `8dd501a75799` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/data/src/commonMain/kotlin/kpt/core/data/alerts/AlertsDataProviders.kt`
@@ -597,7 +597,8 @@ class OnboardingViewModel(
 - `val userData: StateFlow<UserData>` — The whole preference aggregate as hot state, so a screen has a value at first composition.
 - `fun userDataStream(scope: CoroutineScope): ScreenDataStream<UserData>` — Store5-backed read of the same preferences, as a `ScreenDataStream`. `userData` stays for the many call sites that just want the current value (auth, theme bootstrap).
 - `val authToken: String?` — The stored credential, or null when signed out. Synchronous read; prefer a stream when the value can change under you.
-- `val passcode: String` — The app-lock passcode.
+- `val hasPasscode: Boolean` — Whether an app-lock passcode is set. The passcode itself is never readable — see `verifyPasscode`.
+- `suspend fun verifyPasscode(candidate: String): Boolean` — True when `candidate` is the app-lock passcode. Slow on purpose; runs off the main thread.
 - `val observeLanguage: Flow<LanguageConfig>` — Selected language, re-emitting on change.
 - `val observeDarkThemeConfig: Flow<DarkThemeConfig>` — Dark-mode preference as a stream.
 - `val observeDynamicColorPreference: Flow<Boolean>` — Whether to derive the palette from platform dynamic colour.
@@ -607,7 +608,6 @@ class OnboardingViewModel(
 - `suspend fun setAnalyticsConsent(granted: Boolean)` — Records the user's analytics consent — given or withdrawn.
 - `suspend fun setCrashReportingConsent(granted: Boolean)` — Records the user's crash-reporting consent — given or withdrawn.
 - `suspend fun setLanguage(language: LanguageConfig)` — Persists the app language.
-- `suspend fun setThemeBrand(themeBrand: ThemeBrand)` — Persists the colour brand.
   _…more members; read the file._
 
 ### `core/data/src/commonMain/kotlin/kpt/core/data/user/UserLogoutManager.kt`

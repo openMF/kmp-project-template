@@ -30,6 +30,8 @@ kotlin {
             // fork's core/database never re-authors the platform driver/dispatcher/fallback boilerplate.
             api(libs.koin.core)
             implementation(libs.kotlinx.coroutines.core)
+            // WipeTarget: the database registers its files with the security wipe.
+            implementation(project(":core-base:common"))
         }
 
         commonTest.dependencies {

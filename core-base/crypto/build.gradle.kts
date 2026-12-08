@@ -74,3 +74,24 @@ afterEvaluate {
         }
     }
 }
+
+// Android Keystore keys exist only on a real device or emulator: a host (JVM) test has no Keystore,
+// so the one Android-specific crypto path can only be proven here. KMPPT-102 shipped because nothing
+// ever ran it — every Android encrypt failed (non-exportable key) and the failure was swallowed.
+// Run: ./gradlew :core-base:crypto:connectedAndroidDeviceTest
+extensions.configure<com.android.build.api.variant.KotlinMultiplatformAndroidComponentsExtension> {
+    finalizeDsl { android ->
+        android.withDeviceTest {
+            instrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        }
+    }
+}
+
+// The source set only exists once the Android DSL is finalized, so attach its dependencies lazily.
+kotlin.sourceSets.matching { it.name == "androidDeviceTest" }.configureEach {
+    dependencies {
+        implementation("androidx.test:runner:1.6.2")
+        implementation(libs.androidx.test.ext.junit)
+        implementation(libs.kotlin.test)
+    }
+}

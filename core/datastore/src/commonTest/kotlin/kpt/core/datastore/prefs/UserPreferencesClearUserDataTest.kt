@@ -16,9 +16,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.MainCoroutineDispatcher
 import kotlinx.coroutines.test.runTest
 import kpt.core.base.common.manager.DispatcherManager
+import kpt.core.base.security.PasscodeHasher
 import kpt.core.model.user.DarkThemeConfig
 import kpt.core.model.user.LanguageConfig
 import kpt.core.model.user.ThemeBrand
+import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -47,7 +49,9 @@ class UserPreferencesClearUserDataTest {
         override val appScope: CoroutineScope = CoroutineScope(Dispatchers.Unconfined)
     }
 
-    private fun repo() = UserPreferencesRepositoryImpl(plain, secure, dispatchers)
+    private val hasher = PasscodeHasher(randomBytes = { Random.nextBytes(it) }, iterations = 1_000)
+
+    private fun repo() = UserPreferencesRepositoryImpl(plain, secure, dispatchers, hasher)
 
     @Test
     fun clearUserDataRemovesIdentityFromBothStores() = runTest {
@@ -63,6 +67,8 @@ class UserPreferencesClearUserDataTest {
         val reloaded = repo()
         val data = reloaded.userData.value
         assertNotEquals("9182", data.passcode, "passcode must not survive sign-out")
+        assertFalse(reloaded.hasPasscode, "no passcode, not even its hash, survives sign-out")
+        assertFalse(reloaded.verifyPasscode("9182"))
         assertEquals("", data.activeUserId, "activeUserId must not survive sign-out")
         assertFalse(data.isAuthenticated, "sign-out must leave the app unauthenticated")
         assertFalse(data.isUnlocked, "sign-out must leave the app locked")

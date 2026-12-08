@@ -29,6 +29,9 @@ actual class FieldEncryptor(private val keyProvider: SecureKeyProvider) {
         }
     }
 
+    /** Desktop always encrypts. */
+    actual val isSupported: Boolean = true
+
     /**
      * `encrypt` on this target. Desktop (JVM) — AES/GCM via `javax.crypto`, with BouncyCastle registered as provider.
      */
@@ -49,7 +52,7 @@ actual class FieldEncryptor(private val keyProvider: SecureKeyProvider) {
      * `encrypt` on this target. Desktop (JVM) — AES/GCM via `javax.crypto`, with BouncyCastle registered as provider.
      */
     actual fun encrypt(data: ByteArray): ByteArray {
-        val key = keyProvider.getKey() ?: keyProvider.generateKey()
+        val key = keyProvider.getOrCreateKeyBytes()
         val cipher = Cipher.getInstance(AES_GCM, BouncyCastleProvider.PROVIDER_NAME)
         cipher.init(Cipher.ENCRYPT_MODE, SecretKeySpec(key, "AES"))
         val iv = cipher.iv
@@ -61,7 +64,7 @@ actual class FieldEncryptor(private val keyProvider: SecureKeyProvider) {
      * `decrypt` on this target. Desktop (JVM) — AES/GCM via `javax.crypto`, with BouncyCastle registered as provider.
      */
     actual fun decrypt(data: ByteArray): ByteArray {
-        val key = keyProvider.getKey()
+        val key = keyProvider.existingKeyBytes()
             ?: throw SecurityException("Encryption key not found — data unrecoverable")
         val iv = data.copyOfRange(0, GCM_IV_LENGTH)
         val ciphertext = data.copyOfRange(GCM_IV_LENGTH, data.size)

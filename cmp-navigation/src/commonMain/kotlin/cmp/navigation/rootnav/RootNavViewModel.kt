@@ -57,7 +57,9 @@ class RootNavViewModel(
 
             !userData.isAuthenticated -> RootNavState.Auth
 
-            userData.passcode.isEmpty() -> RootNavState.UserLocked
+            // Passcode lock is on but no passcode is set yet: the lock screen must set one first.
+            // Only when lock is on — a fresh install has neither, and must not be stopped here.
+            userData.isPasscodeEnabled && userData.passcode.isEmpty() -> RootNavState.UserLocked
 
             userData.isUnlocked -> {
                 RootNavState.UserUnlocked(userData.activeUserId)

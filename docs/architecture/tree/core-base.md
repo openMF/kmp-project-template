@@ -1,7 +1,7 @@
 # `core-base/`
 
 > **Kind:** Kotlin Multiplatform module group  
-> **Measured:** 516 tracked files — 434× `.kt`, 28× `.md`, 22× `.xml`, 13× `.kts`, 6× `.gitignore`
+> **Measured:** 541 tracked files — 459× `.kt`, 28× `.md`, 22× `.xml`, 13× `.kts`, 6× `.gitignore`
 
 ## Shape
 
@@ -10,13 +10,13 @@
 | `core-base/store/` | 117 |
 | `core-base/ui/` | 111 |
 | `core-base/designsystem/` | 50 |
-| `core-base/security/` | 47 |
+| `core-base/security/` | 50 |
+| `core-base/database/` | 43 |
 | `core-base/network/` | 39 |
-| `core-base/database/` | 36 |
+| `core-base/crypto/` | 35 |
 | `core-base/platform/` | 30 |
-| `core-base/crypto/` | 23 |
 | `core-base/datastore/` | 22 |
-| `core-base/common/` | 16 |
+| `core-base/common/` | 19 |
 | `core-base/data/` | 12 |
 | `core-base/observability/` | 8 |
 | `core-base/firebase/` | 4 |
@@ -26,17 +26,17 @@
 
 | | |
 |---|---|
-| `core-base:common` | 10 Kotlin files — [guide](core-base/common.md) |
-| `core-base:crypto` | 22 Kotlin files — [guide](core-base/crypto.md) |
+| `core-base:common` | 13 Kotlin files — [guide](core-base/common.md) |
+| `core-base:crypto` | 34 Kotlin files — [guide](core-base/crypto.md) |
 | `core-base:data` | 9 Kotlin files — [guide](core-base/data.md) |
-| `core-base:database` | 27 Kotlin files — [guide](core-base/database.md) |
+| `core-base:database` | 34 Kotlin files — [guide](core-base/database.md) |
 | `core-base:datastore` | 19 Kotlin files — [guide](core-base/datastore.md) |
 | `core-base:designsystem` | 46 Kotlin files — [guide](core-base/designsystem.md) |
 | `core-base:firebase` | 1 Kotlin files — [guide](core-base/firebase.md) |
 | `core-base:network` | 34 Kotlin files — [guide](core-base/network.md) |
 | `core-base:observability` | 4 Kotlin files — [guide](core-base/observability.md) |
 | `core-base:platform` | 25 Kotlin files — [guide](core-base/platform.md) |
-| `core-base:security` | 43 Kotlin files — [guide](core-base/security.md) |
+| `core-base:security` | 46 Kotlin files — [guide](core-base/security.md) |
 | `core-base:store` | 113 Kotlin files — [guide](core-base/store.md) |
 | `core-base:ui` | 81 Kotlin files — [guide](core-base/ui.md) |
 

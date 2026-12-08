@@ -2,13 +2,13 @@
 
 > **Layer:** core-base — framework-shared; generators CONSUME, never write
 > **Corpus surface:** `CORE_BASE_COMMON.md`
-> **Measured:** 10 Kotlin files, 0 test files
+> **Measured:** 13 Kotlin files, 1 test files
 
 **Defines annotations:** `@IgnoredOnParcel`, `@Parcelize`, `@TypeParceler`
 
 ## Principal types
 
-`DispatcherManager`, `DispatcherManagerImpl`, `IgnoredOnParcel`, `Parcel`, `Parcelable`, `Parceler`, `Parcelize`, `TypeParceler`
+`DispatcherManager`, `DispatcherManagerImpl`, `IgnoredOnParcel`, `Parcel`, `Parcelable`, `Parceler`, `Parcelize`, `ReleaseLogPolicy`, `TypeParceler`, `WipeTarget`
 
 <!-- scaffold:end -->
 
@@ -16,10 +16,10 @@
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core-base/common sha=b653a78d80ff4c798605036bc461dbe456574d5f -->
+<!-- api-docs:begin module=core-base/common sha=1ec551a2bea0d8eb8c5a34365edaba729b2d9319 -->
 ## API reference
 
-_Generated from `core-base/common` at tree `b653a78d80ff` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/common` at tree `1ec551a2bea0` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is
@@ -202,6 +202,30 @@ expect val dispatcherManagerModule: Module
 ```
 The per-platform `DispatcherManager` binding, supplied by each target's `actual`. Separate from `CommonModule` because the dispatcher set is the one part of this module that cannot be expressed in common code.
 
+### `core-base/common/src/commonMain/kotlin/kpt/core/base/common/logging/ReleaseLogPolicy.kt`
+
+```kotlin
+object ReleaseLogPolicy
+```
+The minimum log level for the whole app, set once at startup.
+
+<details><summary>Used in the template — <code>core-base/common/src/commonTest/kotlin/kpt/core/base/common/logging/ReleaseLogPolicyTest.kt:26</code></summary>
+
+```kotlin
+    @Test
+    fun releaseLogsWarningsAndErrorsOnly() {
+        ReleaseLogPolicy.apply(isRelease = true)
+        assertEquals(Severity.Warn, Logger.config.minSeverity)
+    }
+
+    @Test
+```
+
+</details>
+
+- `val RELEASE_MIN_SEVERITY: Severity = Severity.Warn` — Lowest severity a release build logs.
+- `fun apply(isRelease: Boolean)` — Applies the policy. `isRelease` must come from a build-time flag, not a runtime guess.
+
 ### `core-base/common/src/commonMain/kotlin/kpt/core/base/common/manager/DispatcherManager.kt`
 
 ```kotlin
@@ -228,7 +252,33 @@ Injectable access to the app's coroutine dispatchers.
 - `val unconfined: CoroutineDispatcher` — The unconfined `CoroutineDispatcher` for the app.
 - `val appScope: CoroutineScope` — Application-lifetime scope for work that must outlive any screen — cancelled only at process end.
 
+### `core-base/common/src/commonMain/kotlin/kpt/core/base/common/security/WipeTarget.kt`
+
+```kotlin
+fun interface WipeTarget
+```
+One piece of local data that a security wipe must destroy — a key, a store, a database file.
+
+```kotlin
+fun WipeTarget(name: String, wipe: () -> Unit): WipeTarget = object : WipeTarget
+```
+A `WipeTarget` with an explicit `name`.
+
+<details><summary>Used in the template — <code>core-base/database/src/androidMain/kotlin/kpt/core/base/database/DatabaseWipe.android.kt:23</code></summary>
+
+```kotlin
+ */
+fun databaseWipeModule(naming: DatabaseNaming): Module = module {
+    single<WipeTarget>(named("wipe.database")) {
+        val app = androidApplication()
+        WipeTarget("database") {
+            app.deleteDatabase(naming.fileName)
+            check(!app.getDatabasePath(naming.fileName).exists()) { "the database file is still present" }
+```
+
+</details>
+
 ---
 
-_7 type(s), 16 function(s)/property(ies); 23 carry KDoc at source; 0 authored example(s); 8 live call site(s)._
+_8 type(s), 20 function(s)/property(ies); 28 carry KDoc at source; 0 authored example(s); 10 live call site(s)._
 <!-- api-docs:end -->

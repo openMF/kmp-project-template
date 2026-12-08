@@ -84,13 +84,27 @@ class RootNavViewModelTest {
 
     @Test
     fun emptyPasscodeLocksTheUserEvenWhenFlaggedUnlocked() = runTest(dispatcher) {
-        // The security-relevant ordering: `passcode.isEmpty()` is checked BEFORE `isUnlocked`.
+        // The security-relevant ordering: with passcode lock on, `passcode.isEmpty()` is checked BEFORE
+        // `isUnlocked`.
         // Swap those two branches and a user with no passcode reaches the authenticated graph.
         val repo = FakeUserDataRepository(defaultUserData(passcode = "", isUnlocked = true))
         val vm = RootNavViewModel(repo)
         drain()
 
         assertEquals(RootNavState.UserLocked, vm.stateFlow.value)
+    }
+
+    @Test
+    fun noPasscodeWithPasscodeLockOffIsNotLocked() = runTest(dispatcher) {
+        // A fresh install: no passcode (the old "1234" default is gone, KMPPT-102) and lock off. It must
+        // reach the app, not stall on a lock screen the template does not ship.
+        val repo = FakeUserDataRepository(
+            defaultUserData(passcode = "", isUnlocked = true).copy(isPasscodeEnabled = false),
+        )
+        val vm = RootNavViewModel(repo)
+        drain()
+
+        assertEquals(RootNavState.UserUnlocked("user-1"), vm.stateFlow.value)
     }
 
     @Test

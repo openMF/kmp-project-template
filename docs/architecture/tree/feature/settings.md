@@ -36,10 +36,10 @@ optional (`SettingsBody#onLicensesClick`). The whole flow, including the committ
 `UserEditableSettings` is deliberately narrower than `UserData`, so a settings screen cannot write a
 session or lock field it has no business touching.
 
-<!-- api-docs:begin module=feature/settings sha=0fc8bd51e9da6180cfd428d4e9b659e5bc928428 -->
+<!-- api-docs:begin module=feature/settings sha=589c6b8fb351ef8628f39f58a22517ba3d71a3d4 -->
 ## API reference
 
-_Generated from `feature/settings` at tree `0fc8bd51e9da` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/settings` at tree `589c6b8fb351` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published

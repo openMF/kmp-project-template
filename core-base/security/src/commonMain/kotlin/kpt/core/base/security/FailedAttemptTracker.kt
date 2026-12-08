@@ -16,7 +16,8 @@ import co.touchlab.kermit.Logger
  * when configured thresholds are exceeded.
  *
  * @param policy Security policy with attempt thresholds.
- * @param secureWiper Used to wipe data when wipe threshold is reached.
+ * @param secureWiper Used to wipe data when wipe threshold is reached. If the wipe cannot destroy
+ *   everything, its [WipeIncompleteException] propagates instead of [FailureAction.DATA_WIPED].
  * @param onLockout Callback invoked when lock threshold is reached.
  */
 class FailedAttemptTracker(

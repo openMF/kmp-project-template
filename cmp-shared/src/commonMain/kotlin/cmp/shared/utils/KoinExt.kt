@@ -13,6 +13,9 @@ import cmp.navigation.di.KoinModules
 import cmp.navigation.privacy.PrivacyConsentApplier
 import cmp.navigation.registry.ForkInitializers
 import cmp.shared.generated.WorkerKmpAuto
+import kpt.core.base.common.logging.ReleaseLogPolicy
+import kpt.core.base.security.declareReleaseBuild
+import kpt.core.base.security.isReleaseBuild
 import kpt.sync.infra.initSyncNotifier
 import org.koin.core.context.startKoin
 import org.koin.dsl.KoinAppDeclaration
@@ -30,9 +33,15 @@ fun koinConfiguration() = koinApplication {
 /**
  * Starts Koin with the app's modules.
  *
+ * @param isRelease whether this is a release build; sets the minimum log level before anything logs.
+ *   Platforms with a build-time flag pass it (Android `!BuildConfig.DEBUG`, iOS
+ *   `!Platform.isDebugBinary`); the default is [isReleaseBuild].
  * @param config extra declarations, e.g. a platform module or a test override.
  */
-fun initKoin(config: KoinAppDeclaration? = null) {
+fun initKoin(isRelease: Boolean = isReleaseBuild(), config: KoinAppDeclaration? = null) {
+    // The one place the build type is declared: every later isReleaseBuild() call returns this.
+    declareReleaseBuild(isRelease)
+    ReleaseLogPolicy.apply(isRelease)
     startKoin {
         config?.invoke(this)
         modules(KoinModules.allModules)

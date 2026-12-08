@@ -1,8 +1,8 @@
 # app-profile/privacy.yaml — the app's DATA INVENTORY (fork-owned, never synced).
 #
-# The single source of truth for what the app does with data. `bash legal/generate.sh` renders the
-# privacy policy, the Play Data safety CSV and the App Store privacy answers from THIS file, so they
-# cannot disagree with each other. `scripts/product-health/checks/privacy-inventory.sh` then checks
+# The single source of truth for what the app does with data. `./gradlew syncForkConfig` and the
+# pre-commit hook render the privacy policy, the Play Data safety CSV and the App Store privacy labels
+# from THIS file, so they cannot disagree with each other. `scripts/product-health/checks/privacy-inventory.sh` then checks
 # the file against the code:
 #
 #   PI-1/2  every network access point in app.yaml is listed under `services` (or `not_contacted`),
@@ -14,7 +14,8 @@
 #           every other control names an `evidence` file that must exist
 #   PI-8    the Play Data safety answers agree with this inventory
 #   PI-9    the minimum age agrees with the Play target audience
-#   PI-10   legal/output/ is a fresh render of this file
+#   PI-10   every rendered output (legal/output/**, the store answers in app-profile and deployment/)
+#           is fresh — syncForkConfig and the pre-commit hook regenerate them
 #
 # Write ONLY what the app does today. A claim the code does not back is exactly what a regulator or
 # a store reviewer fines; when a control ships, add its row then. This is a template, not legal

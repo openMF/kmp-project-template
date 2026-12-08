@@ -14,9 +14,10 @@
 #   PI-6  the iOS usage descriptions declared match Info.plist
 #   PI-7  every security claim is backed — `https` and `release_logging` by app.yaml, the rest by an
 #         `evidence` file that exists
-#   PI-8  the Play Data safety answers in app-profile agree with the inventory
+#   PI-8  app-content.yaml's "collects data" answer agrees with the inventory
 #   PI-9  the minimum age agrees with the Play target audience
-#   PI-10 legal/output/ is a fresh render of the inventory
+#   PI-10 every legal output — legal/output/** and the Play data-safety.csv the deploy reads — is a
+#         fresh render (syncForkConfig and the pre-commit hook regenerate them; this catches a bypass)
 #
 # WHY: the hosted policy named a third-party CORS relay months after the web build moved to its own,
 # and the Play answers said "no data collected" for an app that sends analytics once a user agrees.
@@ -165,14 +166,7 @@ if File.exist?(content)
     fail.("PI-8", "app-content.yaml#data_safety.collects_or_shares_data is #{answer.inspect}, but the inventory #{inv.collects_data? ? "sends data off the device" : "collects nothing"}")
   end
 end
-csv = File.join(root, "app-profile/platforms/android/app-content/data-safety.csv")
-if File.exist?(csv)
-  row = CSV.parse(File.read(csv)).find { |r| r[0] == "PSL_DATA_COLLECTION_COLLECTS_PERSONAL_DATA" }
-  value = row && row[2].to_s
-  unless value == inv.collects_data?.to_s
-    fail.("PI-8", "data-safety.csv answers collects-data #{value.inspect}, but the inventory says #{inv.collects_data?} — copy legal/output/play-data-safety.csv over it")
-  end
-end
+# (data-safety.csv itself is a rendered output, so PI-10 holds every one of its answers to the inventory.)
 
 # PI-9 age --------------------------------------------------------------------------------------
 age = inv.minimum_age
@@ -188,13 +182,12 @@ end
 
 # PI-10 rendered output is fresh ----------------------------------------------------------------
 begin
-  rendered = PrivacyInventory.render_all(root, nil)
-  rendered.each do |name, text|
-    path = File.join(root, "legal/output", name)
+  PrivacyInventory.render_all(root).each do |rel, text|
+    path = File.join(root, rel)
     if !File.exist?(path)
-      fail.("PI-10", "legal/output/#{name} is missing — run bash legal/generate.sh")
+      fail.("PI-10", "#{rel} is missing — run ./gradlew syncForkConfig (or bash legal/generate.sh)")
     elsif File.read(path) != text
-      fail.("PI-10", "legal/output/#{name} is stale — run bash legal/generate.sh and commit the result")
+      fail.("PI-10", "#{rel} is stale or hand-edited — run ./gradlew syncForkConfig (or bash legal/generate.sh) and commit the result")
     end
   end
 rescue StandardError => e

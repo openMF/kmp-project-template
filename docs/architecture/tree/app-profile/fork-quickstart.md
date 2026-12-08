@@ -235,9 +235,9 @@ collects. Answer all three from one file:
    permissions it requests, and your privacy contacts (including India's grievance officer). Write only
    what the app does today.
 2. Fill the `legal:` block of `app-profile/app.yaml` (company, jurisdiction, effective date, contact).
-3. Run `bash legal/generate.sh`. It writes the policy, the Play Data safety CSV and the App Store
-   answers to `legal/output/`; copy `play-data-safety.csv` over
-   `app-profile/platforms/android/app-content/data-safety.csv`.
+3. Run `./gradlew syncForkConfig` (or just commit — the pre-commit hook does it). The policy, the
+   terms, the Play Data safety CSV and the App Store privacy labels regenerate, and land where the
+   deploy lanes read them.
 4. Publish `legal/output/privacy-policy.md` at `org.privacy_url`.
 
 `product-health`'s `privacy-inventory` check then fails whenever the code and the inventory part ways

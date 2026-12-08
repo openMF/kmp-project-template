@@ -10,7 +10,7 @@ T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT; rc=0
 mk() {  # mk <dir> — a consistent little app: one public API, opt-in analytics, INTERNET only
   local d="$T/$1"
   mkdir -p "$d/app-profile/platforms/android/app-content" "$d/cmp-android/src/main" "$d/cmp-ios/iosApp" \
-           "$d/legal/output" "$d/core/analytics"
+           "$d/legal/terms" "$d/core/analytics"
   cp -R "$REPO/legal/privacy" "$REPO/legal/privacy-policy" "$d/legal/"
   cat > "$d/app-profile/app.yaml" <<'YAML'
 identity: { app_id: com.example.canary, app_name: Canary }
@@ -54,6 +54,7 @@ security_controls:
   - { id: consent-off, text: Analytics starts off., evidence: core/analytics/Consent.kt }
 YAML
   : > "$d/core/analytics/Consent.kt"
+  printf '# Terms — ${APP_NAME}\nBy ${COMPANY_NAME}, effective ${EFFECTIVE_DATE}.\n' > "$d/legal/terms/template.md"
   cat > "$d/app-profile/platforms/android/app-content/app-content.yaml" <<'YAML'
 data_safety: { collects_or_shares_data: true }
 target_audience: { age_groups: ["18 and over"], appeals_to_children: false }
@@ -81,11 +82,11 @@ CSV
 XML
   printf '<plist><dict>\n<key>NSPhotoLibraryAddUsageDescription</key>\n<string>Save images.</string>\n</dict></plist>\n' \
     > "$d/cmp-ios/iosApp/Info.plist"
-  ruby "$d/legal/privacy/inventory.rb" render "$d" "$d/legal/output" >/dev/null
+  ruby "$d/legal/privacy/inventory.rb" sync "$d" >/dev/null
 }
 edit() {  # edit <dir> <file> <ruby-expr on s> — mutate one fixture file, then re-render unless told not to
   ruby -e 'p = ARGV[0]; s = File.read(p); eval(ARGV[1]); File.write(p, s)' "$T/$1/$2" "$3"
-  [ "${4:-render}" = norender ] || ruby "$T/$1/legal/privacy/inventory.rb" render "$T/$1" "$T/$1/legal/output" >/dev/null
+  [ "${4:-render}" = norender ] || ruby "$T/$1/legal/privacy/inventory.rb" sync "$T/$1" >/dev/null
 }
 red() {  # red <dir> <rule-id> <description>
   local out r; out="$(bash "$CHECK" "$T/$1" 2>&1)"; r=$?
@@ -94,7 +95,7 @@ red() {  # red <dir> <rule-id> <description>
 }
 
 mk green
-for leg in pi0 pi1 pi2 pi3 pi4 pi5 pi6 pi7-https pi7-evidence pi7-logging pi8 pi9 pi10; do mk "$leg"; done
+for leg in pi0 pi1 pi2 pi3 pi4 pi5 pi6 pi7-https pi7-evidence pi7-logging pi8 pi9 pi10 pi10-csv; do mk "$leg"; done
 edit pi0  app-profile/privacy.yaml   's.sub!("storage: service", "storage: cloud")'
 edit pi1  app-profile/app.yaml       's << "    - { id: maps, type: rest, base_url: \"https://maps.example.com/\" }\n"'
 edit pi2  app-profile/privacy.yaml   's.sub!("web: {", "not_contacted: [ { id: ghost, reason: gone } ]\nweb: {")'
@@ -108,6 +109,7 @@ edit pi7-logging  app-profile/app.yaml     's.sub!("release: none", "release: bo
 edit pi8  app-profile/platforms/android/app-content/app-content.yaml 's.sub!("collects_or_shares_data: true", "collects_or_shares_data: false")'
 edit pi9  app-profile/platforms/android/app-content/app-content.yaml 's.sub!("[\"18 and over\"]", "[\"13-15\", \"18 and over\"]")'
 edit pi10 legal/output/privacy-policy.md 's << "\nA hand edit the inventory does not know about.\n"' norender
+edit pi10-csv app-profile/platforms/android/app-content/data-safety.csv 's.sub!(",true,REQUIRED", ",false,REQUIRED")' norender
 
 red pi0 PI-0 "unknown storage kind"
 red pi1 PI-1 "new access point not in the inventory"
@@ -122,10 +124,17 @@ red pi7-logging PI-7 "no-body-logging claimed while release logs bodies"
 red pi8 PI-8 "Play says no data collected"
 red pi9 PI-9 "18+ policy, Play audience includes 13-15"
 red pi10 PI-10 "rendered policy hand-edited"
+red pi10-csv PI-10 "Play CSV the deploy reads hand-edited to 'no data collected'"
 
 if out="$(bash "$CHECK" "$T/green" 2>&1)" && echo "$out" | grep -q "✓ privacy inventory matches"; then
   echo "  ✓ GREEN passed"
 else echo "  ✗ GREEN failed"; echo "$out" | sed 's/^/      /'; rc=1; fi
+# The fix is automatic: `sync` (what syncForkConfig and the pre-commit hook run) heals every stale output.
+ruby "$T/pi10-csv/legal/privacy/inventory.rb" sync "$T/pi10-csv" >/dev/null
+ruby "$T/pi10/legal/privacy/inventory.rb" sync "$T/pi10" >/dev/null
+if bash "$CHECK" "$T/pi10" 2>&1 | grep -q "✓ privacy inventory matches" && bash "$CHECK" "$T/pi10-csv" 2>&1 | grep -q "✓ privacy inventory matches"; then
+  echo "  ✓ sync regenerated the stale outputs (pi10, pi10-csv now pass)"
+else echo "  ✗ sync did not heal the stale outputs"; rc=1; fi
 rm -f "$T/green/app-profile/privacy.yaml"
 out="$(bash "$CHECK" "$T/green" 2>&1)"; r=$?
 if [ $r -eq 2 ] && echo "$out" | grep -q "no app-profile/privacy.yaml"; then echo "  ✓ no inventory → WARN"

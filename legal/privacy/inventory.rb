@@ -1,13 +1,17 @@
 # legal/privacy/inventory.rb — reads app-profile/privacy.yaml (+ the identity in app.yaml) and renders
-# everything a store or a regulator reads from it: the privacy policy, the Play Data safety CSV and the
-# App Store privacy answers. ONE reader, used by legal/generate.sh and by the privacy-inventory
-# product-health check, so the documents and the check can never parse the inventory differently.
+# everything a store or a regulator reads from it: the privacy policy, the terms, the Play Data safety
+# CSV and the App Store privacy answers. ONE reader, used by `./gradlew syncForkConfig`, the pre-commit
+# hook, legal/generate.sh and the privacy-inventory product-health check, so the documents and the
+# check can never parse the inventory differently — and nobody has to remember to regenerate them.
 #
 # Usage (from the repo root):
-#   ruby legal/privacy/inventory.rb render <repo-root> <output-dir>
+#   ruby legal/privacy/inventory.rb sync <repo-root>                 # write every legal output in place
+#   ruby legal/privacy/inventory.rb render <repo-root> <output-dir>  # render into another directory
 require "yaml"
 require "erb"
 require "csv"
+require "json"
+require "fileutils"
 
 module PrivacyInventory
   HERE = File.expand_path(__dir__)
@@ -41,7 +45,9 @@ module PrivacyInventory
     # Loads the inventory and app.yaml under `root`; identity values honour env overrides.
     def initialize(root)
       @root = root
-      @data = PrivacyInventory.load_yaml(File.join(root, "app-profile/privacy.yaml")) || {}
+      inventory = File.join(root, "app-profile/privacy.yaml")
+      @has_inventory = File.exist?(inventory)
+      @data = @has_inventory ? (PrivacyInventory.load_yaml(inventory) || {}) : {}
       app_path = File.join(root, "app-profile/app.yaml")
       @app = File.exist?(app_path) ? (PrivacyInventory.load_yaml(app_path) || {}) : {}
       @identity = IDENTITY.to_h do |env, keys|
@@ -50,6 +56,30 @@ module PrivacyInventory
       end
       @identity["COMPANY_NAME"] = @identity["ORG_NAME"] if @identity["COMPANY_NAME"].empty?
       @identity["LEGAL_CONTACT_EMAIL"] = @identity["ORG_EMAIL"] if @identity["LEGAL_CONTACT_EMAIL"].empty?
+      @identity["APP_PROJECT_NAME"] = ENV["APP_PROJECT_NAME"].to_s.then { |v| v.empty? ? project_name : v }
+    end
+
+    # True when the fork has a data inventory; without one the policy renders from its own template.md.
+    def inventory?
+      @has_inventory
+    end
+
+    # Identity values every legal document needs, by variable name, that are empty.
+    def missing_identity
+      %w[APP_NAME COMPANY_NAME JURISDICTION EFFECTIVE_DATE LEGAL_CONTACT_EMAIL].select { |k| identity[k].empty? }
+    end
+
+    # `${VAR}` in a legal template replaced by its identity value. Only the known names are touched —
+    # a legal text is full of `$` and braces, so a blanket substitution would corrupt it.
+    def substitute(text)
+      text.gsub(/\$\{([A-Z_]+)\}/) { identity.key?(Regexp.last_match(1)) ? identity[Regexp.last_match(1)] : Regexp.last_match(0) }
+    end
+
+    # The Gradle root project name (`fork.project.name`), the one identity value not in app.yaml.
+    def project_name
+      props = File.join(root, "gradle.properties")
+      return "" unless File.exist?(props)
+      File.foreach(props).map { |l| l[/\Afork\.project\.name\s*=\s*(.*?)\s*\z/, 1] }.compact.first.to_s
     end
 
     # Every data category, as declared.
@@ -194,6 +224,25 @@ module PrivacyInventory
       end
     end
 
+    # The App Store privacy labels in the JSON fastlane's `upload_app_privacy_details_to_app_store`
+    # reads: one entry per data type with its purposes and protection, or DATA_NOT_COLLECTED.
+    def render_apple_privacy_json
+      entries = apple_types.map do |type, purposes|
+        category = APPLE_DATA_TYPES.fetch(type) { raise "App Store privacy: unknown data type #{type.inspect}" }
+        ids = purposes.map { |p| APPLE_PURPOSES.fetch(p) { raise "App Store privacy: unknown purpose #{p.inspect}" } }
+        protections = [commitments["tracking"] == false ? nil : "DATA_USED_TO_TRACK_YOU",
+                       linked?(type) ? "DATA_LINKED_TO_YOU" : "DATA_NOT_LINKED_TO_YOU"].compact
+        { "category" => category, "purposes" => ids, "data_protections" => protections }
+      end
+      entries = [{ "data_protections" => ["DATA_NOT_COLLECTED"] }] if entries.empty?
+      "#{JSON.pretty_generate(entries)}\n"
+    end
+
+    # True when any category collecting Apple data type `type` declares it linked to the user's identity.
+    def linked?(type)
+      sent_categories.any? { |c| Array(c.dig("apple", "data_types")).include?(type) && c.dig("apple", "linked") == true }
+    end
+
     # The Play and App Store privacy answers, as Markdown.
     def render_store_answers
       template = File.read(File.join(HERE, "store-answers.md.erb"))
@@ -202,38 +251,116 @@ module PrivacyInventory
   end
 
   # Pipe-safe text for a Markdown table cell.
-  def self.cell(text) = text.to_s.gsub("|", "\\|").gsub(/\s+/, " ").strip
+  def self.cell(text)
+    text.to_s.gsub("|", "\\|").gsub(/\s+/, " ").strip
+  end
 
-  # Renders every output; writes them to `out_dir` when given. Returns name → text.
-  def self.render_all(root, out_dir)
+  # Where the Play deploy reads the Data safety answers; also the questionnaire skeleton.
+  PLAY_CSV = "app-profile/platforms/android/app-content/data-safety.csv"
+
+  # Where syncForkConfig picks up the App Store privacy labels for each Apple store.
+  APPLE_JSON = %w[
+    app-profile/platforms/apple/ios/app-content/app_privacy_details.json
+    app-profile/platforms/apple/macos/app-content/app_privacy_details.json
+  ].freeze
+
+  # The deployment/ copies syncForkConfig (step 6e) makes of each app-profile store answer. Written
+  # here too, when they exist, so a commit that regenerates the answers (pre-commit hook) leaves no
+  # stale copy behind for a lane to upload.
+  DEPLOY_COPIES = {
+    PLAY_CSV => ["deployment/android/app-content/data-safety.csv"],
+    APPLE_JSON[0] => ["deployment/ios/appstore/metadata/app_privacy_details.json"],
+    APPLE_JSON[1] => ["deployment/desktop/mac-app-store/metadata/app_privacy_details.json"],
+  }.freeze
+
+  # App Store Connect data types (as written in the inventory) → App Store Connect API ids.
+  APPLE_DATA_TYPES = {
+    "Name" => "NAME", "Email Address" => "EMAIL_ADDRESS", "Phone Number" => "PHONE_NUMBER",
+    "Physical Address" => "PHYSICAL_ADDRESS", "Other User Contact Info" => "OTHER_USER_CONTACT_INFO",
+    "Health" => "HEALTH", "Fitness" => "FITNESS", "Payment Info" => "PAYMENT_INFORMATION",
+    "Credit Info" => "CREDIT_INFORMATION", "Other Financial Info" => "OTHER_FINANCIAL_INFO",
+    "Precise Location" => "PRECISE_LOCATION", "Coarse Location" => "COARSE_LOCATION",
+    "Sensitive Info" => "SENSITIVE_INFO", "Contacts" => "CONTACTS", "Emails or Text Messages" => "EMAILS_OR_TEXT_MESSAGES",
+    "Photos or Videos" => "PHOTOS_OR_VIDEOS", "Audio Data" => "AUDIO", "Gameplay Content" => "GAMEPLAY_CONTENT",
+    "Customer Support" => "CUSTOMER_SUPPORT", "Other User Content" => "OTHER_USER_CONTENT",
+    "Browsing History" => "BROWSING_HISTORY", "Search History" => "SEARCH_HISTORY", "User ID" => "USER_ID",
+    "Device ID" => "DEVICE_ID", "Purchase History" => "PURCHASE_HISTORY", "Product Interaction" => "PRODUCT_INTERACTION",
+    "Advertising Data" => "ADVERTISING_DATA", "Other Usage Data" => "OTHER_USAGE_DATA", "Crash Data" => "CRASH_DATA",
+    "Performance Data" => "PERFORMANCE_DATA", "Other Diagnostic Data" => "OTHER_DIAGNOSTIC_DATA",
+    "Environment Scanning" => "ENVIRONMENT_SCANNING", "Hands" => "HANDS", "Head" => "HEAD", "Other Data Types" => "OTHER_DATA_TYPES",
+  }.freeze
+
+  # App Store Connect purposes → App Store Connect API ids.
+  APPLE_PURPOSES = {
+    "Third-Party Advertising" => "THIRD_PARTY_ADVERTISING", "Developer's Advertising or Marketing" => "DEVELOPERS_ADVERTISING",
+    "Analytics" => "ANALYTICS", "Product Personalization" => "PRODUCT_PERSONALIZATION",
+    "App Functionality" => "APP_FUNCTIONALITY", "Other Purposes" => "OTHER_PURPOSES",
+  }.freeze
+
+  # Renders every legal output, keyed by its path under the repo root. Nothing is written.
+  def self.render_all(root)
     inv = Inventory.new(root)
-    skeleton = File.join(root, "app-profile/platforms/android/app-content/data-safety.csv")
-    outputs = { "privacy-policy.md" => inv.render_policy, "store-privacy-answers.md" => inv.render_store_answers }
-    outputs["play-data-safety.csv"] = inv.render_play_csv(skeleton) if File.exist?(skeleton)
-    outputs.each { |name, text| File.write(File.join(out_dir, name), text) } if out_dir
+    missing = inv.missing_identity
+    raise "missing legal identity: #{missing.join(", ")} — fill the legal:/org:/identity: blocks of app-profile/app.yaml" unless missing.empty?
+
+    outputs = {}
+    if inv.inventory?
+      outputs["legal/output/privacy-policy.md"] = inv.render_policy
+      outputs["legal/output/store-privacy-answers.md"] = inv.render_store_answers
+      skeleton = File.join(root, PLAY_CSV)
+      if File.exist?(skeleton)
+        csv = inv.render_play_csv(skeleton)
+        outputs["legal/output/play-data-safety.csv"] = csv
+        outputs[PLAY_CSV] = csv
+        DEPLOY_COPIES[PLAY_CSV].each { |rel| outputs[rel] = csv if File.exist?(File.join(root, rel)) }
+      end
+      apple = inv.render_apple_privacy_json
+      outputs["legal/output/app-privacy-details.json"] = apple
+      APPLE_JSON.each do |rel|
+        next unless File.exist?(File.join(root, rel))
+        outputs[rel] = apple
+        DEPLOY_COPIES[rel].each { |copy| outputs[copy] = apple if File.exist?(File.join(root, copy)) }
+      end
+    elsif File.exist?(File.join(root, "legal/privacy-policy/template.md"))
+      outputs["legal/output/privacy-policy.md"] = inv.substitute(File.read(File.join(root, "legal/privacy-policy/template.md")))
+    end
+    terms = File.join(root, "legal/terms/template.md")
+    outputs["legal/output/terms.md"] = inv.substitute(File.read(terms)) if File.exist?(terms)
     outputs
   end
 
-  # The identity values app.yaml declares (no env overrides), for legal/_shared/config.sh — so the
-  # shell side reads app-profile through this one mapping instead of a second parser.
-  def self.profile_identity(root)
-    path = File.join(root, "app-profile/app.yaml")
-    app = File.exist?(path) ? (load_yaml(path) || {}) : {}
-    IDENTITY.to_h { |env, keys| [env, app.dig(*keys).to_s.gsub(/[\t\r\n]/, " ")] }
+  # Writes every legal output in place, creating directories as needed. Returns the paths that changed.
+  def self.sync(root)
+    render_all(root).filter_map do |rel, text|
+      path = File.join(root, rel)
+      next if File.exist?(path) && File.read(path) == text
+      FileUtils.mkdir_p(File.dirname(path))
+      File.write(path, text)
+      rel
+    end
   end
 end
 
 if $PROGRAM_NAME == __FILE__
   cmd, root, out = ARGV
-  case cmd
-  when "render"
-    abort "usage: ruby #{$PROGRAM_NAME} render <repo-root> <output-dir>" unless root && out
-    Dir.mkdir(out) unless Dir.exist?(out)
-    PrivacyInventory.render_all(File.expand_path(root), out).each_key { |n| puts "  ✅ #{n}" }
-  when "identity"
-    abort "usage: ruby #{$PROGRAM_NAME} identity <repo-root>" unless root
-    PrivacyInventory.profile_identity(File.expand_path(root)).each { |k, v| puts "#{k}\t#{v}" }
-  else
-    abort "usage: ruby #{$PROGRAM_NAME} render <repo-root> <output-dir> | identity <repo-root>"
+  begin
+    case cmd
+    when "sync"
+      abort "usage: ruby #{$PROGRAM_NAME} sync <repo-root>" unless root
+      changed = PrivacyInventory.sync(File.expand_path(root))
+      puts(changed.empty? ? "legal outputs already current" : changed.map { |p| "  ✅ #{p}" })
+    when "render"
+      abort "usage: ruby #{$PROGRAM_NAME} render <repo-root> <output-dir>" unless root && out
+      PrivacyInventory.render_all(File.expand_path(root)).each do |rel, text|
+        dest = File.join(out, rel)
+        FileUtils.mkdir_p(File.dirname(dest))
+        File.write(dest, text)
+        puts "  ✅ #{rel}"
+      end
+    else
+      abort "usage: ruby #{$PROGRAM_NAME} sync <repo-root> | render <repo-root> <output-dir>"
+    end
+  rescue StandardError => e
+    abort "legal: #{e.message}"
   end
 end

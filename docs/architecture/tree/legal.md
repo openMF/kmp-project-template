@@ -1,16 +1,15 @@
 # `legal/`
 
 > **Kind:** Generated legal documents  
-> **Measured:** 11 tracked files — 5× `.md`, 2× `.sh`, 2× `.erb`, 1× `.csv`, 1× `.rb`
+> **Measured:** 11 tracked files — 5× `.md`, 2× `.erb`, 1× `.sh`, 1× `.json`, 1× `.csv`
 
 ## Shape
 
 | Path | Files |
 |---|---:|
-| `legal/output/` | 4 |
+| `legal/output/` | 5 |
 | `legal/privacy-policy/` | 2 |
 | `legal/privacy/` | 2 |
-| `legal/_shared/` | 1 |
 | (files at the root) | 1 |
 | `legal/terms/` | 1 |
 
@@ -29,26 +28,39 @@ _Authored beside the code, where the module's own consumers read them._
 <!-- tree-scaffold:end -->
 ## Significance
 
-The privacy policy and terms, **generated** from `app-profile` by `legal/generate.sh` rather than
-written per fork. A store rejects a listing whose policy names no legal entity, and a hand-written
-policy drifts from the app the moment a data-collection answer changes.
+The privacy policy, the terms and both stores' privacy answers, **generated** from `app-profile`
+rather than written per fork. A store rejects a listing whose policy names no legal entity, and a
+hand-written policy drifts from the app the moment a data-collection answer changes.
 
-`render()` substitutes only the variables in `LEGAL_VARS`. A bare `envsubst` would also expand
-anything else in the legal text that happens to look like a shell variable — which in a document full
-of `$` and braces is a real risk, not a theoretical one.
+Nobody has to remember to regenerate them. One generator (`legal/privacy/inventory.rb sync`) runs in
+three places:
+
+| When | What runs it |
+|---|---|
+| `./gradlew syncForkConfig` | step 6d2, before the store answers are copied into `deployment/` |
+| a commit that stages `app-profile/**`, `legal/privacy*/**`, `legal/terms/**` or `gradle.properties` | the pre-commit hook (`scripts/ci/kotlin-checks.sh`), which stages the result |
+| by hand, rarely | `bash legal/generate.sh` |
+
+And product-health's PI-10 fails CI on any output that is not a fresh render, so a commit that skipped
+the hook (`--no-verify`, no Ruby) is caught there.
+
+`${VAR}` placeholders in the fork-owned `legal/*/template.md` texts are replaced only for the known
+identity names. A blanket substitution would also expand anything else in the legal text that
+happens to look like a variable — which in a document full of `$` and braces is a real risk.
 
 ## The data inventory
 
 The privacy policy is rendered from **`app-profile/privacy.yaml`**, the app's data inventory: every
 category of data (what, why, where it is kept, legal basis, retention), every service the app talks
 to, the permissions it requests, the security measures it may claim, and the contacts each law asks
-for. `legal/privacy/inventory.rb` is the one reader of it. From the same inventory `legal/generate.sh`
-writes three things, so they cannot disagree:
+for. `legal/privacy/inventory.rb` is the one reader of it, and everything below comes from it, so
+none of it can disagree:
 
 | Output | For |
 |---|---|
 | `legal/output/privacy-policy.md` | publish at `org.privacy_url` |
-| `legal/output/play-data-safety.csv` | Play Console → Data safety → Import from CSV; also copied to `app-profile/platforms/android/app-content/data-safety.csv` |
+| `legal/output/play-data-safety.csv` | Play Console → Data safety → Import from CSV; also written to `app-profile/platforms/android/app-content/data-safety.csv` and its `deployment/android/` copy |
+| `legal/output/app-privacy-details.json` | the App Store privacy labels, in the format fastlane's `upload_app_privacy_details_to_app_store` reads; also written to both Apple `app-content/app_privacy_details.json` files and their `deployment/` copies |
 | `legal/output/store-privacy-answers.md` | the Play and App Store privacy answers, in words |
 
 The policy's legal structure (`legal/privacy-policy/policy.md.erb`: GDPR and UK GDPR, US state laws,

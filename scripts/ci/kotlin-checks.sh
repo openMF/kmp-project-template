@@ -7,7 +7,8 @@
 # Why scoped and Gradle-free: the old hooks ran `./gradlew spotlessCheck detekt dependencyGuard` over
 # the whole repo on every commit AND again on every push — 25+ min on a fork with ~40 feature modules,
 # and a fork's pre-existing Detekt findings blocked every push no matter what it touched.
-#   pre-commit  formats the staged .kt/.kts/.xml files (licence header + ktlint), re-stages them, and
+#   pre-commit  regenerates + stages the legal outputs when their app-profile/legal sources are staged;
+#               formats the staged .kt/.kts/.xml files (licence header + ktlint), re-stages them, and
 #               fails on anything left — ktlint findings it cannot fix, Detekt findings
 #   pre-push    checks (does not change) the .kt/.kts/.xml files the pushed commits change;
 #               dependencyGuard runs only when a build file changed (warn-only: a local `.local=true`
@@ -86,6 +87,17 @@ if [ "$stage" = files ]; then
 fi
 
 if [ "$stage" = pre-commit ]; then
+  # Legal outputs (privacy policy, terms, Play + App Store privacy answers) are DERIVED from app-profile.
+  # A commit that changes what they are rendered from regenerates and stages them, so a stale policy or
+  # store answer is never committed; product-health PI-10 fails CI if anything bypassed this hook.
+  if [ -f legal/privacy/inventory.rb ] && command -v ruby >/dev/null 2>&1 \
+     && git diff --cached --name-only | grep -qE '^(app-profile/|legal/(privacy|privacy-policy|terms)/|gradle\.properties$)'; then
+    changed="$(ruby legal/privacy/inventory.rb sync . 2>&1)" \
+      || { echo "💥 legal outputs could not be regenerated: $changed" >&2; exit 1; }
+    while IFS= read -r line; do
+      f="${line#*✅ }"; [ "$f" != "$line" ] && git add -- "$f"
+    done <<< "$changed"
+  fi
   tree="$(git write-tree)"
   checked "$tree" && exit 0
   files=(); while IFS= read -r f; do files+=("$f"); done < <(git diff --cached --name-only --diff-filter=ACMR | kotlin_files)

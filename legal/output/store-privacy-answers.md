@@ -1,7 +1,7 @@
 # Store privacy answers — Money Toolkit
 
-Generated from `app-profile/privacy.yaml` by `legal/generate.sh`. Do not edit; change the inventory and
-re-run the generator. The privacy policy URL for both stores: https://mifos-products.pages.dev/mobile/kmp-project-template/privacy/
+Generated from `app-profile/privacy.yaml`. Do not edit: change the inventory and commit (the pre-commit
+hook regenerates this), or run `./gradlew syncForkConfig`. The privacy policy URL for both stores: https://mifos-products.pages.dev/mobile/kmp-project-template/privacy/
 
 ## Google Play — Data safety
 
@@ -25,7 +25,8 @@ only on our behalf (for example Google Firebase) are not sharing.
 
 ## Apple App Store — App Privacy
 
-App Store Connect → App Privacy → Get Started.
+`app-privacy-details.json` (beside this file, and in each Apple `app-content/`) is what fastlane's
+`upload_app_privacy_details_to_app_store` uploads. By hand: App Store Connect → App Privacy → Get Started.
 
 - Do you or your third-party partners collect data from this app? **Yes**
 

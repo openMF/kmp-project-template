@@ -258,6 +258,13 @@ rules:
   # from the merged _data). Declared FIRST so it wins over the platforms/**/*.yaml merge rule below.
   - glob: "app-profile/**/app-content/**"
     owner: fork
+  # The data inventory (legal/generate.sh renders the privacy policy + store privacy answers from it) is
+  # a statement of FACT about this fork's app, so it is never merged: a template service row merged into
+  # a fork that stripped the demo would make the fork's policy name a service it never calls. A fork
+  # without one gets a WARN from product-health's privacy-inventory check telling it to start from the
+  # template's copy.
+  - glob: "app-profile/privacy.yaml"
+    owner: fork
   # structured yaml config — 3-way on the fork's file (fork keeps what it wrote; template adds what is new)
   # key-ownership schemas (`<file>.schema.yaml`) — the template's rules for merging the yaml beside them
   - glob: "app-profile/**/*.schema.yaml"

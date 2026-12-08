@@ -7,14 +7,21 @@
 #   bash legal/generate.sh
 #
 # Prerequisites:
-#   - gradle/fork.properties filled in from gradle/fork.properties.template
+#   - app-profile/app.yaml (identity, org, legal) and app-profile/privacy.yaml (data inventory)
+#   - ruby (renders the inventory; the same Ruby the deployment scripts use)
 #   - envsubst available (part of GNU gettext — brew install gettext on macOS)
 #
 # Output:
-#   legal/output/privacy-policy.md  — commit this file; use its raw GitHub URL
-#   legal/output/terms.md           — commit this file; use its raw GitHub URL
+#   legal/output/privacy-policy.md        — commit this file; publish it at org.privacy_url
+#   legal/output/terms.md                 — commit this file; use its raw GitHub URL
+#   legal/output/play-data-safety.csv     — Play Console → Data safety → Import from CSV
+#   legal/output/store-privacy-answers.md — the Play and App Store privacy answers, in words
 #
-# CI override (skip fork.properties, inject via ENV):
+# The privacy policy and the store answers render from app-profile/privacy.yaml (the data
+# inventory) when it exists; scripts/product-health/checks/privacy-inventory.sh checks that file
+# against the code and fails when legal/output/ is not a fresh render of it.
+#
+# CI override (takes precedence over app-profile; inject via ENV):
 #   COMPANY_NAME="Acme" JURISDICTION="India" EFFECTIVE_DATE="June 1, 2026" \
 #   LEGAL_CONTACT_EMAIL="privacy@acme.com" bash legal/generate.sh
 
@@ -41,17 +48,17 @@ source "$LEGAL_DIR/_shared/config.sh"
 # ── Validate required fields ──────────────────────────────────────────────────
 
 MISSING=()
-[[ -z "${APP_NAME:-}"            ]] && MISSING+=("APP_NAME (gradle/libs.versions.toml → appDisplayName)")
-[[ -z "${COMPANY_NAME:-}"        ]] && MISSING+=("COMPANY_NAME (gradle/fork.properties → legal.company.name or org.name)")
-[[ -z "${JURISDICTION:-}"        ]] && MISSING+=("JURISDICTION (gradle/fork.properties → legal.jurisdiction)")
-[[ -z "${EFFECTIVE_DATE:-}"      ]] && MISSING+=("EFFECTIVE_DATE (gradle/fork.properties → legal.effective.date)")
-[[ -z "${LEGAL_CONTACT_EMAIL:-}" ]] && MISSING+=("LEGAL_CONTACT_EMAIL (gradle/fork.properties → legal.contact.email or org.email)")
+[[ -z "${APP_NAME:-}"            ]] && MISSING+=("APP_NAME (app-profile/app.yaml → identity.app_name)")
+[[ -z "${COMPANY_NAME:-}"        ]] && MISSING+=("COMPANY_NAME (app-profile/app.yaml → legal.company_name or org.name)")
+[[ -z "${JURISDICTION:-}"        ]] && MISSING+=("JURISDICTION (app-profile/app.yaml → legal.jurisdiction)")
+[[ -z "${EFFECTIVE_DATE:-}"      ]] && MISSING+=("EFFECTIVE_DATE (app-profile/app.yaml → legal.effective_date)")
+[[ -z "${LEGAL_CONTACT_EMAIL:-}" ]] && MISSING+=("LEGAL_CONTACT_EMAIL (app-profile/app.yaml → legal.contact_email or org.email)")
 
 if [[ ${#MISSING[@]} -gt 0 ]]; then
   echo "ERROR: Missing required values:"
   for m in "${MISSING[@]}"; do echo "  • $m"; done
   echo ""
-  echo "Copy gradle/fork.properties.template → gradle/fork.properties and fill in the legal.* keys."
+  echo "Fill in the legal: block of app-profile/app.yaml (or set the variables above in the environment)."
   exit 1
 fi
 
@@ -78,7 +85,15 @@ echo "   Contact:       ${LEGAL_CONTACT_EMAIL}"
 echo ""
 echo "Output:"
 
-render "$LEGAL_DIR/privacy-policy/template.md" "$OUTPUT_DIR/privacy-policy.md"
+# The privacy policy renders from the fork's data inventory (app-profile/privacy.yaml), together with
+# the Play Data safety CSV and the App Store privacy answers, so all three say the same thing. A fork
+# that has no inventory yet keeps its own legal/privacy-policy/template.md, rendered as before.
+if [[ -f "$LEGAL_DIR/../app-profile/privacy.yaml" ]]; then
+  command -v ruby &>/dev/null || { echo "ERROR: ruby is required to render app-profile/privacy.yaml"; exit 1; }
+  ruby "$LEGAL_DIR/privacy/inventory.rb" render "$LEGAL_DIR/.." "$OUTPUT_DIR"
+else
+  render "$LEGAL_DIR/privacy-policy/template.md" "$OUTPUT_DIR/privacy-policy.md"
+fi
 render "$LEGAL_DIR/terms/template.md"          "$OUTPUT_DIR/terms.md"
 
 echo ""
@@ -95,12 +110,13 @@ if [[ -n "$GITHUB_SLUG" ]]; then
   echo "  Privacy policy: ${BASE}/privacy-policy.md"
   echo "  Terms:          ${BASE}/terms.md"
   echo ""
-  echo "Set org.privacy.url in gradle/fork.properties to the privacy policy URL above,"
-  echo "then run ./gradlew syncForkConfig to propagate it to all store metadata."
+  echo "Publish privacy-policy.md where org.privacy_url in app-profile/app.yaml points,"
+  echo "then run ./gradlew syncForkConfig to propagate that URL to all store metadata."
 else
   echo "  Privacy policy: legal/output/privacy-policy.md"
   echo "  Terms:          legal/output/terms.md"
 fi
 
 echo ""
-echo "Next: commit legal/output/ and update org.privacy.url in gradle/fork.properties"
+echo "Next: commit legal/output/, publish the policy at org.privacy_url, and import"
+echo "      play-data-safety.csv in Play Console (see store-privacy-answers.md)."

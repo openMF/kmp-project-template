@@ -1,7 +1,7 @@
 # `scripts/product-health/`
 
 > Part of [`scripts/`](../scripts.md)  
-> **Measured:** 506 tracked files — 186× `.kt`, 94× `.sh`, 76× `.md`, 55× `.yaml`, 12× `.gitkeep`
+> **Measured:** 508 tracked files — 186× `.kt`, 96× `.sh`, 76× `.md`, 55× `.yaml`, 12× `.gitkeep`
 
 ### Scripts
 
@@ -29,6 +29,7 @@
 | `no-vacuous-assert.sh` | a test that cannot fail is worse than no test. |
 | `ownership-naming.sh` | a source file's name prefix says who owns it, and the contract agrees. |
 | `pbxproj-merge.sh` | the Xcode project survives a template sync intact. |
+| `privacy-inventory.sh` | the privacy policy says only what the app does. |
 | `ruby-toolchain-coherence.sh` | ONE Ruby version, declared once, reachable everywhere. |
 | `secrets-alias-namespace.sh` | DIRECTIONAL guard on the vault-facing secrets files |
 | `secrets-needs-generated.sh` | deployment/**/secrets-needs.yaml agree with secrets/LAYOUT.yaml. |
@@ -36,9 +37,8 @@
 | `self-test-canaries.sh` | runs every product-health canary (tests/*/run.sh) so the RED/GREEN |
 | `shell-portability.sh` | tracked shell scripts must run on the RUNNERS, not just on a Mac. |
 | `store-archetype-coverage.sh` | the 8 Store5 archetypes each keep a real showcase. |
-| `store-fork-seam-wiring.sh` | the template actually CONSULTS its fork seams. |
 
-_…and 64 more._
+_…and 66 more._
 
 <!-- tree-scaffold:end -->
 ## Significance

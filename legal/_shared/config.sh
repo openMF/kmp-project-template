@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # legal/_shared/config.sh
 #
-# Reads gradle/libs.versions.toml (runtime SoT) + gradle/fork.properties
-# (fork-specific values) and exports all variables consumed by the templates.
+# Reads app-profile/app.yaml (the fork SoT), then gradle/fork.properties
+# and gradle/libs.versions.toml as fallbacks, and exports the variables the templates use.
 #
 # Usage: source legal/_shared/config.sh
 # Then:  envsubst "${LEGAL_VARS}" < template.md > output.md
@@ -28,42 +28,53 @@ _toml() {
 # Never parse fork.properties directly — scripts/_shared/fork-props.sh is the
 # single reader, enforced by product-health's fork-props-single-reader check.
 _prop() {
-  FORK_PROPERTIES="$REPO_ROOT/gradle/fork.properties" fp_get "$1"
+  # Absent bridge or key → empty, never an error: under `set -e` a missing key used to end the
+  # generator silently, and gradle/fork.properties is gitignored, so every fresh clone hit it.
+  FORK_PROPERTIES="$REPO_ROOT/gradle/fork.properties" fp_get "$1" || true
 }
 
-# ── App identity (from libs.versions.toml — never hardcode these) ─────────────
+# ── app-profile (the fork SoT) through the same reader the privacy policy uses ─────
+# legal/privacy/inventory.rb owns the app.yaml → variable mapping, so the shell does not parse
+# app-profile a second way. Each value lands in _AP_<VAR>; ENV still wins, fork.properties is last.
+if [ -f "$REPO_ROOT/app-profile/app.yaml" ] && command -v ruby >/dev/null 2>&1; then
+  while IFS=$'\t' read -r _k _v; do
+    [ -n "$_k" ] && printf -v "_AP_$_k" '%s' "$_v"
+  done < <(ruby "$REPO_ROOT/legal/privacy/inventory.rb" identity "$REPO_ROOT" 2>/dev/null || true)
+fi
 
+# _pick <VAR> <fork.properties key> — ENV, then app-profile, then the fork.properties bridge.
+_pick() {
+  local var="$1" ap="_AP_$1" cur="${!1:-}"
+  [ -n "$cur" ] || cur="${!ap:-}"
+  [ -n "$cur" ] || cur="$(_prop "$2")"
+  export "$var=$cur"
+}
+
+# ── App identity ──────────────────────────────────────────────────────────────
+
+_pick APP_NAME app.display.name
+_pick APP_ID app.id
 export APP_NAME="${APP_NAME:-$(_toml appDisplayName)}"
 export APP_ID="${APP_ID:-$(_toml appId)}"
 export APP_PROJECT_NAME="${APP_PROJECT_NAME:-$(_toml projectName)}"
 
-# ── Organization (from fork.properties → ENV override for CI) ─────────────────
+# ── Organization and legal entity ─────────────────────────────────────────────
 
-export ORG_NAME="${ORG_NAME:-$(_prop org.name)}"
-export ORG_EMAIL="${ORG_EMAIL:-$(_prop org.email)}"
-export APP_WEBSITE="${APP_WEBSITE:-$(_prop org.marketing.url)}"
-export APP_SUPPORT_URL="${APP_SUPPORT_URL:-$(_prop org.support.url)}"
+_pick ORG_NAME org.name
+_pick ORG_EMAIL org.email
+_pick APP_WEBSITE org.marketing.url
+_pick COMPANY_NAME legal.company.name
+_pick JURISDICTION legal.jurisdiction
+_pick EFFECTIVE_DATE legal.effective.date
+_pick LEGAL_CONTACT_EMAIL legal.contact.email
+_pick PRIVACY_POLICY_URL org.privacy.url
+_pick SUPPORT_URL org.support.url
 
-# ── Legal-specific (from fork.properties → ENV override for CI) ───────────────
-
-export COMPANY_NAME="${COMPANY_NAME:-$(_prop legal.company.name)}"
-export JURISDICTION="${JURISDICTION:-$(_prop legal.jurisdiction)}"
-export EFFECTIVE_DATE="${EFFECTIVE_DATE:-$(_prop legal.effective.date)}"
-export LEGAL_CONTACT_EMAIL="${LEGAL_CONTACT_EMAIL:-$(_prop legal.contact.email)}"
-
-# ── Fallbacks: legal fields fall back to org fields if not set ────────────────
-
+# Legal fields fall back to the organization; support falls back to the website.
 export COMPANY_NAME="${COMPANY_NAME:-${ORG_NAME}}"
 export LEGAL_CONTACT_EMAIL="${LEGAL_CONTACT_EMAIL:-${ORG_EMAIL}}"
-
-# ── Privacy policy URL (auto-derived from repo if not explicitly set) ─────────
-# Forks can override via fork.properties org.privacy.url or ENV.
-# Default: raw GitHub URL pointing to the committed output file.
-
-_PRIVACY_PROP="$(_prop org.privacy.url)"
-_SUPPORT_PROP="$(_prop org.support.url)"
-export PRIVACY_POLICY_URL="${PRIVACY_POLICY_URL:-${_PRIVACY_PROP}}"
-export SUPPORT_URL="${SUPPORT_URL:-${_SUPPORT_PROP:-${APP_WEBSITE}}}"
+export SUPPORT_URL="${SUPPORT_URL:-${APP_WEBSITE}}"
+export APP_SUPPORT_URL="${APP_SUPPORT_URL:-${SUPPORT_URL}}"
 
 # ── Explicit variable list for envsubst (prevents substituting unrelated $vars) ─
 

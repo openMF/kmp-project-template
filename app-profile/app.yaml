@@ -303,7 +303,7 @@ org:
 legal:
   company_name: Mifos Initiative
   jurisdiction: United States
-  effective_date: June 6, 2026
+  effective_date: December 8, 2026
   contact_email: team@mifos.org
 
 # Distinguished name baked into a generated Android keystore.

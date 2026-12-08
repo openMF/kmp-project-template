@@ -46,6 +46,34 @@ internal fun signedInByDefault(security: Map<*, *>?): Boolean =
 internal fun firstRunOnboarding(security: Map<*, *>?): Boolean =
     security?.get("first_run_onboarding")?.toString()?.trim()?.lowercase() == "true"
 
+private val CERTIFICATE_PIN = Regex("^sha256/[A-Za-z0-9+/]{43}=$")
+
+/**
+ * `app.yaml#network.access_points[].pins` → `AccessPoint.pins` (KMPPT-105). Absent or empty = no pinning.
+ * Each pin is `sha256/` + the base64 SHA-256 of the certificate's SubjectPublicKeyInfo. Fails the sync
+ * rather than shipping a pin set that would break the app on every device:
+ * - a malformed pin (it would match nothing, so every request to the host would fail);
+ * - a single pin — the next certificate rotation would lock out every installed app, so a backup key's
+ *   pin is required;
+ * - pins on a non-HTTPS endpoint, which has no certificate to check.
+ */
+internal fun certificatePins(accessPoint: Map<*, *>): List<String> {
+    val id = accessPoint["id"]
+    val pins = (accessPoint["pins"] as? List<*>).orEmpty().map { it?.toString()?.trim().orEmpty() }.distinct()
+    if (pins.isEmpty()) return pins
+    pins.firstOrNull { !CERTIFICATE_PIN.matches(it) }?.let {
+        throw IllegalArgumentException("app.yaml access point '$id': pin '$it' is not sha256/<44-character base64>")
+    }
+    require(pins.size >= 2) {
+        "app.yaml access point '$id': declare at least two pins — the current key and a backup — or a certificate " +
+            "rotation locks every installed app out"
+    }
+    require(accessPoint["base_url"]?.toString()?.startsWith("https://") == true) {
+        "app.yaml access point '$id': pins need an https:// base_url"
+    }
+    return pins
+}
+
 private val DEEP_LINK_SCHEME = Regex("^[a-z][a-z0-9+.-]*$")
 private val DEEP_LINK_HOST = Regex("^(\\*\\.)?[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$")
 
@@ -1075,6 +1103,16 @@ abstract class SyncForkConfigTask : DefaultTask() {
             if (basePath != null) sb.append("            basePath = \"${esc(basePath)}\",\n")
             sb.append("            loggableHost = \"${esc(host)}\",\n")
             if (proxied != null) sb.append("            proxiedHost = \"${esc(proxied)}\",\n")
+            val pins = try {
+                certificatePins(m)
+            } catch (e: IllegalArgumentException) {
+                throw org.gradle.api.GradleException("syncForkConfig: ${e.message}")
+            }
+            if (pins.isNotEmpty()) {
+                sb.append("            pins = listOf(\n")
+                pins.forEach { sb.append("                \"${esc(it)}\",\n") }
+                sb.append("            ),\n")
+            }
             // Declared headers. A `value:` is baked in; a `runtime:` emits the KEY only — the value
             // is written to RuntimeHeaderStore at login and read again on every request, because a
             // credential captured when this singleton client was built could never become a token

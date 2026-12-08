@@ -402,6 +402,15 @@ security:
   # ships feature/onboarding (three intro pages + the analytics / crash-report consent page) but keeps it
   # off by default; set `true` to show it on first run. ABSENT means `false`.
   first_run_onboarding: false
+  # The deep links RootNavScreen routes to ForkDeepLinkRegistry — everything else is dropped first.
+  # DENY BY DEFAULT: the template ships no deep links, so both lists are empty. ABSENT means empty.
+  #   schemes  your custom scheme (`myapp` for myapp://…), and/or `https` for App Links / Universal Links
+  #   hosts    for https links only: the hosts you verified (`example.com`; `*.example.com` = its subdomains)
+  # A link with user info (`a@b`), an encoded or IP host, whitespace or a backslash is refused whatever
+  # these say (core-base/security DeepLinkValidator).
+  deep_links:
+    schemes: []
+    hosts: []
 
 # Privacy consent (GDPR Art. 6(1)(a) / 7): analytics and crash reporting are CONSENT-based processing, so
 # they must start OFF and be as easy to withdraw as to give (Settings → Privacy). These are only the

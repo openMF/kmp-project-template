@@ -17,10 +17,12 @@ import cmp.navigation.rootnav.RootNavViewModel
 import kpt.core.base.common.di.CommonModule
 import kpt.core.base.firebase.di.firebaseModule
 import kpt.core.base.platform.di.platformModule
+import kpt.core.base.security.DeepLinkValidator
 import kpt.core.base.security.di.SecurityModule
 import kpt.core.data.di.DataModule
 import kpt.core.database.di.DatabaseModule
 import kpt.core.datastore.di.DatastoreModule
+import kpt.core.model.config.AppSecurityConfig
 import kpt.core.store.di.appStoreModule
 import kpt.sync.di.SyncModule
 import org.koin.core.module.dsl.singleOf
@@ -46,6 +48,10 @@ object KoinModules {
 
         // Applies the stored analytics consent to the SDK; started once by initKoin.
         singleOf(::PrivacyConsentApplier)
+
+        // The deep links this app routes, from app-profile/app.yaml#security.deep_links. Replaces
+        // core-base's deny-all default (last binding wins); RootNavScreen drops anything it refuses.
+        single { DeepLinkValidator(AppSecurityConfig.DEEP_LINK_SCHEMES, AppSecurityConfig.DEEP_LINK_HOSTS) }
     }
 
     private val featureModule = module {

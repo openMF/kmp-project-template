@@ -44,6 +44,7 @@ import cmp.navigation.ui.rememberKptNavController
 import cmp.navigation.utils.toObjectNavigationRoute
 import com.mobilebytelabs.kmptoolkit.deeplink.DeepLinkHandler
 import kpt.core.base.designsystem.theme.motion
+import kpt.core.base.security.SecureNavHandler
 import kpt.core.base.ui.KptConnectivityBanner
 import kpt.core.base.ui.util.NonNullEnterTransitionProvider
 import kpt.core.base.ui.util.NonNullExitTransitionProvider
@@ -51,6 +52,7 @@ import kpt.core.base.ui.util.RootTransitionProviders
 import kpt.feature.onboarding.OnboardingRoute
 import kpt.feature.onboarding.navigateToOnboarding
 import kpt.feature.onboarding.onboardingDestination
+import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 import kotlin.concurrent.atomics.AtomicReference
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
@@ -62,6 +64,7 @@ import kotlin.concurrent.atomics.ExperimentalAtomicApi
 fun RootNavScreen(
     modifier: Modifier = Modifier,
     viewModel: RootNavViewModel = koinViewModel(),
+    deepLinks: SecureNavHandler = koinInject(),
     navController: NavHostController = rememberKptNavController(name = "RootNavScreen"),
     onSplashScreenRemoved: () -> Unit = {},
 ) {
@@ -127,6 +130,12 @@ fun RootNavScreen(
     val deepLinkBackStackEntry by navController.currentBackStackEntryAsState()
     LaunchedEffect(pendingDeepLink, deepLinkBackStackEntry, state) {
         val link = pendingDeepLink ?: return@LaunchedEffect
+        // Deny by default (KMPPT-105): only schemes/hosts declared in app.yaml#security.deep_links reach the
+        // fork's router. Anything else is dropped here, so a crafted link never gets to choose a destination.
+        if (!deepLinks.isDeepLinkSafe(link.raw)) {
+            DeepLinkHandler.clear()
+            return@LaunchedEffect
+        }
         val atAuthenticatedRoot = deepLinkBackStackEntry?.destination?.rootLevelRoute() ==
             AuthenticatedGraphRoute.toObjectNavigationRoute()
         if (state is RootNavState.UserUnlocked && atAuthenticatedRoot &&

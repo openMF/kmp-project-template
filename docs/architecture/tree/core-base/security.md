@@ -2,11 +2,11 @@
 
 > **Layer:** core-base — framework-shared; generators CONSUME, never write
 > **Corpus surface:** `CORE_BASE_SECURITY.md`
-> **Measured:** 46 Kotlin files, 11 test files
+> **Measured:** 43 Kotlin files, 7 test files
 
 ## Principal types
 
-`BiometricAuthenticator`, `BiometricResult`, `CertificatePinConfig`, `DeepLinkValidator`, `FailedAttemptTracker`, `FailureAction`, `PasscodeHasher`, `SecureAuthManager`, `SecureNavHandler`, `SecureWiper`, `SecurityConfig`, `SecurityPolicy`, `SecurityState`, `SensitiveString`  …and 3 more
+`BiometricAuthenticator`, `BiometricResult`, `CertificatePinConfig`, `DeepLinkValidator`, `FailedAttemptTracker`, `FailureAction`, `SecureAuthManager`, `SecureNavHandler`, `SecureWiper`, `SecurityConfig`, `SecurityPolicy`, `SecurityState`, `SensitiveString`, `SessionManager`  …and 1 more
 
 <!-- scaffold:end -->
 
@@ -14,10 +14,37 @@
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core-base/security sha=be136f7c74cb333e51eb39a20ba8fbcb1b26cc19 -->
+### Deep links are denied by default (KMPPT-105)
+
+Inbound links reach the app through cmp-deep-link's `DeepLinkHandler`; `RootNavScreen` passes each one
+through `SecureNavHandler` **before** `ForkDeepLinkRegistry.route` sees it, and drops what it refuses.
+The app shell binds `DeepLinkValidator(AppSecurityConfig.DEEP_LINK_SCHEMES, AppSecurityConfig.DEEP_LINK_HOSTS)`
+over this module's deny-all default, from `app-profile/app.yaml#security.deep_links`:
+
+```yaml
+security:
+  deep_links:
+    schemes: [myapp, https]          # myapp://… and verified App Links / Universal Links
+    hosts: [example.com, "*.example.com"]   # https only; *.x = subdomains, not x itself
+```
+
+Both lists empty (the template) = no deep link is routed. The parse is strict and refuses anything it
+would have to guess about: user info (`https://trusted@evil/`), percent-encoded or IP or non-DNS hosts,
+whitespace, control characters, backslashes, a non-numeric port, links over 2048 characters. A refusal
+is logged with its reason only, never the link, which can carry tokens. `syncForkConfig` fails on a
+malformed scheme or host, and on hosts declared without `https`.
+
+### `SensitiveString` never hands out a `String`
+
+Read a secret inside `read { chars -> }` or take `toUtf8Bytes()` (a copy the caller wipes); compare
+with `matches()`, which takes the same time wherever the values differ. `close()` zeroes the buffer and
+every read after it throws. `fromChars()` copies a password field's buffer and zeroes the original.
+`value()` is deprecated: it returns a `String`, which cannot be wiped.
+
+<!-- api-docs:begin module=core-base/security sha=51596809c98ceb9562cbea2f5230836dd6ba9c7c -->
 ## API reference
 
-_Generated from `core-base/security` at tree `be136f7c74cb` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/security` at tree `51596809c98c` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is
@@ -68,14 +95,9 @@ The outcome of one biometric prompt.
 ### `core-base/security/src/commonMain/kotlin/kpt/core/base/security/BuildInfo.kt`
 
 ```kotlin
-fun declareReleaseBuild(isRelease: Boolean)
+expect fun isReleaseBuild(): Boolean
 ```
-Records whether this is a release build, from a BUILD-TIME flag the app knows and a library does not (Android `BuildConfig.DEBUG`). Called once at startup by `initKoin`; from then on it is the answer `isReleaseBuild` gives on every platform.
-
-```kotlin
-fun isReleaseBuild(): Boolean = declaredRelease ?: platformIsReleaseBuild()
-```
-Whether this is a release build: the value declared at startup (`declareReleaseBuild`), else the platform's own signal.
+Platform-specific build type detection. Each platform provides its own heuristic to determine whether the app is running in a release configuration. Used by `SecurityConfig` to auto-configure security policies without consumer input.
 
 ### `core-base/security/src/commonMain/kotlin/kpt/core/base/security/CertificatePinConfig.kt`
 
@@ -84,7 +106,7 @@ data class CertificatePinConfig(
 ```
 Configuration for TLS certificate pinning per hostname. Consumer apps must configure pins for their API domains.
 
-<details><summary>Used in the template — <code>core-base/network/src/androidMain/kotlin/kpt/core/base/network/KtorHttpClient.android.kt:35</code></summary>
+<details><summary>Used in the template — <code>core-base/network/src/androidMain/kotlin/kpt/core/base/network/KtorHttpClient.android.kt:46</code></summary>
 
 ```kotlin
  */
@@ -103,7 +125,7 @@ fun httpClient(
 ```kotlin
 class DeepLinkValidator(
 ```
-Validates deep link URIs against a whitelist of allowed schemes and hosts to prevent open-redirect and injection attacks. Consumer apps register their allowed patterns during initialization.
+Decides whether an inbound deep link may be routed. **Deny by default**: a link is accepted only when its scheme is in `allowedSchemes` and, for `http`/`https` links (App Links, Universal Links), its host is in `allowedHosts`.
 
 <details><summary>Used in the template — <code>core-base/security/src/commonMain/kotlin/kpt/core/base/security/SecureNavHandler.kt:21</code></summary>
 
@@ -158,27 +180,6 @@ What the tracker did in response to a failed attempt — the caller's cue for wh
 
 </details>
 
-### `core-base/security/src/commonMain/kotlin/kpt/core/base/security/PasscodeHasher.kt`
-
-```kotlin
-class PasscodeHasher(
-```
-One-way hashing for the app-lock passcode. The passcode itself is never stored: only `pbkdf2-sha256$<iterations>$<salt>$<hash>` (Base64), with a fresh random salt per passcode.
-
-<details><summary>Used in the template — <code>core/datastore/src/commonMain/kotlin/kpt/core/datastore/prefs/UserPreferencesRepositoryImpl.kt:50</code></summary>
-
-```kotlin
-    private val dispatcher: DispatcherManager,
-    /** Hashes the passcode one way; the passcode itself is never stored (KMPPT-102). */
-    private val passcodeHasher: PasscodeHasher,
-) : UserPreferencesRepository {
-
-    init {
-        migrateIfNeeded()
-```
-
-</details>
-
 ### `core-base/security/src/commonMain/kotlin/kpt/core/base/security/SecureAuthManager.kt`
 
 ```kotlin
@@ -198,16 +199,16 @@ authManager.onAuthSuccess()
 
 </details>
 
-<details><summary>Used in the template — <code>core-base/security/src/commonMain/kotlin/kpt/core/base/security/di/SecurityModule.kt:49</code></summary>
+<details><summary>Used in the template — <code>core-base/security/src/commonMain/kotlin/kpt/core/base/security/di/SecurityModule.kt:45</code></summary>
 
 ```kotlin
     single { DeepLinkValidator() }
     single { SecureNavHandler(get()) }
     single { SecureAuthManager(get(), get(), get()) }
-    single { PasscodeHasher(randomBytes = get<SecureRandom>()::nextBytes) }
 }
 
 /**
+ * Per-target security bindings supplied by each `actual` — the keystore/keychain backing and the
 ```
 
 </details>
@@ -219,15 +220,16 @@ class SecureNavHandler(
 ```
 Deep link security handler wrapping `DeepLinkValidator`. Provides a clean API for navigation code to validate incoming deep links before processing them.
 
-<details><summary>Used in the template — <code>core-base/security/src/commonMain/kotlin/kpt/core/base/security/di/SecurityModule.kt:48</code></summary>
+<details><summary>Used in the template — <code>core-base/security/src/commonMain/kotlin/kpt/core/base/security/di/SecurityModule.kt:44</code></summary>
 
 ```kotlin
     single { SessionManager(get()) }
     single { DeepLinkValidator() }
     single { SecureNavHandler(get()) }
     single { SecureAuthManager(get(), get(), get()) }
-    single { PasscodeHasher(randomBytes = get<SecureRandom>()::nextBytes) }
 }
+
+/**
 ```
 
 </details>
@@ -235,39 +237,20 @@ Deep link security handler wrapping `DeepLinkValidator`. Provides a clean API fo
 ### `core-base/security/src/commonMain/kotlin/kpt/core/base/security/SecureWiper.kt`
 
 ```kotlin
-class SecureWiper(private val targets: List<WipeTarget>)
+expect class SecureWiper()
 ```
-Destroys local sensitive data: the encryption key, the secure settings and the database files. It runs every `WipeTarget` registered in Koin.
+Securely wipes sensitive data from storage and memory. Used by `FailedAttemptTracker` when the wipe threshold is exceeded and by session management on logout.
 
-<details><summary>Used in the template — <code>core-base/security/src/commonMain/kotlin/kpt/core/base/security/FailedAttemptTracker.kt:25</code></summary>
+<details><summary>Used in the template — <code>core-base/security/src/androidMain/kotlin/kpt/core/base/security/SecureWiper.kt:16</code></summary>
 
 ```kotlin
-class FailedAttemptTracker(
-    private val policy: SecurityPolicy,
-    private val secureWiper: SecureWiper,
-    private val onLockout: () -> Unit = {},
-) {
-    @kotlin.concurrent.Volatile
-    private var failedCount: Int = 0
-```
 
-</details>
+/** Android implementation of `SecureWiper`. */
+actual class SecureWiper actual constructor() {
 
-```kotlin
-class WipeIncompleteException(
-```
-A wipe did not destroy everything it was asked to. `failedTargets` names what may still hold data; empty means nothing was registered to wipe, which is itself a failure.
-
-<details><summary>Used in the template — <code>core-base/security/src/commonTest/kotlin/kpt/core/base/security/SecureWiperTest.kt:55</code></summary>
-
-```kotlin
-        )
-
-        val failure = assertFailsWith<WipeIncompleteException> { wiper.wipeSecureStorage() }
-
-        assertEquals(listOf("field encryption key"), failure.failedTargets)
-        assertTrue(databaseDeleted, "one failing target must not leave the rest unwiped")
-    }
+    /** `wipeSecureStorage` on Android. */
+    actual fun wipeSecureStorage() {
+        Logger.w("SecureWiper") { "Secure storage wipe triggered" }
 ```
 
 </details>
@@ -279,7 +262,7 @@ data class SecurityConfig(
 ```
 Central configuration for all security behavior. Controls debug/release gates and configurable policy thresholds. Created per-platform in each app module and passed to `securityModule` as a function parameter to avoid Koin init-order issues.
 
-<details><summary>Used in the template — <code>core-base/security/src/commonMain/kotlin/kpt/core/base/security/di/SecurityModule.kt:39</code></summary>
+<details><summary>Used in the template — <code>core-base/security/src/commonMain/kotlin/kpt/core/base/security/di/SecurityModule.kt:36</code></summary>
 
 ```kotlin
     includes(platformSecurityModule)
@@ -287,8 +270,8 @@ Central configuration for all security behavior. Controls debug/release gates an
     single { SecurityConfig() }
     single { SecurityPolicy.default() }
     single { TamperDetector() }
-    // Every WipeTarget any module registered: the key, the secure settings, the database files.
-    single { SecureWiper(getAll<WipeTarget>()) }
+    single { SecureWiper() }
+    single { BiometricAuthenticator() }
 ```
 
 </details>
@@ -331,7 +314,7 @@ data class SecurityPolicy(
 ```
 Configurable security policy. Consumer apps can adjust thresholds based on their risk profile.
 
-<details><summary>Used in the template — <code>core-base/security/src/commonMain/kotlin/kpt/core/base/security/FailedAttemptTracker.kt:24</code></summary>
+<details><summary>Used in the template — <code>core-base/security/src/commonMain/kotlin/kpt/core/base/security/FailedAttemptTracker.kt:23</code></summary>
 
 ```kotlin
  */
@@ -390,18 +373,28 @@ CompositionLocal providing `SecurityState` to the composable tree. Provided by `
 ```kotlin
 class SensitiveString(private val chars: CharArray) : AutoCloseable
 ```
-Zeroable credential wrapper backed by `CharArray` instead of `String`. JVM String is immutable and can linger in memory. `SensitiveString` allows explicit zeroing after use to minimize exposure window.
+A secret (password, passcode, token) held in a `CharArray` that `close` overwrites with zeros.
 
-<details><summary>Used in the template — <code>core-base/security/src/commonTest/kotlin/kpt/core/base/security/SensitiveStringTest.kt:20</code></summary>
+<details><summary>Example</summary>
+
+```kotlin
+SensitiveString.fromChars(passwordField).use { secret ->
+    val bytes = secret.toUtf8Bytes()
+    try { vault.unlock(bytes) } finally { bytes.fill(0) }
+}
+```
+
+</details>
+
+<details><summary>Used in the template — <code>core-base/security/src/commonTest/kotlin/kpt/core/base/security/SensitiveStringTest.kt:25</code></summary>
 
 ```kotlin
     @Test
-    fun valueReturnsOriginalString() {
-        val sensitive = SensitiveString.fromString("secret123")
-        assertEquals("secret123", sensitive.value())
+    fun readGivesTheCharactersInScope() {
+        SensitiveString.fromString("secret123").use { secret ->
+            assertEquals("secret123", secret.read { it.concatToString() })
+        }
     }
-
-    @Test
 ```
 
 </details>
@@ -455,16 +448,16 @@ val SecurityModule = module
 ```
 Zero-config security Koin module. Auto-detects build type via platform-specific `kpt.core.base.security.isReleaseBuild` and registers all security components with sensible defaults.
 
-<details><summary>Used in the template — <code>core-base/security/src/androidMain/kotlin/kpt/core/base/security/di/SecurityModule.android.kt:22</code></summary>
+<details><summary>Used in the template — <code>core-base/security/src/androidMain/kotlin/kpt/core/base/security/di/SecurityModule.android.kt:20</code></summary>
 
 ```kotlin
 
 /** `platformSecurityModule` on Android. */
 actual val platformSecurityModule: Module = module {
     single { SecureKeyProvider() }
-    single<WipeTarget>(named("wipe.field-key")) {
-        val keys = get<SecureKeyProvider>()
-        WipeTarget("field encryption key") {
+    single { FieldEncryptor(get()) }
+    single { SecureRandom() }
+    single { CertificatePinConfig.default() }
 ```
 
 </details>
@@ -476,5 +469,5 @@ Per-target security bindings supplied by each `actual` — the keystore/keychain
 
 ---
 
-_17 type(s), 6 function(s)/property(ies); 23 carry KDoc at source; 2 authored example(s); 20 live call site(s)._
+_15 type(s), 5 function(s)/property(ies); 20 carry KDoc at source; 3 authored example(s); 18 live call site(s)._
 <!-- api-docs:end -->

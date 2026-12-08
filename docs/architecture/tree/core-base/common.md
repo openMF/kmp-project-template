@@ -264,16 +264,16 @@ fun WipeTarget(name: String, wipe: () -> Unit): WipeTarget = object : WipeTarget
 ```
 A `WipeTarget` with an explicit `name`.
 
-<details><summary>Used in the template — <code>core-base/database/src/androidMain/kotlin/kpt/core/base/database/DatabaseWipe.android.kt:23</code></summary>
+<details><summary>Used in the template — <code>core-base/database/src/androidDeviceTest/kotlin/kpt/core/base/database/AndroidDatabaseWipeTest.kt:51</code></summary>
 
 ```kotlin
- */
-fun databaseWipeModule(naming: DatabaseNaming): Module = module {
-    single<WipeTarget>(named("wipe.database")) {
-        val app = androidApplication()
-        WipeTarget("database") {
-            app.deleteDatabase(naming.fileName)
-            check(!app.getDatabasePath(naming.fileName).exists()) { "the database file is still present" }
+            modules(databaseWipeModule(naming))
+        }.koin
+        koin.get<WipeTarget>(named("wipe.database")).wipe()
+
+        listOf("", "-wal", "-shm", "-journal").forEach {
+            assertFalse(File(path.path + it).exists(), "${path.name}$it must be deleted by the wipe")
+        }
 ```
 
 </details>

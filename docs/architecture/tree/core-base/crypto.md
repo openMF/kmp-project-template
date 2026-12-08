@@ -65,16 +65,16 @@ expect class SecureKeyProvider
 ```
 Owns the field-encryption key in the platform's key store. The key never leaves this class. There is deliberately no accessor for the key's bytes.
 
-<details><summary>Used in the template — <code>core-base/crypto/src/androidDeviceTest/kotlin/kpt/core/base/crypto/AndroidKeystoreFieldEncryptorTest.kt:35</code></summary>
+<details><summary>Used in the template — <code>core/database/src/desktopTest/kotlin/kpt/core/database/currency/ChargeTypeConvertersEncryptionTest.kt:39</code></summary>
 
 ```kotlin
-class AndroidKeystoreFieldEncryptorTest {
+    fun restoreAWorkingEncryptor() {
+        // The encryptor is installed process-wide; leave a working one for every other test.
+        ChargeTypeConverters.install(FieldEncryptor(SecureKeyProvider(createTempDirectory("kpt-converter").toFile())))
+        dir.deleteRecursively()
+    }
 
-    private val keys = SecureKeyProvider()
-    private val encryptor = FieldEncryptor(keys)
-
-    @Before
-    fun startClean() = keys.deleteKey()
+    @Test
 ```
 
 </details>

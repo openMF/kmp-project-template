@@ -2,7 +2,7 @@
 
 > **Layer:** core — fork-owned; a codegen target
 > **Corpus surface:** `CORE_DESIGNSYSTEM.md`
-> **Measured:** 39 Kotlin files, 6 test files
+> **Measured:** 40 Kotlin files, 6 test files
 
 ## Principal types
 
@@ -32,10 +32,10 @@ val appTypography: KptTypography
 
 `KptThemeTypographyTest` checks that `MaterialTheme.typography` inside `KptTheme` is `appTypography`.
 
-<!-- api-docs:begin module=core/designsystem sha=0ada71d6082bd2c2d5f5de4073ebb071c030569c -->
+<!-- api-docs:begin module=core/designsystem sha=fdadd35e9e6d30dec9156e73144cd4d532f5b7f9 -->
 ## API reference
 
-_Generated from `core/designsystem` at tree `0ada71d6082b` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/designsystem` at tree `fdadd35e9e6d` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/designsystem/src/commonMain/kotlin/kpt/core/designsystem/chart/ChartTokens.kt`
@@ -984,6 +984,13 @@ val darkScheme = darkColorScheme(
 ```
 The assembled Material 3 dark scheme, wired from the palette tokens in `Color.kt`.
 
+### `core/designsystem/src/commonMain/kotlin/kpt/core/designsystem/theme/ForkTypography.kt`
+
+```kotlin
+val appTypography: KptTypography
+```
+The type scale `KptTheme` applies. The template ships the stock Material 3 scale set in `fontFamily`. A fork whose design system has its own sizes or weights returns that scale here, e.g.
+
 ### `core/designsystem/src/commonMain/kotlin/kpt/core/designsystem/theme/KptTheme.kt`
 
 ```kotlin
@@ -1061,11 +1068,6 @@ Resolve the active `Spacing` scale from composition.
 val fontFamily: FontFamily
 ```
 The app's font family, applied across the type scale. A fork overrides this to brand its typography without restating every style.
-
-```kotlin
-val appTypography: KptTypography
-```
-The type scale `KptTheme` applies — the fork-owned half of typography, as `ForkTheme.kt` is for colour. The template ships the stock Material 3 scale set in `fontFamily`.
 
 ### `core/designsystem/src/commonMain/kotlin/kpt/core/designsystem/utils/ModifierExt.kt`
 

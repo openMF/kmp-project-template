@@ -1193,8 +1193,8 @@ The full Material 3 color role set. Roles, not literal colors — a component as
         else -> if (darkTheme) darkScheme else lightScheme
     }.toKptColorScheme()
 
-    // The type scale is the fork's (`Type.kt#appTypography`), as the colour schemes are (`ForkTheme.kt`).
-    val mifosTypography = appTypography
+    // The type scale is the fork's (`ForkTypography.kt#appTypography`), as the colour schemes are (`ForkTheme.kt`).
+    val typography = appTypography
 ```
 
 </details>
@@ -1220,7 +1220,7 @@ interface KptTypography
 ```
 The Material 3 type scale — display through label, each in three sizes.
 
-<details><summary>Used in the template — <code>core/designsystem/src/commonMain/kotlin/kpt/core/designsystem/theme/Type.kt:54</code></summary>
+<details><summary>Used in the template — <code>core/designsystem/src/commonMain/kotlin/kpt/core/designsystem/theme/ForkTypography.kt:28</code></summary>
 
 ```kotlin
  * (the no-argument overload copies each style exactly, with no template adjustments).
@@ -1993,11 +1993,11 @@ Default `KptThemeProvider`, composing the five default scales into one design la
 <details><summary>Used in the template — <code>core/designsystem/src/commonMain/kotlin/kpt/core/designsystem/theme/KptTheme.kt:53</code></summary>
 
 ```kotlin
-    val mifosTypography = appTypography
+    val typography = appTypography
 
     val themeProvider = KptThemeProviderImpl(
         colors = colorScheme,
-        typography = mifosTypography,
+        typography = typography,
     )
 ```
 

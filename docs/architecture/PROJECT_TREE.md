@@ -24,21 +24,21 @@
 
 | Area | Files | Page |
 |---|---:|---|
-| `core/` | 459 | [`core/`](tree/core.md) |
-| `core-base/` | 516 | [`core-base/`](tree/core-base.md) |
+| `core/` | 462 | [`core/`](tree/core.md) |
+| `core-base/` | 548 | [`core-base/`](tree/core-base.md) |
 
 ## Codegen
 
 | Area | Files | Page |
 |---|---:|---|
 | `tools/` | 14 | [`tools/`](tree/tools.md) |
-| `build-logic/` | 50 | [`build-logic/`](tree/build-logic.md) |
+| `build-logic/` | 51 | [`build-logic/`](tree/build-logic.md) |
 
 ## Configuration
 
 | Area | Files | Page |
 |---|---:|---|
-| `app-profile/` | 163 | [`app-profile/`](tree/app-profile.md) |
+| `app-profile/` | 164 | [`app-profile/`](tree/app-profile.md) |
 | `gradle/` | 5 | [`gradle/`](tree/gradle.md) |
 | `secrets/` | 57 | [`secrets/`](tree/secrets.md) |
 
@@ -50,13 +50,13 @@
 | `.github/` | 15 | [`.github/`](tree/github.md) |
 | `fastlane/` | 4 | [`fastlane/`](tree/fastlane.md) |
 | `fastlane-config/` | 1 | [`fastlane-config/`](tree/fastlane-config.md) |
-| `legal/` | 6 | [`legal/`](tree/legal.md) |
+| `legal/` | 11 | [`legal/`](tree/legal.md) |
 
 ## Automation
 
 | Area | Files | Page |
 |---|---:|---|
-| `scripts/` | 568 | [`scripts/`](tree/scripts.md) |
+| `scripts/` | 570 | [`scripts/`](tree/scripts.md) |
 | `sync/` | 16 | [`sync/`](tree/sync.md) |
 | `tests/` | 30 | [`tests/`](tree/tests.md) |
 
@@ -75,7 +75,7 @@ oversight. A directory missing from a map reads the same as one nobody looked at
 |---|---:|---|
 | `.bundle/` | 1 | bundler config (two lines) |
 | `.run/` | 4 | IDE run configurations |
-| `.swiftpm-locks/` | 31 | generated SwiftPM resolution locks |
+| `.swiftpm-locks/` | 32 | generated SwiftPM resolution locks |
 | `META-INF/` | 1 | one service-registration file |
 | `config/` | 1 | the detekt config — documented where detekt is configured |
 | `docs/` | 133 | this documentation tree |

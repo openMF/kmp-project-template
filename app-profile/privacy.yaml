@@ -31,9 +31,11 @@ controller:
   # Every key optional; absent = the org/legal values from app.yaml.
   address: ""                              # postal address; GDPR Art. 13 asks for the controller's contact details
   # India DPDP Act 2023 s.8(10): a contact who answers data-protection questions and complaints.
+  # Empty = "Privacy team, <legal.company_name>" at <legal.contact_email> from app.yaml, so a fork's
+  # policy names ITS contact without editing this file. Set them to name a specific person or mailbox.
   grievance_officer:
-    name: Privacy team, Mifos Initiative
-    email: team@mifos.org
+    name: ""
+    email: ""
   # GDPR Art. 37 data protection officer — only when one is appointed.
   dpo: null                                # { name: "", email: "" }
   # GDPR Art. 27 / UK GDPR: a representative is required when you are outside the EU/UK and

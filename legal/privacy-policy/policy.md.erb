@@ -34,9 +34,8 @@ Android, iOS, macOS, desktop and the web. It is published by <%= org %> ("we", "
 the "Data Fiduciary" under India's Digital Personal Data Protection Act 2023).
 
 - Contact: **<%= id["LEGAL_CONTACT_EMAIL"] %>**<%= controller["address"].to_s.empty? ? "" : " · #{controller["address"]}" %>
-<%- if (g = controller["grievance_officer"]) -%>
+<%- g = grievance_officer -%>
 - Grievance officer (India) and privacy contact: <%= g["name"] %> — **<%= g["email"] %>**
-<%- end -%>
 <%- if (d = controller["dpo"]) -%>
 - Data protection officer: <%= d["name"] %> — **<%= d["email"] %>**
 <%- end -%>

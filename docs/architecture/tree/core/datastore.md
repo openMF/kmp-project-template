@@ -2,7 +2,7 @@
 
 > **Layer:** core — fork-owned; a codegen target
 > **Corpus surface:** `CORE_DATASTORE.md`
-> **Measured:** 9 Kotlin files, 2 test files
+> **Measured:** 10 Kotlin files, 3 test files
 
 ## Principal types
 
@@ -14,10 +14,10 @@
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core/datastore sha=3294924c84475b0114d48b6dd8ca35d0fa5aad63 -->
+<!-- api-docs:begin module=core/datastore sha=2d079dffd2a5f85e89276568a1c632de67f851b6 -->
 ## API reference
 
-_Generated from `core/datastore` at tree `3294924c8447` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/datastore` at tree `2d079dffd2a5` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/datastore/src/commonMain/kotlin/kpt/core/datastore/di/DatastoreModule.kt`
@@ -60,7 +60,7 @@ interface AppReviewPromptStore
 ```
 Persisted state behind the in-app review prompt — when it was last shown and whether the user already responded.
 
-<details><summary>Used in the template — <code>core/datastore/src/commonMain/kotlin/kpt/core/datastore/di/DatastoreModule.kt:45</code></summary>
+<details><summary>Used in the template — <code>core/datastore/src/commonMain/kotlin/kpt/core/datastore/di/DatastoreModule.kt:46</code></summary>
 
 ```kotlin
     // Review-prompt counters — Settings-backed, DEVICE-scoped (survives sign-out, unlike user prefs).
@@ -82,7 +82,7 @@ class SettingsAppReviewPromptStore(
 ```
 `Settings`-backed `AppReviewPromptStore`, using the same plain store as user preferences.
 
-<details><summary>Used in the template — <code>core/datastore/src/commonMain/kotlin/kpt/core/datastore/di/DatastoreModule.kt:46</code></summary>
+<details><summary>Used in the template — <code>core/datastore/src/commonMain/kotlin/kpt/core/datastore/di/DatastoreModule.kt:47</code></summary>
 
 ```kotlin
     // Read once per launch by the app shell, which asks AppReviewConfig whether they justify a prompt.
@@ -194,7 +194,8 @@ Repository interface for managing user preferences with reactive capabilities. T
 - `val userData: StateFlow<UserData>` — The whole preference aggregate as hot state. A StateFlow, not a Flow, because almost every screen reads it during composition and needs a value immediately.
 - `val authToken: String?` — The stored credential, or null when signed out. Synchronous read for a caller that already has one in hand; prefer `observeAuthToken` when the value can change under you.
 - `val observeAuthToken: Flow<String?>` — The credential as a stream, re-emitting on sign-in and sign-out.
-- `val passcode: String` — The app-lock passcode. Synchronous — the lock screen compares it on each keystroke.
+- `val hasPasscode: Boolean` — Whether an app-lock passcode is set. The passcode itself is never readable — see `verifyPasscode`.
+- `suspend fun verifyPasscode(candidate: String): Boolean` — True when `candidate` is the app-lock passcode. Only a salted one-way hash is stored (KMPPT-102), so this is the one way to check it. Deliberately slow; it runs off the main thread.
 - `val observeLanguage: Flow<LanguageConfig>` — Selected language, re-emitting on change so the locale switch takes effect without a restart.
 - `val observeDarkThemeConfig: Flow<DarkThemeConfig>` — Dark-mode preference as a stream.
 - `val observeDynamicColorPreference: Flow<Boolean>` — Whether to derive the palette from platform dynamic colour.
@@ -204,7 +205,6 @@ Repository interface for managing user preferences with reactive capabilities. T
 - `suspend fun setAuthToken(token: String?)` — Persist `token` into the ENCRYPTED store, or clear it when null. Call on sign-in with the value the auth endpoint returned (for Basic, the base64 of `user:password`; for OAuth, the access token) and on sign-out with null.
 - `suspend fun setLanguage(language: LanguageConfig)` — Persists the app language.
 - `suspend fun setThemeBrand(themeBrand: ThemeBrand)` — Persists the colour brand.
-- `suspend fun setDarkThemeConfig(darkThemeConfig: DarkThemeConfig)` — Persists the dark-mode preference.
   _…more members; read the file._
 
 ### `core/datastore/src/commonMain/kotlin/kpt/core/datastore/prefs/UserPreferencesRepositoryImpl.kt`
@@ -223,7 +223,7 @@ Splits user data storage between plain (UI preferences) and secure (credentials/
             plainSettings = get<Settings>(named("plain")),
             secureSettings = get<Settings>(named("secure")),
             dispatcher = get(),
-        )
+            passcodeHasher = get(),
 ```
 
 </details>

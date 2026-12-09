@@ -9,9 +9,12 @@
  */
 package kpt.core.base.security.di
 
+import kpt.core.base.common.security.WipeTarget
+import kpt.core.base.crypto.SecureRandom
 import kpt.core.base.security.BiometricAuthenticator
 import kpt.core.base.security.DeepLinkValidator
 import kpt.core.base.security.FailedAttemptTracker
+import kpt.core.base.security.PasscodeHasher
 import kpt.core.base.security.SecureAuthManager
 import kpt.core.base.security.SecureNavHandler
 import kpt.core.base.security.SecureWiper
@@ -36,13 +39,15 @@ val SecurityModule = module {
     single { SecurityConfig() }
     single { SecurityPolicy.default() }
     single { TamperDetector() }
-    single { SecureWiper() }
+    // Every WipeTarget any module registered: the key, the secure settings, the database files.
+    single { SecureWiper(getAll<WipeTarget>()) }
     single { BiometricAuthenticator() }
     single { FailedAttemptTracker(get(), get()) }
     single { SessionManager(get()) }
     single { DeepLinkValidator() }
     single { SecureNavHandler(get()) }
     single { SecureAuthManager(get(), get(), get()) }
+    single { PasscodeHasher(randomBytes = get<SecureRandom>()::nextBytes) }
 }
 
 /**

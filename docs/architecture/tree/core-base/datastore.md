@@ -14,10 +14,10 @@
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core-base/datastore sha=113f29fdddc49a33d230f1ddfcf56e0a6a0b35ca -->
+<!-- api-docs:begin module=core-base/datastore sha=2898b64ab2699ffc3bc369038ec96e887c9ab51d -->
 ## API reference
 
-_Generated from `core-base/datastore` at tree `113f29fdddc4` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/datastore` at tree `2898b64ab269` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is
@@ -112,7 +112,7 @@ interface SyncStatePersister
 ```
 Persistence seam for the `Synchronizer`'s per-feature last-synced version map. Backed by Multiplatform Settings (same store used by `UserPreferencesRepositoryImpl` for plain user prefs) — survives process restart but not data wipe.
 
-<details><summary>Used in the template — <code>core/datastore/src/commonMain/kotlin/kpt/core/datastore/di/DatastoreModule.kt:51</code></summary>
+<details><summary>Used in the template — <code>core/datastore/src/commonMain/kotlin/kpt/core/datastore/di/DatastoreModule.kt:52</code></summary>
 
 ```kotlin
     // Sync state persister — Settings-backed (same store as user prefs).
@@ -133,7 +133,7 @@ class SettingsSyncStatePersister(
 ```
 `SyncStatePersister` backed by multiplatform-settings — the per-feature last-synced version map, serialised under a single key.
 
-<details><summary>Used in the template — <code>core/datastore/src/commonMain/kotlin/kpt/core/datastore/di/DatastoreModule.kt:52</code></summary>
+<details><summary>Used in the template — <code>core/datastore/src/commonMain/kotlin/kpt/core/datastore/di/DatastoreModule.kt:53</code></summary>
 
 ```kotlin
     // Read by Synchronizer at sync start; written on snapshot/changeList completion.

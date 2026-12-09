@@ -2,11 +2,11 @@
 
 > **Layer:** core-base — framework-shared; generators CONSUME, never write
 > **Corpus surface:** `CORE_BASE_CRYPTO.md`
-> **Measured:** 22 Kotlin files, 1 test files
+> **Measured:** 34 Kotlin files, 5 test files
 
 ## Principal types
 
-`FieldEncryptor`, `SecureKeyProvider`, `SecureRandom`, `WebSecureCrypto`
+`FieldEncryptor`, `KotlinSha256`, `SecureKeyProvider`, `SecureRandom`, `WebSecureCrypto`
 
 <!-- scaffold:end -->
 
@@ -14,10 +14,10 @@
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core-base/crypto sha=3e8003b95e330dd75347f64dd012b0f4a0febbe4 -->
+<!-- api-docs:begin module=core-base/crypto sha=5919abb4653f6037829c600d00109e9773a7e906 -->
 ## API reference
 
-_Generated from `core-base/crypto` at tree `3e8003b95e33` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/crypto` at tree `5919abb4653f` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is
@@ -30,7 +30,7 @@ framework defect. A change here is a TEMPLATE change and flows upstream as a dra
 ```kotlin
 expect class FieldEncryptor
 ```
-Platform-specific AES-256-GCM field encryption for sensitive data. Encrypts individual fields BEFORE they are stored in Room or Settings.
+Encrypts individual fields BEFORE they are stored in Room or Settings, with the key held by `SecureKeyProvider`. Output is Base64 of `iv || ciphertext`; callers add their own format marker (e.g. `ENC:`).
 
 <details><summary>Used in the template — <code>core/database/src/commonMain/kotlin/kpt/core/database/currency/converter/ChargeTypeConverters.kt:38</code></summary>
 
@@ -46,23 +46,35 @@ Platform-specific AES-256-GCM field encryption for sensitive data. Encrypts indi
 
 </details>
 
+### `core-base/crypto/src/commonMain/kotlin/kpt/core/base/crypto/Pbkdf2.kt`
+
+```kotlin
+expect fun pbkdf2HmacSha256(password: ByteArray, salt: ByteArray, iterations: Int, keyLengthBytes: Int): ByteArray
+```
+PBKDF2-HMAC-SHA256 (RFC 8018), for deriving a slow, salted hash from a short secret such as a passcode. Platform-native where the OS has it (JVM `Mac`, Apple CommonCrypto); pure Kotlin on web.
+
+```kotlin
+expect val pbkdf2DefaultIterations: Int
+```
+Iterations a NEW hash uses on this platform: OWASP's 600,000 for PBKDF2-HMAC-SHA256 where the implementation is native, fewer on web where it runs in pure Kotlin.
+
 ### `core-base/crypto/src/commonMain/kotlin/kpt/core/base/crypto/SecureKeyProvider.kt`
 
 ```kotlin
 expect class SecureKeyProvider
 ```
-Platform-specific secure key storage and retrieval.
+Owns the field-encryption key in the platform's key store. The key never leaves this class. There is deliberately no accessor for the key's bytes.
 
-<details><summary>Used in the template — <code>core-base/crypto/src/androidMain/kotlin/kpt/core/base/crypto/FieldEncryptor.kt:22</code></summary>
+<details><summary>Used in the template — <code>core/database/src/desktopTest/kotlin/kpt/core/database/currency/ChargeTypeConvertersEncryptionTest.kt:39</code></summary>
 
 ```kotlin
+    fun restoreAWorkingEncryptor() {
+        // The encryptor is installed process-wide; leave a working one for every other test.
+        ChargeTypeConverters.install(FieldEncryptor(SecureKeyProvider(createTempDirectory("kpt-converter").toFile())))
+        dir.deleteRecursively()
+    }
 
-/** Android — AES/GCM via `javax.crypto`, keyed from the AndroidKeyStore. */
-actual class FieldEncryptor(private val keyProvider: SecureKeyProvider) {
-
-    /** `encrypt` on this target. Android — AES/GCM via `javax.crypto`, keyed from the AndroidKeyStore. */
-    actual fun encrypt(plaintext: String): String {
-        val encrypted = encrypt(plaintext.encodeToByteArray())
+    @Test
 ```
 
 </details>
@@ -90,5 +102,5 @@ actual class SecureRandom {
 
 ---
 
-_3 type(s), 0 function(s)/property(ies); 3 carry KDoc at source; 0 authored example(s); 3 live call site(s)._
+_3 type(s), 2 function(s)/property(ies); 5 carry KDoc at source; 0 authored example(s); 3 live call site(s)._
 <!-- api-docs:end -->

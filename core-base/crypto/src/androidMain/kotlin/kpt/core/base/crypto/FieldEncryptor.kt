@@ -12,49 +12,43 @@ package kpt.core.base.crypto
 import android.util.Base64
 import javax.crypto.Cipher
 import javax.crypto.spec.GCMParameterSpec
-import javax.crypto.spec.SecretKeySpec
 
 private const val AES_GCM = "AES/GCM/NoPadding"
 private const val GCM_TAG_LENGTH = 128
 private const val GCM_IV_LENGTH = 12
 
-/** Android — AES/GCM via `javax.crypto`, keyed from the AndroidKeyStore. */
+/**
+ * Android — AES-256-GCM with the Keystore key handle. The cipher is initialised with the handle
+ * itself; the key's bytes never enter app memory (they cannot: the key is non-exportable). The
+ * Keystore chooses the IV, which is stored in front of the ciphertext.
+ */
 actual class FieldEncryptor(private val keyProvider: SecureKeyProvider) {
 
-    /** `encrypt` on this target. Android — AES/GCM via `javax.crypto`, keyed from the AndroidKeyStore. */
-    actual fun encrypt(plaintext: String): String {
-        val encrypted = encrypt(plaintext.encodeToByteArray())
-        return Base64.encodeToString(encrypted, Base64.NO_WRAP)
-    }
+    /** Android always encrypts. */
+    actual val isSupported: Boolean = true
 
-    /** `decrypt` on this target. Android — AES/GCM via `javax.crypto`, keyed from the AndroidKeyStore. */
-    actual fun decrypt(ciphertext: String): String {
-        val decoded = Base64.decode(ciphertext, Base64.NO_WRAP)
-        return decrypt(decoded).decodeToString()
-    }
+    /** `encrypt` on Android — AES-256-GCM under the Keystore key, Base64-encoded. */
+    actual fun encrypt(plaintext: String): String =
+        Base64.encodeToString(encrypt(plaintext.encodeToByteArray()), Base64.NO_WRAP)
 
-    /** `encrypt` on this target. Android — AES/GCM via `javax.crypto`, keyed from the AndroidKeyStore. */
+    /** `decrypt` on Android — reverses [encrypt]. */
+    actual fun decrypt(ciphertext: String): String =
+        decrypt(Base64.decode(ciphertext, Base64.NO_WRAP)).decodeToString()
+
+    /** `encrypt` on Android — returns `iv || ciphertext`. */
     actual fun encrypt(data: ByteArray): ByteArray {
-        val key = keyProvider.getKey() ?: keyProvider.generateKey()
         val cipher = Cipher.getInstance(AES_GCM)
-        cipher.init(Cipher.ENCRYPT_MODE, SecretKeySpec(key, "AES"))
-        val iv = cipher.iv
-        val encrypted = cipher.doFinal(data)
-        return iv + encrypted
+        cipher.init(Cipher.ENCRYPT_MODE, keyProvider.getOrCreateKey())
+        return cipher.iv + cipher.doFinal(data)
     }
 
-    /** `decrypt` on this target. Android — AES/GCM via `javax.crypto`, keyed from the AndroidKeyStore. */
+    /** `decrypt` on Android — throws if the key is gone or the data was altered (GCM tag check). */
     actual fun decrypt(data: ByteArray): ByteArray {
-        val key = keyProvider.getKey()
+        require(data.size > GCM_IV_LENGTH) { "Ciphertext too short" }
+        val key = keyProvider.existingKey()
             ?: throw SecurityException("Encryption key not found — data unrecoverable")
-        val iv = data.copyOfRange(0, GCM_IV_LENGTH)
-        val ciphertext = data.copyOfRange(GCM_IV_LENGTH, data.size)
         val cipher = Cipher.getInstance(AES_GCM)
-        cipher.init(
-            Cipher.DECRYPT_MODE,
-            SecretKeySpec(key, "AES"),
-            GCMParameterSpec(GCM_TAG_LENGTH, iv),
-        )
-        return cipher.doFinal(ciphertext)
+        cipher.init(Cipher.DECRYPT_MODE, key, GCMParameterSpec(GCM_TAG_LENGTH, data, 0, GCM_IV_LENGTH))
+        return cipher.doFinal(data, GCM_IV_LENGTH, data.size - GCM_IV_LENGTH)
     }
 }

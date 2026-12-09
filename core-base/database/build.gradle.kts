@@ -30,6 +30,8 @@ kotlin {
             // fork's core/database never re-authors the platform driver/dispatcher/fallback boilerplate.
             api(libs.koin.core)
             implementation(libs.kotlinx.coroutines.core)
+            // WipeTarget: the database registers its files with the security wipe.
+            implementation(project(":core-base:common"))
         }
 
         commonTest.dependencies {
@@ -61,5 +63,26 @@ kotlin {
             implementation(npm("sqlite-wasm-worker", layout.projectDirectory.dir("sqlite-wasm-worker").asFile))
             implementation(npm("sql-js-worker", layout.projectDirectory.dir("sql-js-worker").asFile))
         }
+    }
+}
+
+// The Android database wipe calls Context.deleteDatabase, which only a device or emulator can run.
+// Run: ./gradlew :core-base:database:connectedAndroidDeviceTest
+extensions.configure<com.android.build.api.variant.KotlinMultiplatformAndroidComponentsExtension> {
+    finalizeDsl { android ->
+        android.withDeviceTest {
+            instrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        }
+    }
+}
+
+// The source set only exists once the Android DSL is finalized, so attach its dependencies lazily.
+kotlin.sourceSets.matching { it.name == "androidDeviceTest" }.configureEach {
+    dependencies {
+        implementation("androidx.test:runner:1.6.2")
+        implementation(libs.androidx.test.ext.junit)
+        implementation(libs.kotlin.test)
+        implementation(project(":core-base:common"))
+        implementation(libs.koin.android)
     }
 }

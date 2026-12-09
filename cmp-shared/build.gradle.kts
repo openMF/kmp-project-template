@@ -67,6 +67,10 @@ kotlin {
             implementation(projects.core.ui)
             // core/platform re-exports the core-base/platform surface the app-shell uses.
             implementation(projects.core.platform)
+            // initKoin applies the release log level (core-base/common) before anything logs; its
+            // default release flag is core-base/security's isReleaseBuild().
+            implementation(projects.coreBase.common)
+            implementation(projects.coreBase.security)
 
             implementation(libs.coil.kt.compose)
 

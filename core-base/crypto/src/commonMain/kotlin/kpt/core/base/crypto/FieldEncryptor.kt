@@ -10,25 +10,34 @@
 package kpt.core.base.crypto
 
 /**
- * Platform-specific AES-256-GCM field encryption for sensitive data.
+ * Encrypts individual fields BEFORE they are stored in Room or Settings, with the key held by
+ * [SecureKeyProvider].
  *
- * Encrypts individual fields BEFORE they are stored in Room or Settings.
- * Keys are managed by [SecureKeyProvider] using hardware-backed storage
- * where available (Android Keystore, iOS Keychain, etc.).
+ * Output is Base64 of `iv || ciphertext`; callers add their own format marker (e.g. `ENC:`).
+ * Android and desktop use AES-256-GCM; iOS currently uses AES-256-CBC, moving to an authenticated
+ * mode in a later phase.
+ *
+ * **Fails closed.** Where [isSupported] is true, [encrypt] either returns ciphertext or throws — it
+ * never returns its input. A caller must let that exception fail the write; storing the plaintext
+ * instead is the defect this contract exists to prevent.
  */
 expect class FieldEncryptor {
     /**
-     * Encrypts plaintext to a Base64-encoded ciphertext string.
-     * The returned value is prefixed with "ENC:" for format detection.
+     * Whether this platform encrypts. False on web, where WebCrypto is async-only and cannot back
+     * this synchronous API; there [encrypt] and [decrypt] throw, and callers store values unencrypted
+     * without marking them as encrypted.
      */
+    val isSupported: Boolean
+
+    /** Encrypts [plaintext] to Base64 of `iv || ciphertext`. Throws if encryption fails. */
     fun encrypt(plaintext: String): String
 
-    /** Decrypts a Base64-encoded ciphertext string back to plaintext. */
+    /** Decrypts Base64 produced by [encrypt]. Throws if the key is missing or the data was altered. */
     fun decrypt(ciphertext: String): String
 
-    /** Encrypts raw bytes. */
+    /** Encrypts raw bytes to `iv || ciphertext`. Throws if encryption fails. */
     fun encrypt(data: ByteArray): ByteArray
 
-    /** Decrypts raw bytes. */
+    /** Decrypts bytes produced by [encrypt]. Throws if the key is missing or the data was altered. */
     fun decrypt(data: ByteArray): ByteArray
 }

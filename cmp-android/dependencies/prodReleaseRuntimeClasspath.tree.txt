@@ -1828,7 +1828,8 @@
 |    |    |    |         +--- io.insert-koin:koin-bom:4.2.2 (*)
 |    |    |    |         +--- io.insert-koin:koin-annotations:4.2.2 (*)
 |    |    |    |         +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
-|    |    |    |         \--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
+|    |    |    |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
+|    |    |    |         \--- project ':core-base:common' (*)
 |    |    |    +--- project ':core-base:designsystem'
 |    |    |    |    +--- androidx.compose.ui:ui-tooling -> 1.13.0 (*)
 |    |    |    |    +--- io.github.mobilebytelabs:cmp-toast:3.5.41
@@ -2713,6 +2714,7 @@
 |    |    |    |    |    |    +--- project ':core:model' (*)
 |    |    |    |    |    |    +--- project ':core:common' (*)
 |    |    |    |    |    |    +--- project ':core-base:common' (*)
+|    |    |    |    |    |    +--- project ':core-base:security' (*)
 |    |    |    |    |    |    +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
 |    |    |    |    |    |    +--- com.russhwolf:multiplatform-settings-no-arg:1.3.0 (*)
 |    |    |    |    |    |    +--- com.russhwolf:multiplatform-settings-serialization:1.3.0 (*)
@@ -3676,6 +3678,8 @@
 |    |         \--- org.jetbrains.compose.components:components-resources:1.13.0 (*)
 |    +--- org.jetbrains.compose.components:components-resources:1.13.0 (*)
 |    +--- project ':core:platform' (*)
+|    +--- project ':core-base:common' (*)
+|    +--- project ':core-base:security' (*)
 |    +--- io.coil-kt.coil3:coil-compose-core:3.6.3 (*)
 |    +--- io.github.mobilebytelabs:worker-kmp:4.0.7 (*)
 |    +--- io.github.mobilebytelabs:worker-compose-all:4.0.7 (*)

@@ -46,14 +46,16 @@ class ChargeTypeConverters {
         }
     }
 
+    /**
+     * Fails closed: an encryption error propagates and fails the write. It used to be caught and the
+     * PLAINTEXT stored instead — which, with Android encryption failing on every call, meant these
+     * columns were plaintext on every Android install while the code claimed otherwise (KMPPT-102).
+     * Only a platform that declares it cannot encrypt ([FieldEncryptor.isSupported] false: web)
+     * stores the value unencrypted, and then without the [ENC_PREFIX] marker.
+     */
     private fun encryptString(value: String): String {
-        val enc = encryptor ?: return value
-        return try {
-            ENC_PREFIX + enc.encrypt(value)
-        } catch (e: Exception) {
-            Logger.d(tag = "ChargeTypeConverters") { "Encryption failed, storing plaintext: ${e.message}" }
-            value
-        }
+        val enc = encryptor?.takeIf { it.isSupported } ?: return value
+        return ENC_PREFIX + enc.encrypt(value)
     }
 
     private fun decryptString(value: String): String {

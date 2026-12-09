@@ -24,6 +24,7 @@ import org.koin.dsl.module
  * of platform builder code. See `kpt.core.database.di.DatabaseModule`.
  */
 inline fun <reified T : RoomDatabase> platformDatabaseModule(naming: DatabaseNaming): Module = module {
+    includes(databaseWipeModule(naming))
     single<T> {
         AppDatabaseFactory(databaseDirName = naming.desktopDirName)
             .createDatabase<T>(databaseName = naming.fileName)

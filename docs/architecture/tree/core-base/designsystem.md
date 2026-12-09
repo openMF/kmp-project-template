@@ -71,7 +71,7 @@ KptMaterialTheme {
 
 </details>
 
-<details><summary>Used in the template — <code>core/designsystem/src/commonMain/kotlin/kpt/core/designsystem/theme/KptTheme.kt:62</code></summary>
+<details><summary>Used in the template — <code>core/designsystem/src/commonMain/kotlin/kpt/core/designsystem/theme/KptTheme.kt:61</code></summary>
 
 ```kotlin
     val financeColors = if (darkTheme) darkFinanceColors() else lightFinanceColors()
@@ -101,7 +101,7 @@ KptMaterialTheme(
 
 </details>
 
-<details><summary>Used in the template — <code>core/designsystem/src/commonMain/kotlin/kpt/core/designsystem/theme/KptTheme.kt:62</code></summary>
+<details><summary>Used in the template — <code>core/designsystem/src/commonMain/kotlin/kpt/core/designsystem/theme/KptTheme.kt:61</code></summary>
 
 ```kotlin
     val financeColors = if (darkTheme) darkFinanceColors() else lightFinanceColors()
@@ -130,7 +130,7 @@ KptMaterialTheme(themeBuilder = { isDark ->
 
 </details>
 
-<details><summary>Used in the template — <code>core/designsystem/src/commonMain/kotlin/kpt/core/designsystem/theme/KptTheme.kt:62</code></summary>
+<details><summary>Used in the template — <code>core/designsystem/src/commonMain/kotlin/kpt/core/designsystem/theme/KptTheme.kt:61</code></summary>
 
 ```kotlin
     val financeColors = if (darkTheme) darkFinanceColors() else lightFinanceColors()
@@ -1186,16 +1186,15 @@ interface KptColorScheme
 ```
 The full Material 3 color role set. Roles, not literal colors — a component asks for `onSurfaceVariant`, never a hex value, so light and dark themes and a fork's palette all work without touching the component.
 
-<details><summary>Used in the template — <code>core/designsystem/src/commonMain/kotlin/kpt/core/designsystem/theme/KptTheme.kt:50</code></summary>
+<details><summary>Used in the template — <code>core/designsystem/src/commonMain/kotlin/kpt/core/designsystem/theme/KptTheme.kt:48</code></summary>
 
 ```kotlin
         androidTheme -> if (darkTheme) darkColorScheme() else lightColorScheme()
         else -> if (darkTheme) darkScheme else lightScheme
     }.toKptColorScheme()
 
-    val mifosTypography = Typography().toKptTypography(fontFamily)
-
-    val themeProvider = KptThemeProviderImpl(
+    // The type scale is the fork's (`ForkTypography.kt#appTypography`), as the colour schemes are (`ForkTheme.kt`).
+    val typography = appTypography
 ```
 
 </details>
@@ -1221,16 +1220,13 @@ interface KptTypography
 ```
 The Material 3 type scale — display through label, each in three sizes.
 
-<details><summary>Used in the template — <code>core/designsystem/src/commonMain/kotlin/kpt/core/designsystem/theme/KptTheme.kt:52</code></summary>
+<details><summary>Used in the template — <code>core/designsystem/src/commonMain/kotlin/kpt/core/designsystem/theme/ForkTypography.kt:28</code></summary>
 
 ```kotlin
-    }.toKptColorScheme()
-
-    val mifosTypography = Typography().toKptTypography(fontFamily)
-
-    val themeProvider = KptThemeProviderImpl(
-        colors = colorScheme,
-        typography = mifosTypography,
+ * (the no-argument overload copies each style exactly, with no template adjustments).
+ */
+val appTypography: KptTypography
+    @Composable get() = Typography().toKptTypography(fontFamily)
 ```
 
 </details>
@@ -1994,14 +1990,14 @@ data class KptThemeProviderImpl(
 ```
 Default `KptThemeProvider`, composing the five default scales into one design language.
 
-<details><summary>Used in the template — <code>core/designsystem/src/commonMain/kotlin/kpt/core/designsystem/theme/KptTheme.kt:54</code></summary>
+<details><summary>Used in the template — <code>core/designsystem/src/commonMain/kotlin/kpt/core/designsystem/theme/KptTheme.kt:53</code></summary>
 
 ```kotlin
-    val mifosTypography = Typography().toKptTypography(fontFamily)
+    val typography = appTypography
 
     val themeProvider = KptThemeProviderImpl(
         colors = colorScheme,
-        typography = mifosTypography,
+        typography = typography,
     )
 ```
 
@@ -2177,7 +2173,7 @@ data class Motion(
 ```
 Shared motion specs — durations, easings, and motion-pattern parameters. Values align with Material 3 motion guidance (https://m3.material.io/styles/motion/easing-and-duration). All durations in milliseconds.
 
-<details><summary>Used in the template — <code>core/designsystem/src/commonMain/kotlin/kpt/core/designsystem/theme/KptTheme.kt:75</code></summary>
+<details><summary>Used in the template — <code>core/designsystem/src/commonMain/kotlin/kpt/core/designsystem/theme/KptTheme.kt:74</code></summary>
 
 ```kotlin
         CompositionLocalProvider(
@@ -2196,7 +2192,7 @@ val LocalMotion = staticCompositionLocalOf { Motion() }
 ```
 CompositionLocal carrying the app's motion scale — the shared durations and easings. Read this rather than hardcoding a duration: symmetric enter/exit timings are what make transitions feel like one system instead of per-screen choices.
 
-<details><summary>Used in the template — <code>core/designsystem/src/commonMain/kotlin/kpt/core/designsystem/theme/KptTheme.kt:75</code></summary>
+<details><summary>Used in the template — <code>core/designsystem/src/commonMain/kotlin/kpt/core/designsystem/theme/KptTheme.kt:74</code></summary>
 
 ```kotlin
         CompositionLocalProvider(

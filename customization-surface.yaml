@@ -557,6 +557,10 @@ rules:
   # is template code: forks receive its updates. The brand values it applies live in ForkTheme.kt.
   - glob: "core/designsystem/**/theme/KptTheme.kt"
     owner: template
+  # Tests of that wiring (KptTheme applies the fork's appTypography / schemes) hold for ANY fork's values,
+  # so they are template code too: forks receive their fixes. Declared before the fork `theme/**` glob.
+  - glob: "core/designsystem/src/*Test/**/theme/KptTheme*Test.kt"
+    owner: template
   # Brand theme — a fork fully replaces the reference palette + type ramp; owner:fork (blind preserve).
   # The SHARED design primitives live in core-base/designsystem (stays template-owned).
   - glob: "**/core/designsystem/**/theme/**"

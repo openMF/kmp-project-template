@@ -142,9 +142,20 @@ module PrivacyInventory
     def service(id)
       services.find { |s| s["id"] == id }
     end
+    # The privacy contact (India's grievance officer): the declared one, else the app's own legal identity —
+    # so a copy of the template's inventory never names another organisation's contact.
+    def grievance_officer
+      declared = controller["grievance_officer"] || {}
+      name = declared["name"].to_s.strip
+      email = declared["email"].to_s.strip
+      {
+        "name" => name.empty? ? "Privacy team, #{identity["COMPANY_NAME"]}" : name,
+        "email" => email.empty? ? identity["LEGAL_CONTACT_EMAIL"] : email,
+      }
+    end
     # Where privacy requests go: the grievance officer, else the legal contact.
     def contact_email
-      controller.dig("grievance_officer", "email").to_s.then { |e| e.empty? ? identity["LEGAL_CONTACT_EMAIL"] : e }
+      grievance_officer["email"]
     end
     # Days within which requests are answered.
     def response_days

@@ -129,6 +129,11 @@ red pi10-csv PI-10 "Play CSV the deploy reads hand-edited to 'no data collected'
 if out="$(bash "$CHECK" "$T/green" 2>&1)" && echo "$out" | grep -q "✓ privacy inventory matches"; then
   echo "  ✓ GREEN passed"
 else echo "  ✗ GREEN failed"; echo "$out" | sed 's/^/      /'; rc=1; fi
+# An inventory that names no grievance officer (as every fork's seeded copy does) names the APP's own
+# legal identity — never another organisation's contact.
+if grep -q 'privacy contact: Privacy team, Canary Org — \*\*privacy@example.com\*\*' "$T/green/legal/output/privacy-policy.md"; then
+  echo "  ✓ undeclared grievance officer falls back to the app's own legal contact"
+else echo "  ✗ grievance officer did not fall back to app.yaml"; rc=1; fi
 # The fix is automatic: `sync` (what syncForkConfig and the pre-commit hook run) heals every stale output.
 ruby "$T/pi10-csv/legal/privacy/inventory.rb" sync "$T/pi10-csv" >/dev/null
 ruby "$T/pi10/legal/privacy/inventory.rb" sync "$T/pi10" >/dev/null

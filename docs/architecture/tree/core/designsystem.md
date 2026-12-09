@@ -2,7 +2,7 @@
 
 > **Layer:** core — fork-owned; a codegen target
 > **Corpus surface:** `CORE_DESIGNSYSTEM.md`
-> **Measured:** 38 Kotlin files, 5 test files
+> **Measured:** 40 Kotlin files, 6 test files
 
 ## Principal types
 
@@ -14,10 +14,35 @@
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core/designsystem sha=96fa60271cd71959cd6c9100fdbc5c2a7c14de34 -->
+### Theming a fork: colour and type are both fork-owned
+
+`KptTheme.kt` is template code; what it applies is the fork's. Colour comes from `ForkTheme.kt`
+(`lightScheme` / `darkScheme`, built from the hex values in `Color.kt`); type comes from `Type.kt`
+(`fontFamily`) and `ForkTypography.kt` (`appTypography`, the whole scale). The template's `appTypography` is the
+stock Material 3 scale set in `fontFamily`. A fork whose design system has its own sizes or weights returns that
+scale instead, built with the no-argument `toKptTypography()`, which copies every style exactly:
+
+```kotlin
+val appTypography: KptTypography
+    @Composable get() = Typography(
+        headlineMedium = TextStyle(fontFamily = fontFamily, fontWeight = FontWeight.SemiBold, fontSize = 28.sp, lineHeight = 36.sp),
+        // …
+    ).toKptTypography()
+```
+
+`appTypography` lives in its own file because `Type.kt` is fork-owned and never re-synced: a fork that adopted the
+template before the seam existed has no `appTypography` in its `Type.kt`, while the synced `KptTheme.kt` calls it.
+A fork-owned file the template ships for the first time is seeded by the sync, so `ForkTypography.kt` reaches every
+fork once and is the fork's from then on.
+
+`KptThemeTypographyUiTest` (template-owned) checks that `MaterialTheme.typography` inside `KptTheme` is
+`appTypography`. It is a Compose UI test, so it runs on desktop and iOS; `*UiTest` classes are excluded from
+Android host tests, which cannot run Compose's test harness.
+
+<!-- api-docs:begin module=core/designsystem sha=f6c2581ed3e036a011e5d10913e570b146224d49 -->
 ## API reference
 
-_Generated from `core/designsystem` at tree `96fa60271cd7` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/designsystem` at tree `f6c2581ed3e0` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/designsystem/src/commonMain/kotlin/kpt/core/designsystem/chart/ChartTokens.kt`
@@ -870,7 +895,7 @@ val LocalElevation = staticCompositionLocalOf { Elevation() }
 ```
 CompositionLocal carrying the app's elevation scale. `static` because it changes only with the theme, so a read does not subscribe.
 
-<details><summary>Used in the template — <code>core/designsystem/src/commonMain/kotlin/kpt/core/designsystem/theme/KptTheme.kt:77</code></summary>
+<details><summary>Used in the template — <code>core/designsystem/src/commonMain/kotlin/kpt/core/designsystem/theme/KptTheme.kt:76</code></summary>
 
 ```kotlin
             LocalMotion provides Motion(),
@@ -906,7 +931,7 @@ CompositionLocalProvider(LocalFinanceColors provides myForkFinanceColors()) {
 
 </details>
 
-<details><summary>Used in the template — <code>core/designsystem/src/commonMain/kotlin/kpt/core/designsystem/theme/KptTheme.kt:60</code></summary>
+<details><summary>Used in the template — <code>core/designsystem/src/commonMain/kotlin/kpt/core/designsystem/theme/KptTheme.kt:59</code></summary>
 
 ```kotlin
 
@@ -935,7 +960,7 @@ val LocalFinanceColors = staticCompositionLocalOf<FinanceColors>
 ```
 CompositionLocal for the active `FinanceColors`. Provided by `KptTheme`. Direct access discouraged — use `MaterialTheme.finance` extension instead.
 
-<details><summary>Used in the template — <code>core/designsystem/src/commonMain/kotlin/kpt/core/designsystem/theme/KptTheme.kt:74</code></summary>
+<details><summary>Used in the template — <code>core/designsystem/src/commonMain/kotlin/kpt/core/designsystem/theme/KptTheme.kt:73</code></summary>
 
 ```kotlin
         // core/store/KptScreenStateDefaults.kt — that's the single fork seam.
@@ -965,6 +990,13 @@ The assembled Material 3 light scheme, wired from the palette tokens in `Color.k
 val darkScheme = darkColorScheme(
 ```
 The assembled Material 3 dark scheme, wired from the palette tokens in `Color.kt`.
+
+### `core/designsystem/src/commonMain/kotlin/kpt/core/designsystem/theme/ForkTypography.kt`
+
+```kotlin
+val appTypography: KptTypography
+```
+The type scale `KptTheme` applies. The template ships the stock Material 3 scale set in `fontFamily`. A fork whose design system has its own sizes or weights returns that scale here, e.g.
 
 ### `core/designsystem/src/commonMain/kotlin/kpt/core/designsystem/theme/KptTheme.kt`
 
@@ -1018,7 +1050,7 @@ val LocalSpacing = staticCompositionLocalOf { Spacing() }
 ```
 CompositionLocal carrying the app's spacing scale. Read this instead of writing literal `.dp`: the whole app's rhythm is retuned here, and a hardcoded value silently opts a screen out of that.
 
-<details><summary>Used in the template — <code>core/designsystem/src/commonMain/kotlin/kpt/core/designsystem/theme/KptTheme.kt:76</code></summary>
+<details><summary>Used in the template — <code>core/designsystem/src/commonMain/kotlin/kpt/core/designsystem/theme/KptTheme.kt:75</code></summary>
 
 ```kotlin
             LocalFinanceColors provides financeColors,
@@ -1063,5 +1095,5 @@ Click handling with the app's ripple and accessibility semantics already attache
 
 ---
 
-_12 type(s), 123 function(s)/property(ies); 134 carry KDoc at source; 1 authored example(s); 27 live call site(s)._
+_12 type(s), 124 function(s)/property(ies); 135 carry KDoc at source; 1 authored example(s); 27 live call site(s)._
 <!-- api-docs:end -->

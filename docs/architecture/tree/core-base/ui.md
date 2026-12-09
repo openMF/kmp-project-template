@@ -1071,7 +1071,7 @@ fun KptTheme(content: @Composable () -> Unit) {
 
 </details>
 
-<details><summary>Used in the template — <code>core/designsystem/src/commonMain/kotlin/kpt/core/designsystem/theme/KptTheme.kt:59</code></summary>
+<details><summary>Used in the template — <code>core/designsystem/src/commonMain/kotlin/kpt/core/designsystem/theme/KptTheme.kt:58</code></summary>
 
 ```kotlin
     )

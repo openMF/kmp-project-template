@@ -232,8 +232,16 @@ security_controls:
     text: All connections use HTTPS.
   - id: release_logging
     text: Release builds do not log network request or response contents, and credentials and keys are masked in any logs.
-  # Add with KMPPT-102 (on-device secrets out of plain settings, passcode stored only as a hash) and
-  # KMPPT-107 (encrypted database) once each is merged — not before.
+  - id: passcode-hash
+    text: Your app-lock passcode is never stored. Only a salted one-way hash of it (PBKDF2-HMAC-SHA256) is kept, so it cannot be read back from the device.
+    evidence: core-base/security/src/commonMain/kotlin/kpt/core/base/security/PasscodeHasher.kt
+  - id: secrets-out-of-plain-settings
+    text: On Android and iOS, your passcode hash and sign-in state are kept in the platform's protected storage (a key held by Android Keystore, the Apple Keychain), never in plain settings.
+    evidence: core/datastore/src/commonMain/kotlin/kpt/core/datastore/prefs/UserPreferencesRepositoryImpl.kt
+  - id: complete-wipe
+    text: When the app erases your data, it deletes the encryption key, the protected settings and the database files, and does not report success if any of them could not be deleted.
+    evidence: core-base/security/src/commonMain/kotlin/kpt/core/base/security/SecureWiper.kt
+  # Add with KMPPT-107 (encrypted database) once it is merged — not before.
   - id: consent-off
     text: Analytics and crash reporting start switched off, and nothing is sent before your choice is read.
     evidence: core-base/firebase/src/commonMain/kotlin/kpt/core/base/firebase/di/FirebaseModule.kt

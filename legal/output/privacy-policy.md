@@ -100,6 +100,9 @@ We do not make decisions about you by automated means that have legal or similar
 
 - All connections use HTTPS.
 - Release builds do not log network request or response contents, and credentials and keys are masked in any logs.
+- Your app-lock passcode is never stored. Only a salted one-way hash of it (PBKDF2-HMAC-SHA256) is kept, so it cannot be read back from the device.
+- On Android and iOS, your passcode hash and sign-in state are kept in the platform's protected storage (a key held by Android Keystore, the Apple Keychain), never in plain settings.
+- When the app erases your data, it deletes the encryption key, the protected settings and the database files, and does not report success if any of them could not be deleted.
 - Analytics and crash reporting start switched off, and nothing is sent before your choice is read.
 
 No method of storage or transmission is completely secure. If you lose your device, your device's own

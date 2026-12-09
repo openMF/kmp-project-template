@@ -25,14 +25,14 @@
 | Area | Files | Page |
 |---|---:|---|
 | `core/` | 459 | [`core/`](tree/core.md) |
-| `core-base/` | 542 | [`core-base/`](tree/core-base.md) |
+| `core-base/` | 548 | [`core-base/`](tree/core-base.md) |
 
 ## Codegen
 
 | Area | Files | Page |
 |---|---:|---|
 | `tools/` | 14 | [`tools/`](tree/tools.md) |
-| `build-logic/` | 49 | [`build-logic/`](tree/build-logic.md) |
+| `build-logic/` | 50 | [`build-logic/`](tree/build-logic.md) |
 
 ## Configuration
 

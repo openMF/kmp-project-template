@@ -46,6 +46,63 @@ internal fun signedInByDefault(security: Map<*, *>?): Boolean =
 internal fun firstRunOnboarding(security: Map<*, *>?): Boolean =
     security?.get("first_run_onboarding")?.toString()?.trim()?.lowercase() == "true"
 
+private val CERTIFICATE_PIN = Regex("^sha256/[A-Za-z0-9+/]{43}=$")
+
+/**
+ * `app.yaml#network.access_points[].pins` → `AccessPoint.pins` (KMPPT-105). Absent or empty = no pinning.
+ * Each pin is `sha256/` + the base64 SHA-256 of the certificate's SubjectPublicKeyInfo. Fails the sync
+ * rather than shipping a pin set that would break the app on every device:
+ * - a malformed pin (it would match nothing, so every request to the host would fail);
+ * - a single pin — the next certificate rotation would lock out every installed app, so a backup key's
+ *   pin is required;
+ * - pins on a non-HTTPS endpoint, which has no certificate to check.
+ */
+internal fun certificatePins(accessPoint: Map<*, *>): List<String> {
+    val id = accessPoint["id"]
+    val pins = (accessPoint["pins"] as? List<*>).orEmpty().map { it?.toString()?.trim().orEmpty() }.distinct()
+    if (pins.isEmpty()) return pins
+    pins.firstOrNull { !CERTIFICATE_PIN.matches(it) }?.let {
+        throw IllegalArgumentException("app.yaml access point '$id': pin '$it' is not sha256/<44-character base64>")
+    }
+    require(pins.size >= 2) {
+        "app.yaml access point '$id': declare at least two pins — the current key and a backup — or a certificate " +
+            "rotation locks every installed app out"
+    }
+    require(accessPoint["base_url"]?.toString()?.startsWith("https://") == true) {
+        "app.yaml access point '$id': pins need an https:// base_url"
+    }
+    return pins
+}
+
+private val DEEP_LINK_SCHEME = Regex("^[a-z][a-z0-9+.-]*$")
+private val DEEP_LINK_HOST = Regex("^(\\*\\.)?[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$")
+
+/**
+ * `app.yaml#security.deep_links` → `AppSecurityConfig.DEEP_LINK_SCHEMES` / `DEEP_LINK_HOSTS`, the only
+ * deep links `RootNavScreen` routes (KMPPT-105). Absent means none: deep links are denied by default.
+ * Values are lower-cased and de-duplicated; a malformed entry fails the sync rather than being dropped,
+ * because a dropped host silently breaks the fork's App Links and a typo'd scheme silently opens nothing.
+ *
+ * @return the accepted schemes and hosts, each sorted.
+ */
+internal fun deepLinkPolicy(security: Map<*, *>?): Pair<List<String>, List<String>> {
+    val block = security?.get("deep_links") as? Map<*, *> ?: return emptyList<String>() to emptyList()
+    fun list(key: String, pattern: Regex, example: String): List<String> =
+        (block[key] as? List<*> ?: emptyList<Any?>()).map { raw ->
+            val value = raw?.toString()?.trim()?.lowercase().orEmpty()
+            require(pattern.matches(value)) {
+                "app.yaml#security.deep_links.$key: '$raw' is not valid (e.g. $example)"
+            }
+            value
+        }.distinct().sorted()
+    val schemes = list("schemes", DEEP_LINK_SCHEME, "myapp or https")
+    val hosts = list("hosts", DEEP_LINK_HOST, "example.com or *.example.com")
+    require(hosts.isEmpty() || schemes.any { it == "http" || it == "https" }) {
+        "app.yaml#security.deep_links.hosts only applies to http/https links — add https to schemes"
+    }
+    return schemes to hosts
+}
+
 /**
  * The keys of an `app.yaml#network.build_config_fields` row that `syncForkConfig` does not act on. A key
  * the plugin skipped used to be dropped silently: a fork on a build-logic older than `secret_alias:`
@@ -1046,6 +1103,16 @@ abstract class SyncForkConfigTask : DefaultTask() {
             if (basePath != null) sb.append("            basePath = \"${esc(basePath)}\",\n")
             sb.append("            loggableHost = \"${esc(host)}\",\n")
             if (proxied != null) sb.append("            proxiedHost = \"${esc(proxied)}\",\n")
+            val pins = try {
+                certificatePins(m)
+            } catch (e: IllegalArgumentException) {
+                throw org.gradle.api.GradleException("syncForkConfig: ${e.message}")
+            }
+            if (pins.isNotEmpty()) {
+                sb.append("            pins = listOf(\n")
+                pins.forEach { sb.append("                \"${esc(it)}\",\n") }
+                sb.append("            ),\n")
+            }
             // Declared headers. A `value:` is baked in; a `runtime:` emits the KEY only — the value
             // is written to RuntimeHeaderStore at login and read again on every request, because a
             // credential captured when this singleton client was built could never become a token
@@ -1362,11 +1429,18 @@ abstract class SyncForkConfigTask : DefaultTask() {
         sb.append("    /** `security.signed_in_by_default` — whether a fresh install starts signed in (false = the app has a login). */\n")
         sb.append("    const val SIGNED_IN_BY_DEFAULT: Boolean = ").append(signedIn).append("\n\n")
         sb.append("    /** `security.first_run_onboarding` — whether a fresh install shows onboarding once (false = skip it). */\n")
-        sb.append("    const val FIRST_RUN_ONBOARDING: Boolean = ").append(onboarding).append("\n")
+        sb.append("    const val FIRST_RUN_ONBOARDING: Boolean = ").append(onboarding).append("\n\n")
+        val (schemes, hosts) = deepLinkPolicy(security)
+        fun kotlinSet(values: List<String>) =
+            if (values.isEmpty()) "emptySet()" else values.joinToString(", ", "setOf(", ")") { "\"$it\"" }
+        sb.append("    /** `security.deep_links.schemes` — the only deep-link schemes routed; empty = no deep links. */\n")
+        sb.append("    val DEEP_LINK_SCHEMES: Set<String> = ").append(kotlinSet(schemes)).append("\n\n")
+        sb.append("    /** `security.deep_links.hosts` — hosts accepted for http/https deep links (`*.x` = subdomains). */\n")
+        sb.append("    val DEEP_LINK_HOSTS: Set<String> = ").append(kotlinSet(hosts)).append("\n")
         sb.append("    // syncForkConfig:app-security:end")
 
         if (patchSentinel(file, "// syncForkConfig:app-security:begin", "// syncForkConfig:app-security:end", sb.toString())) {
-            logger.lifecycle("syncForkConfig: regenerated AppSecurityConfig (screenCaptureAllowedByDefault=$allowCapture, signedInByDefault=$signedIn, firstRunOnboarding=$onboarding)")
+            logger.lifecycle("syncForkConfig: regenerated AppSecurityConfig (screenCaptureAllowedByDefault=$allowCapture, signedInByDefault=$signedIn, firstRunOnboarding=$onboarding, deepLinks=${schemes.size} scheme(s)/${hosts.size} host(s))")
         }
     }
 

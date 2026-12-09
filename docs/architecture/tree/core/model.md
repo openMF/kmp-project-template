@@ -14,10 +14,10 @@
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core/model sha=441c1cdb57bc4f2e0ab3c8e699e407dec805853a -->
+<!-- api-docs:begin module=core/model sha=e747d381374b3dc4d6a59adfc6939338f84182ed -->
 ## API reference
 
-_Generated from `core/model` at tree `441c1cdb57bc` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/model` at tree `e747d381374b` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/model/src/commonMain/kotlin/kpt/core/model/alerts/PriceAlert.kt`
@@ -320,6 +320,8 @@ Security defaults a fresh install starts with. **SoT: `app-profile/app.yaml#secu
 - `const val SCREEN_CAPTURE_ALLOWED_BY_DEFAULT: Boolean = false` — `security.screen_capture_allowed_by_default` — whether a fresh install allows screenshots + recording.
 - `const val SIGNED_IN_BY_DEFAULT: Boolean = true` — `security.signed_in_by_default` — whether a fresh install starts signed in (false = the app has a login).
 - `const val FIRST_RUN_ONBOARDING: Boolean = false` — `security.first_run_onboarding` — whether a fresh install shows onboarding once (false = skip it).
+- `val DEEP_LINK_SCHEMES: Set<String> = emptySet()` — `security.deep_links.schemes` — the only deep-link schemes routed; empty = no deep links.
+- `val DEEP_LINK_HOSTS: Set<String> = emptySet()` — `security.deep_links.hosts` — hosts accepted for http/https deep links (`*.x` = subdomains).
 
 ### `core/model/src/commonMain/kotlin/kpt/core/model/crypto/CoinMarket.kt`
 
@@ -783,5 +785,5 @@ Domain model for a personal-watchlist row (the `read_local_list` demo).
 
 ---
 
-_38 type(s), 22 function(s)/property(ies); 52 carry KDoc at source; 1 authored example(s); 35 live call site(s)._
+_38 type(s), 24 function(s)/property(ies); 54 carry KDoc at source; 1 authored example(s); 35 live call site(s)._
 <!-- api-docs:end -->

@@ -105,6 +105,12 @@ network:
   #                  Generates `BuildKonfig.<env>` in core/network, read at build time from the env var,
   #                  then the secrets/LAYOUT.yaml `kind: value` row whose source_env matches, then
   #                  local.properties — the same path as `publishable_key_env`.
+  #   pins           optional — TLS public-key pins for base_url's host: `sha256/<base64 SHA-256 of the
+  #                  certificate's SubjectPublicKeyInfo>` (`openssl s_client -connect host:443 | openssl x509
+  #                  -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | base64`).
+  #                  A connection whose chain carries none of them fails on Android, desktop and iOS; web
+  #                  cannot pin. syncForkConfig requires TWO or more (the current key + a backup key) and an
+  #                  https base_url — a single pin locks every installed app out at the next key rotation.
   #   (no `api:` field) — the class<->point link lives on the CLASS, as `@ApiBinding("<id>")`, which
   #                  generates the Koin binding into core/network/.../di/GeneratedApiBindings.kt:
   #                    rest      → `restApi("<id>") { it.create<Simple>() }`  (Ktorfit factory by convention)
@@ -402,6 +408,15 @@ security:
   # ships feature/onboarding (three intro pages + the analytics / crash-report consent page) but keeps it
   # off by default; set `true` to show it on first run. ABSENT means `false`.
   first_run_onboarding: false
+  # The deep links RootNavScreen routes to ForkDeepLinkRegistry — everything else is dropped first.
+  # DENY BY DEFAULT: the template ships no deep links, so both lists are empty. ABSENT means empty.
+  #   schemes  your custom scheme (`myapp` for myapp://…), and/or `https` for App Links / Universal Links
+  #   hosts    for https links only: the hosts you verified (`example.com`; `*.example.com` = its subdomains)
+  # A link with user info (`a@b`), an encoded or IP host, whitespace or a backslash is refused whatever
+  # these say (core-base/security DeepLinkValidator).
+  deep_links:
+    schemes: []
+    hosts: []
 
 # Privacy consent (GDPR Art. 6(1)(a) / 7): analytics and crash reporting are CONSENT-based processing, so
 # they must start OFF and be as easy to withdraw as to give (Settings → Privacy). These are only the

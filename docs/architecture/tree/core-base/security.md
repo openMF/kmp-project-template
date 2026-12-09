@@ -14,10 +14,37 @@
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core-base/security sha=be136f7c74cb333e51eb39a20ba8fbcb1b26cc19 -->
+### Deep links are denied by default (KMPPT-105)
+
+Inbound links reach the app through cmp-deep-link's `DeepLinkHandler`; `RootNavScreen` passes each one
+through `SecureNavHandler` **before** `ForkDeepLinkRegistry.route` sees it, and drops what it refuses.
+The app shell binds `DeepLinkValidator(AppSecurityConfig.DEEP_LINK_SCHEMES, AppSecurityConfig.DEEP_LINK_HOSTS)`
+over this module's deny-all default, from `app-profile/app.yaml#security.deep_links`:
+
+```yaml
+security:
+  deep_links:
+    schemes: [myapp, https]          # myapp://… and verified App Links / Universal Links
+    hosts: [example.com, "*.example.com"]   # https only; *.x = subdomains, not x itself
+```
+
+Both lists empty (the template) = no deep link is routed. The parse is strict and refuses anything it
+would have to guess about: user info (`https://trusted@evil/`), percent-encoded or IP or non-DNS hosts,
+whitespace, control characters, backslashes, a non-numeric port, links over 2048 characters. A refusal
+is logged with its reason only, never the link, which can carry tokens. `syncForkConfig` fails on a
+malformed scheme or host, and on hosts declared without `https`.
+
+### `SensitiveString` never hands out a `String`
+
+Read a secret inside `read { chars -> }` or take `toUtf8Bytes()` (a copy the caller wipes); compare
+with `matches()`, which takes the same time wherever the values differ. `close()` zeroes the buffer and
+every read after it throws. `fromChars()` copies a password field's buffer and zeroes the original.
+`value()` is deprecated: it returns a `String`, which cannot be wiped.
+
+<!-- api-docs:begin module=core-base/security sha=f51a64b4a3a416113af2b6cc6004aa9dda660054 -->
 ## API reference
 
-_Generated from `core-base/security` at tree `be136f7c74cb` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/security` at tree `f51a64b4a3a4` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is
@@ -84,7 +111,7 @@ data class CertificatePinConfig(
 ```
 Configuration for TLS certificate pinning per hostname. Consumer apps must configure pins for their API domains.
 
-<details><summary>Used in the template — <code>core-base/network/src/androidMain/kotlin/kpt/core/base/network/KtorHttpClient.android.kt:35</code></summary>
+<details><summary>Used in the template — <code>core-base/network/src/androidMain/kotlin/kpt/core/base/network/KtorHttpClient.android.kt:46</code></summary>
 
 ```kotlin
  */
@@ -103,7 +130,7 @@ fun httpClient(
 ```kotlin
 class DeepLinkValidator(
 ```
-Validates deep link URIs against a whitelist of allowed schemes and hosts to prevent open-redirect and injection attacks. Consumer apps register their allowed patterns during initialization.
+Decides whether an inbound deep link may be routed. **Deny by default**: a link is accepted only when its scheme is in `allowedSchemes` and, for `http`/`https` links (App Links, Universal Links), its host is in `allowedHosts`.
 
 <details><summary>Used in the template — <code>core-base/security/src/commonMain/kotlin/kpt/core/base/security/SecureNavHandler.kt:21</code></summary>
 
@@ -390,18 +417,28 @@ CompositionLocal providing `SecurityState` to the composable tree. Provided by `
 ```kotlin
 class SensitiveString(private val chars: CharArray) : AutoCloseable
 ```
-Zeroable credential wrapper backed by `CharArray` instead of `String`. JVM String is immutable and can linger in memory. `SensitiveString` allows explicit zeroing after use to minimize exposure window.
+A secret (password, passcode, token) held in a `CharArray` that `close` overwrites with zeros.
 
-<details><summary>Used in the template — <code>core-base/security/src/commonTest/kotlin/kpt/core/base/security/SensitiveStringTest.kt:20</code></summary>
+<details><summary>Example</summary>
+
+```kotlin
+SensitiveString.fromChars(passwordField).use { secret ->
+    val bytes = secret.toUtf8Bytes()
+    try { vault.unlock(bytes) } finally { bytes.fill(0) }
+}
+```
+
+</details>
+
+<details><summary>Used in the template — <code>core-base/security/src/commonTest/kotlin/kpt/core/base/security/SensitiveStringTest.kt:25</code></summary>
 
 ```kotlin
     @Test
-    fun valueReturnsOriginalString() {
-        val sensitive = SensitiveString.fromString("secret123")
-        assertEquals("secret123", sensitive.value())
+    fun readGivesTheCharactersInScope() {
+        SensitiveString.fromString("secret123").use { secret ->
+            assertEquals("secret123", secret.read { it.concatToString() })
+        }
     }
-
-    @Test
 ```
 
 </details>
@@ -476,5 +513,5 @@ Per-target security bindings supplied by each `actual` — the keystore/keychain
 
 ---
 
-_17 type(s), 6 function(s)/property(ies); 23 carry KDoc at source; 2 authored example(s); 20 live call site(s)._
+_17 type(s), 6 function(s)/property(ies); 23 carry KDoc at source; 3 authored example(s); 20 live call site(s)._
 <!-- api-docs:end -->

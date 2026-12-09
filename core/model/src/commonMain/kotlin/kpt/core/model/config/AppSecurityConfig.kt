@@ -29,5 +29,11 @@ object AppSecurityConfig {
 
     /** `security.first_run_onboarding` — whether a fresh install shows onboarding once (false = skip it). */
     const val FIRST_RUN_ONBOARDING: Boolean = false
+
+    /** `security.deep_links.schemes` — the only deep-link schemes routed; empty = no deep links. */
+    val DEEP_LINK_SCHEMES: Set<String> = emptySet()
+
+    /** `security.deep_links.hosts` — hosts accepted for http/https deep links (`*.x` = subdomains). */
+    val DEEP_LINK_HOSTS: Set<String> = emptySet()
     // syncForkConfig:app-security:end
 }

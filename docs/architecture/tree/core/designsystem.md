@@ -32,10 +32,10 @@ val appTypography: KptTypography
 
 `KptThemeTypographyTest` checks that `MaterialTheme.typography` inside `KptTheme` is `appTypography`.
 
-<!-- api-docs:begin module=core/designsystem sha=fdadd35e9e6d30dec9156e73144cd4d532f5b7f9 -->
+<!-- api-docs:begin module=core/designsystem sha=f6c2581ed3e036a011e5d10913e570b146224d49 -->
 ## API reference
 
-_Generated from `core/designsystem` at tree `fdadd35e9e6d` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/designsystem` at tree `f6c2581ed3e0` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/designsystem/src/commonMain/kotlin/kpt/core/designsystem/chart/ChartTokens.kt`

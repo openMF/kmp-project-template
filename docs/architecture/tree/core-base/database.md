@@ -2,7 +2,7 @@
 
 > **Layer:** core-base — framework-shared; generators CONSUME, never write
 > **Corpus surface:** `CORE_BASE_DATABASE.md`
-> **Measured:** 28 Kotlin files, 1 test files
+> **Measured:** 36 Kotlin files, 3 test files
 
 **Defines annotations:** `@DbConverters`, `@DbDao`, `@DbEntity`
 
@@ -16,10 +16,10 @@
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core-base/database sha=d21ae433b9d02219f244bd4ac0edc47e81ba221c -->
+<!-- api-docs:begin module=core-base/database sha=029fddecacd10054ac0fd36af1f6e86da214cad9 -->
 ## API reference
 
-_Generated from `core-base/database` at tree `d21ae433b9d0` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/database` at tree `029fddecacd1` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is

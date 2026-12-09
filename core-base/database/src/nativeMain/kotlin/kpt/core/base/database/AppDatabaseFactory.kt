@@ -18,9 +18,6 @@ import platform.Foundation.NSFileProtectionCompleteUntilFirstUserAuthentication
 import platform.Foundation.NSFileProtectionKey
 import platform.Foundation.NSUserDomainMask
 
-/** The database file and the journals SQLite keeps beside it. */
-private val DATABASE_FILE_SUFFIXES = listOf("", "-wal", "-shm", "-journal")
-
 /**
  * Native (iOS/macOS) factory for creating Room 3 database instances.
  *
@@ -66,7 +63,7 @@ class AppDatabaseFactory {
     internal fun protectUntilFirstUnlock(directory: String, dbFilePath: String): List<String> {
         val attributes = mapOf<Any?, Any?>(NSFileProtectionKey to NSFileProtectionCompleteUntilFirstUserAuthentication)
         val manager = NSFileManager.defaultManager
-        return (listOf(directory) + DATABASE_FILE_SUFFIXES.map { dbFilePath + it })
+        return (listOf(directory) + SQLITE_FILE_SUFFIXES.map { dbFilePath + it })
             .filter { manager.fileExistsAtPath(it) }
             .filter { manager.setAttributes(attributes, ofItemAtPath = it, error = null) }
     }

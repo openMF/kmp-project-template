@@ -1,7 +1,7 @@
 # Terms of Service — Money Toolkit
 
-**Effective date:** June 6, 2026
-**Last updated:** June 6, 2026
+**Effective date:** December 8, 2026
+**Last updated:** December 8, 2026
 
 Please read these Terms of Service ("Terms") carefully before using the
 **Money Toolkit** application (`org.mifos.kmp.template`) operated by Mifos Initiative

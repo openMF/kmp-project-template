@@ -226,6 +226,24 @@ and launch successfully. If the install fails:
 3. See [Troubleshooting Guide](../../../troubleshooting.md) for the
    common failure modes.
 
+## Step 6 — Describe your data, then generate the privacy policy
+
+Every store needs a privacy policy URL, and Play and the App Store each ask what data the app
+collects. Answer all three from one file:
+
+1. Edit **`app-profile/privacy.yaml`** — what your app stores and sends, which services it calls, the
+   permissions it requests, and your privacy contacts (including India's grievance officer). Write only
+   what the app does today.
+2. Fill the `legal:` block of `app-profile/app.yaml` (company, jurisdiction, effective date, contact).
+3. Run `./gradlew syncForkConfig` (or just commit — the pre-commit hook does it). The policy, the
+   terms, the Play Data safety CSV and the App Store privacy labels regenerate, and land where the
+   deploy lanes read them.
+4. Publish `legal/output/privacy-policy.md` at `org.privacy_url`.
+
+`product-health`'s `privacy-inventory` check then fails whenever the code and the inventory part ways
+— a new endpoint, permission or consent default, or an output nobody re-rendered. See
+[`legal/`](../legal.md).
+
 ---
 
 ## Optional — Remove the demo showcase (`scripts/white-label/fork-init.sh --clean`)

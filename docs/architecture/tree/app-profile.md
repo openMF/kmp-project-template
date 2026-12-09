@@ -1,7 +1,7 @@
 # `app-profile/`
 
 > **Kind:** Fork-owned configuration source of truth  
-> **Measured:** 163 tracked files — 107× `.png`, 24× `.yaml`, 12× `.gitkeep`, 5× `.md`, 5× `.webp`
+> **Measured:** 164 tracked files — 107× `.png`, 25× `.yaml`, 12× `.gitkeep`, 5× `.md`, 5× `.webp`
 
 ## Shape
 
@@ -9,7 +9,7 @@
 |---|---:|
 | `app-profile/platforms/` | 143 |
 | `app-profile/icons/` | 14 |
-| (files at the root) | 6 |
+| (files at the root) | 7 |
 
 ## Declared configuration
 

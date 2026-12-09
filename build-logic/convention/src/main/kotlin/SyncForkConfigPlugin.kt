@@ -755,6 +755,14 @@ abstract class SyncForkConfigTask : DefaultTask() {
         }
         deriveForkMedia()
 
+        // ── 6d2. Legal outputs ────────────────────────────────────────────────
+        // The privacy policy, terms and both stores' privacy answers are DERIVED from app-profile
+        // (app.yaml identity + privacy.yaml, the data inventory), so they regenerate here with every
+        // other derived file instead of waiting for someone to remember legal/generate.sh. BEFORE 6e:
+        // 6e copies the Play CSV and App Store JSON this writes into deployment/, and copying first
+        // would ship the previous answers.
+        generateLegalOutputs(root)
+
         // ── 6e. Copy managed structured docs to deployment ─────────────────────
         fun copyIfExists(srcRel: String, dstRel: String) {
             val s = File(root, srcRel)
@@ -891,6 +899,33 @@ abstract class SyncForkConfigTask : DefaultTask() {
         out.lines().filter { it.isNotBlank() }.forEach { logger.lifecycle("syncForkConfig: $it") }
         if (rc != 0) {
             throw org.gradle.api.GradleException("syncForkConfig: secrets-needs generation failed (exit $rc) — see above")
+        }
+    }
+
+    /**
+     * Run `legal/privacy/inventory.rb sync`: renders the privacy policy, terms, Play Data safety CSV
+     * (into legal/output/ AND the app-profile copy the Play deploy reads) and the App Store answers.
+     * A missing Ruby is a warning, like [generateSecretsNeeds]: product-health's privacy-inventory
+     * check (PI-10) fails CI if the outputs were left stale. A render ERROR (an inventory naming an
+     * unknown Play data type, or no legal identity) fails the sync.
+     */
+    private fun generateLegalOutputs(root: File) {
+        val generator = File(root, "legal/privacy/inventory.rb")
+        if (!generator.isFile) return
+        val proc = try {
+            ProcessBuilder("ruby", generator.path, "sync", root.path)
+                .directory(root)
+                .redirectErrorStream(true)
+                .start()
+        } catch (e: java.io.IOException) {
+            logger.warn("syncForkConfig: ruby not found — legal/output/ NOT regenerated (${e.message})")
+            return
+        }
+        val out = proc.inputStream.bufferedReader().readText().trim()
+        val rc = proc.waitFor()
+        out.lines().filter { it.isNotBlank() }.forEach { logger.lifecycle("syncForkConfig: $it") }
+        if (rc != 0) {
+            throw org.gradle.api.GradleException("syncForkConfig: legal output generation failed (exit $rc) — see above")
         }
     }
 

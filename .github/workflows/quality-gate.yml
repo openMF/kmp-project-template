@@ -117,6 +117,34 @@ jobs:
       # THIRD_PARTY_LICENSES.md must match the dependency graph (docs/architecture/cross-cutting/third-party-licences.md).
       - run: ./gradlew checkThirdPartyLicenses
 
+  # Everything syncForkConfig derives from app-profile is COMMITTED (Kotlin config, the version
+  # catalog, Config.xcconfig, the web relay allowlist, the legal documents and store privacy answers,
+  # deployment/ copies). Committed derived files go stale silently: an app.yaml edit without a sync
+  # builds and ships the OLD values (2026-12-08: four app.yaml edits left six such files stale and no
+  # check noticed). The pre-commit hook re-derives on commit; this job catches anything that skipped it.
+  derived-files:
+    name: Derived files match app-profile
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: zulu, java-version: '17' }
+      - uses: ruby/setup-ruby@95ef2b042f9d7a56d8268cba8559e2842e2ad01b  # v1.321.0 — honours .ruby-version
+        with:
+          bundler-cache: false
+      - uses: gradle/actions/setup-gradle@v5
+      - run: ./gradlew syncForkConfig
+      - name: Fail on any derived file that was not regenerated
+        run: |
+          if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
+            echo "::error::Files derived from app-profile are stale. Run ./gradlew syncForkConfig and commit the result (the pre-commit hook does this when app-profile/ is staged)."
+            git status --short --untracked-files=no
+            git --no-pager diff --stat
+            git --no-pager diff | head -200
+            exit 1
+          fi
+          echo "✅ every derived file matches app-profile"
+
   coverage:
     name: Kover Coverage
     runs-on: ubuntu-latest

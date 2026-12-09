@@ -38,7 +38,7 @@
 
 | Area | Files | Page |
 |---|---:|---|
-| `app-profile/` | 163 | [`app-profile/`](tree/app-profile.md) |
+| `app-profile/` | 164 | [`app-profile/`](tree/app-profile.md) |
 | `gradle/` | 5 | [`gradle/`](tree/gradle.md) |
 | `secrets/` | 57 | [`secrets/`](tree/secrets.md) |
 
@@ -50,13 +50,13 @@
 | `.github/` | 15 | [`.github/`](tree/github.md) |
 | `fastlane/` | 4 | [`fastlane/`](tree/fastlane.md) |
 | `fastlane-config/` | 1 | [`fastlane-config/`](tree/fastlane-config.md) |
-| `legal/` | 6 | [`legal/`](tree/legal.md) |
+| `legal/` | 11 | [`legal/`](tree/legal.md) |
 
 ## Automation
 
 | Area | Files | Page |
 |---|---:|---|
-| `scripts/` | 568 | [`scripts/`](tree/scripts.md) |
+| `scripts/` | 570 | [`scripts/`](tree/scripts.md) |
 | `sync/` | 16 | [`sync/`](tree/sync.md) |
 | `tests/` | 30 | [`tests/`](tree/tests.md) |
 

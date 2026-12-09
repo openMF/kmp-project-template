@@ -17,10 +17,10 @@ _Authored prose below this marker is preserved by the scaffolder._
 ### Theming a fork: colour and type are both fork-owned
 
 `KptTheme.kt` is template code; what it applies is the fork's. Colour comes from `ForkTheme.kt`
-(`lightScheme` / `darkScheme`, built from the hex values in `Color.kt`); type comes from `Type.kt`:
-`fontFamily`, and `appTypography`, the whole scale. The template's `appTypography` is the stock Material 3
-scale set in `fontFamily`. A fork whose design system has its own sizes or weights returns that scale instead,
-built with the no-argument `toKptTypography()`, which copies every style exactly:
+(`lightScheme` / `darkScheme`, built from the hex values in `Color.kt`); type comes from `Type.kt`
+(`fontFamily`) and `ForkTypography.kt` (`appTypography`, the whole scale). The template's `appTypography` is the
+stock Material 3 scale set in `fontFamily`. A fork whose design system has its own sizes or weights returns that
+scale instead, built with the no-argument `toKptTypography()`, which copies every style exactly:
 
 ```kotlin
 val appTypography: KptTypography
@@ -30,7 +30,14 @@ val appTypography: KptTypography
     ).toKptTypography()
 ```
 
-`KptThemeTypographyTest` checks that `MaterialTheme.typography` inside `KptTheme` is `appTypography`.
+`appTypography` lives in its own file because `Type.kt` is fork-owned and never re-synced: a fork that adopted the
+template before the seam existed has no `appTypography` in its `Type.kt`, while the synced `KptTheme.kt` calls it.
+A fork-owned file the template ships for the first time is seeded by the sync, so `ForkTypography.kt` reaches every
+fork once and is the fork's from then on.
+
+`KptThemeTypographyUiTest` (template-owned) checks that `MaterialTheme.typography` inside `KptTheme` is
+`appTypography`. It is a Compose UI test, so it runs on desktop and iOS; `*UiTest` classes are excluded from
+Android host tests, which cannot run Compose's test harness.
 
 <!-- api-docs:begin module=core/designsystem sha=f6c2581ed3e036a011e5d10913e570b146224d49 -->
 ## API reference

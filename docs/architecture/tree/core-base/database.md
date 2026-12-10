@@ -16,10 +16,10 @@
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core-base/database sha=029fddecacd10054ac0fd36af1f6e86da214cad9 -->
+<!-- api-docs:begin module=core-base/database sha=fdb54f72c43f073e18db8e7a03c316c1f4e15097 -->
 ## API reference
 
-_Generated from `core-base/database` at tree `029fddecacd1` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/database` at tree `fdb54f72c43f` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is
@@ -219,7 +219,7 @@ fun providePriceAlertOutbox(dao: DraftDao): SubmitOutbox<PriceAlert> =
 - `fun observeAll(): Flow<List<DraftEntity>>` — Observes ALL non-terminal drafts (PENDING / RETRYING / FAILED) across EVERY formKey, newest-first.
 - `suspend fun markRetrying(id: Long, nowMs: Long)` — Marks a draft as being retried now, bumping its attempt count.
 - `suspend fun markSubmitted(id: Long, nowMs: Long)` — Marks a draft submitted. It stays until pruned, so the outcome remains visible to the user.
-- `suspend fun requeue(id: Long, nowMs: Long)` — Re-queues a draft for sync: transitions any state (typically FAILED) back to PENDING and clears `DraftEntity.errorMessage`, so `kpt.core.base.store.submit.OfflineSubmitSyncer` — which drains PENDING via `getAllPending` (RETRYING is excluded) — re-attempts it on the next online transition. The MANUAL counterpart to the automatic reconnect retry, surfaced by the template-level **Sync & Drafts** screen's per-row Retry action.
+- `suspend fun requeue(id: Long, nowMs: Long, resetAttempts: Boolean = false)` — Re-queues a draft for sync: transitions any state (typically FAILED) back to PENDING and clears `DraftEntity.errorMessage`, so `kpt.core.base.store.submit.OfflineSubmitSyncer` — which drains PENDING via `getAllPending` (RETRYING is excluded) — re-attempts it on the next online transition. The MANUAL counterpart to the automatic reconnect retry, surfaced by the template-level **Sync & Drafts** screen's per-row Retry action. `resetAttempts` is true only for the person's Retry: the attempt count starts over. The syncer's own requeue between attempts passes false so the retry cap holds; but a draft that had spent its attempts kept `attemptCount` at the cap on a manual Retry, so the syncer marked it FAILED again without sending and Retry did nothing (found on a device, 2026-12-10).
 - `suspend fun markFailed(id: Long, nowMs: Long, error: String?)` — Marks a draft failed, recording `error` so the user can be told WHY rather than just that it failed.
 - `suspend fun updatePayload(id: Long, payloadJson: String, nowMs: Long)` — Replaces a draft's payload — the user edited an unsent draft rather than creating another.
   _…more members; read the file._

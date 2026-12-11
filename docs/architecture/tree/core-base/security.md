@@ -2,11 +2,11 @@
 
 > **Layer:** core-base — framework-shared; generators CONSUME, never write
 > **Corpus surface:** `CORE_BASE_SECURITY.md`
-> **Measured:** 46 Kotlin files, 11 test files
+> **Measured:** 47 Kotlin files, 11 test files
 
 ## Principal types
 
-`BiometricAuthenticator`, `BiometricResult`, `CertificatePinConfig`, `DeepLinkValidator`, `FailedAttemptTracker`, `FailureAction`, `PasscodeHasher`, `SecureAuthManager`, `SecureNavHandler`, `SecureWiper`, `SecurityConfig`, `SecurityPolicy`, `SecurityState`, `SensitiveString`  …and 3 more
+`BiometricAuthenticator`, `BiometricResult`, `CertificatePinConfig`, `DeepLinkValidator`, `FailedAttemptTracker`, `FailureAction`, `ForegroundActivity`, `PasscodeHasher`, `SecureAuthManager`, `SecureNavHandler`, `SecureWiper`, `SecurityConfig`, `SecurityPolicy`, `SecurityState`  …and 4 more
 
 <!-- scaffold:end -->
 
@@ -41,10 +41,10 @@ with `matches()`, which takes the same time wherever the values differ. `close()
 every read after it throws. `fromChars()` copies a password field's buffer and zeroes the original.
 `value()` is deprecated: it returns a `String`, which cannot be wiped.
 
-<!-- api-docs:begin module=core-base/security sha=f51a64b4a3a416113af2b6cc6004aa9dda660054 -->
+<!-- api-docs:begin module=core-base/security sha=96bee54494c061fb271c1d28d7490cd30799613a -->
 ## API reference
 
-_Generated from `core-base/security` at tree `f51a64b4a3a4` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/security` at tree `96bee54494c0` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is
@@ -59,16 +59,16 @@ expect class BiometricAuthenticator()
 ```
 Platform-agnostic biometric authentication interface.
 
-<details><summary>Used in the template — <code>core-base/security/src/androidMain/kotlin/kpt/core/base/security/BiometricAuthenticator.kt:19</code></summary>
+<details><summary>Used in the template — <code>core-base/security/src/androidMain/kotlin/kpt/core/base/security/BiometricAuthenticator.kt:38</code></summary>
 
 ```kotlin
- * contract — consumer apps wire it with their Activity in the app module.
+ * permanently invalidates it when a fingerprint or face is added, which is the only way an app can learn of it.
  */
 actual class BiometricAuthenticator actual constructor() {
 
-    /** `isAvailable` on Android. */
+    /** A fingerprint or face is enrolled and the hardware can check it. */
     actual fun isAvailable(): Boolean {
-        // Requires PackageManager.FEATURE_FINGERPRINT or BiometricManager check.
+        val context = ForegroundActivity.application ?: return false
 ```
 
 </details>
@@ -78,16 +78,16 @@ sealed class BiometricResult
 ```
 The outcome of one biometric prompt.
 
-<details><summary>Used in the template — <code>core-base/security/src/androidMain/kotlin/kpt/core/base/security/BiometricAuthenticator.kt:34</code></summary>
+<details><summary>Used in the template — <code>core-base/security/src/androidMain/kotlin/kpt/core/base/security/BiometricAuthenticator.kt:53</code></summary>
 
 ```kotlin
      * log line.
      */
     actual suspend fun authenticate(reason: String): BiometricResult {
-        // Consumer apps override with BiometricPrompt integration.
-        return BiometricResult.Unavailable
-    }
-}
+        val activity = ForegroundActivity.current
+        if (activity == null || !isAvailable()) return BiometricResult.Unavailable
+        return withContext(Dispatchers.Main) {
+            suspendCancellableCoroutine { continuation ->
 ```
 
 </details>
@@ -492,7 +492,7 @@ val SecurityModule = module
 ```
 Zero-config security Koin module. Auto-detects build type via platform-specific `kpt.core.base.security.isReleaseBuild` and registers all security components with sensible defaults.
 
-<details><summary>Used in the template — <code>core-base/security/src/androidMain/kotlin/kpt/core/base/security/di/SecurityModule.android.kt:22</code></summary>
+<details><summary>Used in the template — <code>core-base/security/src/androidMain/kotlin/kpt/core/base/security/di/SecurityModule.android.kt:24</code></summary>
 
 ```kotlin
 

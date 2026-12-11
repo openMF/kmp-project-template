@@ -9,11 +9,13 @@
  */
 package kpt.core.base.security.di
 
+import android.app.Application
 import kpt.core.base.common.security.WipeTarget
 import kpt.core.base.crypto.FieldEncryptor
 import kpt.core.base.crypto.SecureKeyProvider
 import kpt.core.base.crypto.SecureRandom
 import kpt.core.base.security.CertificatePinConfig
+import kpt.core.base.security.ForegroundActivity
 import org.koin.core.module.Module
 import org.koin.core.qualifier.named
 import org.koin.dsl.module
@@ -31,4 +33,6 @@ actual val platformSecurityModule: Module = module {
     single { FieldEncryptor(get()) }
     single { SecureRandom() }
     single { CertificatePinConfig.default() }
+    // The biometric prompt needs the foreground activity; start tracking it with the app (before any activity).
+    single(createdAtStart = true) { ForegroundActivity.apply { register(get<Application>()) } }
 }

@@ -23,7 +23,9 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.ExperimentalSerializationApi
 import kpt.core.base.common.manager.DispatcherManager
-import kpt.core.base.security.PasscodeHasher
+import kpt.core.base.security.SecureVault
+import kpt.core.base.security.UnlockResult
+import kpt.core.base.security.VaultState
 import kpt.core.model.user.DarkThemeConfig
 import kpt.core.model.user.LanguageConfig
 import kpt.core.model.user.ThemeBrand
@@ -46,26 +48,30 @@ class UserPreferencesRepositoryImpl(
     private val plainSettings: Settings,
     private val secureSettings: Settings,
     private val dispatcher: DispatcherManager,
-    /** Hashes the passcode one way; the passcode itself is never stored (KMPPT-102). */
-    private val passcodeHasher: PasscodeHasher,
+    /**
+     * The passcode IS the vault's credential (KMPPT-106): it is never stored, not even as a hash, and
+     * checking it is unlocking the vault, which counts toward the persisted lockout.
+     */
+    private val vault: SecureVault,
 ) : UserPreferencesRepository {
 
     init {
         migrateIfNeeded()
-        hashStoredPasscode()
+        dropStoredPasscode()
     }
 
     /**
-     * Replaces a passcode stored as typed — every install before KMPPT-102, including the old `1234`
-     * default — with its hash, once. The user's passcode keeps working; only the stored form changes.
+     * Deletes the passcode left in the record by earlier versions — typed before KMPPT-102, hashed
+     * after it. A hash is still a target for an offline guess, and the vault now checks the passcode,
+     * so the record has no use for it. A user who had one is asked to set the passcode again.
      */
-    private fun hashStoredPasscode() {
+    private fun dropStoredPasscode() {
         val secure = secureSettings.decodeValueOrNull(
             key = SECURE_DATA_KEY,
             serializer = UserData.serializer(),
         ) ?: return
-        if (secure.passcode.isEmpty() || PasscodeHasher.isHash(secure.passcode)) return
-        secureSettings.putSecurePreference(secure.copy(passcode = passcodeHasher.hash(secure.passcode)))
+        if (secure.passcode.isEmpty()) return
+        secureSettings.putSecurePreference(secure.copy(passcode = ""))
     }
 
     /**
@@ -150,12 +156,9 @@ class UserPreferencesRepositoryImpl(
     }
 
     override val hasPasscode: Boolean
-        get() = _userData.value.passcode.isNotEmpty()
+        get() = vault.state.value != VaultState.NoCredential
 
-    override suspend fun verifyPasscode(candidate: String): Boolean = withContext(dispatcher.default) {
-        val stored = _userData.value.passcode
-        stored.isNotEmpty() && passcodeHasher.verify(candidate, stored)
-    }
+    override suspend fun verifyPasscode(candidate: String): Boolean = vault.unlock(candidate) == UnlockResult.Unlocked
 
     override val observeLanguage: Flow<LanguageConfig>
         get() = _userData.map { it.appLanguage }
@@ -212,10 +215,7 @@ class UserPreferencesRepositoryImpl(
     override suspend fun setFirstTimeState(firstTimeState: Boolean) =
         updatePreference { it.copy(firstTimeUser = firstTimeState) }
 
-    override suspend fun setPasscode(passcode: String) {
-        val hashed = withContext(dispatcher.default) { passcodeHasher.hash(passcode) }
-        updatePreference { it.copy(passcode = hashed) }
-    }
+    override suspend fun setPasscode(passcode: String) = vault.setCredential(passcode)
 
     override suspend fun setScreenCapturePreference(isScreenCaptureEnabled: Boolean) =
         updatePreference { it.copy(enableScreenCapture = isScreenCaptureEnabled) }
@@ -260,6 +260,9 @@ class UserPreferencesRepositoryImpl(
             _authToken.value = null
             _userData.value = cleared
         }
+        // The passcode was this person's too. Signing out happens from inside the app, so the vault is
+        // open and drops the credential; the data key stays, held by the device key, until a wipe.
+        if (vault.state.value is VaultState.Unlocked) vault.removeCredential()
     }
 }
 

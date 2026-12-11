@@ -71,4 +71,8 @@
     <string name="feature_settings_privacy_intro">Вы решаете, чем делится это приложение. Ничего не отправляется, пока вы это не включите, и вы можете изменить это в любой момент.</string>
     <string name="feature_settings_privacy_analytics_description">Анонимные сведения о том, какие функции используются, чтобы улучшать приложение.</string>
     <string name="feature_settings_privacy_crash_reports_description">Технические сведения при сбое приложения, чтобы мы могли устранить проблему.</string>
+
+    <!-- App lock (KMPPT-106) -->
+    <string name="feature_settings_app_lock_row">Блокировка приложения</string>
+    <string name="feature_settings_app_lock_row_description">Код-пароль и разблокировка биометрией</string>
 </resources>

@@ -26,6 +26,9 @@ object TestTags {
 
         /** The Licenses row that opens [LicensesScreen]. */
         const val LICENSES_ROW: String = "settings_licenses_row"
+
+        /** The App lock row that opens the app-lock settings (cmp-navigation). */
+        const val APP_LOCK_ROW: String = "settings_app_lock_row"
     }
 
     /** Tags for [LicensesScreen]. */

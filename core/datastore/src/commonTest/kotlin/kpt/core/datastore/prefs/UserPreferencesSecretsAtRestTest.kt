@@ -21,9 +21,7 @@ import kotlinx.coroutines.MainCoroutineDispatcher
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.ExperimentalSerializationApi
 import kpt.core.base.common.manager.DispatcherManager
-import kpt.core.base.security.PasscodeHasher
 import kpt.core.model.user.UserData
-import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -51,10 +49,8 @@ class UserPreferencesSecretsAtRestTest {
         override val appScope: CoroutineScope = CoroutineScope(Dispatchers.Unconfined)
     }
 
-    // Few iterations keep the suite fast; the stored format and the verify path are the production ones.
-    private val hasher = PasscodeHasher(randomBytes = { Random.nextBytes(it) }, iterations = 1_000)
-
-    private fun repo() = UserPreferencesRepositoryImpl(plain, secure, dispatchers, hasher)
+    // Each repo() gets a fresh vault over the same stores: what a restarted app sees.
+    private fun repo() = UserPreferencesRepositoryImpl(plain, secure, dispatchers, testVault(secure))
 
     /** Every string value the store holds, whatever its key. */
     private fun MapSettings.storedStrings(): List<String> = keys.mapNotNull { getStringOrNull(it) }
@@ -73,47 +69,54 @@ class UserPreferencesSecretsAtRestTest {
         repo.setThemeBrand(UserData.DEFAULT.themeBrand) // any later preference write re-saves the record
 
         assertFalse("9182" in plain.storedStrings(), "passcode must not be on disk in the plain store")
-        assertFalse("9182" in secure.storedStrings(), "nor as itself in the encrypted store: only its hash")
-        assertTrue(repo().verifyPasscode("9182"), "the stored hash still verifies the passcode")
+        assertFalse("9182" in secure.storedStrings(), "nor in the encrypted store: the vault keeps no copy")
+        assertEquals("", repo().userData.value.passcode, "the record carries no passcode, not even a hash")
+        assertTrue(repo().verifyPasscode("9182"), "the vault, restarted, still checks it")
+        assertFalse(repo().verifyPasscode("0000"))
     }
 
     @Test
-    fun aLegacySingleStoreRecordIsMovedAndPurgedFromThePlainStore() = runTest {
+    fun aLegacySingleStoreRecordIsMovedAndItsPasscodePurged() = runTest {
         // Before the split, everything lived in the plain store only.
         plain.encodeValue(key = USER_DATA_KEY, serializer = UserData.serializer(), value = signedIn)
 
-        val data = repo().userData.value
+        val repo = repo()
+        val data = repo.userData.value
 
-        assertTrue(repo().verifyPasscode("4711"), "the migrated passcode still works")
-        assertTrue(PasscodeHasher.isHash(data.passcode), "and is stored only as a hash")
         assertEquals("user-7731", data.activeUserId)
-        val onDisk = plain.storedStrings()
-        assertFalse("4711" in onDisk, "the plaintext passcode must be purged after migration")
-        assertFalse("user-7731" in onDisk, "the user id must be purged after migration")
+        assertEquals("", data.passcode, "the old passcode is deleted, not kept")
+        assertFalse(repo.hasPasscode, "the user sets a new one, which the vault holds")
+        val onDisk = plain.storedStrings() + secure.storedStrings()
+        assertFalse(onDisk.any { "4711" in it }, "the old passcode is gone from both stores")
+        assertFalse("user-7731" in plain.storedStrings(), "the user id must be purged from the plain store")
     }
 
     @Test
-    fun anUpgradedInstallLosesThePlaintextCopyOnFirstLaunch() = runTest {
-        // What every existing install holds today: the record written to BOTH stores.
+    fun anUpgradedInstallLosesEveryStoredCopyOfThePasscode() = runTest {
+        // What installs before KMPPT-102 hold: the record written to BOTH stores.
         plain.encodeValue(key = USER_DATA_KEY, serializer = UserData.serializer(), value = signedIn)
         secure.encodeValue(key = SECURE_DATA_KEY, serializer = UserData.serializer(), value = signedIn)
 
-        val data = repo().userData.value
+        repo()
 
-        assertTrue(repo().verifyPasscode("4711"))
-        assertFalse("4711" in plain.storedStrings(), "the plaintext copy must not survive the upgrade")
-        assertFalse("4711" in secure.storedStrings(), "the encrypted copy is hashed on upgrade too")
-        assertTrue(PasscodeHasher.isHash(data.passcode))
+        assertFalse(plain.storedStrings().any { "4711" in it }, "the plaintext copy must not survive the upgrade")
+        assertFalse(secure.storedStrings().any { "4711" in it }, "nor the encrypted copy")
+        assertFalse(repo().verifyPasscode("4711"), "only the vault checks passcodes now")
     }
 
     @Test
     fun aLostEncryptedStoreDoesNotResurrectSecretsFromThePlainStore() = runTest {
-        repo().setPasscode("9182")
+        repo().apply {
+            setPasscode("9182")
+            setIsAuthenticated(true)
+        }
         secure.clear() // e.g. the Keystore key was reset and the encrypted file recreated empty
 
-        val data = repo().userData.value
+        val reloaded = repo()
+        val data = reloaded.userData.value
 
         assertEquals(UserData.DEFAULT.passcode, data.passcode)
         assertFalse(data.isUnlocked, "a lost encrypted store must not leave the app unlocked")
+        assertFalse(reloaded.hasPasscode, "the vault record went with the store; nothing to unlock")
     }
 }

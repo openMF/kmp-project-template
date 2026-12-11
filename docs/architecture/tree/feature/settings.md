@@ -36,10 +36,10 @@ optional (`SettingsBody#onLicensesClick`). The whole flow, including the committ
 `UserEditableSettings` is deliberately narrower than `UserData`, so a settings screen cannot write a
 session or lock field it has no business touching.
 
-<!-- api-docs:begin module=feature/settings sha=589c6b8fb351ef8628f39f58a22517ba3d71a3d4 -->
+<!-- api-docs:begin module=feature/settings sha=d08d60f2a502bdeda0d3eb3ddc9ef2894b10d32d -->
 ## API reference
 
-_Generated from `feature/settings` at tree `589c6b8fb351` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/settings` at tree `d08d60f2a502` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published
@@ -107,8 +107,8 @@ DevMenuEntry — a generic row in the Settings screen's "Developer" section.
     devMenuEntries: List<DevMenuEntry> = emptyList(),
     onRateAppClick: (() -> Unit)? = null,
     onLicensesClick: (() -> Unit)? = null,
+    onAppLockClick: (() -> Unit)? = null,
 ) {
-    val analyticsHelper = rememberAnalyticsHelper()
 ```
 
 </details>
@@ -120,7 +120,7 @@ fun LanguageDialog(onDismiss: () -> Unit, viewModel: SettingsViewModel = koinVie
 ```
 Language picker, resolving its own ViewModel. The entry point a screen calls.
 
-<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/demo/SettingsBody.kt:61</code></summary>
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/demo/SettingsBody.kt:62</code></summary>
 
 ```kotlin
     val analyticsHelper = rememberAnalyticsHelper()
@@ -139,7 +139,7 @@ fun LanguageDialog(
 ```
 Language picker over explicit state — the testable overload, and what the stateful one delegates to.
 
-<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/demo/SettingsBody.kt:61</code></summary>
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/demo/SettingsBody.kt:62</code></summary>
 
 ```kotlin
     val analyticsHelper = rememberAnalyticsHelper()
@@ -196,7 +196,7 @@ fun PrivacySheet(onDismiss: () -> Unit, viewModel: SettingsViewModel = koinViewM
 ```
 Settings → Privacy, as a bottom sheet: the user's consent to usage analytics and crash reporting, each one switch, plus the link to the hosted privacy policy.
 
-<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/demo/SettingsBody.kt:62</code></summary>
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/demo/SettingsBody.kt:63</code></summary>
 
 ```kotlin
     var showSettingsDialog by rememberSaveable { mutableStateOf(false) }
@@ -215,7 +215,7 @@ fun PrivacySheet(
 ```
 Privacy sheet over explicit state — the testable overload.
 
-<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/demo/SettingsBody.kt:62</code></summary>
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/demo/SettingsBody.kt:63</code></summary>
 
 ```kotlin
     var showSettingsDialog by rememberSaveable { mutableStateOf(false) }
@@ -236,7 +236,7 @@ fun SettingsDialog(onDismiss: () -> Unit, viewModel: SettingsViewModel = koinVie
 ```
 Settings dialog, resolving its own ViewModel. The entry point a screen calls.
 
-<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/demo/SettingsBody.kt:60</code></summary>
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/demo/SettingsBody.kt:61</code></summary>
 
 ```kotlin
 ) {
@@ -254,7 +254,7 @@ fun SettingsDialog(
 ```
 Settings dialog over explicit state — the testable overload.
 
-<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/demo/SettingsBody.kt:60</code></summary>
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/demo/SettingsBody.kt:61</code></summary>
 
 ```kotlin
 ) {
@@ -469,6 +469,7 @@ Append-only test-tag registry for the settings feature. Consumed by Compose UI t
 - `const val SCREEN: String = "settings_screen"` — Root scaffold — always rendered regardless of dialog state.
 - `const val PRIVACY_ROW: String = "settings_privacy_row"` — The Privacy row that opens `PrivacySheet`.
 - `const val LICENSES_ROW: String = "settings_licenses_row"` — The Licenses row that opens `LicensesScreen`.
+- `const val APP_LOCK_ROW: String = "settings_app_lock_row"` — The App lock row that opens the app-lock settings (cmp-navigation).
 - `const val SCREEN: String = "licenses_screen"` — Root scaffold of the third-party licences list.
 - `const val SHEET: String = "privacy_sheet"` — The bottom sheet itself.
 - `const val ANALYTICS_SWITCH: String = "privacy_analytics_switch"` — The usage-analytics consent switch row.
@@ -509,5 +510,5 @@ Koin bindings for the settings feature.
 
 ---
 
-_17 type(s), 32 function(s)/property(ies); 49 carry KDoc at source; 0 authored example(s); 17 live call site(s)._
+_17 type(s), 33 function(s)/property(ies); 50 carry KDoc at source; 0 authored example(s); 17 live call site(s)._
 <!-- api-docs:end -->

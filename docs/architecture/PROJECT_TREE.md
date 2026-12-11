@@ -12,7 +12,7 @@
 | `cmp-desktop/` | 12 | [`cmp-desktop/`](tree/cmp-desktop.md) |
 | `cmp-web/` | 25 | [`cmp-web/`](tree/cmp-web.md) |
 | `cmp-shared/` | 9 | [`cmp-shared/`](tree/cmp-shared.md) |
-| `cmp-navigation/` | 57 | [`cmp-navigation/`](tree/cmp-navigation.md) |
+| `cmp-navigation/` | 63 | [`cmp-navigation/`](tree/cmp-navigation.md) |
 
 ## Features
 
@@ -24,8 +24,8 @@
 
 | Area | Files | Page |
 |---|---:|---|
-| `core/` | 462 | [`core/`](tree/core.md) |
-| `core-base/` | 549 | [`core-base/`](tree/core-base.md) |
+| `core/` | 463 | [`core/`](tree/core.md) |
+| `core-base/` | 553 | [`core-base/`](tree/core-base.md) |
 
 ## Codegen
 

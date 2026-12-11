@@ -46,6 +46,15 @@ internal fun signedInByDefault(security: Map<*, *>?): Boolean =
 internal fun firstRunOnboarding(security: Map<*, *>?): Boolean =
     security?.get("first_run_onboarding")?.toString()?.trim()?.lowercase() == "true"
 
+/**
+ * `app.yaml#security.app_lock_enabled` → `AppSecurityConfig.APP_LOCK_ENABLED`, the starting value of
+ * `UserData.isPasscodeEnabled`. Absent means `false`: the app lock (feature/applock) is opt-in per fork, so a
+ * fresh install is not asked to set a passcode unless app.yaml enables it. With `true`, `RootNavViewModel` routes
+ * a fresh install to set a passcode (Setup) and then locks on idle / background through core-base/security.
+ */
+internal fun appLockEnabled(security: Map<*, *>?): Boolean =
+    security?.get("app_lock_enabled")?.toString()?.trim()?.lowercase() == "true"
+
 private val CERTIFICATE_PIN = Regex("^sha256/[A-Za-z0-9+/]{43}=$")
 
 /**
@@ -1439,6 +1448,7 @@ abstract class SyncForkConfigTask : DefaultTask() {
         val allowCapture = screenCaptureAllowedByDefault(security)
         val signedIn = signedInByDefault(security)
         val onboarding = firstRunOnboarding(security)
+        val appLock = appLockEnabled(security)
 
         val sb = StringBuilder()
         sb.append("// syncForkConfig:app-security:begin — GENERATED from app-profile/app.yaml#security. Do not hand-edit.\n")
@@ -1448,6 +1458,8 @@ abstract class SyncForkConfigTask : DefaultTask() {
         sb.append("    const val SIGNED_IN_BY_DEFAULT: Boolean = ").append(signedIn).append("\n\n")
         sb.append("    /** `security.first_run_onboarding` — whether a fresh install shows onboarding once (false = skip it). */\n")
         sb.append("    const val FIRST_RUN_ONBOARDING: Boolean = ").append(onboarding).append("\n\n")
+        sb.append("    /** `security.app_lock_enabled` — whether the app lock (feature/applock) is on (starts UserData.isPasscodeEnabled). */\n")
+        sb.append("    const val APP_LOCK_ENABLED: Boolean = ").append(appLock).append("\n\n")
         val (schemes, hosts) = deepLinkPolicy(security)
         fun kotlinSet(values: List<String>) =
             if (values.isEmpty()) "emptySet()" else values.joinToString(", ", "setOf(", ")") { "\"$it\"" }

@@ -71,4 +71,8 @@
     <string name="feature_settings_privacy_intro">Bạn quyết định ứng dụng này chia sẻ những gì. Không có gì được gửi cho đến khi bạn bật, và bạn có thể thay đổi bất cứ lúc nào.</string>
     <string name="feature_settings_privacy_analytics_description">Thông tin ẩn danh về các tính năng được sử dụng, nhằm cải thiện ứng dụng.</string>
     <string name="feature_settings_privacy_crash_reports_description">Chi tiết kỹ thuật khi ứng dụng gặp sự cố, để chúng tôi có thể khắc phục.</string>
+
+    <!-- App lock (KMPPT-106) -->
+    <string name="feature_settings_app_lock_row">Khóa ứng dụng</string>
+    <string name="feature_settings_app_lock_row_description">Mã khóa và mở khóa bằng sinh trắc học</string>
 </resources>

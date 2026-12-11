@@ -71,4 +71,8 @@
     <string name="feature_settings_privacy_intro">คุณเป็นผู้ตัดสินใจว่าแอปนี้จะแชร์อะไร จะไม่มีการส่งข้อมูลใดจนกว่าคุณจะเปิดใช้ และคุณเปลี่ยนได้ทุกเมื่อ</string>
     <string name="feature_settings_privacy_analytics_description">ข้อมูลแบบไม่ระบุตัวตนเกี่ยวกับฟีเจอร์ที่ใช้งาน เพื่อปรับปรุงแอป</string>
     <string name="feature_settings_privacy_crash_reports_description">รายละเอียดทางเทคนิคเมื่อแอปขัดข้อง เพื่อให้เราแก้ไขปัญหาได้</string>
+
+    <!-- App lock (KMPPT-106) -->
+    <string name="feature_settings_app_lock_row">ล็อกแอป</string>
+    <string name="feature_settings_app_lock_row_description">รหัสผ่านและการปลดล็อกด้วยไบโอเมตริก</string>
 </resources>

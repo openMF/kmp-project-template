@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The fixed credit shown on the app lock, onboarding and About. Product branding (logo, app
+         name, organisation) is the fork's, from app-profile; this credit is the template's. -->
+    <string name="core_ui_powered_by">Powered by Mifos Initiative</string>
+
+    <!-- Brand band fact rows (expanded size class). -->
+    <string name="core_ui_brand_fact_offline">Works offline</string>
+    <string name="core_ui_brand_fact_sync">Syncs when online</string>
+    <string name="core_ui_brand_fact_secure">Secure on this device</string>
+
+    <!-- Content description for the brand band hero illustration. -->
+    <string name="core_ui_brand_cd_hero">A field officer holding a smartphone</string>
+</resources>

@@ -2,7 +2,7 @@
 
 > **Layer:** core — fork-owned; a codegen target
 > **Corpus surface:** `CORE_DATASTORE.md`
-> **Measured:** 10 Kotlin files, 3 test files
+> **Measured:** 11 Kotlin files, 4 test files
 
 ## Principal types
 
@@ -14,10 +14,19 @@
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core/datastore sha=2d079dffd2a5f85e89276568a1c632de67f851b6 -->
+### The passcode is the vault's credential (KMPPT-106)
+
+`UserPreferencesRepositoryImpl` takes the `SecureVault` and delegates the passcode trio to it:
+`hasPasscode` = the vault has a credential, `verifyPasscode` = `vault.unlock` (so it counts toward the
+persisted lockout), `setPasscode` = `vault.setCredential`. The passcode is never stored — not even the
+KMPPT-102 hash: on start the repository deletes any `passcode` left in the secure record, and a user
+who had one sets it again. Signing out (`clearUserData`) removes the credential when the vault is
+open, keeping the data key.
+
+<!-- api-docs:begin module=core/datastore sha=2cff4f86b5de0c6fb35ae409bfd48dbde0055e88 -->
 ## API reference
 
-_Generated from `core/datastore` at tree `2d079dffd2a5` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/datastore` at tree `2cff4f86b5de` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/datastore/src/commonMain/kotlin/kpt/core/datastore/di/DatastoreModule.kt`
@@ -223,7 +232,7 @@ Splits user data storage between plain (UI preferences) and secure (credentials/
             plainSettings = get<Settings>(named("plain")),
             secureSettings = get<Settings>(named("secure")),
             dispatcher = get(),
-            passcodeHasher = get(),
+            vault = get(),
 ```
 
 </details>

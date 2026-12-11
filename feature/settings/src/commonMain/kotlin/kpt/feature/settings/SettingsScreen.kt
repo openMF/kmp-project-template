@@ -35,6 +35,8 @@ import kpt.core.designsystem.icon.AppIcons
 import kpt.core.designsystem.theme.spacing
 import kpt.core.ui.scaffold.KptScaffold
 import kpt.feature.settings.generated.resources.Res
+import kpt.feature.settings.generated.resources.feature_settings_app_lock_row
+import kpt.feature.settings.generated.resources.feature_settings_app_lock_row_description
 import kpt.feature.settings.generated.resources.feature_settings_change_language_placeholder_text
 import kpt.feature.settings.generated.resources.feature_settings_change_language_text
 import kpt.feature.settings.generated.resources.feature_settings_change_theme_placeholder_text
@@ -70,6 +72,7 @@ internal fun SettingsScreenContent(
     onRateAppClick: (() -> Unit)? = null,
     onPrivacyCardClick: () -> Unit = {},
     onLicensesClick: (() -> Unit)? = null,
+    onAppLockClick: (() -> Unit)? = null,
 ) {
     val sp = MaterialTheme.spacing
     KptScaffold(
@@ -87,6 +90,8 @@ internal fun SettingsScreenContent(
             ThemeCard(onClick = onThemeCardClick)
             LanguageCard(onClick = onLanguageCardClick)
             PrivacyCard(onClick = onPrivacyCardClick)
+            // Absent when the caller wires no app-lock settings (the screen lives in cmp-navigation, beside the vault).
+            onAppLockClick?.let { AppLockCard(onClick = it) }
             SyncAndDraftsCard(onClick = onSyncAndDraftsClick)
             // Absent, not disabled, when review is unreachable. `canRequestReview` is false on a
             // target with neither a native review flow nor a configured store listing, and a
@@ -193,6 +198,19 @@ internal fun PrivacyCard(onClick: () -> Unit, modifier: Modifier = Modifier) {
         accentColor = MaterialTheme.colorScheme.secondary,
         onClick = onClick,
         modifier = modifier.testTag(TestTags.Settings.PRIVACY_ROW),
+    )
+}
+
+/** "App lock" row — opens the passcode and biometric unlock settings (KMPPT-106). */
+@Composable
+internal fun AppLockCard(onClick: () -> Unit, modifier: Modifier = Modifier) {
+    SettingsRowCard(
+        icon = AppIcons.OutlinedLock,
+        title = stringResource(Res.string.feature_settings_app_lock_row),
+        contentDescription = stringResource(Res.string.feature_settings_app_lock_row_description),
+        accentColor = MaterialTheme.colorScheme.primary,
+        onClick = onClick,
+        modifier = modifier.testTag(TestTags.Settings.APP_LOCK_ROW),
     )
 }
 

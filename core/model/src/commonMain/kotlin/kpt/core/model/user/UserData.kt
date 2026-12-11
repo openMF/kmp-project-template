@@ -84,7 +84,7 @@ data class UserData(
             appLanguage = LanguageConfig.DEFAULT,
             isAuthenticated = AppSecurityConfig.SIGNED_IN_BY_DEFAULT,
             isUnlocked = true,
-            isPasscodeEnabled = false,
+            isPasscodeEnabled = AppSecurityConfig.APP_LOCK_ENABLED,
             isBiometricsEnabled = false,
             showOnboarding = false,
             // app-profile/app.yaml#security.first_run_onboarding (generated) — true only in a fork that ships an

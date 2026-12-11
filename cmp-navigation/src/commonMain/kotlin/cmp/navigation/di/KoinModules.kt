@@ -10,6 +10,7 @@
 package cmp.navigation.di
 
 import cmp.navigation.AppViewModel
+import cmp.navigation.applock.AppLockWiringModule
 import cmp.navigation.authenticatednavbar.AuthenticatedNavbarNavigationViewModel
 import cmp.navigation.privacy.PrivacyConsentApplier
 import cmp.navigation.registry.ForkFeatureRegistry
@@ -71,6 +72,7 @@ object KoinModules {
         DatastoreModule,
         featureModule,
         AppModule,
+        AppLockWiringModule,
         SyncModule,
     )
 }

@@ -16,11 +16,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.MainCoroutineDispatcher
 import kotlinx.coroutines.test.runTest
 import kpt.core.base.common.manager.DispatcherManager
-import kpt.core.base.security.PasscodeHasher
 import kpt.core.model.user.DarkThemeConfig
 import kpt.core.model.user.LanguageConfig
 import kpt.core.model.user.ThemeBrand
-import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -49,9 +47,7 @@ class UserPreferencesClearUserDataTest {
         override val appScope: CoroutineScope = CoroutineScope(Dispatchers.Unconfined)
     }
 
-    private val hasher = PasscodeHasher(randomBytes = { Random.nextBytes(it) }, iterations = 1_000)
-
-    private fun repo() = UserPreferencesRepositoryImpl(plain, secure, dispatchers, hasher)
+    private fun repo() = UserPreferencesRepositoryImpl(plain, secure, dispatchers, testVault(secure))
 
     @Test
     fun clearUserDataRemovesIdentityFromBothStores() = runTest {

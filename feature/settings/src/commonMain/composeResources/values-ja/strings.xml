@@ -71,4 +71,8 @@
     <string name="feature_settings_privacy_intro">このアプリが共有する内容はあなたが決めます。オンにするまで何も送信されず、いつでも変更できます。</string>
     <string name="feature_settings_privacy_analytics_description">アプリを改善するための、どの機能が使われているかに関する匿名の情報。</string>
     <string name="feature_settings_privacy_crash_reports_description">アプリがクラッシュしたときの技術的な詳細。問題の修正に役立てます。</string>
+
+    <!-- App lock (KMPPT-106) -->
+    <string name="feature_settings_app_lock_row">アプリのロック</string>
+    <string name="feature_settings_app_lock_row_description">パスコードと生体認証によるロック解除</string>
 </resources>

@@ -13,6 +13,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.automirrored.outlined.Backspace
 import androidx.compose.material.icons.filled.ArrowOutward
 import androidx.compose.material.icons.filled.AttachMoney
 import androidx.compose.material.icons.filled.Badge
@@ -43,17 +44,23 @@ import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material.icons.outlined.AccountCircle
 import androidx.compose.material.icons.outlined.Cancel
+import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.DoneAll
 import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.Face
+import androidx.compose.material.icons.outlined.Fingerprint
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Key
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.QrCodeScanner
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.outlined.StarOutline
+import androidx.compose.material.icons.outlined.Sync
+import androidx.compose.material.icons.outlined.VerifiedUser
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material.icons.outlined.Wallet
@@ -266,4 +273,25 @@ object AppIcons {
 
     /** "Rate this app" affordance (settings). */
     val Star = Icons.Outlined.StarOutline
+
+    /** App-lock brand band fact — works offline. */
+    val CloudOffOutlined = Icons.Outlined.CloudOff
+
+    /** App-lock brand band fact — syncs when online. */
+    val SyncOutlined = Icons.Outlined.Sync
+
+    /** App-lock brand band fact — secure on this device. */
+    val VerifiedUserOutlined = Icons.Outlined.VerifiedUser
+
+    /** App-lock unlock method — fingerprint. */
+    val FingerprintOutlined = Icons.Outlined.Fingerprint
+
+    /** App-lock unlock method — face. */
+    val FaceOutlined = Icons.Outlined.Face
+
+    /** App-lock unlock method — passkey / key. */
+    val KeyOutlined = Icons.Outlined.Key
+
+    /** App-lock number pad — delete the last digit. */
+    val BackspaceOutlined = Icons.AutoMirrored.Outlined.Backspace
 }

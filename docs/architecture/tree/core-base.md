@@ -1,7 +1,7 @@
 # `core-base/`
 
 > **Kind:** Kotlin Multiplatform module group  
-> **Measured:** 549 tracked files — 467× `.kt`, 28× `.md`, 22× `.xml`, 13× `.kts`, 6× `.gitignore`
+> **Measured:** 553 tracked files — 471× `.kt`, 28× `.md`, 22× `.xml`, 13× `.kts`, 6× `.gitignore`
 
 ## Shape
 
@@ -9,7 +9,7 @@
 |---|---:|
 | `core-base/store/` | 117 |
 | `core-base/ui/` | 115 |
-| `core-base/security/` | 51 |
+| `core-base/security/` | 55 |
 | `core-base/designsystem/` | 50 |
 | `core-base/database/` | 45 |
 | `core-base/network/` | 40 |
@@ -36,7 +36,7 @@
 | `core-base:network` | 35 Kotlin files — [guide](core-base/network.md) |
 | `core-base:observability` | 4 Kotlin files — [guide](core-base/observability.md) |
 | `core-base:platform` | 25 Kotlin files — [guide](core-base/platform.md) |
-| `core-base:security` | 47 Kotlin files — [guide](core-base/security.md) |
+| `core-base:security` | 51 Kotlin files — [guide](core-base/security.md) |
 | `core-base:store` | 113 Kotlin files — [guide](core-base/store.md) |
 | `core-base:ui` | 85 Kotlin files — [guide](core-base/ui.md) |
 

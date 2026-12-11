@@ -55,6 +55,7 @@ fun SettingsBody(
     devMenuEntries: List<DevMenuEntry> = emptyList(),
     onRateAppClick: (() -> Unit)? = null,
     onLicensesClick: (() -> Unit)? = null,
+    onAppLockClick: (() -> Unit)? = null,
 ) {
     val analyticsHelper = rememberAnalyticsHelper()
     var showSettingsDialog by rememberSaveable { mutableStateOf(false) }
@@ -114,6 +115,8 @@ fun SettingsBody(
         },
         onSyncAndDraftsClick = onSyncAndDraftsClick,
         onLicensesClick = onLicensesClick,
+        // Supplied by cmp-navigation, which owns the app-lock screen beside the vault (KMPPT-106).
+        onAppLockClick = onAppLockClick,
         onFooterLongClick = onFooterLongClick,
         // Not tracked as an analytics event: opening the place where consent is WITHDRAWN must not itself be
         // something the app records.

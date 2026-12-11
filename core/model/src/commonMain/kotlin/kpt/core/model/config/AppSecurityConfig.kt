@@ -30,6 +30,9 @@ object AppSecurityConfig {
     /** `security.first_run_onboarding` — whether a fresh install shows onboarding once (false = skip it). */
     const val FIRST_RUN_ONBOARDING: Boolean = false
 
+    /** `security.app_lock_enabled` — app lock on/off; seeds UserData.isPasscodeEnabled. */
+    const val APP_LOCK_ENABLED: Boolean = true
+
     /** `security.deep_links.schemes` — the only deep-link schemes routed; empty = no deep links. */
     val DEEP_LINK_SCHEMES: Set<String> = emptySet()
 

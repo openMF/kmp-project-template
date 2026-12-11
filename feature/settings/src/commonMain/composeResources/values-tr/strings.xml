@@ -71,4 +71,8 @@
     <string name="feature_settings_privacy_intro">Bu uygulamanın neyi paylaşacağına siz karar verirsiniz. Siz açana kadar hiçbir şey gönderilmez ve bunu istediğiniz zaman değiştirebilirsiniz.</string>
     <string name="feature_settings_privacy_analytics_description">Uygulamayı geliştirmek için hangi özelliklerin kullanıldığına dair anonim bilgiler.</string>
     <string name="feature_settings_privacy_crash_reports_description">Uygulama çöktüğünde, sorunu düzeltebilmemiz için teknik ayrıntılar.</string>
+
+    <!-- App lock (KMPPT-106) -->
+    <string name="feature_settings_app_lock_row">Uygulama kilidi</string>
+    <string name="feature_settings_app_lock_row_description">Şifre ve biyometrik kilit açma</string>
 </resources>

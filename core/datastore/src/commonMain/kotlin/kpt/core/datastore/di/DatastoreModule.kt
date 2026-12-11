@@ -37,7 +37,7 @@ val DatastoreModule = module {
             plainSettings = get<Settings>(named("plain")),
             secureSettings = get<Settings>(named("secure")),
             dispatcher = get(),
-            passcodeHasher = get(),
+            vault = get(),
         )
     } bind UserPreferencesRepository::class
 

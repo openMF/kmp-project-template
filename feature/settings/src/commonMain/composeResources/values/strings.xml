@@ -79,4 +79,8 @@
     <string name="feature_settings_privacy_intro">You decide what this app shares. Nothing is sent until you turn it on, and you can change it at any time.</string>
     <string name="feature_settings_privacy_analytics_description">Anonymous information about which features are used, to improve the app.</string>
     <string name="feature_settings_privacy_crash_reports_description">Technical details when the app crashes, so we can fix the problem.</string>
+
+    <!-- App lock (KMPPT-106) -->
+    <string name="feature_settings_app_lock_row">App lock</string>
+    <string name="feature_settings_app_lock_row_description">Passcode and biometric unlock</string>
 </resources>

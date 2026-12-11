@@ -28,6 +28,7 @@
 :feature:add-to-watchlist
 :feature:alerts
 :feature:amortization
+:feature:applock
 :feature:bills
 :feature:calculators
 :feature:cloudtodo

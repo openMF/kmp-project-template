@@ -410,6 +410,12 @@ security:
   # ships feature/onboarding (three intro pages + the analytics / crash-report consent page) but keeps it
   # off by default; set `true` to show it on first run. ABSENT means `false`.
   first_run_onboarding: false
+  # Whether the app lock (feature/applock) is ON. It is the starting value of UserData.isPasscodeEnabled, so a
+  # fresh install with `true` is routed to create a passcode (Setup) and then locks on idle / background through
+  # core-base/security (SecureVault — passcode-derived key, persisted lockout, key-bound biometrics). The passcode
+  # length, biometric unlock and auto-lock timer are then managed in Settings › Security. ABSENT means `false`
+  # (opt-in per fork). The template ships `true` to showcase the feature; a fork sets its own.
+  app_lock_enabled: true
   # The deep links RootNavScreen routes to ForkDeepLinkRegistry — everything else is dropped first.
   # DENY BY DEFAULT: the template ships no deep links, so both lists are empty. ABSENT means empty.
   #   schemes  your custom scheme (`myapp` for myapp://…), and/or `https` for App Links / Universal Links

@@ -264,16 +264,16 @@ fun WipeTarget(name: String, wipe: () -> Unit): WipeTarget = object : WipeTarget
 ```
 A `WipeTarget` with an explicit `name`.
 
-<details><summary>Used in the template — <code>core-base/database/src/androidDeviceTest/kotlin/kpt/core/base/database/AndroidDatabaseWipeTest.kt:51</code></summary>
+<details><summary>Used in the template — <code>core/datastore/src/commonTest/kotlin/kpt/core/datastore/prefs/TestVault.kt:32</code></summary>
 
 ```kotlin
-            modules(databaseWipeModule(naming))
-        }.koin
-        koin.get<WipeTarget>(named("wipe.database")).wipe()
-
-        listOf("", "-wal", "-shm", "-journal").forEach {
-            assertFalse(File(path.path + it).exists(), "${path.name}$it must be deleted by the wipe")
-        }
+internal fun testVault(secure: Settings): SecureVault {
+    val store = SettingsVaultStore(secure)
+    val wiper = SecureWiper(listOf(WipeTarget("secure settings") { secure.clear() }))
+    return SecureVault(
+        store = store,
+        tracker = FailedAttemptTracker(SecurityPolicy(), wiper, ledger = VaultAttemptLedger(store)),
+        biometric = NoBiometric,
 ```
 
 </details>

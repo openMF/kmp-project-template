@@ -71,4 +71,8 @@
     <string name="feature_settings_privacy_intro">U bepaalt wat deze app deelt. Er wordt niets verzonden totdat u het inschakelt, en u kunt het op elk moment wijzigen.</string>
     <string name="feature_settings_privacy_analytics_description">Anonieme informatie over welke functies worden gebruikt, om de app te verbeteren.</string>
     <string name="feature_settings_privacy_crash_reports_description">Technische details wanneer de app crasht, zodat we het probleem kunnen oplossen.</string>
+
+    <!-- App lock (KMPPT-106) -->
+    <string name="feature_settings_app_lock_row">App-vergrendeling</string>
+    <string name="feature_settings_app_lock_row_description">Toegangscode en biometrisch ontgrendelen</string>
 </resources>

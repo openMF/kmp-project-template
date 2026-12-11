@@ -71,4 +71,8 @@
     <string name="feature_settings_privacy_intro">由你決定此應用程式分享哪些內容。在你開啟之前不會傳送任何資料，你可以隨時變更。</string>
     <string name="feature_settings_privacy_analytics_description">關於使用了哪些功能的匿名資訊，用於改善應用程式。</string>
     <string name="feature_settings_privacy_crash_reports_description">應用程式當機時的技術細節，以便我們修正問題。</string>
+
+    <!-- App lock (KMPPT-106) -->
+    <string name="feature_settings_app_lock_row">應用程式鎖定</string>
+    <string name="feature_settings_app_lock_row_description">密碼和生物辨識解鎖</string>
 </resources>

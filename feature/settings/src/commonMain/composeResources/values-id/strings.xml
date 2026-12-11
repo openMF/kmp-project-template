@@ -71,4 +71,8 @@
     <string name="feature_settings_privacy_intro">Anda yang menentukan apa yang dibagikan aplikasi ini. Tidak ada yang dikirim sampai Anda mengaktifkannya, dan Anda dapat mengubahnya kapan saja.</string>
     <string name="feature_settings_privacy_analytics_description">Informasi anonim tentang fitur yang digunakan, untuk meningkatkan aplikasi.</string>
     <string name="feature_settings_privacy_crash_reports_description">Detail teknis saat aplikasi mengalami kerusakan, agar kami dapat memperbaiki masalahnya.</string>
+
+    <!-- App lock (KMPPT-106) -->
+    <string name="feature_settings_app_lock_row">Kunci aplikasi</string>
+    <string name="feature_settings_app_lock_row_description">Kode sandi dan buka kunci biometrik</string>
 </resources>

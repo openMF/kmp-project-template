@@ -71,4 +71,8 @@
     <string name="feature_settings_privacy_intro">Tú decides qué comparte esta app. No se envía nada hasta que lo actives, y puedes cambiarlo en cualquier momento.</string>
     <string name="feature_settings_privacy_analytics_description">Información anónima sobre qué funciones se usan, para mejorar la app.</string>
     <string name="feature_settings_privacy_crash_reports_description">Detalles técnicos cuando la app falla, para que podamos solucionar el problema.</string>
+
+    <!-- App lock (KMPPT-106) -->
+    <string name="feature_settings_app_lock_row">Bloqueo de la app</string>
+    <string name="feature_settings_app_lock_row_description">Código y desbloqueo biométrico</string>
 </resources>

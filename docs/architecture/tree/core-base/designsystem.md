@@ -1144,6 +1144,20 @@ interface Animatable
 ```
 Mixed into components with a tunable transition. See `theme/Motion.kt` for the shared durations; overriding per component is what makes an app's motion feel inconsistent.
 
+<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/PasscodePad.kt:55</code></summary>
+
+```kotlin
+@Composable
+internal fun PasscodeDots(entered: Int, length: Int, error: Boolean, shake: Int, modifier: Modifier = Modifier) {
+    val offset = remember { Animatable(0f) }
+    LaunchedEffect(shake) {
+        if (shake > 0) {
+            offset.animateTo(
+                targetValue = 0f,
+```
+
+</details>
+
 - `val animationDuration: Long` — Transition length in milliseconds. Prefer the shared values in `theme/Motion.kt`; a per-component number is what makes motion feel uneven.
 - `val animationEasing: androidx.compose.animation.core.Easing?` — Easing curve, or null for the theme's default.
 
@@ -1588,16 +1602,16 @@ internal fun SignInExpandedPreview() {
 
 </details>
 
-<details><summary>Used in the template — <code>core-base/designsystem/src/commonTest/kotlin/kpt/core/base/designsystem/layout/AdaptiveWidthUiTest.kt:40</code></summary>
+<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/AppLockPreviews.kt:49</code></summary>
 
 ```kotlin
-        setContent {
-            AtDensity(2.75f) {
-                AdaptivePreview(width = 393.dp, height = 873.dp) { width = currentWindowWidth() }
-            }
+@Composable
+private fun Frame(state: AppLockState, width: Dp = 412.dp, height: Dp = 884.dp) {
+    AdaptivePreview(width = width, height = height) {
+        KptTheme(darkTheme = false) {
+            AppLockContent(state = state, onAction = {})
         }
-        waitForIdle()
-        assertEquals(WindowWidth.Compact, width)
+    }
 ```
 
 </details>
@@ -1607,16 +1621,16 @@ fun AdaptivePreview(width: Dp, height: Dp, modifier: Modifier = Modifier, conten
 ```
 `AdaptivePreview` at an exact window size, for tests at a breakpoint's edge.
 
-<details><summary>Used in the template — <code>core-base/designsystem/src/commonTest/kotlin/kpt/core/base/designsystem/layout/AdaptiveWidthUiTest.kt:40</code></summary>
+<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/AppLockPreviews.kt:49</code></summary>
 
 ```kotlin
-        setContent {
-            AtDensity(2.75f) {
-                AdaptivePreview(width = 393.dp, height = 873.dp) { width = currentWindowWidth() }
-            }
+@Composable
+private fun Frame(state: AppLockState, width: Dp = 412.dp, height: Dp = 884.dp) {
+    AdaptivePreview(width = width, height = height) {
+        KptTheme(darkTheme = false) {
+            AppLockContent(state = state, onAction = {})
         }
-        waitForIdle()
-        assertEquals(WindowWidth.Compact, width)
+    }
 ```
 
 </details>
@@ -1628,16 +1642,16 @@ enum class WindowWidth(
 ```
 The three window widths every screen is designed for — the Material window size classes. Read it with `currentWindowWidth`. Most screens never need it: `adaptiveContentWidth` keeps a form or a detail readable at any width on its own.
 
-<details><summary>Used in the template — <code>core-base/designsystem/src/commonMain/kotlin/kpt/core/base/designsystem/layout/AdaptivePreview.kt:44</code></summary>
+<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/AppLockScreen.kt:111</code></summary>
 
 ```kotlin
- */
 @Composable
-fun AdaptivePreview(width: WindowWidth, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
-    AdaptivePreview(
-        width = width.previewWidth,
-        height = AdaptivePreviewHeight,
-        modifier = modifier,
+private fun LockContent(state: AppLockState, onAction: (AppLockAction) -> Unit, modifier: Modifier = Modifier) {
+    val width = currentWindowWidth()
+    BoxWithConstraints(
+        modifier = modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface),
+    ) {
+        val windowWidth = maxWidth
 ```
 
 </details>
@@ -2232,5 +2246,5 @@ inline fun <reified T : Any> NavGraphBuilder.composableWithSlideTransitions(
 
 ---
 
-_66 type(s), 185 function(s)/property(ies); 241 carry KDoc at source; 21 authored example(s); 65 live call site(s)._
+_66 type(s), 185 function(s)/property(ies); 241 carry KDoc at source; 21 authored example(s); 66 live call site(s)._
 <!-- api-docs:end -->

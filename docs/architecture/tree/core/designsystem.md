@@ -39,10 +39,10 @@ fork once and is the fork's from then on.
 `appTypography`. It is a Compose UI test, so it runs on desktop and iOS; `*UiTest` classes are excluded from
 Android host tests, which cannot run Compose's test harness.
 
-<!-- api-docs:begin module=core/designsystem sha=f6c2581ed3e036a011e5d10913e570b146224d49 -->
+<!-- api-docs:begin module=core/designsystem sha=cb42b0e16fd39153f28041554a04a3cc203b5f52 -->
 ## API reference
 
-_Generated from `core/designsystem` at tree `f6c2581ed3e0` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/designsystem` at tree `cb42b0e16fd3` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/designsystem/src/commonMain/kotlin/kpt/core/designsystem/chart/ChartTokens.kt`
@@ -487,16 +487,16 @@ object AppIcons
 ```
 The app's icon set, named by ROLE rather than by glyph.
 
-<details><summary>Used in the template — <code>feature/onboarding/src/commonMain/kotlin/kpt/feature/onboarding/ui/OnboardingScreen.kt:561</code></summary>
+<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/LockColumns.kt:476</code></summary>
 
 ```kotlin
-        ) {
-            Icon(
-                imageVector = AppIcons.OutlinedLock,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSecondaryContainer,
-            )
-            Text(
+    ) {
+        Icon(
+            imageVector = AppIcons.FingerprintOutlined,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.padding(top = 2.dp).size(24.dp),
+        )
 ```
 
 </details>

@@ -32,6 +32,9 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.navOptions
+import cmp.navigation.applock.AppLockRoute
+import cmp.navigation.applock.appLockDestination
+import cmp.navigation.applock.navigateToAppLock
 import cmp.navigation.authenticated.AuthenticatedGraphRoute
 import cmp.navigation.authenticated.authenticatedGraph
 import cmp.navigation.authenticated.navigateToAuthenticatedGraph
@@ -114,7 +117,8 @@ fun RootNavScreen(
                 // A fork's root-graph destinations (sign-in, server setup) — ForkAppShell.rootDestinations.
                 ForkAppShell.rootDestinations(this, navController)
                 authenticatedGraph(navController)
-//            userUnlockDestination()
+                // The app lock (KMPPT-106): shown whenever the vault is locked or a passcode must be created.
+                appLockDestination()
             }
         }
     }
@@ -150,8 +154,7 @@ fun RootNavScreen(
         // AuthGraphRoute
         RootNavState.Auth -> ""
         RootNavState.Splash -> SplashRoute
-        // UserUnlockRoute.Standard
-        RootNavState.UserLocked -> ""
+        RootNavState.UserLocked -> AppLockRoute
         is RootNavState.UserUnlocked -> AuthenticatedGraphRoute
     }
     val currentRoute = navController.currentDestination?.rootLevelRoute()
@@ -192,8 +195,8 @@ fun RootNavScreen(
             // navController.navigateToAuthGraph(rootNavOptions)
             RootNavState.Auth -> {}
             RootNavState.ShowOnboarding -> navController.navigateToOnboarding(rootNavOptions)
-            // navController.navigateToUserUnlock(rootNavOptions)
-            RootNavState.UserLocked -> {}
+            // Pops everything first: the signed-in screens must not stay underneath, reachable by Back.
+            RootNavState.UserLocked -> navController.navigateToAppLock(rootNavOptions)
             is RootNavState.UserUnlocked -> navController.navigateToAuthenticatedGraph(
                 navOptions = rootNavOptions,
             )

@@ -51,16 +51,16 @@ object AppInfo
 ```
 The SINGLE common-code accessor for the app's user-facing display name.
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/HomeScreen.kt:61</code></summary>
+<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/LockColumns.kt:96</code></summary>
 
 ```kotlin
-                        // App title from the common AppInfo.appDisplayName accessor (BuildKonfig →
-                        // fork.properties#app.display.name), never a hardcoded brand string.
-                        text = AppInfo.appDisplayName,
-                        style = MaterialTheme.typography.titleLarge.copy(
-                            fontWeight = FontWeight.SemiBold,
-                        ),
-                    )
+    val start = width != WindowWidth.Compact
+    val align = if (start) Alignment.Start else Alignment.CenterHorizontally
+    val reason = stringResource(Res.string.feature_applock_prompt_reason, AppInfo.appDisplayName)
+    Column(modifier = modifier, horizontalAlignment = align, verticalArrangement = Arrangement.spacedBy(32.dp)) {
+        Column(horizontalAlignment = align, verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            // No-account fallback (the template demo has no login): the avatar + account line only render when an
+            // account identity is present; a fork with sign-in supplies one.
 ```
 
 </details>

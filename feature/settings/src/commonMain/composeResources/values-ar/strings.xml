@@ -71,4 +71,8 @@
     <string name="feature_settings_privacy_intro">أنت من يقرر ما يشاركه هذا التطبيق. لا يُرسَل أي شيء حتى تقوم بتفعيله، ويمكنك تغيير ذلك في أي وقت.</string>
     <string name="feature_settings_privacy_analytics_description">معلومات مجهولة الهوية حول الميزات المستخدمة لتحسين التطبيق.</string>
     <string name="feature_settings_privacy_crash_reports_description">تفاصيل تقنية عند تعطل التطبيق حتى نتمكن من إصلاح المشكلة.</string>
+
+    <!-- App lock (KMPPT-106) -->
+    <string name="feature_settings_app_lock_row">قفل التطبيق</string>
+    <string name="feature_settings_app_lock_row_description">رمز المرور وفتح القفل بالقياسات الحيوية</string>
 </resources>

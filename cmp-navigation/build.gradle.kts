@@ -47,6 +47,7 @@ kotlin {
             implementation(projects.feature.home)
             implementation(projects.feature.profile)
             implementation(projects.feature.settings)
+            implementation(projects.feature.applock)
             // First-run onboarding, installed by RootNavScreen (shown only when first_run_onboarding is on).
             implementation(projects.feature.onboarding)
             // Fork feature-module deps come from the fork-owned `feature-deps.gradle.kts` seam

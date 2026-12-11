@@ -19,6 +19,8 @@ import kpt.core.base.platform.review.AppReviewManager
 import kpt.core.base.ui.nav.popBackStackSafely
 import kpt.core.datastore.prefs.AppReviewPromptStore
 import kpt.core.platform.config.AppReviewConfig
+import kpt.feature.applock.navigateToSecurity
+import kpt.feature.applock.securityDestination
 import kpt.feature.bills.navigation.navigateToBills
 import kpt.feature.calculators.navigation.navigateToAffordability
 import kpt.feature.calculators.navigation.navigateToAmortization
@@ -99,6 +101,7 @@ object ForkBackboneRegistry {
             onBackClick = { navController.popBackStackSafely() },
             onSyncAndDraftsClick = { navController.navigateToSyncAndDrafts() },
             onLicensesClick = { navController.navigateToLicenses() },
+            onAppLockClick = { navController.navigateToSecurity() },
             devMenuEntries = ForkShowcaseRegistry.devSettingsEntries(navController),
             // Null hides the "Rate this app" row. Two independent reasons to hide it: the fork
             // switched the feature off in app-profile, or this target can reach no review at all
@@ -154,6 +157,7 @@ object ForkBackboneRegistry {
     val backboneDestinations: NavGraphBuilder.(NavController) -> Unit = { navController ->
         notificationDestination(onBackClick = { navController.popBackStackSafely() })
         syncAndDraftsDestination(onBackClick = { navController.popBackStackSafely() })
+        securityDestination(onBackClick = { navController.popBackStackSafely() })
         // Third-party licence notices. The list is exported into this module's resources on every build
         // (cmp-navigation/build.gradle.kts → exportLibraryDefinitions); keep this destination reachable.
         licensesDestination(

@@ -2,11 +2,11 @@
 
 > **Layer:** core — fork-owned; a codegen target
 > **Corpus surface:** `CORE_DATASTORE.md`
-> **Measured:** 11 Kotlin files, 4 test files
+> **Measured:** 12 Kotlin files, 4 test files
 
 ## Principal types
 
-`AppReviewPromptState`, `AppReviewPromptStore`, `ForkPreferencesRepository`, `ForkPreferencesRepositoryImpl`, `SettingsAppReviewPromptStore`, `UserPreferencesRepository`, `UserPreferencesRepositoryImpl`
+`AppLockStore`, `AppReviewPromptState`, `AppReviewPromptStore`, `ForkPreferencesRepository`, `ForkPreferencesRepositoryImpl`, `SettingsAppLockStore`, `SettingsAppReviewPromptStore`, `UserPreferencesRepository`, `UserPreferencesRepositoryImpl`
 
 <!-- scaffold:end -->
 
@@ -23,11 +23,42 @@ KMPPT-102 hash: on start the repository deletes any `passcode` left in the secur
 who had one sets it again. Signing out (`clearUserData`) removes the credential when the vault is
 open, keeping the data key.
 
-<!-- api-docs:begin module=core/datastore sha=2cff4f86b5de0c6fb35ae409bfd48dbde0055e88 -->
+<!-- api-docs:begin module=core/datastore sha=712a5f8f861339db27346f36c1d4470f85d00296 -->
 ## API reference
 
-_Generated from `core/datastore` at tree `2cff4f86b5de` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/datastore` at tree `712a5f8f8613` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
+
+### `core/datastore/src/commonMain/kotlin/kpt/core/datastore/applock/AppLockStore.kt`
+
+```kotlin
+interface AppLockStore
+```
+The app lock's NON-SECRET device prefs: the auto-lock timer and the passcode length.
+
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/applock/AppLockController.kt:68</code></summary>
+
+```kotlin
+class AppLockController(
+    private val vault: SecureVault,
+    private val store: AppLockStore,
+    private val policy: SecurityPolicy,
+    /** The platform's biometric method, for the unlock label and icon (resolved by core/platform). */
+    val method: BiometricMethod,
+    private val biometricAvailable: () -> Boolean,
+```
+
+</details>
+
+- `val autoLock: StateFlow<AutoLockTimer>` — The auto-lock timer.
+- `val passcodeLength: StateFlow<Int>` — The chosen passcode length (digits); the default until a passcode is created.
+- `fun setAutoLock(timer: AutoLockTimer)` — Stores the auto-lock timer.
+- `fun setPasscodeLength(length: Int)` — Stores the passcode length when a passcode is created.
+
+```kotlin
+class SettingsAppLockStore(private val settings: Settings) : AppLockStore
+```
+`Settings`-backed, like the other non-secret preferences.
 
 ### `core/datastore/src/commonMain/kotlin/kpt/core/datastore/di/DatastoreModule.kt`
 
@@ -239,5 +270,5 @@ Splits user data storage between plain (UI preferences) and secure (credentials/
 
 ---
 
-_7 type(s), 18 function(s)/property(ies); 25 carry KDoc at source; 2 authored example(s); 7 live call site(s)._
+_9 type(s), 22 function(s)/property(ies); 31 carry KDoc at source; 2 authored example(s); 8 live call site(s)._
 <!-- api-docs:end -->

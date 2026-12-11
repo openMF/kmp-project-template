@@ -2,7 +2,7 @@
 
 > **Layer:** core — fork-owned; a codegen target
 > **Corpus surface:** `CORE_DATA.md`
-> **Measured:** 62 Kotlin files, 21 test files
+> **Measured:** 64 Kotlin files, 21 test files
 
 ## Codegen contracts owned here
 
@@ -17,7 +17,7 @@ Declared in [`../../CONTRACT.yaml`](../../CONTRACT.yaml); that file is the machi
 
 ## Principal types
 
-`AlertsRepository`, `AlertsRepositoryImpl`, `AmortizationCalcRepository`, `AmortizationCalcRepositoryImpl`, `BillReminderRepository`, `BillReminderRepositoryImpl`, `BillReminderSubmitSyncer`, `CloudTodoRepository`, `CloudTodoRepositoryImpl`, `CryptoRepository`, `CryptoRepositoryImpl`, `CurrencyRepository`, `CurrencyRepositoryImpl`, `EconomicRatesRepository`  …and 20 more
+`AlertsRepository`, `AlertsRepositoryImpl`, `AmortizationCalcRepository`, `AmortizationCalcRepositoryImpl`, `AppLockController`, `AppLockGate`, `BillReminderRepository`, `BillReminderRepositoryImpl`, `BillReminderSubmitSyncer`, `BiometricOutcome`, `CloudTodoRepository`, `CloudTodoRepositoryImpl`, `CryptoRepository`, `CryptoRepositoryImpl`  …and 24 more
 
 <!-- scaffold:end -->
 
@@ -25,10 +25,10 @@ Declared in [`../../CONTRACT.yaml`](../../CONTRACT.yaml); that file is the machi
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core/data sha=1e42971054bff354b91a871dad4ab8a05289272a -->
+<!-- api-docs:begin module=core/data sha=c2d2528c4a0c1de114663e9103d530fd935d62b9 -->
 ## API reference
 
-_Generated from `core/data` at tree `1e42971054bf` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/data` at tree `c2d2528c4a0c` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/data/src/commonMain/kotlin/kpt/core/data/alerts/AlertsDataProviders.kt`
@@ -67,6 +67,90 @@ class AlertCreateViewModel(
 - `fun alertsStream(scope: CoroutineScope): ScreenDataStream<List<PriceAlert>>` — Reactive list of committed alerts as a Store5-backed `ScreenDataStream` (offline-local).
 - `suspend fun submitAlert(alert: PriceAlert): PriceAlert` — Direct API submit — used by `DraftSubmitHandler`'s block parameter and by `OfflineSubmitSyncer` for reconnect retries. Throws on failure; the handler / syncer route the error to the outbox.
 - `suspend fun deleteAlert(id: String)` — Delete by id.
+
+### `core/data/src/commonMain/kotlin/kpt/core/data/applock/AppLockController.kt`
+
+```kotlin
+sealed interface PasscodeCheck
+```
+The outcome of a passcode entered on the lock screen or in Change passcode.
+
+<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/AppLockViewModel.kt:133</code></summary>
+
+```kotlin
+        viewModelScope.launch {
+            when (val result = controller.check(entry)) {
+                PasscodeCheck.Correct -> {
+                    setDigits("")
+                    mutableStateFlow.value = state.copy(message = null)
+                    onCorrect()
+                }
+```
+
+</details>
+
+```kotlin
+sealed interface BiometricOutcome
+```
+The outcome of a biometric unlock attempt.
+
+<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/AppLockViewModel.kt:159</code></summary>
+
+```kotlin
+    private fun unlockWithBiometric(reason: String) = viewModelScope.launch {
+        when (controller.unlockBiometric(reason)) {
+            BiometricOutcome.Success -> unlocked()
+            // u_bio_fail: a refused biometric is an attempt, and the pad takes over.
+            BiometricOutcome.Rejected -> mutableStateFlow.value = state.copy(step = LockStep.Passcode)
+            // The enrollment changed: the passcode first, then biometric is re-offered on the next unlock.
+            BiometricOutcome.EnrollmentChanged ->
+```
+
+</details>
+
+```kotlin
+class AppLockController(
+```
+The app lock's single seam over the TEMPLATE-MANAGED `SecureVault` (feature appLock, business_logic `crud`).
+
+<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/AppLockViewModel.kt:39</code></summary>
+
+```kotlin
+class AppLockViewModel(
+    mode: LockMode,
+    private val controller: AppLockController,
+    private val gate: AppLockGate,
+    account: AppLockAccount? = null,
+) : BaseViewModel<AppLockState, AppLockEvent, AppLockAction>(
+    initialState(mode, controller),
+```
+
+</details>
+
+### `core/data/src/commonMain/kotlin/kpt/core/data/applock/AppLockGate.kt`
+
+```kotlin
+interface AppLockGate
+```
+How the app lock leaves — implemented by the app shell (`cmp-navigation`), which owns the root navigation and the security session (core-base/security `SessionManager` / `SecurityGate`). The feature only declares the intent.
+
+<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/AppLockViewModel.kt:40</code></summary>
+
+```kotlin
+    mode: LockMode,
+    private val controller: AppLockController,
+    private val gate: AppLockGate,
+    account: AppLockAccount? = null,
+) : BaseViewModel<AppLockState, AppLockEvent, AppLockAction>(
+    initialState(mode, controller),
+) {
+```
+
+</details>
+
+- `fun setupDone()` — Setup finished (a passcode was created, biometric offered): go to Home and start the session.
+- `fun unlocked()` — The vault was unlocked: resume the screen the user left and start the session.
+- `fun restartSetup()` — The passcode was forgotten or too many attempts failed. The template vault was already reset (`AppLockController.reset`); start setup again. A fork with an account signs out here instead.
 
 ### `core/data/src/commonMain/kotlin/kpt/core/data/banking/BankingDataProviders.kt`
 
@@ -698,5 +782,5 @@ class AddToWatchlistViewModel(
 
 ---
 
-_27 type(s), 69 function(s)/property(ies); 94 carry KDoc at source; 2 authored example(s); 22 live call site(s)._
+_31 type(s), 72 function(s)/property(ies); 101 carry KDoc at source; 2 authored example(s); 26 live call site(s)._
 <!-- api-docs:end -->

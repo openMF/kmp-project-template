@@ -154,16 +154,15 @@ sealed interface BiometricSealResult
 ```
 The outcome of `BiometricKeyBinding.seal`.
 
-<details><summary>Used in the template — <code>core/datastore/src/commonTest/kotlin/kpt/core/datastore/prefs/TestVault.kt:47</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/applock/AppLockController.kt:133</code></summary>
 
 ```kotlin
-    override fun canBindKey() = false
-
-    override suspend fun seal(secret: ByteArray, reason: String) = BiometricSealResult.Unavailable
-
-    override suspend fun open(sealed: ByteArray, reason: String) = BiometricOpenResult.Unavailable
-
-    override fun forget() = Unit
+    /** Turns biometric unlock on after sealing the data key; returns whether it succeeded. */
+    suspend fun enableBiometric(reason: String): Boolean {
+        val sealed = vault.enableBiometric(reason) is kpt.core.base.security.BiometricSealResult.Sealed
+        if (sealed) rememberEnrollment()
+        return sealed
+    }
 ```
 
 </details>
@@ -388,16 +387,16 @@ class SecureVault(
 ```
 Holds the app's data key: one random 256-bit key per install, which local data is encrypted under (the database adopts it in KMPPT-107).
 
-<details><summary>Used in the template — <code>core/datastore/src/commonMain/kotlin/kpt/core/datastore/prefs/UserPreferencesRepositoryImpl.kt:55</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/applock/AppLockController.kt:67</code></summary>
 
 ```kotlin
-     * checking it is unlocking the vault, which counts toward the persisted lockout.
-     */
+ */
+class AppLockController(
     private val vault: SecureVault,
-) : UserPreferencesRepository {
-
-    init {
-        migrateIfNeeded()
+    private val store: AppLockStore,
+    private val policy: SecurityPolicy,
+    /** The platform's biometric method, for the unlock label and icon (resolved by core/platform). */
+    val method: BiometricMethod,
 ```
 
 </details>
@@ -407,16 +406,16 @@ sealed interface VaultState
 ```
 What the vault is doing now.
 
-<details><summary>Used in the template — <code>core/datastore/src/commonMain/kotlin/kpt/core/datastore/prefs/UserPreferencesRepositoryImpl.kt:159</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/applock/AppLockController.kt:81</code></summary>
 
 ```kotlin
-
-    override val hasPasscode: Boolean
-        get() = vault.state.value != VaultState.NoCredential
-
-    override suspend fun verifyPasscode(candidate: String): Boolean = vault.unlock(candidate) == UnlockResult.Unlocked
-
-    override val observeLanguage: Flow<LanguageConfig>
+        val state = vault.state.value
+        return AppLockSettings(
+            hasPasscode = state !is VaultState.NoCredential,
+            biometricEnabled = when (state) {
+                is VaultState.Locked -> state.biometricEnabled
+                is VaultState.Unlocked -> state.biometricEnabled
+                VaultState.NoCredential -> false
 ```
 
 </details>
@@ -426,15 +425,16 @@ sealed interface UnlockResult
 ```
 The outcome of `SecureVault.unlock`.
 
-<details><summary>Used in the template — <code>core/datastore/src/commonMain/kotlin/kpt/core/datastore/prefs/UserPreferencesRepositoryImpl.kt:161</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/applock/AppLockController.kt:107</code></summary>
 
 ```kotlin
-        get() = vault.state.value != VaultState.NoCredential
-
-    override suspend fun verifyPasscode(candidate: String): Boolean = vault.unlock(candidate) == UnlockResult.Unlocked
-
-    override val observeLanguage: Flow<LanguageConfig>
-        get() = _userData.map { it.appLanguage }
+    /** Checks [digits] and counts a wrong one toward the sign-out limit. */
+    suspend fun check(digits: String): PasscodeCheck = when (val result = vault.unlock(digits)) {
+        UnlockResult.Unlocked -> PasscodeCheck.Correct
+        UnlockResult.Wiped, is UnlockResult.LockedOut, UnlockResult.NotSetUp -> PasscodeCheck.LockedOut
+        is UnlockResult.WrongCredential -> {
+            val failedCount = policy.wipeAfterFailedAttempts - result.attemptsBeforeWipe
+            if (failedCount >= policy.lockAfterFailedAttempts) {
 ```
 
 </details>
@@ -444,16 +444,16 @@ sealed interface BiometricUnlockResult
 ```
 The outcome of `SecureVault.unlockWithBiometric`.
 
-<details><summary>Used in the template — <code>core-base/security/src/commonTest/kotlin/kpt/core/base/security/SecureVaultTest.kt:187</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/applock/AppLockController.kt:121</code></summary>
 
 ```kotlin
-
-        vault.lock()
-        assertEquals(BiometricUnlockResult.Unlocked, vault.unlockWithBiometric("Unlock"))
-        assertContentEquals(key, vault.withDataKey { it.copyOf() })
-
-        vault.lock()
-        biometric.enrollmentChanged = true
+    /** Opens the vault with biometric. [EnrollmentChanged][BiometricOutcome.EnrollmentChanged] when it was reset. */
+    suspend fun unlockBiometric(reason: String): BiometricOutcome = when (vault.unlockWithBiometric(reason)) {
+        BiometricUnlockResult.Unlocked -> {
+            rememberEnrollment()
+            BiometricOutcome.Success
+        }
+        BiometricUnlockResult.Invalidated -> BiometricOutcome.EnrollmentChanged
 ```
 
 </details>
@@ -616,16 +616,16 @@ data class SecurityPolicy(
 ```
 Configurable security policy. Consumer apps can adjust thresholds based on their risk profile.
 
-<details><summary>Used in the template — <code>core/datastore/src/commonTest/kotlin/kpt/core/datastore/prefs/TestVault.kt:35</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/applock/AppLockController.kt:69</code></summary>
 
 ```kotlin
-    return SecureVault(
-        store = store,
-        tracker = FailedAttemptTracker(SecurityPolicy(), wiper, ledger = VaultAttemptLedger(store)),
-        biometric = NoBiometric,
-        secureWiper = wiper,
-        randomBytes = Random::nextBytes,
-        iterations = 10,
+    private val vault: SecureVault,
+    private val store: AppLockStore,
+    private val policy: SecurityPolicy,
+    /** The platform's biometric method, for the unlock label and icon (resolved by core/platform). */
+    val method: BiometricMethod,
+    private val biometricAvailable: () -> Boolean,
+    private val enrollmentChanged: () -> Boolean,
 ```
 
 </details>

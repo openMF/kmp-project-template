@@ -18,10 +18,10 @@
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core-base/store sha=32f8019a28ab5b24abdb794929c25579b21efa58 -->
+<!-- api-docs:begin module=core-base/store sha=ace616352c7cf58830979b31228d6ef6bf339f47 -->
 ## API reference
 
-_Generated from `core-base/store` at tree `32f8019a28ab` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/store` at tree `ace616352c7c` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is
@@ -2048,7 +2048,7 @@ class AlertCreateViewModel(
 - `suspend fun markSubmitted(id: Long)` — Transition the entry identified by `id` to SUBMITTED.
 - `suspend fun markFailed(id: Long, error: String?)` — Transition the entry identified by `id` to FAILED with an optional `error` message.
 - `suspend fun requeue(id: Long, error: String?) = markFailed(id, error)` — Put the entry back to PENDING after a failed attempt that is still within the retry cap, so the syncer tries it again. Its `attemptCount` (bumped by `markRetrying`) is kept.
-- `suspend fun deleteByFormKey(formKey: String)` — Delete all drafts for `formKey` (e.g. on screen close or after successful submit).
+- `suspend fun requeueNetworkFailure(id: Long, error: String?) = requeue(id, error)` — Put the entry back to PENDING after the CONNECTION failed (no route, DNS not up yet): the attempt does not count toward the retry cap — the payload was never refused. Default = `requeue`, which keeps the count.
   _…more members; read the file._
 
 ```kotlin

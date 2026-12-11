@@ -20,6 +20,8 @@ import kotlinx.datetime.atStartOfDayIn
 import kpt.core.model.banking.Loan
 import kpt.core.model.banking.LoanKind
 import kpt.sync.NotificationContent
+import kpt.sync.UniqueWorkPolicy
+import kpt.sync.WorkConstraints
 import kpt.sync.WorkHandle
 import kpt.sync.WorkMode
 import kpt.sync.WorkScheduler
@@ -67,6 +69,24 @@ class LoanReminderUseCaseTest {
         override fun observeWork(handle: WorkHandle): Flow<WorkStatus> = flowOf(WorkStatus.Pending)
         override suspend fun cancelWork(handle: WorkHandle) = Unit
         override suspend fun cancelWorkByTag(tag: String) = Unit
+
+        override suspend fun enqueueUniqueData(
+            workerClassName: String,
+            uniqueName: String,
+            constraints: WorkConstraints,
+            input: Map<String, Any?>,
+            policy: UniqueWorkPolicy,
+            tags: List<String>,
+        ): WorkHandle = WorkHandle(id = fixedId, uniqueName = uniqueName)
+
+        override suspend fun schedulePeriodicData(
+            workerClassName: String,
+            uniqueName: String,
+            interval: Duration,
+            constraints: WorkConstraints,
+            input: Map<String, Any?>,
+            tags: List<String>,
+        ): WorkHandle = WorkHandle(id = fixedId, uniqueName = uniqueName)
     }
 
     private fun loan(dueDate: LocalDate) = Loan(

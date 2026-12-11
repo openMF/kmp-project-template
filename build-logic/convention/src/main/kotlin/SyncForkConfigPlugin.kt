@@ -1458,7 +1458,7 @@ abstract class SyncForkConfigTask : DefaultTask() {
         sb.append("    const val SIGNED_IN_BY_DEFAULT: Boolean = ").append(signedIn).append("\n\n")
         sb.append("    /** `security.first_run_onboarding` — whether a fresh install shows onboarding once (false = skip it). */\n")
         sb.append("    const val FIRST_RUN_ONBOARDING: Boolean = ").append(onboarding).append("\n\n")
-        sb.append("    /** `security.app_lock_enabled` — whether the app lock (feature/applock) is on (starts UserData.isPasscodeEnabled). */\n")
+        sb.append("    /** `security.app_lock_enabled` — app lock on/off; seeds UserData.isPasscodeEnabled. */\n")
         sb.append("    const val APP_LOCK_ENABLED: Boolean = ").append(appLock).append("\n\n")
         val (schemes, hosts) = deepLinkPolicy(security)
         fun kotlinSet(values: List<String>) =

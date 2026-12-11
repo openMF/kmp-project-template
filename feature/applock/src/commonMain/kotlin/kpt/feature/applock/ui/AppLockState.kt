@@ -9,9 +9,9 @@
  */
 package kpt.feature.applock.ui
 
-import kpt.core.model.applock.BiometricMethod
 import kpt.core.model.applock.AppLockPolicy
 import kpt.core.model.applock.AutoLockTimer
+import kpt.core.model.applock.BiometricMethod
 
 /** The three uses of the one lock route (ui.yaml#modes). */
 enum class LockMode {

@@ -20,7 +20,6 @@ import kpt.core.base.security.SecureAuthManager
 import kpt.core.base.security.SecureNavHandler
 import kpt.core.base.security.SecureVault
 import kpt.core.base.security.SecureWiper
-import kpt.core.base.security.SecurityConfig
 import kpt.core.base.security.SecurityPolicy
 import kpt.core.base.security.SessionManager
 import kpt.core.base.security.SettingsVaultStore
@@ -42,7 +41,6 @@ import org.koin.dsl.module
 val SecurityModule = module {
     includes(platformSecurityModule)
 
-    single { SecurityConfig() }
     single { SecurityPolicy.default() }
     single { TamperDetector() }
     // Every WipeTarget any module registered: the key, the secure settings, the database files.

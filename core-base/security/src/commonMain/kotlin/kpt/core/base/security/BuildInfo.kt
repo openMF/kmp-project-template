@@ -28,8 +28,8 @@ fun declareReleaseBuild(isRelease: Boolean) {
  * platform's own signal. Every platform fallback answers "release" when it cannot tell, because a
  * release build treated as debug leaks logs and debug screens, while the reverse only hides them.
  *
- * Used for the log level, debug-only screens and [SecurityConfig] (KMPPT-102 replaced runtime
- * guesses such as "no debugger attached means release").
+ * Used for the log level, debug-only screens and release-gated security hardening (KMPPT-102
+ * replaced runtime guesses such as "no debugger attached means release").
  */
 fun isReleaseBuild(): Boolean = declaredRelease ?: platformIsReleaseBuild()
 

@@ -1460,6 +1460,35 @@ abstract class SyncForkConfigTask : DefaultTask() {
         sb.append("    const val FIRST_RUN_ONBOARDING: Boolean = ").append(onboarding).append("\n\n")
         sb.append("    /** `security.app_lock_enabled` — app lock on/off; seeds UserData.isPasscodeEnabled. */\n")
         sb.append("    const val APP_LOCK_ENABLED: Boolean = ").append(appLock).append("\n\n")
+
+        // security.policy.* — the one SecurityPolicy, generated from app-profile (KMPPT-107). A fork tunes
+        // its risk thresholds here instead of in core-base; absent keys keep the template defaults.
+        val policy = security?.get("policy") as? Map<*, *>
+        fun pInt(k: String, d: Int) = (policy?.get(k) as? Number)?.toInt() ?: d
+        fun pBool(k: String, d: Boolean) =
+            policy?.get(k)?.toString()?.trim()?.lowercase()?.let { it == "true" } ?: d
+        val reqBiometric = pBool("require_biometric_for_sensitive_ops", true)
+        val lockAfter = pInt("lock_after_failed_attempts", 5)
+        val wipeAfter = pInt("wipe_after_failed_attempts", 10)
+        val sessionTimeout = pInt("session_timeout_minutes", 30)
+        val clipboardWipe = pInt("clipboard_wipe_seconds", 60)
+        val lockoutDelays = (policy?.get("lockout_delays_seconds") as? List<*>)
+            ?.mapNotNull { (it as? Number)?.toInt() }?.takeIf { it.isNotEmpty() } ?: listOf(30, 60, 300, 900)
+        fun kotlinIntList(values: List<Int>) =
+            if (values.isEmpty()) "emptyList()" else values.joinToString(", ", "listOf(", ")")
+        sb.append("    /** `security.policy.require_biometric_for_sensitive_ops` — a biometric prompt gates sensitive ops. */\n")
+        sb.append("    const val REQUIRE_BIOMETRIC_FOR_SENSITIVE_OPS: Boolean = ").append(reqBiometric).append("\n\n")
+        sb.append("    /** `security.policy.lock_after_failed_attempts` — failed passcode attempts before the first lockout delay. */\n")
+        sb.append("    const val LOCK_AFTER_FAILED_ATTEMPTS: Int = ").append(lockAfter).append("\n\n")
+        sb.append("    /** `security.policy.wipe_after_failed_attempts` — failed attempts before local data is wiped (terminal). */\n")
+        sb.append("    const val WIPE_AFTER_FAILED_ATTEMPTS: Int = ").append(wipeAfter).append("\n\n")
+        sb.append("    /** `security.policy.lockout_delays_seconds` — escalating wait after each failure from the lock threshold on. */\n")
+        sb.append("    val LOCKOUT_DELAYS_SECONDS: List<Int> = ").append(kotlinIntList(lockoutDelays)).append("\n\n")
+        sb.append("    /** `security.policy.session_timeout_minutes` — idle minutes before the session ends and re-auth is required. */\n")
+        sb.append("    const val SESSION_TIMEOUT_MINUTES: Int = ").append(sessionTimeout).append("\n\n")
+        sb.append("    /** `security.policy.clipboard_wipe_seconds` — seconds before a copied sensitive value is cleared. */\n")
+        sb.append("    const val CLIPBOARD_WIPE_SECONDS: Int = ").append(clipboardWipe).append("\n\n")
+
         val (schemes, hosts) = deepLinkPolicy(security)
         fun kotlinSet(values: List<String>) =
             if (values.isEmpty()) "emptySet()" else values.joinToString(", ", "setOf(", ")") { "\"$it\"" }

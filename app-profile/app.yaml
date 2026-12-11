@@ -416,6 +416,16 @@ security:
   # length, biometric unlock and auto-lock timer are then managed in Settings › Security. ABSENT means `false`
   # (opt-in per fork). The template ships `true` to showcase the feature; a fork sets its own.
   app_lock_enabled: true
+  # The ONE security policy (KMPPT-107), generated into AppSecurityConfig and used to build the single
+  # SecurityPolicy in core-base/security. A fork tunes its risk thresholds here instead of editing
+  # core-base; every key is optional and ABSENT keeps the template default shown below.
+  policy:
+    require_biometric_for_sensitive_ops: true   # a biometric prompt gates sensitive operations
+    lock_after_failed_attempts: 5                # failed passcode attempts before the first (recoverable) lockout delay
+    wipe_after_failed_attempts: 10               # failed attempts before local data is WIPED (terminal; must exceed lock_after)
+    lockout_delays_seconds: [30, 60, 300, 900]   # escalating wait after each failure from lock_after on; the last repeats
+    session_timeout_minutes: 30                  # idle minutes before the session ends and re-auth is required
+    clipboard_wipe_seconds: 60                   # seconds before a copied sensitive value is cleared from the clipboard
   # The deep links RootNavScreen routes to ForkDeepLinkRegistry — everything else is dropped first.
   # DENY BY DEFAULT: the template ships no deep links, so both lists are empty. ABSENT means empty.
   #   schemes  your custom scheme (`myapp` for myapp://…), and/or `https` for App Links / Universal Links

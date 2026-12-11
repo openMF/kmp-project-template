@@ -19,6 +19,7 @@ import kpt.core.base.common.di.CommonModule
 import kpt.core.base.firebase.di.firebaseModule
 import kpt.core.base.platform.di.platformModule
 import kpt.core.base.security.DeepLinkValidator
+import kpt.core.base.security.SecurityPolicy
 import kpt.core.base.security.di.SecurityModule
 import kpt.core.data.di.DataModule
 import kpt.core.database.di.DatabaseModule
@@ -53,6 +54,20 @@ object KoinModules {
         // The deep links this app routes, from app-profile/app.yaml#security.deep_links. Replaces
         // core-base's deny-all default (last binding wins); RootNavScreen drops anything it refuses.
         single { DeepLinkValidator(AppSecurityConfig.DEEP_LINK_SCHEMES, AppSecurityConfig.DEEP_LINK_HOSTS) }
+
+        // The one SecurityPolicy, built from app-profile/app.yaml#security.policy (generated into
+        // AppSecurityConfig — KMPPT-107). Overrides core-base SecurityModule's default() so a fork's
+        // risk thresholds win (same last-binding-wins pattern as DeepLinkValidator above).
+        single {
+            SecurityPolicy(
+                requireBiometricForSensitiveOps = AppSecurityConfig.REQUIRE_BIOMETRIC_FOR_SENSITIVE_OPS,
+                lockAfterFailedAttempts = AppSecurityConfig.LOCK_AFTER_FAILED_ATTEMPTS,
+                wipeAfterFailedAttempts = AppSecurityConfig.WIPE_AFTER_FAILED_ATTEMPTS,
+                lockoutDelaysSeconds = AppSecurityConfig.LOCKOUT_DELAYS_SECONDS,
+                sessionTimeoutMinutes = AppSecurityConfig.SESSION_TIMEOUT_MINUTES,
+                clipboardWipeSeconds = AppSecurityConfig.CLIPBOARD_WIPE_SECONDS,
+            )
+        }
     }
 
     private val featureModule = module {

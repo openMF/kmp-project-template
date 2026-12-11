@@ -62,6 +62,7 @@ truth = "1.4.5"
 androidxSecurityCrypto = "1.1.0"
 androidxBiometric = "1.1.0"
 bouncycastle = "1.84"
+cryptographyKotlin = "0.6.0"
 
 # Utility Dependencies
 dependencyGuard = "0.5.0"
@@ -285,6 +286,10 @@ app-update = { module = "com.google.android.play:app-update", version.ref = "app
 app-update-ktx = { module = "com.google.android.play:app-update-ktx", version.ref = "appUpdate" }
 integrity = { module = "com.google.android.play:integrity", version.ref = "integrity" }
 bouncycastle = { module = "org.bouncycastle:bcprov-jdk18on", version.ref = "bouncycastle" }
+# cryptography-kotlin — AES-GCM on Apple native via CryptoKit (KMPPT-107). core = the multiplatform API;
+# the cryptokit provider is Apple-only, so it is added to nativeMain only (android/desktop use javax).
+cryptography-core = { module = "dev.whyoleg.cryptography:cryptography-core", version.ref = "cryptographyKotlin" }
+cryptography-provider-cryptokit = { module = "dev.whyoleg.cryptography:cryptography-provider-cryptokit", version.ref = "cryptographyKotlin" }
 
 # jb Compose
 jb-kotlin-stdlib = { group = "org.jetbrains.kotlin", name = "kotlin-stdlib", version.ref = "kotlin" }

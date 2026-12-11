@@ -18,8 +18,14 @@ import java.nio.file.Files
 import java.nio.file.StandardCopyOption
 import java.util.Properties
 
-/** Marks a value as AES-GCM ciphertext. Its ABSENCE marks a pre-encryption cleartext value. */
-private const val ENC_PREFIX = "kpt.enc.v1:"
+/** Legacy v1 ciphertext (AES-GCM, no AAD, no version byte) — migrated to [ENC_PREFIX_V2] on next write. */
+private const val ENC_PREFIX_V1 = "kpt.enc.v1:"
+
+/**
+ * v2 ciphertext: authenticated AES-GCM with AAD = the property NAME (KMPPT-107), so a value moved to
+ * another key fails to decrypt. Its ABSENCE (and no v1 prefix) marks a pre-encryption cleartext value.
+ */
+private const val ENC_PREFIX_V2 = "kpt.enc.v2:"
 
 /**
  * Desktop secure settings — every VALUE is AES-GCM encrypted at rest, with a one-time in-place
@@ -69,22 +75,35 @@ actual class SecureSettingsFactory {
         }
 
         val plain = Properties()
-        var sawLegacy = false
+        var needsUpgrade = false
         onDisk.stringPropertyNames().forEach { name ->
             val stored = onDisk.getProperty(name) ?: return@forEach
-            if (stored.startsWith(ENC_PREFIX)) {
-                // Prefixed => ciphertext. A failure here is a rotated key or corruption, so dropping
-                // is correct: returning undecryptable bytes as a passcode would be worse.
-                runCatching { encryptor.decrypt(stored.removePrefix(ENC_PREFIX)) }
-                    .getOrNull()?.let { plain.setProperty(name, it) }
-            } else {
-                // Unprefixed => written before encryption existed. Keep it, do not drop it.
-                plain.setProperty(name, stored)
-                sawLegacy = true
+            when {
+                stored.startsWith(ENC_PREFIX_V2) -> {
+                    // v2 ciphertext, bound to this KEY via AAD. A failure is a rotated key, corruption,
+                    // or a value carried over from another key — all cases where dropping beats returning it.
+                    runCatching { encryptor.decrypt(stored.removePrefix(ENC_PREFIX_V2), aad = name) }
+                        .getOrNull()?.let { plain.setProperty(name, it) }
+                }
+
+                stored.startsWith(ENC_PREFIX_V1) -> {
+                    // Legacy v1 (no AAD): read via the migration path, then re-encrypt as v2 below.
+                    runCatching { encryptor.decryptLegacyV1(stored.removePrefix(ENC_PREFIX_V1)) }
+                        .getOrNull()?.let {
+                            plain.setProperty(name, it)
+                            needsUpgrade = true
+                        }
+                }
+
+                else -> {
+                    // Unprefixed => written before encryption existed. Keep it, do not drop it.
+                    plain.setProperty(name, stored)
+                    needsUpgrade = true
+                }
             }
         }
 
-        if (sawLegacy) persist(plain)
+        if (needsUpgrade) persist(plain)
 
         return PropertiesSettings(plain) { updated -> persist(updated) }
     }
@@ -93,7 +112,9 @@ actual class SecureSettingsFactory {
     private fun persist(values: Properties) {
         val encrypted = Properties()
         values.stringPropertyNames().forEach { name ->
-            values.getProperty(name)?.let { encrypted.setProperty(name, ENC_PREFIX + encryptor.encrypt(it)) }
+            values.getProperty(name)?.let {
+                encrypted.setProperty(name, ENC_PREFIX_V2 + encryptor.encrypt(it, aad = name))
+            }
         }
         secureDir.mkdirs()
         val tmp = File(secureDir, "secure_settings.properties.tmp")

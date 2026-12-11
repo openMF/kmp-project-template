@@ -25,16 +25,19 @@ actual class FieldEncryptor {
     actual val isSupported: Boolean = false
 
     /** Always throws on web. Check [isSupported] first. */
-    actual fun encrypt(plaintext: String): String = unsupported()
+    actual fun encrypt(plaintext: String, aad: String): String = unsupported()
 
     /** Always throws on web. Check [isSupported] first. */
-    actual fun decrypt(ciphertext: String): String = unsupported()
+    actual fun decrypt(ciphertext: String, aad: String): String = unsupported()
 
     /** Always throws on web. Check [isSupported] first. */
-    actual fun encrypt(data: ByteArray): ByteArray = unsupported()
+    actual fun encrypt(data: ByteArray, aad: ByteArray): ByteArray = unsupported()
 
     /** Always throws on web. Check [isSupported] first. */
-    actual fun decrypt(data: ByteArray): ByteArray = unsupported()
+    actual fun decrypt(data: ByteArray, aad: ByteArray): ByteArray = unsupported()
+
+    /** Always throws on web. Check [isSupported] first. */
+    actual fun decryptLegacyV1(ciphertext: String): String = unsupported()
 
     private fun unsupported(): Nothing = throw UnsupportedOperationException(
         "FieldEncryptor is not available on web; use WebSecureCrypto, or store the value unencrypted " +

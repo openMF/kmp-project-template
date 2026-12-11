@@ -63,7 +63,7 @@ class SecureSettingsFactoryTest {
         SecureSettingsFactory().create().putString("passcode", "1234")
 
         val raw = readRaw()
-        assertTrue(raw.getProperty("passcode").startsWith("kpt.enc.v1:"), "value should be marked ciphertext")
+        assertTrue(raw.getProperty("passcode").startsWith("kpt.enc.v2:"), "value should be marked v2 ciphertext")
         assertTrue(
             !storeFile.readText().contains("1234"),
             "cleartext passcode must not survive on disk",
@@ -83,7 +83,7 @@ class SecureSettingsFactoryTest {
         val raw = readRaw()
         assertTrue(raw.stringPropertyNames().isNotEmpty(), "upgrade must not empty the store")
         raw.stringPropertyNames().forEach {
-            assertTrue(raw.getProperty(it).startsWith("kpt.enc.v1:"), "$it should be encrypted after load")
+            assertTrue(raw.getProperty(it).startsWith("kpt.enc.v2:"), "$it should be v2-encrypted after load")
         }
         val onDisk = storeFile.readText()
         assertTrue(!onDisk.contains("1234") && !onDisk.contains("tok-abc"), "cleartext must be gone after upgrade")

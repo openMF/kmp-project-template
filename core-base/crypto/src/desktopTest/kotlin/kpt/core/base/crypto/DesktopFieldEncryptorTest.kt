@@ -79,7 +79,8 @@ class DesktopFieldEncryptorTest {
         keys.deleteKey()
 
         assertFalse(keys.hasKey())
-        assertFailsWith<SecurityException> { encryptor.decrypt(ciphertext) }
+        val failure = assertFailsWith<FieldDecryptException> { encryptor.decrypt(ciphertext) }
+        assertEquals(DecryptFailure.KEY_MISSING, failure.reason)
     }
 
     @Test

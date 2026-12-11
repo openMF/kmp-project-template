@@ -44,6 +44,12 @@ kotlin {
             implementation(libs.bouncycastle)
         }
 
+        // iOS AES-GCM via Apple CryptoKit (KMPPT-107) — the default CoreCrypto binding has no GCM symbols.
+        nativeMain.dependencies {
+            implementation(libs.cryptography.core)
+            implementation(libs.cryptography.provider.cryptokit)
+        }
+
         commonTest.dependencies {
             implementation(libs.kotlin.test)
             implementation(libs.kotlinx.coroutines.test)

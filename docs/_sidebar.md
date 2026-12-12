@@ -74,5 +74,6 @@
   - [core/ui](/architecture/tree/core/ui.md)
 
 - **Reference**
+  - [getting-started](/getting-started.md)
   - [onboarding](/onboarding.md)
   - [troubleshooting](/troubleshooting.md)

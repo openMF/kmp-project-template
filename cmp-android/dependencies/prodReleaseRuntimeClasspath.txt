@@ -448,6 +448,8 @@ io.github.mobilebytelabs:worker-store5-jvm:4.0.7
 io.github.mobilebytelabs:worker-store5:4.0.7
 io.github.mobilebytelabs:worker-sync-jvm:4.0.7
 io.github.mobilebytelabs:worker-sync:4.0.7
+io.github.pasichdev:sealite-android:1.0.2
+io.github.pasichdev:sealite:1.0.2
 io.github.vinceglb:filekit-coil-android:0.14.2
 io.github.vinceglb:filekit-coil:0.14.2
 io.github.vinceglb:filekit-core-android:0.14.2

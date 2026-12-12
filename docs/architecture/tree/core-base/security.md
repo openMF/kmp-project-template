@@ -73,10 +73,10 @@ none of them ever sees the key.
   the session; idling past `sessionTimeoutMinutes` locks the vault (the key is zeroed in memory), and
   root navigation shows the lock screen (`cmp-navigation/applock`).
 
-<!-- api-docs:begin module=core-base/security sha=c1fba8c76926c1faabc356d821b3c14593025a19 -->
+<!-- api-docs:begin module=core-base/security sha=b18e00d587a3d96b29263a20d3c7a68090b05983 -->
 ## API reference
 
-_Generated from `core-base/security` at tree `c1fba8c76926` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/security` at tree `b18e00d587a3` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is
@@ -264,7 +264,7 @@ interface AttemptLedger
 ```
 Where `FailedAttemptTracker` keeps its state. A real ledger must survive an app restart and resist editing, or the attempt limit can be reset from outside the app.
 
-<details><summary>Used in the template — <code>core-base/security/src/commonMain/kotlin/kpt/core/base/security/SecureVault.kt:463</code></summary>
+<details><summary>Used in the template — <code>core-base/security/src/commonMain/kotlin/kpt/core/base/security/SecureVault.kt:486</code></summary>
 
 ```kotlin
  * so killing the app does not reset the count and editing the file does not either.
@@ -385,7 +385,7 @@ Deep link security handler wrapping `DeepLinkValidator`. Provides a clean API fo
 ```kotlin
 class SecureVault(
 ```
-Holds the app's data key: one random 256-bit key per install, which local data is encrypted under (the database adopts it in KMPPT-107).
+_No KDoc at source._
 
 <details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/applock/AppLockController.kt:67</code></summary>
 
@@ -463,15 +463,15 @@ class VaultLockedException : IllegalStateException("The vault is locked")
 ```
 The vault holds a credential and has not been unlocked.
 
-<details><summary>Used in the template — <code>core-base/security/src/commonTest/kotlin/kpt/core/base/security/SecureVaultTest.kt:85</code></summary>
+<details><summary>Used in the template — <code>core-base/security/src/commonTest/kotlin/kpt/core/base/security/SecureVaultTest.kt:97</code></summary>
 
 ```kotlin
+        val key = vault.databaseKey()
         vault.lock()
-        assertIs<VaultState.Locked>(vault.state.value)
-        assertFailsWith<VaultLockedException> { vault.withDataKey { it } }
-
-        assertIs<UnlockResult.WrongCredential>(vault.unlock("1234"))
-        assertFailsWith<VaultLockedException> { vault.withDataKey { it } }
+        assertFailsWith<VaultLockedException> { vault.databaseKey() }
+        assertEquals(UnlockResult.Unlocked, vault.unlock("2580"))
+        assertContentEquals(key, vault.databaseKey(), "the same key is available again after unlock")
+    }
 ```
 
 </details>
@@ -771,5 +771,5 @@ Per-target security bindings supplied by each `actual` — the keystore/keychain
 
 ---
 
-_29 type(s), 16 function(s)/property(ies); 45 carry KDoc at source; 3 authored example(s); 31 live call site(s)._
+_29 type(s), 16 function(s)/property(ies); 44 carry KDoc at source; 3 authored example(s); 31 live call site(s)._
 <!-- api-docs:end -->

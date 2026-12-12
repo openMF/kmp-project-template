@@ -14,10 +14,10 @@
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core-base/datastore sha=cd3f5b2f63874e29d849932cf61375dbb9fa6618 -->
+<!-- api-docs:begin module=core-base/datastore sha=a37e2bb5856c024b8f1ad656e239be680e7e27ea -->
 ## API reference
 
-_Generated from `core-base/datastore` at tree `cd3f5b2f6387` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/datastore` at tree `a37e2bb5856c` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is

@@ -2,11 +2,11 @@
 
 > **Layer:** core-base — framework-shared; generators CONSUME, never write
 > **Corpus surface:** `CORE_BASE_CRYPTO.md`
-> **Measured:** 36 Kotlin files, 6 test files
+> **Measured:** 39 Kotlin files, 8 test files
 
 ## Principal types
 
-`DecryptFailure`, `FieldDecryptException`, `FieldEncryptor`, `KotlinSha256`, `SecureKeyProvider`, `SecureRandom`, `WebSecureCrypto`
+`CommandResult`, `CommandRunner`, `DecryptFailure`, `DesktopSecretStore`, `FieldDecryptException`, `FieldEncryptor`, `KotlinSha256`, `LinuxSecretToolStore`, `MacosKeychainStore`, `ProcessCommandRunner`, `SecureKeyProvider`, `SecureRandom`, `WebSecureCrypto`
 
 <!-- scaffold:end -->
 
@@ -14,10 +14,10 @@
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core-base/crypto sha=b022d552c1b7373f9f6b2b1553951404c2a8ace0 -->
+<!-- api-docs:begin module=core-base/crypto sha=2b0cf29ece59a177c5147ce072a33ab18778c963 -->
 ## API reference
 
-_Generated from `core-base/crypto` at tree `b022d552c1b7` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/crypto` at tree `2b0cf29ece59` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is

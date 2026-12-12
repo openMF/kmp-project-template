@@ -1792,6 +1792,11 @@
 |    |    |    |         |         +--- androidx.sqlite:sqlite-async:2.8.0-alpha01 (c)
 |    |    |    |         |         \--- androidx.sqlite:sqlite-framework:2.8.0-alpha01 (c)
 |    |    |    |         +--- io.insert-koin:koin-android:4.2.2 (*)
+|    |    |    |         +--- io.github.pasichdev:sealite:1.0.2
+|    |    |    |         |    \--- io.github.pasichdev:sealite-android:1.0.2
+|    |    |    |         |         +--- androidx.sqlite:sqlite:2.7.1 -> 2.8.0-alpha01 (*)
+|    |    |    |         |         +--- org.jetbrains.kotlin:kotlin-stdlib:2.4.21 (*)
+|    |    |    |         |         \--- org.jetbrains.kotlinx:atomicfu:0.33.0 (*)
 |    |    |    |         +--- androidx.room3:room3-runtime:3.1.0-alpha01
 |    |    |    |         |    \--- androidx.room3:room3-runtime-android:3.1.0-alpha01
 |    |    |    |         |         +--- androidx.annotation:annotation:1.9.1 -> 1.10.0 (*)

@@ -47,11 +47,15 @@ kotlin {
         }
         nativeMain.dependencies {
             api(libs.androidx.sqlite.bundled)
+            // SQLCipher-encrypted driver, selected when a DatabaseKeyProvider is bound (KMPPT-107 F1).
+            implementation(libs.sealite)
         }
         androidMain.dependencies {
             api(libs.androidx.sqlite.bundled)
             // platformDatabaseModule (android) resolves the Application via androidApplication().
             implementation(libs.koin.android)
+            // SQLCipher-encrypted driver, selected when a DatabaseKeyProvider is bound (KMPPT-107 F1).
+            implementation(libs.sealite)
         }
 
         jsMain.dependencies {

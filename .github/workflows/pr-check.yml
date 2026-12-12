@@ -18,11 +18,30 @@ concurrency:
   group: pr-check-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
+# paths-ignore: skip the (expensive, multi-runner) platform builds when a change touches ONLY
+# documentation / markdown — none of it affects any compiled artifact. A PR that also changes code
+# still runs in full (paths-ignore skips a run only when EVERY changed path matches). The separate
+# docs-check + quality-gate workflows have their own triggers and still run on docs-only PRs.
+#
+# ⚠️ Maintainer note: if any of these PR-check contexts are marked a REQUIRED status check in branch
+# protection, a skipped run leaves that context permanently "pending" and blocks merge on a docs-only
+# PR. Only enable this where the PR-check contexts are NOT required (or pair it with a lightweight
+# "passthrough" job that reports success on the ignored paths).
 on:
   pull_request:
     branches: [main, dev]
+    paths-ignore:
+      - '**/*.md'
+      - 'docs/**'
+      - 'LICENSE'
+      - '.github/**/*.md'
   push:
     branches: [main, dev]
+    paths-ignore:
+      - '**/*.md'
+      - 'docs/**'
+      - 'LICENSE'
+      - '.github/**/*.md'
 
 jobs:
   validate:

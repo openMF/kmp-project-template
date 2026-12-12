@@ -31,7 +31,7 @@ private const val KEY_SIZE_BYTES = 32
  * @param dir where the key file lives. Tests pass a temporary directory.
  */
 actual class SecureKeyProvider(
-    private val dir: File = File(System.getProperty("user.home"), ".mifos-secure"),
+    private val dir: File = File(System.getProperty("user.home"), ".kpt-secure"),
 ) {
     private val keyFile: File get() = File(dir, "field_key.bin")
 

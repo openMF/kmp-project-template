@@ -22,14 +22,14 @@ import kotlin.test.assertTrue
  * Desktop secure-settings encryption + legacy upgrade.
  *
  * Both [SecureSettingsFactory] and `SecureKeyProvider` resolve `user.home` lazily, so pointing that
- * property at a temp dir isolates the store AND its key from the real `~/.mifos-secure`.
+ * property at a temp dir isolates the store AND its key from the real `~/.kpt-secure`.
  */
 class SecureSettingsFactoryTest {
 
     private lateinit var home: File
     private var realHome: String? = null
 
-    private val storeFile: File get() = File(File(home, ".mifos-secure"), "secure_settings.properties")
+    private val storeFile: File get() = File(File(home, ".kpt-secure"), "secure_settings.properties")
 
     @BeforeTest
     fun setUp() {
@@ -50,7 +50,7 @@ class SecureSettingsFactoryTest {
 
     /** Writes a store in the pre-encryption format: plain `Properties`, values in the clear. */
     private fun writeLegacyStore(vararg entries: Pair<String, String>) {
-        val dir = File(home, ".mifos-secure").apply { mkdirs() }
+        val dir = File(home, ".kpt-secure").apply { mkdirs() }
         val props = Properties().apply { entries.forEach { (k, v) -> setProperty(k, v) } }
         File(dir, "secure_settings.properties").outputStream().use { props.store(it, null) }
     }

@@ -32,7 +32,7 @@ private const val ENC_PREFIX_V2 = "kpt.enc.v2:"
  * upgrade for stores written before encryption existed.
  *
  * This file previously claimed to be "an AES-encrypted properties file" while writing plain
- * `Properties`: the passcode and auth token sat in `~/.mifos-secure/secure_settings.properties` in
+ * `Properties`: the passcode and auth token sat in `~/.kpt-secure/secure_settings.properties` in
  * cleartext, under a type named `secureSettings`, with a KDoc asserting encryption that did not
  * exist. The claim was the dangerous part — a reader had no reason to look.
  *
@@ -54,7 +54,7 @@ private const val ENC_PREFIX_V2 = "kpt.enc.v2:"
  * only copy of the user's secrets and a crash mid-write would destroy them.
  *
  * ## Threat model — read this before relying on it
- * The key lives in `~/.mifos-secure/field_key.bin`, protected by filesystem permissions alone. This
+ * The key lives in `~/.kpt-secure/field_key.bin`, protected by filesystem permissions alone. This
  * defends against casual disclosure — backups, sync folders, support bundles — and NOT against an
  * attacker who can already read arbitrary files as this user, since they can read the key too.
  * Genuine protection needs the OS credential store (macOS Keychain / Linux libsecret / Windows
@@ -62,7 +62,7 @@ private const val ENC_PREFIX_V2 = "kpt.enc.v2:"
  */
 actual class SecureSettingsFactory {
     private val secureDir: File by lazy {
-        File(System.getProperty("user.home"), ".mifos-secure").apply { mkdirs() }
+        File(System.getProperty("user.home"), ".kpt-secure").apply { mkdirs() }
     }
     private val secureFile: File by lazy { File(secureDir, "secure_settings.properties") }
     private val encryptor: FieldEncryptor by lazy { FieldEncryptor(SecureKeyProvider()) }

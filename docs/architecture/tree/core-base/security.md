@@ -2,11 +2,11 @@
 
 > **Layer:** core-base — framework-shared; generators CONSUME, never write
 > **Corpus surface:** `CORE_BASE_SECURITY.md`
-> **Measured:** 51 Kotlin files, 12 test files
+> **Measured:** 50 Kotlin files, 12 test files
 
 ## Principal types
 
-`AttemptLedger`, `BiometricAuthenticator`, `BiometricKeyBinding`, `BiometricOpenResult`, `BiometricResult`, `BiometricSealResult`, `BiometricUnlockResult`, `CertificatePinConfig`, `DeepLinkValidator`, `FailedAttemptTracker`, `FailureAction`, `ForegroundActivity`, `InMemoryAttemptLedger`, `PasscodeHasher`  …and 17 more
+`AttemptLedger`, `BiometricAuthenticator`, `BiometricKeyBinding`, `BiometricOpenResult`, `BiometricResult`, `BiometricSealResult`, `BiometricUnlockResult`, `CertificatePinConfig`, `DeepLinkValidator`, `FailedAttemptTracker`, `FailureAction`, `ForegroundActivity`, `InMemoryAttemptLedger`, `PasscodeHasher`  …and 16 more
 
 <!-- scaffold:end -->
 
@@ -73,10 +73,10 @@ none of them ever sees the key.
   the session; idling past `sessionTimeoutMinutes` locks the vault (the key is zeroed in memory), and
   root navigation shows the lock screen (`cmp-navigation/applock`).
 
-<!-- api-docs:begin module=core-base/security sha=ab9841f9520c3343281ccbc57a4f0d1cb9b8f4a0 -->
+<!-- api-docs:begin module=core-base/security sha=c1fba8c76926c1faabc356d821b3c14593025a19 -->
 ## API reference
 
-_Generated from `core-base/security` at tree `ab9841f9520c` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/security` at tree `c1fba8c76926` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is
@@ -313,7 +313,7 @@ class PasscodeHasher(
 ```
 One-way hashing for the app-lock passcode. The passcode itself is never stored: only `pbkdf2-sha256$<iterations>$<salt>$<hash>` (Base64), with a fresh random salt per passcode.
 
-<details><summary>Used in the template — <code>core-base/security/src/commonMain/kotlin/kpt/core/base/security/di/SecurityModule.kt:74</code></summary>
+<details><summary>Used in the template — <code>core-base/security/src/commonMain/kotlin/kpt/core/base/security/di/SecurityModule.kt:72</code></summary>
 
 ```kotlin
     single { SecureNavHandler(get()) }
@@ -346,7 +346,7 @@ authManager.onAuthSuccess()
 
 </details>
 
-<details><summary>Used in the template — <code>core-base/security/src/commonMain/kotlin/kpt/core/base/security/di/SecurityModule.kt:73</code></summary>
+<details><summary>Used in the template — <code>core-base/security/src/commonMain/kotlin/kpt/core/base/security/di/SecurityModule.kt:71</code></summary>
 
 ```kotlin
     single { DeepLinkValidator() }
@@ -367,7 +367,7 @@ class SecureNavHandler(
 ```
 Deep link security handler wrapping `DeepLinkValidator`. Provides a clean API for navigation code to validate incoming deep links before processing them.
 
-<details><summary>Used in the template — <code>core-base/security/src/commonMain/kotlin/kpt/core/base/security/di/SecurityModule.kt:72</code></summary>
+<details><summary>Used in the template — <code>core-base/security/src/commonMain/kotlin/kpt/core/base/security/di/SecurityModule.kt:70</code></summary>
 
 ```kotlin
     single { SessionManager(get()) }
@@ -553,27 +553,6 @@ A wipe did not destroy everything it was asked to. `failedTargets` names what ma
         assertEquals(listOf("field encryption key"), failure.failedTargets)
         assertTrue(databaseDeleted, "one failing target must not leave the rest unwiped")
     }
-```
-
-</details>
-
-### `core-base/security/src/commonMain/kotlin/kpt/core/base/security/SecurityConfig.kt`
-
-```kotlin
-data class SecurityConfig(
-```
-Central configuration for all security behavior. Controls debug/release gates and configurable policy thresholds. Created per-platform in each app module and passed to `securityModule` as a function parameter to avoid Koin init-order issues.
-
-<details><summary>Used in the template — <code>core-base/security/src/commonMain/kotlin/kpt/core/base/security/di/SecurityModule.kt:45</code></summary>
-
-```kotlin
-    includes(platformSecurityModule)
-
-    single { SecurityConfig() }
-    single { SecurityPolicy.default() }
-    single { TamperDetector() }
-    // Every WipeTarget any module registered: the key, the secure settings, the database files.
-    single { SecureWiper(getAll<WipeTarget>()) }
 ```
 
 </details>
@@ -792,5 +771,5 @@ Per-target security bindings supplied by each `actual` — the keystore/keychain
 
 ---
 
-_30 type(s), 16 function(s)/property(ies); 46 carry KDoc at source; 3 authored example(s); 32 live call site(s)._
+_29 type(s), 16 function(s)/property(ies); 45 carry KDoc at source; 3 authored example(s); 31 live call site(s)._
 <!-- api-docs:end -->

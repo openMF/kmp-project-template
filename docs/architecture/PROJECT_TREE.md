@@ -25,7 +25,7 @@
 | Area | Files | Page |
 |---|---:|---|
 | `core/` | 472 | [`core/`](tree/core.md) |
-| `core-base/` | 553 | [`core-base/`](tree/core-base.md) |
+| `core-base/` | 554 | [`core-base/`](tree/core-base.md) |
 
 ## Codegen
 
@@ -56,7 +56,7 @@
 
 | Area | Files | Page |
 |---|---:|---|
-| `scripts/` | 570 | [`scripts/`](tree/scripts.md) |
+| `scripts/` | 572 | [`scripts/`](tree/scripts.md) |
 | `sync/` | 16 | [`sync/`](tree/sync.md) |
 | `tests/` | 30 | [`tests/`](tree/tests.md) |
 

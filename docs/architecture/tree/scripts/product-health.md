@@ -1,7 +1,7 @@
 # `scripts/product-health/`
 
 > Part of [`scripts/`](../scripts.md)  
-> **Measured:** 508 tracked files — 186× `.kt`, 96× `.sh`, 76× `.md`, 55× `.yaml`, 12× `.gitkeep`
+> **Measured:** 510 tracked files — 186× `.kt`, 98× `.sh`, 76× `.md`, 55× `.yaml`, 12× `.gitkeep`
 
 ### Scripts
 
@@ -34,11 +34,11 @@
 | `secrets-alias-namespace.sh` | DIRECTIONAL guard on the vault-facing secrets files |
 | `secrets-needs-generated.sh` | deployment/**/secrets-needs.yaml agree with secrets/LAYOUT.yaml. |
 | `secrets-no-clobber-tracked.sh` | `/secrets pull` (BuildSecrets#materialize!) must NEVER |
+| `security-boundary.sh` | all security stays in core-base; modules above only get and set (KMPPT-108). |
 | `self-test-canaries.sh` | runs every product-health canary (tests/*/run.sh) so the RED/GREEN |
 | `shell-portability.sh` | tracked shell scripts must run on the RUNNERS, not just on a Mac. |
-| `store-archetype-coverage.sh` | the 8 Store5 archetypes each keep a real showcase. |
 
-_…and 66 more._
+_…and 68 more._
 
 <!-- tree-scaffold:end -->
 ## Significance

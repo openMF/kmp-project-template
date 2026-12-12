@@ -42,6 +42,8 @@ kotlin {
 
         desktopMain.dependencies {
             api(libs.androidx.sqlite.bundled)
+            // SQLCipher-encrypted driver, selected when a DatabaseKeyProvider is bound (KMPPT-107 F1).
+            implementation(libs.sealite)
         }
         nativeMain.dependencies {
             api(libs.androidx.sqlite.bundled)

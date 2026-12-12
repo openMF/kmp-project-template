@@ -18,40 +18,50 @@ import java.security.SecureRandom as JSecureRandom
 
 private const val KEY_SIZE_BYTES = 32
 
+/** Account the field key is filed under in the OS credential store (when one is used). */
+private const val KEY_ACCOUNT = "field-key"
+
 /**
- * Desktop — a 256-bit key in a file readable by its owner only (`0600`, in a `0700` directory).
+ * Desktop — a 256-bit field-encryption key, kept either in the OS credential store or, by default, in
+ * a file readable by its owner only (`0600`, in a `0700` directory).
  *
- * This keeps the key out of backups, sync folders and other local accounts, but not away from a
- * process already running as this user. Moving it into the OS credential store (macOS Keychain,
- * Windows DPAPI, Linux Secret Service) is planned work, not something this file does.
+ * The file keeps the key out of backups, sync folders and other local accounts, but not away from a
+ * process already running as this user. Passing a [DesktopSecretStore] ([resolveDesktopSecretStore])
+ * moves the key into the OS's own protected store (macOS Keychain, Linux Secret Service) instead
+ * (KMPPT-107 F2) — this is OPT-IN, so the neutral template keeps the file and its behaviour is
+ * unchanged. When a store is supplied and a file key already exists, it is migrated into the store
+ * once and the file is shredded, but only after the store is confirmed to round-trip it — so a key is
+ * never lost to a half-done move.
  *
- * The directory keeps its historical name so existing installs keep decrypting their settings;
- * renaming it needs a migration and is tracked separately.
+ * The directory keeps its historical name so existing installs keep decrypting their settings.
  *
  * @param dir where the key file lives. Tests pass a temporary directory.
+ * @param secretStore the OS credential store to prefer, or null (default) to use the file only.
  */
 actual class SecureKeyProvider(
     private val dir: File = File(System.getProperty("user.home"), ".kpt-secure"),
+    private val secretStore: DesktopSecretStore? = null,
 ) {
     private val keyFile: File get() = File(dir, "field_key.bin")
 
-    /** `hasKey` on Desktop — whether the key file exists. */
-    actual fun hasKey(): Boolean = keyFile.exists()
+    /** `hasKey` on Desktop — whether a key exists in the store (if used) or the file. */
+    actual fun hasKey(): Boolean = secretStore?.get(KEY_ACCOUNT) != null || keyFile.exists()
 
-    /** `deleteKey` on Desktop — overwrites the key file with zeros, then deletes it. */
+    /** `deleteKey` on Desktop — removes it from the store (if used) and overwrites+deletes the file. */
     actual fun deleteKey() {
+        secretStore?.delete(KEY_ACCOUNT)
         val file = keyFile
         if (!file.exists()) return
         runCatching { file.writeBytes(ByteArray(file.length().toInt())) }
         check(file.delete() || !file.exists()) { "Could not delete the encryption key at $file" }
     }
 
-    /** The key bytes, or null if none exists yet. Re-applies owner-only permissions on every read. */
+    /** The key bytes, or null if none exists yet. Prefers the store, migrating an existing file key in. */
     internal fun existingKeyBytes(): ByteArray? {
-        val file = keyFile
-        if (!file.exists()) return null
-        restrictToOwner(file)
-        return file.readBytes().also { check(it.size == KEY_SIZE_BYTES) { "Encryption key file is corrupt" } }
+        val store = secretStore ?: return fileKeyBytes()
+        // Prefer the store; otherwise migrate an existing file key into it, once.
+        return store.get(KEY_ACCOUNT)?.validated()
+            ?: fileKeyBytes()?.let { migrateFileToStore(store, it) }
     }
 
     /** The key, created on first use. Never replaces an existing key. */
@@ -59,6 +69,39 @@ actual class SecureKeyProvider(
 
     private fun create(): ByteArray {
         val key = ByteArray(KEY_SIZE_BYTES).also { JSecureRandom().nextBytes(it) }
+        // Prefer the store; fall back to the file so key creation never fails outright.
+        if (secretStore?.put(KEY_ACCOUNT, key) == true) return key
+        writeKeyFile(key)
+        return key
+    }
+
+    /** Move a file-held key into the store, then shred the file — but only once the store round-trips it. */
+    private fun migrateFileToStore(store: DesktopSecretStore, fromFile: ByteArray): ByteArray {
+        if (store.put(KEY_ACCOUNT, fromFile) && store.get(KEY_ACCOUNT)?.contentEquals(fromFile) == true) {
+            shredKeyFile()
+        }
+        return fromFile
+    }
+
+    private fun fileKeyBytes(): ByteArray? {
+        val file = keyFile
+        if (!file.exists()) return null
+        restrictToOwner(file)
+        return file.readBytes().validated()
+    }
+
+    private fun ByteArray.validated(): ByteArray = also {
+        check(it.size == KEY_SIZE_BYTES) { "Encryption key is corrupt" }
+    }
+
+    private fun shredKeyFile() {
+        val file = keyFile
+        if (!file.exists()) return
+        runCatching { file.writeBytes(ByteArray(file.length().toInt())) }
+        file.delete()
+    }
+
+    private fun writeKeyFile(key: ByteArray) {
         dir.mkdirs()
         restrictToOwner(dir, directory = true)
         val path = keyFile.toPath()
@@ -69,7 +112,6 @@ actual class SecureKeyProvider(
             Files.write(path, key, StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE)
             restrictToOwner(keyFile)
         }
-        return key
     }
 
     private fun restrictToOwner(file: File, directory: Boolean = false) {

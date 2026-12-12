@@ -2,11 +2,11 @@
 
 > **Layer:** core-base — framework-shared; generators CONSUME, never write
 > **Corpus surface:** `CORE_BASE_CRYPTO.md`
-> **Measured:** 34 Kotlin files, 5 test files
+> **Measured:** 39 Kotlin files, 8 test files
 
 ## Principal types
 
-`FieldEncryptor`, `KotlinSha256`, `SecureKeyProvider`, `SecureRandom`, `WebSecureCrypto`
+`CommandResult`, `CommandRunner`, `DecryptFailure`, `DesktopSecretStore`, `FieldDecryptException`, `FieldEncryptor`, `KotlinSha256`, `LinuxSecretToolStore`, `MacosKeychainStore`, `ProcessCommandRunner`, `SecureKeyProvider`, `SecureRandom`, `WebSecureCrypto`
 
 <!-- scaffold:end -->
 
@@ -14,10 +14,10 @@
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core-base/crypto sha=5919abb4653f6037829c600d00109e9773a7e906 -->
+<!-- api-docs:begin module=core-base/crypto sha=2b0cf29ece59a177c5147ce072a33ab18778c963 -->
 ## API reference
 
-_Generated from `core-base/crypto` at tree `5919abb4653f` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/crypto` at tree `2b0cf29ece59` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is
@@ -25,12 +25,71 @@ something a feature CALLS; re-declaring one of these in `core/**` is the duplica
 framework defect. A change here is a TEMPLATE change and flows upstream as a draft PR
 (RULE-TEMPLATE-MODULE-FIX-UPSTREAM-001), never a local fix.
 
+### `core-base/crypto/src/commonMain/kotlin/kpt/core/base/crypto/FieldCrypto.kt`
+
+```kotlin
+val EMPTY_AAD: ByteArray = ByteArray(0)
+```
+The empty AAD — the default when a caller binds no context to the ciphertext.
+
+<details><summary>Used in the template — <code>core-base/crypto/src/androidMain/kotlin/kpt/core/base/crypto/FieldEncryptor.kt:61</code></summary>
+
+```kotlin
+        if (data.size <= GCM_IV_LENGTH) throw FieldDecryptException(DecryptFailure.BAD_FORMAT)
+        val key = keyProvider.existingKey() ?: throw FieldDecryptException(DecryptFailure.KEY_MISSING)
+        return gcmDecrypt(key, data, ivOffset = 0, aad = EMPTY_AAD).decodeToString()
+    }
+
+    /** One GCM decrypt from [ivOffset]; a tag mismatch (tamper or wrong AAD) is the only thrown reason. */
+    private fun gcmDecrypt(key: Key, data: ByteArray, ivOffset: Int, aad: ByteArray): ByteArray =
+```
+
+</details>
+
+```kotlin
+enum class DecryptFailure
+```
+Why a `FieldEncryptor.decrypt` failed — surfaced to the store layer instead of an empty value.
+
+<details><summary>Used in the template — <code>core-base/crypto/src/androidMain/kotlin/kpt/core/base/crypto/FieldEncryptor.kt:50</code></summary>
+
+```kotlin
+    actual fun decrypt(data: ByteArray, aad: ByteArray): ByteArray {
+        if (data.isEmpty() || data[0] != ENVELOPE_V2 || data.size <= 1 + GCM_IV_LENGTH) {
+            throw FieldDecryptException(DecryptFailure.BAD_FORMAT)
+        }
+        val key = keyProvider.existingKey() ?: throw FieldDecryptException(DecryptFailure.KEY_MISSING)
+        return gcmDecrypt(key, data, ivOffset = 1, aad = aad)
+    }
+```
+
+</details>
+
+```kotlin
+class FieldDecryptException(
+```
+A decrypt failed for a KNOWN reason.
+
+<details><summary>Used in the template — <code>core-base/crypto/src/androidMain/kotlin/kpt/core/base/crypto/FieldEncryptor.kt:50</code></summary>
+
+```kotlin
+    actual fun decrypt(data: ByteArray, aad: ByteArray): ByteArray {
+        if (data.isEmpty() || data[0] != ENVELOPE_V2 || data.size <= 1 + GCM_IV_LENGTH) {
+            throw FieldDecryptException(DecryptFailure.BAD_FORMAT)
+        }
+        val key = keyProvider.existingKey() ?: throw FieldDecryptException(DecryptFailure.KEY_MISSING)
+        return gcmDecrypt(key, data, ivOffset = 1, aad = aad)
+    }
+```
+
+</details>
+
 ### `core-base/crypto/src/commonMain/kotlin/kpt/core/base/crypto/FieldEncryptor.kt`
 
 ```kotlin
 expect class FieldEncryptor
 ```
-Encrypts individual fields BEFORE they are stored in Room or Settings, with the key held by `SecureKeyProvider`. Output is Base64 of `iv || ciphertext`; callers add their own format marker (e.g. `ENC:`).
+Encrypts individual fields BEFORE they are stored in Settings (the Room DB is encrypted whole by SQLCipher — KMPPT-107), with the key held by `SecureKeyProvider`.
 
 <details><summary>Used in the template — <code>core/database/src/commonMain/kotlin/kpt/core/database/currency/converter/ChargeTypeConverters.kt:38</code></summary>
 
@@ -102,5 +161,5 @@ actual class SecureRandom {
 
 ---
 
-_3 type(s), 2 function(s)/property(ies); 5 carry KDoc at source; 0 authored example(s); 3 live call site(s)._
+_5 type(s), 3 function(s)/property(ies); 8 carry KDoc at source; 0 authored example(s); 6 live call site(s)._
 <!-- api-docs:end -->

@@ -10,16 +10,17 @@
 package kpt.core.base.crypto
 
 /**
- * Encrypts individual fields BEFORE they are stored in Room or Settings, with the key held by
- * [SecureKeyProvider].
+ * Encrypts individual fields BEFORE they are stored in Settings (the Room DB is encrypted whole by
+ * SQLCipher — KMPPT-107), with the key held by [SecureKeyProvider].
  *
- * Output is Base64 of `iv || ciphertext`; callers add their own format marker (e.g. `ENC:`).
- * Android and desktop use AES-256-GCM; iOS currently uses AES-256-CBC, moving to an authenticated
- * mode in a later phase.
+ * **v2 envelope.** [encrypt] writes authenticated AES-256-GCM as `[ENVELOPE_V2][iv:12][ct||tag]`,
+ * Base64 for the `String` overloads. iOS moved here from the old unauthenticated AES-CBC. An optional
+ * [aad] binds the ciphertext to its context (the store passes the settings KEY): the same bytes under
+ * a different key fail to decrypt, so a value moved to another slot is rejected, not silently read.
  *
  * **Fails closed.** Where [isSupported] is true, [encrypt] either returns ciphertext or throws — it
- * never returns its input. A caller must let that exception fail the write; storing the plaintext
- * instead is the defect this contract exists to prevent.
+ * never returns its input. [decrypt] throws a typed [FieldDecryptException]; a caller must let that
+ * fail the read rather than store/return plaintext — the defect this contract exists to prevent.
  */
 expect class FieldEncryptor {
     /**
@@ -29,15 +30,22 @@ expect class FieldEncryptor {
      */
     val isSupported: Boolean
 
-    /** Encrypts [plaintext] to Base64 of `iv || ciphertext`. Throws if encryption fails. */
-    fun encrypt(plaintext: String): String
+    /** Encrypts [plaintext] to a Base64 v2 envelope, binding [aad] (UTF-8) as associated data. */
+    fun encrypt(plaintext: String, aad: String = ""): String
 
-    /** Decrypts Base64 produced by [encrypt]. Throws if the key is missing or the data was altered. */
-    fun decrypt(ciphertext: String): String
+    /** Decrypts a Base64 v2 envelope from [encrypt]. Throws [FieldDecryptException] on failure. */
+    fun decrypt(ciphertext: String, aad: String = ""): String
 
-    /** Encrypts raw bytes to `iv || ciphertext`. Throws if encryption fails. */
-    fun encrypt(data: ByteArray): ByteArray
+    /** Encrypts raw [data] to a `[ENVELOPE_V2][iv:12][ct||tag]` envelope, binding [aad]. */
+    fun encrypt(data: ByteArray, aad: ByteArray = EMPTY_AAD): ByteArray
 
-    /** Decrypts bytes produced by [encrypt]. Throws if the key is missing or the data was altered. */
-    fun decrypt(data: ByteArray): ByteArray
+    /** Decrypts bytes from [encrypt]. Throws [FieldDecryptException] on failure. */
+    fun decrypt(data: ByteArray, aad: ByteArray = EMPTY_AAD): ByteArray
+
+    /**
+     * Reads a PRE-version `v1` Base64 value for one-time migration: AES-GCM (no version byte, no AAD)
+     * on Android/desktop, the old AES-CBC on iOS. Routed here by the store's `kpt.enc.v1:` prefix; the
+     * value is re-written as a v2 envelope on the next save. Throws [FieldDecryptException] on failure.
+     */
+    fun decryptLegacyV1(ciphertext: String): String
 }

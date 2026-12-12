@@ -76,6 +76,30 @@ class SecureVaultTest {
     }
 
     @Test
+    fun databaseKeyIsTheSame32ByteKeyAsWithDataKeyInDeviceMode() = runTest {
+        // F1 (KMPPT-107): the DB driver keys off exactly the data key the rest of the vault uses.
+        val vault = vault()
+        val viaBlock = vault.withDataKey { it.copyOf() }
+        val viaSeam = vault.databaseKey()
+        assertEquals(32, viaSeam.size)
+        assertContentEquals(viaBlock, viaSeam, "databaseKey() hands out the install's data key")
+        assertContentEquals(viaSeam, vault.databaseKey(), "and it is stable across opens")
+    }
+
+    @Test
+    fun databaseKeyThrowsWhileLockedAndReturnsTheKeyOnceUnlocked() = runTest {
+        // While a credential vault is locked the key is unavailable — the DB layer's signal to send
+        // the user to the unlock screen before opening the database — and it returns after unlock.
+        val vault = vault()
+        vault.setCredential("2580")
+        val key = vault.databaseKey()
+        vault.lock()
+        assertFailsWith<VaultLockedException> { vault.databaseKey() }
+        assertEquals(UnlockResult.Unlocked, vault.unlock("2580"))
+        assertContentEquals(key, vault.databaseKey(), "the same key is available again after unlock")
+    }
+
+    @Test
     fun theRightCredentialUnlocksAndAWrongOneNeverYieldsTheKey() = runTest {
         val vault = vault()
         vault.setCredential("2580")

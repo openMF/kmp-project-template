@@ -55,6 +55,9 @@ private val CHECK_LABEL = "kpt.vault.check.v1".encodeToByteArray()
  * Modules above `core-base` observe [state] and call this class; they never see the data key.
  */
 @OptIn(ExperimentalEncodingApi::class)
+// 20-function detekt ceiling: F1 (KMPPT-107) adds databaseKey() + its shared resolver to an already
+// cohesive vault; splitting the single mutex-guarded key lifecycle across classes would hurt it.
+@Suppress("TooManyFunctions")
 class SecureVault(
     private val store: VaultStore,
     private val tracker: FailedAttemptTracker,
@@ -228,21 +231,41 @@ class SecureVault(
      * the key on first use when there is no credential; throws [VaultLockedException] while locked.
      */
     suspend fun <T> withDataKey(block: suspend (ByteArray) -> T): T {
-        val key = mutex.withLock {
-            val record = read()
-            when {
-                dataKey != null -> dataKey!!.copyOf()
-                record == null -> randomBytes(KEY_BYTES).also { created ->
-                    write(Record(Mode.DEVICE, 0, ByteArray(0), created.copyOf(), checkOf(created), null))
-                }
-                record.mode == Mode.DEVICE -> record.secret.copyOf()
-                else -> throw VaultLockedException()
-            }
-        }
+        val key = mutex.withLock { resolveDataKeyLocked() }
         return try {
             block(key)
         } finally {
             key.fill(0)
+        }
+    }
+
+    /**
+     * The 32-byte data key, for `core-base/database` to key the SQLCipher (Sealite) driver when it
+     * opens the database (KMPPT-107 F1). The caller OWNS the returned copy and must zero it once the
+     * driver is torn down; because the driver holds the key for the whole connection lifetime, the
+     * scoped [withDataKey] block does not fit it, so this hands the key out directly. It stays inside
+     * the `core-base` trust boundary — modules above it still never see the key.
+     *
+     * Creates the key on first use in device mode (app lock off), returns it when unlocked, and throws
+     * [VaultLockedException] while a credential vault is locked — which is the database layer's signal
+     * to send the user to the unlock screen before the database is opened.
+     */
+    suspend fun databaseKey(): ByteArray = mutex.withLock { resolveDataKeyLocked() }
+
+    /**
+     * Resolves the data key under [mutex]: the in-memory copy if unlocked, the device-mode secret if
+     * there is no credential, a freshly created key on first use, else [VaultLockedException]. The one
+     * place the key-state decision lives, shared by [withDataKey] and [databaseKey].
+     */
+    private fun resolveDataKeyLocked(): ByteArray {
+        val record = read()
+        return when {
+            dataKey != null -> dataKey!!.copyOf()
+            record == null -> randomBytes(KEY_BYTES).also { created ->
+                write(Record(Mode.DEVICE, 0, ByteArray(0), created.copyOf(), checkOf(created), null))
+            }
+            record.mode == Mode.DEVICE -> record.secret.copyOf()
+            else -> throw VaultLockedException()
         }
     }
 

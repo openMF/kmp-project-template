@@ -14,10 +14,10 @@
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core/model sha=412f3af10c01879470d4ce6662cc69b752c66dae -->
+<!-- api-docs:begin module=core/model sha=f4dbe67f8ea1331a2ee48906868aa43467067e6d -->
 ## API reference
 
-_Generated from `core/model` at tree `412f3af10c01` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/model` at tree `f4dbe67f8ea1` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/model/src/commonMain/kotlin/kpt/core/model/alerts/PriceAlert.kt`
@@ -424,6 +424,12 @@ Security defaults a fresh install starts with. **SoT: `app-profile/app.yaml#secu
 - `const val SIGNED_IN_BY_DEFAULT: Boolean = true` — `security.signed_in_by_default` — whether a fresh install starts signed in (false = the app has a login).
 - `const val FIRST_RUN_ONBOARDING: Boolean = false` — `security.first_run_onboarding` — whether a fresh install shows onboarding once (false = skip it).
 - `const val APP_LOCK_ENABLED: Boolean = true` — `security.app_lock_enabled` — app lock on/off; seeds UserData.isPasscodeEnabled.
+- `const val REQUIRE_BIOMETRIC_FOR_SENSITIVE_OPS: Boolean = true` — `security.policy.require_biometric_for_sensitive_ops` — a biometric prompt gates sensitive ops.
+- `const val LOCK_AFTER_FAILED_ATTEMPTS: Int = 5` — `security.policy.lock_after_failed_attempts` — failed passcode attempts before the first lockout delay.
+- `const val WIPE_AFTER_FAILED_ATTEMPTS: Int = 10` — `security.policy.wipe_after_failed_attempts` — failed attempts before local data is wiped (terminal).
+- `val LOCKOUT_DELAYS_SECONDS: List<Int> = listOf(30, 60, 300, 900)` — `security.policy.lockout_delays_seconds` — escalating wait after each failure from the lock threshold on.
+- `const val SESSION_TIMEOUT_MINUTES: Int = 30` — `security.policy.session_timeout_minutes` — idle minutes before the session ends and re-auth is required.
+- `const val CLIPBOARD_WIPE_SECONDS: Int = 60` — `security.policy.clipboard_wipe_seconds` — seconds before a copied sensitive value is cleared.
 - `val DEEP_LINK_SCHEMES: Set<String> = emptySet()` — `security.deep_links.schemes` — the only deep-link schemes routed; empty = no deep links.
 - `val DEEP_LINK_HOSTS: Set<String> = emptySet()` — `security.deep_links.hosts` — hosts accepted for http/https deep links (`*.x` = subdomains).
 
@@ -889,5 +895,5 @@ Domain model for a personal-watchlist row (the `read_local_list` demo).
 
 ---
 
-_43 type(s), 31 function(s)/property(ies); 66 carry KDoc at source; 1 authored example(s); 40 live call site(s)._
+_43 type(s), 37 function(s)/property(ies); 72 carry KDoc at source; 1 authored example(s); 40 live call site(s)._
 <!-- api-docs:end -->

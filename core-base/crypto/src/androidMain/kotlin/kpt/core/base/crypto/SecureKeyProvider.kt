@@ -23,7 +23,17 @@ private const val KEYSTORE_ALIAS = "kpt.field_encryptor.v1"
 private const val LEGACY_ALIAS = "mifos_field_encryptor"
 private const val ANDROID_KEYSTORE = "AndroidKeyStore"
 
-/** Android — an AES-256-GCM key generated inside the Android Keystore; its bytes are never exported. */
+/**
+ * Android — an AES-256-GCM key generated inside the Android Keystore; its bytes are never exported.
+ *
+ * This field key is deliberately NOT `setUserAuthenticationRequired` (KMPPT-107 F4): it decrypts the
+ * secure settings — including the vault record that says whether an app-lock is even set — at startup,
+ * before the user can authenticate, so requiring auth here would deadlock launch. Per-use biometric
+ * binding belongs on the biometric-unlock key, where it already lives
+ * ([kpt.core.base.security.BiometricAuthenticator] — `setUserAuthenticationRequired(true)` +
+ * `setInvalidatedByBiometricEnrollment(true)` + per-use `AUTH_BIOMETRIC_STRONG`). Hardware-backed and
+ * non-exportable is the right protection for this root key.
+ */
 actual class SecureKeyProvider {
     private fun keyStore(): KeyStore = KeyStore.getInstance(ANDROID_KEYSTORE).apply { load(null) }
 

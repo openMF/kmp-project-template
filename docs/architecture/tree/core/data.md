@@ -25,10 +25,10 @@ Declared in [`../../CONTRACT.yaml`](../../CONTRACT.yaml); that file is the machi
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core/data sha=c2d2528c4a0c1de114663e9103d530fd935d62b9 -->
+<!-- api-docs:begin module=core/data sha=06732c99729d9669fcccea86d7ec5a839b0377b5 -->
 ## API reference
 
-_Generated from `core/data` at tree `c2d2528c4a0c` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/data` at tree `06732c99729d` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/data/src/commonMain/kotlin/kpt/core/data/alerts/AlertsDataProviders.kt`
@@ -701,16 +701,16 @@ interface UserLogoutManager
 ```
 Coordinates logout across the app: wipes local state and notifies observers. Centralised so "what must be cleared on logout" is answered once. A feature clearing its own slice is how one gets missed.
 
-<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/di/RepositoryModule.kt:60</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/di/RepositoryModule.kt:62</code></summary>
 
 ```kotlin
     single<CoroutineScope> { CoroutineScope(SupervisorJob() + Dispatchers.Default) }
 
     single<UserLogoutManager> { UserLogoutManagerImpl(get(), get(), get()) }
-}
 
-/**
- * Per-target repository bindings supplied by each `actual` — the pieces that cannot be expressed in
+    // KMPPT-107 F1: turn on at-rest encryption for the Room database by keying its SQLCipher driver
+    // off the SecureVault data key. The template-owned platformDatabaseModule<T> resolves this with
+    // getOrNull(), so BINDING it here is the whole opt-in — no platform builder changes. In the
 ```
 
 </details>
@@ -733,16 +733,16 @@ class UserLogoutManagerImpl(
 ```
 Default `UserLogoutManager`: clears every Store cache and draft row, then emits the logout event. Cache-clearing is the load-bearing half — a Store that survives logout would serve the previous user's data to the next one.
 
-<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/di/RepositoryModule.kt:60</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/di/RepositoryModule.kt:62</code></summary>
 
 ```kotlin
     single<CoroutineScope> { CoroutineScope(SupervisorJob() + Dispatchers.Default) }
 
     single<UserLogoutManager> { UserLogoutManagerImpl(get(), get(), get()) }
-}
 
-/**
- * Per-target repository bindings supplied by each `actual` — the pieces that cannot be expressed in
+    // KMPPT-107 F1: turn on at-rest encryption for the Room database by keying its SQLCipher driver
+    // off the SecureVault data key. The template-owned platformDatabaseModule<T> resolves this with
+    // getOrNull(), so BINDING it here is the whole opt-in — no platform builder changes. In the
 ```
 
 </details>

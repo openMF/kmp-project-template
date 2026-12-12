@@ -2,13 +2,13 @@
 
 > **Layer:** core-base — framework-shared; generators CONSUME, never write
 > **Corpus surface:** `CORE_BASE_DATABASE.md`
-> **Measured:** 36 Kotlin files, 3 test files
+> **Measured:** 40 Kotlin files, 6 test files
 
 **Defines annotations:** `@DbConverters`, `@DbDao`, `@DbEntity`
 
 ## Principal types
 
-`AppDatabaseFactory`, `BookkeeperDao`, `BookkeeperEntity`, `ConflictDao`, `ConflictEntity`, `DatabaseNaming`, `DbConverters`, `DbDao`, `DbEntity`, `DraftDao`, `DraftEntity`, `FetchedAtDao`, `FetchedAtEntity`, `RawSqlConnection`
+`AppDatabaseFactory`, `BookkeeperDao`, `BookkeeperEntity`, `ConflictDao`, `ConflictEntity`, `DatabaseKeyProvider`, `DatabaseNaming`, `DbConverters`, `DbDao`, `DbEntity`, `DraftDao`, `DraftEntity`, `FetchedAtDao`, `FetchedAtEntity`  …and 1 more
 
 <!-- scaffold:end -->
 
@@ -16,16 +16,23 @@
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core-base/database sha=fdb54f72c43f073e18db8e7a03c316c1f4e15097 -->
+<!-- api-docs:begin module=core-base/database sha=fd8454d394361ddc1d1b4fdb744bcd8a46e745b9 -->
 ## API reference
 
-_Generated from `core-base/database` at tree `fdb54f72c43f` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/database` at tree `fd8454d39436` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is
 something a feature CALLS; re-declaring one of these in `core/**` is the duplicate-the-
 framework defect. A change here is a TEMPLATE change and flows upstream as a draft PR
 (RULE-TEMPLATE-MODULE-FIX-UPSTREAM-001), never a local fix.
+
+### `core-base/database/src/commonMain/kotlin/kpt/core/base/database/DatabaseKeyProvider.kt`
+
+```kotlin
+fun interface DatabaseKeyProvider
+```
+Supplies the 32-byte key the SQLCipher (Sealite) driver opens the database under (KMPPT-107). This is the SEAM, and it is OPT-IN.
 
 ### `core-base/database/src/commonMain/kotlin/kpt/core/base/database/DatabaseNaming.kt`
 
@@ -319,5 +326,5 @@ Persistent record of the last successful network fetch for a Store, keyed by the
 
 ---
 
-_13 type(s), 26 function(s)/property(ies); 39 carry KDoc at source; 2 authored example(s); 11 live call site(s)._
+_13 type(s), 27 function(s)/property(ies); 40 carry KDoc at source; 2 authored example(s); 11 live call site(s)._
 <!-- api-docs:end -->

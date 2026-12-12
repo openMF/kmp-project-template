@@ -10,7 +10,7 @@
 | `cmp-android/` | 36 | [`cmp-android/`](tree/cmp-android.md) |
 | `cmp-ios/` | 46 | [`cmp-ios/`](tree/cmp-ios.md) |
 | `cmp-desktop/` | 12 | [`cmp-desktop/`](tree/cmp-desktop.md) |
-| `cmp-web/` | 25 | [`cmp-web/`](tree/cmp-web.md) |
+| `cmp-web/` | 26 | [`cmp-web/`](tree/cmp-web.md) |
 | `cmp-shared/` | 9 | [`cmp-shared/`](tree/cmp-shared.md) |
 | `cmp-navigation/` | 61 | [`cmp-navigation/`](tree/cmp-navigation.md) |
 
@@ -24,8 +24,8 @@
 
 | Area | Files | Page |
 |---|---:|---|
-| `core/` | 472 | [`core/`](tree/core.md) |
-| `core-base/` | 553 | [`core-base/`](tree/core-base.md) |
+| `core/` | 473 | [`core/`](tree/core.md) |
+| `core-base/` | 561 | [`core-base/`](tree/core-base.md) |
 
 ## Codegen
 
@@ -56,7 +56,7 @@
 
 | Area | Files | Page |
 |---|---:|---|
-| `scripts/` | 570 | [`scripts/`](tree/scripts.md) |
+| `scripts/` | 572 | [`scripts/`](tree/scripts.md) |
 | `sync/` | 16 | [`sync/`](tree/sync.md) |
 | `tests/` | 30 | [`tests/`](tree/tests.md) |
 
@@ -75,7 +75,7 @@ oversight. A directory missing from a map reads the same as one nobody looked at
 |---|---:|---|
 | `.bundle/` | 1 | bundler config (two lines) |
 | `.run/` | 4 | IDE run configurations |
-| `.swiftpm-locks/` | 32 | generated SwiftPM resolution locks |
+| `.swiftpm-locks/` | 33 | generated SwiftPM resolution locks |
 | `META-INF/` | 1 | one service-registration file |
 | `config/` | 1 | the detekt config — documented where detekt is configured |
 | `docs/` | 134 | this documentation tree |

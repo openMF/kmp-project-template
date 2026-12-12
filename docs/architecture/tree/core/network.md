@@ -281,7 +281,7 @@ val NetworkModule = module
 ```
 Koin module for `core/network` — the Ktorfit API bindings over the shared client.
 
-<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/di/RepositoryModule.kt:39</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/di/RepositoryModule.kt:41</code></summary>
 
 ```kotlin
  */

@@ -1022,6 +1022,40 @@ gh secret list | grep MATCH
 
 ---
 
+### Issue: "Screenshot Goldens" PR check failed (verifyRoborazziDesktop)
+
+**Cause:** A screen's `@Preview` now renders differently from its committed golden under
+`feature/<f>/src/desktopTest/resources/screenshots/`. Either the change is intentional (you edited
+the screen) and the golden must be re-recorded, or it is an unintended regression.
+
+The goldens are **Linux-canonical** (KMPPT-98): they are recorded on the CI Linux image and verified
+there, because macOS and Linux rasterize text differently (CoreText vs FreeType/Skia). Do **not**
+re-record locally on a Mac and commit — those pixels will not match the Linux render and the check
+will stay red. A small `changeThreshold` in each `*PreviewScreenshotTest` absorbs anti-alias/runner
+jitter, so a failure means a real rendering change.
+
+**Solutions:**
+
+```bash
+# 1. See exactly what changed — download the compare images the failed check uploaded.
+#    GitHub Actions → failed "Screenshot Goldens" job → Artifacts → roborazzi-compare
+#    (each *_compare.png shows golden | actual | diff side by side).
+
+# 2. If the change is INTENTIONAL, re-record the goldens ON CI (Linux), not locally:
+#    GitHub → Actions → "Record Screenshot Goldens" → Run workflow → pick your branch.
+#    It renders on Linux, commits the regenerated PNGs back to your branch, and the next
+#    Quality Gate run verifies against them. (It also uploads them as the roborazzi-goldens
+#    artifact, so a fork without push rights can download and commit them by hand.)
+
+# 3. If the change is a REGRESSION, fix the screen so it matches the golden again — do not
+#    re-record to paper over it.
+
+# 4. To reproduce the render locally (diff will be larger than CI's because of the OS):
+./gradlew :feature:<feature>:verifyRoborazziDesktop
+```
+
+---
+
 ## Code Signing Problems
 
 ### Issue 1: Certificate Expired

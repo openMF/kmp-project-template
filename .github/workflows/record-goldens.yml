@@ -1,0 +1,51 @@
+# .github/workflows/record-goldens.yml — re-record device-free @Preview screenshot goldens
+#
+# Re-records every commonMain @Preview golden ON THIS Linux CI image and commits the result back to
+# the branch you run it from. Run it (Actions ▸ Record Screenshot Goldens ▸ Run workflow ▸ pick your
+# branch) whenever a screen's rendering changes ON PURPOSE — the Quality Gate's "Screenshot Goldens"
+# job then verifies against these Linux-rendered baselines.
+#
+# Goldens are intentionally Linux-canonical (KMPPT-98): the compare in CI must be same-renderer, and
+# macOS renders differ from Linux (CoreText vs FreeType/Skia). So re-record HERE rather than committing
+# a local `./gradlew recordRoborazziDesktop` from a Mac — a local recording would fail CI verification.
+# The goldens are also uploaded as an artifact, so a fork without push rights to the branch can still
+# download + commit them by hand.
+name: Record Screenshot Goldens
+run-name: "📸 Record Goldens · ${{ github.ref_name }}"
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  record:
+    name: Record + commit goldens
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-java@v5
+        with: { distribution: zulu, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v5
+      - name: Record goldens (Linux)
+        run: ./gradlew recordRoborazziDesktop
+      - name: Commit regenerated goldens back to the branch
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          find . -type d -path '*/src/desktopTest/resources/screenshots' -print0 | xargs -0 --no-run-if-empty git add
+          if git diff --cached --quiet; then
+            echo "✅ goldens already current with the Linux render — nothing to commit"
+            exit 0
+          fi
+          git commit -m "test(screenshots): re-record desktop @Preview goldens on CI (Linux)"
+          git push origin "HEAD:${{ github.ref_name }}"
+      - name: Upload goldens as artifact (fallback for no-push-rights forks)
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: roborazzi-goldens
+          path: '**/src/desktopTest/resources/screenshots/**'

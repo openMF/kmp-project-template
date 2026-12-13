@@ -158,3 +158,24 @@ jobs:
       - uses: actions/upload-artifact@v6
         if: always()
         with: { name: kover-report, path: '**/build/reports/kover/**' }
+
+  # Device-free @Preview render tier: renders every commonMain @Preview on desktopTest (JVM, no
+  # emulator) and compares it against the committed golden under src/desktopTest/resources/screenshots.
+  # Previously NOTHING ran verifyRoborazziDesktop, so a golden that drifted could never fail and the
+  # goldens rotted silently (KMPPT-98). Goldens are recorded on THIS Linux image via the
+  # "Record Screenshot Goldens" workflow, so the compare is same-renderer; a small changeThreshold in
+  # each *PreviewScreenshotTest absorbs anti-alias/runner jitter. A screen whose rendering changed
+  # without its golden being re-recorded fails here — which is the whole point.
+  screenshot-verify:
+    name: Screenshot Goldens
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: zulu, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v5
+      - run: ./gradlew verifyRoborazziDesktop
+      - name: Upload compare images on failure
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with: { name: roborazzi-compare, path: '**/build/outputs/roborazzi/**' }

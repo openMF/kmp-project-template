@@ -12,6 +12,7 @@ package kpt.feature.onboarding
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import com.github.takahirom.roborazzi.RoborazziOptions
 import io.github.takahirom.roborazzi.captureRoboImage
 import org.junit.Test
 import sergio.sastre.composable.preview.scanner.android.AndroidComposablePreviewScanner
@@ -30,6 +31,15 @@ import kotlin.test.assertTrue
  * Mirrors the template's `SettingsPreviewScreenshotTest`; the harness itself comes from
  * `CMPFeatureConventionPlugin`, so there is no per-feature wiring.
  */
+// Goldens are recorded AND verified on the same Linux CI image (KMPPT-98), so only sub-pixel
+// anti-aliasing / runner jitter remains (observed well under 0.001%). A 0.1% changeThreshold absorbs
+// that while any real screen change — text, colour, layout — touches far more. The default zero
+// tolerance fails on a handful of anti-aliased pixels, which is why these goldens were never
+// CI-verifiable and drifted silently.
+private val SCREENSHOT_COMPARE = RoborazziOptions(
+    compareOptions = RoborazziOptions.CompareOptions(changeThreshold = 0.001f),
+)
+
 @OptIn(ExperimentalTestApi::class)
 class OnboardingPreviewScreenshotTest {
 
@@ -77,6 +87,7 @@ class OnboardingPreviewScreenshotTest {
                     val suffix = if (i == 0) "" else "-$i"
                     roots[i].captureRoboImage(
                         "src/desktopTest/resources/screenshots/onboarding/${preview.methodName}$suffix.png",
+                        roborazziOptions = SCREENSHOT_COMPARE,
                     )
                 }
             }

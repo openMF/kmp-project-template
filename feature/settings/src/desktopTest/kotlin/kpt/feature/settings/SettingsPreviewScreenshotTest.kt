@@ -12,6 +12,7 @@ package kpt.feature.settings
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import com.github.takahirom.roborazzi.RoborazziOptions
 import io.github.takahirom.roborazzi.captureRoboImage
 import org.junit.Test
 import sergio.sastre.composable.preview.scanner.android.AndroidComposablePreviewScanner
@@ -33,6 +34,15 @@ import kotlin.test.assertTrue
  * `CMPFeatureConventionPlugin`, so `kmp-screen-gen`'s emitted previews become CI-renderable
  * with zero per-feature wiring.
  */
+// Goldens are recorded AND verified on the same Linux CI image (KMPPT-98), so only sub-pixel
+// anti-aliasing / runner jitter remains (observed well under 0.001%). A 0.1% changeThreshold absorbs
+// that while any real screen change — text, colour, layout — touches far more. The default zero
+// tolerance fails on a handful of anti-aliased pixels, which is why these goldens were never
+// CI-verifiable and drifted silently.
+private val SCREENSHOT_COMPARE = RoborazziOptions(
+    compareOptions = RoborazziOptions.CompareOptions(changeThreshold = 0.001f),
+)
+
 @OptIn(ExperimentalTestApi::class)
 class SettingsPreviewScreenshotTest {
 
@@ -66,6 +76,7 @@ class SettingsPreviewScreenshotTest {
                 // actually changed. A rename here renames one file; a new preview adds one file.
                 onRoot().captureRoboImage(
                     "src/desktopTest/resources/screenshots/settings/${preview.methodName}.png",
+                    roborazziOptions = SCREENSHOT_COMPARE,
                 )
             }
         }

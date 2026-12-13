@@ -163,12 +163,11 @@ jobs:
   # emulator) and compares it against the committed golden under src/desktopTest/resources/screenshots.
   # Previously NOTHING ran verifyRoborazziDesktop, so a golden that drifted could never fail and the
   # goldens rotted silently (KMPPT-98). Compose Desktop renders via Skiko: layout + content match across
-  # OSes, but sub-pixel glyph positioning differs between the recording OS and this Linux runner
-  # (measured ~1.7% changed pixels on the densest text screen), so each *PreviewScreenshotTest carries a
-  # 3% changeThreshold to absorb that while still failing on any real regression. A screen whose
-  # rendering actually changed without its golden being re-recorded fails here — which is the point.
-  # (For pixel-tight checking, record goldens on CI via the "Record Screenshot Goldens" workflow so the
-  # compare is same-renderer, then the threshold can be lowered.)
+  # OSes, but sub-pixel glyph positioning does NOT (every golden differs macOS↔Linux). So the committed
+  # goldens are recorded on THIS Linux image (the "Record Screenshot Goldens" workflow), making the
+  # compare same-renderer (~0 diff); each *PreviewScreenshotTest keeps a tight 0.5% changeThreshold for
+  # runner jitter. A screen whose rendering actually changed without its golden being re-recorded fails
+  # here — which is the point. derive.rb runs first so brand-header previews render the app-profile name.
   #
   # derive.rb is REQUIRED before the render: previews that show the app's brand header (e.g. AppLock)
   # read BuildKonfig.APP_DISPLAY_NAME ← gradle/fork.properties#app.display.name. fork.properties is
@@ -195,24 +194,3 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v6
         with: { name: roborazzi-compare, path: '**/build/outputs/roborazzi/**' }
-
-  # TEMPORARY (removed in the same PR): records every @Preview golden on THIS Linux image and uploads
-  # them as an artifact, so the committed goldens can be made Linux-canonical in one shot. A fork PR
-  # cannot dispatch record-goldens.yml (workflow_dispatch needs the default branch) and cannot commit
-  # back (read-only token), but it CAN upload an artifact — which is all this harvest needs.
-  harvest-goldens:
-    name: Harvest Goldens (temporary)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-java@v5
-        with: { distribution: zulu, java-version: '17' }
-      - uses: ruby/setup-ruby@95ef2b042f9d7a56d8268cba8559e2842e2ad01b  # v1.321.0 — honours .ruby-version
-        with:
-          bundler-cache: false
-      - name: Derive fork.properties from app-profile (brand → BuildKonfig.APP_DISPLAY_NAME)
-        run: ruby scripts/white-label/derive.rb
-      - uses: gradle/actions/setup-gradle@v5
-      - run: ./gradlew recordRoborazziDesktop
-      - uses: actions/upload-artifact@v6
-        with: { name: roborazzi-goldens, path: '**/src/desktopTest/resources/screenshots/**' }

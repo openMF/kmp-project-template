@@ -12,6 +12,7 @@ package kpt.feature.onboarding
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import com.github.takahirom.roborazzi.RoborazziOptions
 import io.github.takahirom.roborazzi.captureRoboImage
 import org.junit.Test
 import sergio.sastre.composable.preview.scanner.android.AndroidComposablePreviewScanner
@@ -30,6 +31,17 @@ import kotlin.test.assertTrue
  * Mirrors the template's `SettingsPreviewScreenshotTest`; the harness itself comes from
  * `CMPFeatureConventionPlugin`, so there is no per-feature wiring.
  */
+// Cross-OS render note (KMPPT-98). Compose Desktop renders via Skiko; layout and content match across
+// OSes but sub-pixel glyph positioning does not (every golden differs macOS↔Linux — measured ~1.7%+ on
+// text-dense screens). So these goldens are RECORDED on the Linux CI image (the "Record Screenshot
+// Goldens" workflow) and verified there — same-renderer, so the compare is ~0. A 0.5% changeThreshold
+// covers runner-to-runner jitter while any real regression — a recolour, a moved or removed element, an
+// icon swap, a layout break — touches far more and still fails. The default zero tolerance fails on a
+// few anti-aliased pixels, which is why these goldens were never CI-verifiable and drifted silently.
+private val SCREENSHOT_COMPARE = RoborazziOptions(
+    compareOptions = RoborazziOptions.CompareOptions(changeThreshold = 0.005f),
+)
+
 @OptIn(ExperimentalTestApi::class)
 class OnboardingPreviewScreenshotTest {
 
@@ -77,6 +89,7 @@ class OnboardingPreviewScreenshotTest {
                     val suffix = if (i == 0) "" else "-$i"
                     roots[i].captureRoboImage(
                         "src/desktopTest/resources/screenshots/onboarding/${preview.methodName}$suffix.png",
+                        roborazziOptions = SCREENSHOT_COMPARE,
                     )
                 }
             }

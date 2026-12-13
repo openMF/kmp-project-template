@@ -12,8 +12,9 @@ package kpt.core.base.security
 import com.russhwolf.settings.Settings
 
 /**
- * The [VaultStore] over the app's `secure` [Settings] — EncryptedSharedPreferences (AES-GCM under a
- * Keystore key) on Android, the Keychain on Apple, an AES-GCM file on desktop, WebCrypto on the web.
+ * The [VaultStore] over the app's `secure` [Settings] — plain SharedPreferences with values AES-GCM
+ * encrypted by `FieldEncryptor` under a Keystore key on Android (KMPPT-99), the Keychain on Apple, an
+ * AES-GCM file on desktop, WebCrypto on the web.
  * Each of those encrypts and authenticates what it stores with a device key the app cannot export,
  * which is what puts the vault record "under the device key" and makes the attempt ledger tamper-evident.
  *

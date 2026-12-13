@@ -46,10 +46,10 @@ swipes move between pages; back on the first page leaves without saving.
 
 Like the other `feature/` starters, this module is fork-owned once forked: a template sync never overwrites it.
 
-<!-- api-docs:begin module=feature/onboarding sha=360c65c4c102f6529c16b061d586268528cc42eb -->
+<!-- api-docs:begin module=feature/onboarding sha=50bbf2fc4574c17de7ac722358826abc1becc6b3 -->
 ## API reference
 
-_Generated from `feature/onboarding` at tree `360c65c4c102` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/onboarding` at tree `50bbf2fc4574` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published

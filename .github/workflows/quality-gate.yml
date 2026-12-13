@@ -162,10 +162,18 @@ jobs:
   # Device-free @Preview render tier: renders every commonMain @Preview on desktopTest (JVM, no
   # emulator) and compares it against the committed golden under src/desktopTest/resources/screenshots.
   # Previously NOTHING ran verifyRoborazziDesktop, so a golden that drifted could never fail and the
-  # goldens rotted silently (KMPPT-98). Goldens are recorded on THIS Linux image via the
-  # "Record Screenshot Goldens" workflow, so the compare is same-renderer; a small changeThreshold in
-  # each *PreviewScreenshotTest absorbs anti-alias/runner jitter. A screen whose rendering changed
-  # without its golden being re-recorded fails here — which is the whole point.
+  # goldens rotted silently (KMPPT-98). Compose Desktop renders via Skiko (bundled Outfit font), which
+  # rasterizes consistently across OSes — so goldens recorded on a contributor's Mac verify cleanly on
+  # this Linux runner; a small changeThreshold in each *PreviewScreenshotTest absorbs residual
+  # sub-pixel jitter. A screen whose rendering changed without its golden being re-recorded fails here.
+  #
+  # derive.rb is REQUIRED before the render: previews that show the app's brand header (e.g. AppLock)
+  # read BuildKonfig.APP_DISPLAY_NAME ← gradle/fork.properties#app.display.name. fork.properties is
+  # gitignored, so on a fresh CI clone it is absent and the build falls back to the placeholder
+  # "App Toolkit" — which does NOT match goldens recorded against the app-profile brand. derive.rb
+  # regenerates fork.properties from app-profile/app.yaml (identity.app_name) exactly as the
+  # demo-convention job does. It runs as its own step so fork.properties exists on disk before Gradle's
+  # configuration phase reads it (a same-invocation syncForkConfig would be too late).
   screenshot-verify:
     name: Screenshot Goldens
     runs-on: ubuntu-latest
@@ -173,6 +181,11 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
         with: { distribution: zulu, java-version: '17' }
+      - uses: ruby/setup-ruby@95ef2b042f9d7a56d8268cba8559e2842e2ad01b  # v1.321.0 — honours .ruby-version
+        with:
+          bundler-cache: false
+      - name: Derive fork.properties from app-profile (brand → BuildKonfig.APP_DISPLAY_NAME)
+        run: ruby scripts/white-label/derive.rb
       - uses: gradle/actions/setup-gradle@v5
       - run: ./gradlew verifyRoborazziDesktop
       - name: Upload compare images on failure

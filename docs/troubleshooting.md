@@ -1028,11 +1028,18 @@ gh secret list | grep MATCH
 `feature/<f>/src/desktopTest/resources/screenshots/`. Either the change is intentional (you edited
 the screen) and the golden must be re-recorded, or it is an unintended regression.
 
-The goldens are **Linux-canonical** (KMPPT-98): they are recorded on the CI Linux image and verified
-there, because macOS and Linux rasterize text differently (CoreText vs FreeType/Skia). Do **not**
-re-record locally on a Mac and commit — those pixels will not match the Linux render and the check
-will stay red. A small `changeThreshold` in each `*PreviewScreenshotTest` absorbs anti-alias/runner
-jitter, so a failure means a real rendering change.
+Compose Desktop renders via Skiko (the bundled Outfit font), which rasterizes consistently across OSes
+(KMPPT-98) — so a golden recorded on your Mac verifies cleanly on the CI Linux runner. A small
+`changeThreshold` in each `*PreviewScreenshotTest` absorbs residual sub-pixel jitter, so a failure
+means a real rendering change, **not** an OS difference.
+
+**One gotcha — the brand name:** previews that show the app's brand header render
+`BuildKonfig.APP_DISPLAY_NAME`, read from the gitignored `gradle/fork.properties`. If it is absent the
+build falls back to the placeholder **"App Toolkit"**, which won't match goldens recorded against your
+app-profile brand. CI regenerates it with `ruby scripts/white-label/derive.rb` before rendering (in
+both the verify and record workflows); locally it is kept current by `./gradlew syncForkConfig` and the
+pre-commit hook. If a local run shows "App Toolkit" in the diff, run `syncForkConfig` (or `derive.rb`)
+and re-run.
 
 **Solutions:**
 
@@ -1041,16 +1048,17 @@ jitter, so a failure means a real rendering change.
 #    GitHub Actions → failed "Screenshot Goldens" job → Artifacts → roborazzi-compare
 #    (each *_compare.png shows golden | actual | diff side by side).
 
-# 2. If the change is INTENTIONAL, re-record the goldens ON CI (Linux), not locally:
-#    GitHub → Actions → "Record Screenshot Goldens" → Run workflow → pick your branch.
-#    It renders on Linux, commits the regenerated PNGs back to your branch, and the next
-#    Quality Gate run verifies against them. (It also uploads them as the roborazzi-goldens
-#    artifact, so a fork without push rights can download and commit them by hand.)
+# 2. If the change is INTENTIONAL, re-record and commit the goldens. Either locally:
+./gradlew syncForkConfig                                   # ensure fork.properties carries your brand
+./gradlew :feature:<feature>:recordRoborazziDesktop        # or recordRoborazziDesktop for all modules
+#    ...or on CI without a local build: GitHub → Actions → "Record Screenshot Goldens" →
+#    Run workflow → pick your branch. It commits the regenerated PNGs back to your branch (and
+#    uploads them as the roborazzi-goldens artifact, so a fork without push rights can commit by hand).
 
 # 3. If the change is a REGRESSION, fix the screen so it matches the golden again — do not
 #    re-record to paper over it.
 
-# 4. To reproduce the render locally (diff will be larger than CI's because of the OS):
+# 4. To reproduce the verify locally:
 ./gradlew :feature:<feature>:verifyRoborazziDesktop
 ```
 

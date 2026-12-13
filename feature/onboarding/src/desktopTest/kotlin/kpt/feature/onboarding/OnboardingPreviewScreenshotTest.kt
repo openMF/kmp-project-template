@@ -31,11 +31,14 @@ import kotlin.test.assertTrue
  * Mirrors the template's `SettingsPreviewScreenshotTest`; the harness itself comes from
  * `CMPFeatureConventionPlugin`, so there is no per-feature wiring.
  */
-// Goldens are recorded AND verified on the same Linux CI image (KMPPT-98), so only sub-pixel
-// anti-aliasing / runner jitter remains (observed well under 0.001%). A 0.1% changeThreshold absorbs
-// that while any real screen change — text, colour, layout — touches far more. The default zero
-// tolerance fails on a handful of anti-aliased pixels, which is why these goldens were never
-// CI-verifiable and drifted silently.
+// Compose Desktop renders via Skiko (the bundled Outfit font), which rasterizes consistently across
+// OSes — so goldens recorded on a contributor's machine verify cleanly on the Linux CI runner, leaving
+// only sub-pixel jitter (observed well under 0.001%). A 0.1% changeThreshold absorbs that while any
+// real screen change — text, colour, layout — touches far more. The default zero tolerance fails on a
+// handful of anti-aliased pixels, which is why these goldens were never CI-verifiable and drifted
+// silently (KMPPT-98). A preview showing the brand header reads BuildKonfig.APP_DISPLAY_NAME ←
+// gradle/fork.properties; CI regenerates that bridge via scripts/white-label/derive.rb before rendering
+// so the render carries the app-profile brand, not the "App Toolkit" placeholder.
 private val SCREENSHOT_COMPARE = RoborazziOptions(
     compareOptions = RoborazziOptions.CompareOptions(changeThreshold = 0.001f),
 )

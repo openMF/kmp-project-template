@@ -162,10 +162,13 @@ jobs:
   # Device-free @Preview render tier: renders every commonMain @Preview on desktopTest (JVM, no
   # emulator) and compares it against the committed golden under src/desktopTest/resources/screenshots.
   # Previously NOTHING ran verifyRoborazziDesktop, so a golden that drifted could never fail and the
-  # goldens rotted silently (KMPPT-98). Compose Desktop renders via Skiko (bundled Outfit font), which
-  # rasterizes consistently across OSes — so goldens recorded on a contributor's Mac verify cleanly on
-  # this Linux runner; a small changeThreshold in each *PreviewScreenshotTest absorbs residual
-  # sub-pixel jitter. A screen whose rendering changed without its golden being re-recorded fails here.
+  # goldens rotted silently (KMPPT-98). Compose Desktop renders via Skiko: layout + content match across
+  # OSes, but sub-pixel glyph positioning differs between the recording OS and this Linux runner
+  # (measured ~1.7% changed pixels on the densest text screen), so each *PreviewScreenshotTest carries a
+  # 3% changeThreshold to absorb that while still failing on any real regression. A screen whose
+  # rendering actually changed without its golden being re-recorded fails here — which is the point.
+  # (For pixel-tight checking, record goldens on CI via the "Record Screenshot Goldens" workflow so the
+  # compare is same-renderer, then the threshold can be lowered.)
   #
   # derive.rb is REQUIRED before the render: previews that show the app's brand header (e.g. AppLock)
   # read BuildKonfig.APP_DISPLAY_NAME ← gradle/fork.properties#app.display.name. fork.properties is

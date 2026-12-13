@@ -1028,10 +1028,13 @@ gh secret list | grep MATCH
 `feature/<f>/src/desktopTest/resources/screenshots/`. Either the change is intentional (you edited
 the screen) and the golden must be re-recorded, or it is an unintended regression.
 
-Compose Desktop renders via Skiko (the bundled Outfit font), which rasterizes consistently across OSes
-(KMPPT-98) — so a golden recorded on your Mac verifies cleanly on the CI Linux runner. A small
-`changeThreshold` in each `*PreviewScreenshotTest` absorbs residual sub-pixel jitter, so a failure
-means a real rendering change, **not** an OS difference.
+Compose Desktop renders via Skiko: layout and content match across OSes, but sub-pixel glyph
+*positioning* differs between the OS a golden was recorded on and the CI Linux runner — measured at
+~1.7% changed pixels on the densest text screen (KMPPT-98). Each `*PreviewScreenshotTest` carries a 3%
+`changeThreshold` to absorb that, so a failure means a **real** rendering change (recolour, moved or
+removed element, icon swap, layout break — all touch far more than 3%), not an OS difference. If you
+want a pixel-tight gate, record the goldens on CI (below) so the compare is same-renderer and the
+threshold can be lowered.
 
 **One gotcha — the brand name:** previews that show the app's brand header render
 `BuildKonfig.APP_DISPLAY_NAME`, read from the gitignored `gradle/fork.properties`. If it is absent the

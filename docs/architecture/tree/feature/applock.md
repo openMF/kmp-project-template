@@ -16,10 +16,10 @@ ViewModels: `AppLockViewModel`
 
 _Authored below this marker; regeneration never touches it._
 
-<!-- api-docs:begin module=feature/applock sha=63b19417c4ac5c143e8384eab5266b4c3f30d73d -->
+<!-- api-docs:begin module=feature/applock sha=b4e7597154b5937021b66aea9b6375e43cb052b0 -->
 ## API reference
 
-_Generated from `feature/applock` at tree `63b19417c4ac` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/applock` at tree `b4e7597154b5` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published

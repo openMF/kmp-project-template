@@ -5,10 +5,12 @@
 # screen's rendering changes ON PURPOSE — the Quality Gate's "Screenshot Goldens" job then verifies
 # against the regenerated baselines.
 #
-# This is a CONVENIENCE for contributors without a local build: Compose Desktop renders via Skiko (the
-# bundled Outfit font rasterizes consistently across OSes), so a local `./gradlew recordRoborazziDesktop`
-# on any OS also verifies cleanly in CI within the per-test changeThreshold. The goldens are uploaded as
-# an artifact too, so a fork without push rights to the branch can download + commit them by hand.
+# Recording HERE makes the goldens Linux-canonical, so the Quality Gate compare is same-renderer and the
+# per-test changeThreshold only has to cover runner jitter rather than the cross-OS sub-pixel
+# glyph-positioning difference (~1.7% on the densest text screen). A local `./gradlew
+# recordRoborazziDesktop` on a Mac also passes today because that threshold is generous, but recording on
+# CI lets it be tightened. The goldens are uploaded as an artifact too, so a fork without push rights to
+# the branch can download + commit them by hand.
 #
 # derive.rb is REQUIRED before recording (same reason as the verify job): previews showing the app's
 # brand header read BuildKonfig.APP_DISPLAY_NAME ← gradle/fork.properties, which is gitignored and so

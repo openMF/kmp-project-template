@@ -195,3 +195,24 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v6
         with: { name: roborazzi-compare, path: '**/build/outputs/roborazzi/**' }
+
+  # TEMPORARY (removed in the same PR): records every @Preview golden on THIS Linux image and uploads
+  # them as an artifact, so the committed goldens can be made Linux-canonical in one shot. A fork PR
+  # cannot dispatch record-goldens.yml (workflow_dispatch needs the default branch) and cannot commit
+  # back (read-only token), but it CAN upload an artifact — which is all this harvest needs.
+  harvest-goldens:
+    name: Harvest Goldens (temporary)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: zulu, java-version: '17' }
+      - uses: ruby/setup-ruby@95ef2b042f9d7a56d8268cba8559e2842e2ad01b  # v1.321.0 — honours .ruby-version
+        with:
+          bundler-cache: false
+      - name: Derive fork.properties from app-profile (brand → BuildKonfig.APP_DISPLAY_NAME)
+        run: ruby scripts/white-label/derive.rb
+      - uses: gradle/actions/setup-gradle@v5
+      - run: ./gradlew recordRoborazziDesktop
+      - uses: actions/upload-artifact@v6
+        with: { name: roborazzi-goldens, path: '**/src/desktopTest/resources/screenshots/**' }

@@ -2,7 +2,7 @@
 
 > **Layer:** core — fork-owned; a codegen target
 > **Corpus surface:** `CORE_DATABASE.md`
-> **Measured:** 59 Kotlin files, 16 test files
+> **Measured:** 58 Kotlin files, 15 test files
 
 ## Codegen contracts owned here
 
@@ -24,10 +24,10 @@ Declared in [`../../CONTRACT.yaml`](../../CONTRACT.yaml); that file is the machi
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core/database sha=871d044d19d9e3ea6a4e2c5b3b67bf8d593da0b4 -->
+<!-- api-docs:begin module=core/database sha=84840dc019ed3b207c09ccd2c4fd5781be34ef8e -->
 ## API reference
 
-_Generated from `core/database` at tree `871d044d19d9` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/database` at tree `84840dc019ed` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/database/src/commonMain/kotlin/kpt/core/database/alerts/AlertDao.kt`
@@ -312,20 +312,6 @@ The fork's Room schema version. `owner: fork` — PRESERVED across `/kmp-project
 class FintechTypeConverters
 ```
 Room type converters for the composite values these tables store (rate-point lists, maps).
-
-<details><summary>Used in the template — <code>core/database/src/commonTest/kotlin/kpt/core/database/crypto/converter/FintechTypeConvertersTest.kt:29</code></summary>
-
-```kotlin
-class FintechTypeConvertersTest {
-
-    private val converters = FintechTypeConverters()
-
-    @Test
-    fun mapRoundTripPreservesEntries() {
-        val map = mapOf("USD" to 1.0, "EUR" to 0.92, "JPY" to 157.3)
-```
-
-</details>
 
 ```kotlin
 data class RatePointPair(
@@ -754,5 +740,5 @@ internal class FakeWatchlistDao : WatchlistDao {
 
 ---
 
-_27 type(s), 76 function(s)/property(ies); 103 carry KDoc at source; 1 authored example(s); 27 live call site(s)._
+_27 type(s), 76 function(s)/property(ies); 103 carry KDoc at source; 1 authored example(s); 26 live call site(s)._
 <!-- api-docs:end -->

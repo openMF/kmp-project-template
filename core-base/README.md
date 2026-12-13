@@ -128,7 +128,7 @@ map it to its `Kpt*` equivalent by hand (the rename was 1:1).
 
 ## Day-1 fork checklist
 
-The minimum five steps to turn a fresh clone of this template into a branded,
+The minimum four steps to turn a fresh clone of this template into a branded,
 running app. For the long-form walkthrough see
 [`templates/FORK_QUICKSTART.md`](../docs/architecture/tree/app-profile/fork-quickstart.md).
 
@@ -156,10 +156,7 @@ running app. For the long-form walkthrough see
 3. **Generate Android keystores** — `./keystore-manager.sh generate` creates
    the ORIGINAL + UPLOAD keystores under `keystores/` (gitignored).
 
-4. **Populate `.env.local`** — `cp .env.local.example .env.local` and add
-   `FRED_API_KEY=...` (free key from https://fred.stlouisfed.org/docs/api/api_key.html).
-
-5. **Smoke-test** — `./gradlew :cmp-android:installDemoDebug` should install
+4. **Smoke-test** — `./gradlew :cmp-android:installDemoDebug` should install
    the demo build on a connected device / emulator.
 
 That's the floor. Everything else (icons, splash, push, deep links, store

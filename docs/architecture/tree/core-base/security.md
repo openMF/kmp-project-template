@@ -73,10 +73,10 @@ none of them ever sees the key.
   the session; idling past `sessionTimeoutMinutes` locks the vault (the key is zeroed in memory), and
   root navigation shows the lock screen (`cmp-navigation/applock`).
 
-<!-- api-docs:begin module=core-base/security sha=b18e00d587a3d96b29263a20d3c7a68090b05983 -->
+<!-- api-docs:begin module=core-base/security sha=a6d24a6a0a317a15a7ea5a5a783c4616dd81a5b0 -->
 ## API reference
 
-_Generated from `core-base/security` at tree `b18e00d587a3` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/security` at tree `a6d24a6a0a31` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is
@@ -481,7 +481,7 @@ interface VaultStore
 ```
 Where the vault keeps its record and attempt ledger. Must be encrypted and integrity-protected by a device key — in the app it is the secure settings (`SettingsVaultStore`).
 
-<details><summary>Used in the template — <code>core-base/security/src/commonMain/kotlin/kpt/core/base/security/SettingsVaultStore.kt:22</code></summary>
+<details><summary>Used in the template — <code>core-base/security/src/commonMain/kotlin/kpt/core/base/security/SettingsVaultStore.kt:23</code></summary>
 
 ```kotlin
  * The secure settings are a wipe target of their own, so a wipe clears the vault record twice over.
@@ -706,7 +706,7 @@ class SecureAuthManager(
 ```kotlin
 class SettingsVaultStore(private val settings: Settings) : VaultStore
 ```
-The `VaultStore` over the app's `secure` `Settings` — EncryptedSharedPreferences (AES-GCM under a Keystore key) on Android, the Keychain on Apple, an AES-GCM file on desktop, WebCrypto on the web.
+The `VaultStore` over the app's `secure` `Settings` — plain SharedPreferences with values AES-GCM encrypted by `FieldEncryptor` under a Keystore key on Android (KMPPT-99), the Keychain on Apple, an AES-GCM file on desktop, WebCrypto on the web. Each of those encrypts and authenticates what it stores with a device key the app cannot export, which is what puts the vault record "under the device key" and makes the attempt ledger tamper-evident. The secure settings are a wipe target of their own, so a wipe clears the vault record twice over.
 
 <details><summary>Used in the template — <code>core/datastore/src/commonTest/kotlin/kpt/core/datastore/prefs/TestVault.kt:31</code></summary>
 

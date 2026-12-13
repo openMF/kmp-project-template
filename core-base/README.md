@@ -132,10 +132,13 @@ The minimum five steps to turn a fresh clone of this template into a branded,
 running app. For the long-form walkthrough see
 [`templates/FORK_QUICKSTART.md`](../docs/architecture/tree/app-profile/fork-quickstart.md).
 
-1. **Rebrand identifiers** — edit the five `APP_*` keys in `gradle.properties`
-   (`APP_ID_BASE`, `APP_NAME`, `APP_VERSION_BASE`, `APP_BUNDLE_DISPLAY_NAME`,
-   `APP_BRAND_PREFIX`). See the **Fork branding** section of the root
-   `CLAUDE.md` (Phase 10) for the consumer-file rename surface.
+1. **Rebrand identity** — fill `app-profile/app.yaml` (the `identity` + `org` blocks, endpoints) and
+   `app-profile/platforms/**`, then run `./gradlew syncForkConfig`. `app-profile/` is the single source
+   of truth; the task derives `gradle/fork.properties`, `gradle/libs.versions.toml`, the iOS
+   `Config.xcconfig`, per-module `BuildKonfig` and more **from** it — never hand-edit those generated
+   files (`appid-consistency.sh` FAILs CI on drift). `scripts/white-label/fork-init.sh <app_id>
+   <project> "<display name>" <team_id>` does all of this in one command. See the **Fork branding**
+   section of the root `CLAUDE.md`.
 
 2. **Override the 4 customization-point Koin bindings** in your fork's app
    module (each ships a working stub today — swap the binding, no callers

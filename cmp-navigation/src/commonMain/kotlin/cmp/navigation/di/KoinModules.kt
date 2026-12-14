@@ -16,6 +16,7 @@ import cmp.navigation.privacy.PrivacyConsentApplier
 import cmp.navigation.registry.ForkFeatureRegistry
 import cmp.navigation.rootnav.RootNavViewModel
 import kpt.core.base.common.di.CommonModule
+import kpt.core.base.firebase.di.FIREBASE_CRASH_REPORTER
 import kpt.core.base.firebase.di.firebaseModule
 import kpt.core.base.platform.di.platformModule
 import kpt.core.base.security.DeepLinkValidator
@@ -27,8 +28,8 @@ import kpt.core.datastore.di.DatastoreModule
 import kpt.core.model.config.AppSecurityConfig
 import kpt.core.store.di.appStoreModule
 import kpt.sync.di.SyncModule
-import org.koin.core.module.dsl.singleOf
 import org.koin.core.module.dsl.viewModelOf
+import org.koin.core.qualifier.named
 import org.koin.dsl.module
 
 /** Every Koin module the app installs, in one place — what the platform entry points hand to `startKoin`. */
@@ -49,7 +50,10 @@ object KoinModules {
         viewModelOf(::RootNavViewModel)
 
         // Applies the stored analytics consent to the SDK; started once by initKoin.
-        singleOf(::PrivacyConsentApplier)
+        // The Firebase CrashReporter is resolved by its qualifier (named(FIREBASE_CRASH_REPORTER)) —
+        // it shares a simple name with the app's kpt.CrashReporter, which collides on Kotlin/Wasm's
+        // Koin key unless the Firebase one is qualified. See core-base/firebase/di/FirebaseModule.kt.
+        single { PrivacyConsentApplier(get(), get(), get(named(FIREBASE_CRASH_REPORTER))) }
 
         // The deep links this app routes, from app-profile/app.yaml#security.deep_links. Replaces
         // core-base's deny-all default (last binding wins); RootNavScreen drops anything it refuses.

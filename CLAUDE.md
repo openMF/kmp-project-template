@@ -147,7 +147,8 @@ the per-feature branding, or selectively remove features they don't need.
 9. **GitHub Releases** (Windows EXE/MSI, macOS DMG, Linux DEB)
 
 ### Web
-- **GitHub Pages** (continuous deployment)
+- **Cloudflare Pages** (default — full Wasm parity: `_headers` + `_worker.js` relay) · **GitHub Pages** (js-only, no custom headers) · **Netlify** · **Vercel**
+- Build target from `app-profile/platforms/web/web.yaml#web.target` (default `compatibility` = Kotlin/Wasm + Kotlin/JS fallback), resolved by `deployment/_shared/scripts/web-target.sh`
 
 ---
 
@@ -505,8 +506,8 @@ See [Secrets Management Guide](docs/architecture/tree/secrets/management.md) for
 - **Gradle Task:** `packageReleaseDistributionForCurrentOS`
 
 ### Web
-- **Output:** Kotlin/JS browser distribution
-- **Deployment:** GitHub Pages via `gh-pages` branch
+- **Build target:** `app-profile/platforms/web/web.yaml#web.target` — default `compatibility` (Kotlin/Wasm + Kotlin/JS fallback, Kotlin's recommendation for a shared Compose UI); also `wasmJs` / `js`. The Gradle task + dist dir are resolved by `deployment/_shared/scripts/web-target.sh` — never hardcoded.
+- **Hosts:** Cloudflare Pages (default, full wasm parity — `_headers` + relay), GitHub Pages (js-only — no custom headers), Netlify, Vercel. Each host's `supported_web_targets` is in `DEPLOYMENT_PROVIDER_REGISTRY.yaml`.
 
 ---
 
@@ -539,8 +540,8 @@ See [Secrets Management Guide](docs/architecture/tree/secrets/management.md) for
 # Build Desktop release
 ./gradlew packageReleaseDistributionForCurrentOS
 
-# Build Web release
-./gradlew jsBrowserDistribution
+# Build Web release (task resolved from app-profile#web.target; default = compatibility)
+./gradlew $(bash deployment/_shared/scripts/web-target.sh task)
 
 # Secrets management
 scripts/white-label/keystore.sh view              # View current secrets

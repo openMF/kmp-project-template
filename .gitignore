@@ -231,3 +231,8 @@ deployment/fastlane/.listing_sync_state.json
 # idea-layer, never in the source repo — a copy here drifts from the one the tooling reads.
 /idea-layer/
 /maestro/
+
+# Web-deploy CLI caches/state (created by deployment/web/*/script.sh at deploy time — regenerable).
+.wrangler/
+.vercel/
+.netlify/

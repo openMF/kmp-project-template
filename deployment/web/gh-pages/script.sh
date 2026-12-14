@@ -10,7 +10,8 @@
 set -euo pipefail
 
 # 1. Build the Kotlin/JS browser distribution (js is the only target GitHub Pages can serve properly).
-./gradlew :cmp-web:jsBrowserDistribution
+#    Flavor drives the web <title> suffix: demo → " (Demo)", prod → none. Unset KMP_FLAVOR = default (demo).
+./gradlew :cmp-web:jsBrowserDistribution ${KMP_FLAVOR:+-PkmpFlavor="$KMP_FLAVOR"}
 
 # 2. Stage. actions/deploy-pages (CI) uploads from cmp-web/build/dist/js/productionExecutable/.
 # Local-only: optionally push to gh-pages branch.

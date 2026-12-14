@@ -15,7 +15,8 @@ SH="deployment/_shared/scripts"
 read -r TARGET TASK DIST < <(bash "$SH/web-target.sh" resolve)
 echo "web.target=$TARGET → task $TASK → dist $DIST"
 
-./gradlew "$TASK"
+# Flavor drives the web <title> suffix: demo → " (Demo)", prod → none. Unset KMP_FLAVOR = default (demo).
+./gradlew "$TASK" ${KMP_FLAVOR:+-PkmpFlavor="$KMP_FLAVOR"}
 [ -d "$DIST" ] || { echo "web dist not found at $DIST (build failed?)" >&2; exit 1; }
 
 STAGE="cmp-web/build/web-netlify-stage"

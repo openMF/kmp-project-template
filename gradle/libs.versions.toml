@@ -96,7 +96,11 @@ kotlinxSerializationJson = "1.11.0"
 ksp = "2.3.11"
 
 # Ktor & Ktorfit
-ktorVersion = "3.5.1"
+# 3.5.2 is the lowest Ktor that pulls kotlinx-io 0.9.1, whose "Reimplemented module loading for WasmJs"
+# (#506) removes the bare `import.meta` the old kotlinx.io.node.getRequire shim leaked into the wasmJs
+# browser bundle. Kotlin 2.4.20's webpack stopped rewriting that leak, so on the web.target=compatibility
+# build it threw "Cannot use 'import.meta' outside a module" in the classic-script loader → blank app.
+ktorVersion = "3.5.2"
 ktorfit = "2.7.5"
 
 # Supabase

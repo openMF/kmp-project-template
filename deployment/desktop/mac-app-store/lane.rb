@@ -567,11 +567,15 @@ platform :mac do
     %w[MAC_SIGNING_IDENTITY MAC_KEYCHAIN_PATH MAC_PROVISIONING_PROFILE_PATH].each { |k| saved_env[k] = ENV.delete(k) }
 
     # Thread the active flavor into the Compose Desktop build. cmp-desktop/build.gradle.kts
-    # resolves `findProperty("kmpFlavor")` → falls back to the DSL default (demo) when
-    # absent. Without -PkmpFlavor a prod-requested release silently builds the DEMO
-    # variant (bundle org.mifos.kmp.template.demo) → upload_to_testflight can't find the
-    # app on App Store Connect AND it misaligns with the prod Match provisioning profile.
-    flavor = (options[:flavor] || ENV["FLAVOR"]).to_s.strip
+    # resolves `findProperty("kmpFlavor")` → falls back to the DSL default (demo) when absent.
+    # The macOS App Store / TestFlight track is PRODUCTION by definition, so default to prod
+    # (mirroring the iOS `beta` lane's `flavor: :prod`). Without this default, a plain
+    # `mac desktop_testflight` call (no flavor) silently builds the DEMO variant (bundle
+    # `<appId>.demo`) → upload_to_testflight dies on `altool … Cannot determine the Apple ID
+    # from Bundle ID '<appId>.demo' and platform 'MAC_OS'` (that bundle is not an App Store
+    # Connect app), AND it misaligns with the prod Match provisioning profile. An explicit demo
+    # build can still force it via `flavor:demo` / `FLAVOR=demo`.
+    flavor = (options[:flavor] || ENV["FLAVOR"] || "prod").to_s.strip
 
     # CFBundleVersion must STRICTLY increase per TestFlight/App Store upload. Compose Desktop leaves it
     # unset → build.gradle.kts falls back to the static packageVersion ("1.0.0") UNLESS -PmacBuildVersion

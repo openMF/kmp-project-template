@@ -13,21 +13,16 @@ default_platform(:ios)
 platform :ios do
   desc "Build unsigned debug iOS app for PR checks (no signing, no archive)"
   lane :build_ios do
-    # E6 — SwiftPM/XCFramework. The ComposeApp framework is built + staged by the
-    # `[KMP] Embed and Sign ComposeApp XCFramework` Run-Script phase during the
-    # `build_ios_app` xcodebuild below — NOT here. For a Debug build that Run-Script
-    # takes the FAST SINGLE-ARCH path (cmp-ios/scripts/embed-xcframework.sh): it links
-    # ONLY the $SDK_NAME-matching slice — iosSimulatorArm64 for a PR simulator build —
-    # and never compiles the iosArm64 device slice.
-    #
-    # So we deliberately do NOT pre-run `assembleComposeAppDebugXCFramework`: that task
-    # compiles BOTH slices (device + simulator) by definition, and the device-arch
-    # Kotlin/Native compile is ~half the native work and pure waste for a simulator
-    # compile-check — the embed fast path then relinks the simulator slice anyway. The
-    # app links ComposeApp from FRAMEWORK_SEARCH_PATHS, not as a resolved SwiftPM product
-    # (only the Firebase SDK is), so no XCFramework need exist at SPM resolve time for
-    # this build — proven by PR checks staying green while Package.swift's binaryTarget
-    # points at the RELEASE XCFramework, which a Debug PR check never assembles.
+    # E6 — SwiftPM/XCFramework. Pre-assemble the Debug ComposeApp XCFramework BEFORE the
+    # `[KMP] Embed and Sign ComposeApp XCFramework` Run-Script phase (which re-assembles + embeds it
+    # during the build_ios_app xcodebuild below). This pre-step is REQUIRED — and NOT just to build a
+    # slice: the embed Run-Script takes a fast path that EXCLUDES the worker-kmp codegen tasks
+    # (`-x :cmp-shared:workerKmpAppCodegen*`, for configuration-cache safety), so it never generates
+    # `cmp.shared.generated.WorkerKmpAuto`, which commonMain's initKoin() references (KoinExt.kt).
+    # Only this full assemble runs that codegen; without it `:cmp-shared:compileKotlinIosArm64` fails on
+    # a clean runner with "Unresolved reference 'WorkerKmpAuto'". Do NOT drop this to "skip the unused
+    # slice" — it also carries the worker codegen the Run-Script relies on.
+    sh("cd .. && ./gradlew :cmp-shared:assembleComposeAppDebugXCFramework")
 
     # kmp-product-flavors adoption replaced the single `iosApp` scheme with
     # per-variant schemes (demoDebug / demoRelease / prodDebug / prodRelease).
@@ -39,10 +34,7 @@ platform :ios do
       output_name:       "iosApp.ipa",
       output_directory:  "cmp-ios/build",
       skip_codesigning:  true,
-      skip_archive:      true,
-      # TEMP DIAGNOSTIC (revert): raw xcodebuild output so the embed Run-Script's gradle error
-      # (currently swallowed by xcpretty) is visible in the CI log on the xcode-27 runner.
-      disable_xcpretty:  true
+      skip_archive:      true
     )
   end
 end

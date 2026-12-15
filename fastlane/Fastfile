@@ -13,11 +13,21 @@ default_platform(:ios)
 platform :ios do
   desc "Build unsigned debug iOS app for PR checks (no signing, no archive)"
   lane :build_ios do
-    # E6 — SwiftPM/XCFramework. Assemble the Kotlin `ComposeApp`
-    # XCFramework the app links against; the `[KMP] Embed and Sign ComposeApp
-    # XCFramework` Run-Script phase re-assembles + embeds it during the build. A
-    # prodDebug PR check maps to the Debug XCFramework slice.
-    sh("cd .. && ./gradlew :cmp-shared:assembleComposeAppDebugXCFramework")
+    # E6 — SwiftPM/XCFramework. The ComposeApp framework is built + staged by the
+    # `[KMP] Embed and Sign ComposeApp XCFramework` Run-Script phase during the
+    # `build_ios_app` xcodebuild below — NOT here. For a Debug build that Run-Script
+    # takes the FAST SINGLE-ARCH path (cmp-ios/scripts/embed-xcframework.sh): it links
+    # ONLY the $SDK_NAME-matching slice — iosSimulatorArm64 for a PR simulator build —
+    # and never compiles the iosArm64 device slice.
+    #
+    # So we deliberately do NOT pre-run `assembleComposeAppDebugXCFramework`: that task
+    # compiles BOTH slices (device + simulator) by definition, and the device-arch
+    # Kotlin/Native compile is ~half the native work and pure waste for a simulator
+    # compile-check — the embed fast path then relinks the simulator slice anyway. The
+    # app links ComposeApp from FRAMEWORK_SEARCH_PATHS, not as a resolved SwiftPM product
+    # (only the Firebase SDK is), so no XCFramework need exist at SPM resolve time for
+    # this build — proven by PR checks staying green while Package.swift's binaryTarget
+    # points at the RELEASE XCFramework, which a Debug PR check never assembles.
 
     # kmp-product-flavors adoption replaced the single `iosApp` scheme with
     # per-variant schemes (demoDebug / demoRelease / prodDebug / prodRelease).

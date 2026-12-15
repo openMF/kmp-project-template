@@ -85,7 +85,8 @@ moduleGraph = "2.9.0"
 typesafeConventions = "0.5.0"
 
 # Kotlin KMP Dependencies
-kotlin = "2.4.20"
+# 2.5.0: first Kotlin whose compat guide supports Xcode 27 (needed for the iOS 27 SDK / ITMS-90725).
+kotlin = "2.5.0"
 kover = "0.9.9"
 kotlinInject = "0.9.0"
 kotlinxBrowser = "0.5.0"
@@ -93,7 +94,7 @@ kotlinxCoroutines = "1.11.0"
 kotlinxDatetime = "0.8.0"
 kotlinxImmutable = "0.5.1"
 kotlinxSerializationJson = "1.11.0"
-ksp = "2.3.11"
+ksp = "2.3.15"
 
 # Ktor & Ktorfit
 # 3.5.2 is the lowest Ktor that pulls kotlinx-io 0.9.1, whose "Reimplemented module loading for WasmJs"

@@ -210,7 +210,12 @@ web:
     public-data requests through the website's own relay, run by Cloudflare on the same site. No other
     company sees them. The Android, iOS, macOS and desktop apps call the services directly.
 
-# Permissions the app requests (PI-5/6). `reason` is shown in the policy.
+# Permissions the app requests (PI-5/6). This is the SINGLE source of truth for every Android
+# permission and iOS usage description. `./gradlew syncForkConfig` GENERATES them into the platform
+# manifests — the `<uses-permission>` list in cmp-android/src/main/AndroidManifest.xml and the
+# NS…UsageDescription keys in cmp-ios/iosApp/Info.plist — between `syncForkConfig:permissions` markers.
+# Declare a permission here (do NOT hand-edit the manifests inside the markers). `reason` is both the
+# user-facing iOS dialog string and the text shown in the privacy policy.
 permissions:
   android:
     - id: android.permission.INTERNET

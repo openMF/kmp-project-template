@@ -533,6 +533,7 @@ abstract class SyncForkConfigTask : DefaultTask() {
             regenerateAppReviewConfig(root, appProfile)
             regenerateAppSecurityConfig(root, appProfile)
             regenerateAppPrivacyConfig(root, appProfile)
+            regeneratePermissions(root)
             regenerateAppOrgLinks(root, appProfile)
             regenerateAppOrg(root, appProfile)
             reconcileMigrationLedger(root, appProfile)
@@ -1576,6 +1577,81 @@ abstract class SyncForkConfigTask : DefaultTask() {
             logger.lifecycle("syncForkConfig: regenerated AppPrivacyConfig (analytics=$analytics, crashReporting=$crash)")
         }
     }
+
+    /**
+     * Permissions SoT → platform manifests. `app-profile/privacy.yaml#permissions` is the single
+     * declaration of every Android permission (`android[]`) and iOS usage description (`ios[]`, each
+     * `id` + user-facing `reason`). This projects it into the committed manifests between
+     * `syncForkConfig:permissions:begin/end` markers, so a fork declares a permission ONCE and it lands
+     * in cmp-android/AndroidManifest.xml and the cmp-ios Info.plist. Entries OUTSIDE the markers
+     * (uses-feature, the Firebase AD_ID removal, every non-permission plist key) are preserved.
+     * `scripts/product-health/checks/privacy-inventory.sh` (PI-5/PI-6) then holds the rendered
+     * manifests to the SoT. Fail-soft: absent privacy.yaml, missing markers, or an empty list → no-op.
+     */
+    private fun regeneratePermissions(root: File) {
+        val pf = File(root, "app-profile/privacy.yaml")
+        if (!pf.isFile) return
+        val privacy = runCatching { pf.inputStream().use { Yaml().load<Any?>(it) } }.getOrNull() as? Map<*, *> ?: return
+        val perms = privacy["permissions"] as? Map<*, *> ?: return
+
+        fun rows(platform: String): List<Pair<String, String>> =
+            ((perms[platform] as? List<*>) ?: emptyList<Any?>())
+                .mapNotNull { it as? Map<*, *> }
+                .mapNotNull { m ->
+                    val id = m["id"]?.toString()?.trim().orEmpty()
+                    if (id.isEmpty()) null else id to (m["reason"]?.toString()?.trim().orEmpty())
+                }
+
+        // Android: <uses-permission> list, each carrying its reason as a leading XML comment.
+        val android = rows("android")
+        if (android.isNotEmpty()) {
+            val sb = StringBuilder()
+            sb.append("    <!-- syncForkConfig:permissions:begin — GENERATED from app-profile/privacy.yaml#permissions.android. Do not hand-edit. -->\n")
+            for ((id, reason) in android) {
+                if (reason.isNotEmpty()) sb.append("    <!-- ").append(xmlComment(reason)).append(" -->\n")
+                sb.append("    <uses-permission android:name=\"").append(id).append("\" />\n")
+            }
+            sb.append("    <!-- syncForkConfig:permissions:end -->")
+            if (patchSentinel(
+                    File(root, "cmp-android/src/main/AndroidManifest.xml"),
+                    "    <!-- syncForkConfig:permissions:begin",
+                    "    <!-- syncForkConfig:permissions:end",
+                    sb.toString(),
+                )
+            ) {
+                logger.lifecycle("syncForkConfig: regenerated ${android.size} Android uses-permission from privacy.yaml")
+            }
+        }
+
+        // iOS: NS…UsageDescription key/string pairs (reason is the user-facing dialog text).
+        val ios = rows("ios")
+        if (ios.isNotEmpty()) {
+            val sb = StringBuilder()
+            sb.append("\t<!-- syncForkConfig:permissions:begin — GENERATED from app-profile/privacy.yaml#permissions.ios. Do not hand-edit. -->\n")
+            for ((id, reason) in ios) {
+                sb.append("\t<key>").append(id).append("</key>\n")
+                sb.append("\t<string>").append(xmlText(reason)).append("</string>\n")
+            }
+            sb.append("\t<!-- syncForkConfig:permissions:end -->")
+            if (patchSentinel(
+                    File(root, "cmp-ios/iosApp/Info.plist"),
+                    "\t<!-- syncForkConfig:permissions:begin",
+                    "\t<!-- syncForkConfig:permissions:end",
+                    sb.toString(),
+                )
+            ) {
+                logger.lifecycle("syncForkConfig: regenerated ${ios.size} iOS Info.plist usage descriptions from privacy.yaml")
+            }
+        }
+    }
+
+    /** Escape a string for an XML text node (plist <string> value). */
+    private fun xmlText(s: String): String =
+        s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+    /** Make a string safe inside an XML comment (comments may not contain `--` or end with `-`). */
+    private fun xmlComment(s: String): String =
+        s.replace(Regex("-{2,}"), "—").replace(">", "&gt;").trimEnd('-')
 
     private fun declaredStores(appProfile: Map<String, Any?>): List<Map<*, *>> {
         val block = (appProfile["core_store"] as? Map<*, *>).orEmpty()

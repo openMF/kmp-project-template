@@ -66,7 +66,7 @@ Then run the target you want:
 
 - **Android** — run the `cmp-android` app from your IDE (release: `./gradlew :cmp-android:assembleRelease`).
 - **Desktop** — `./gradlew packageReleaseDistributionForCurrentOS`.
-- **Web** — `./gradlew jsBrowserDistribution`.
+- **Web** — `./gradlew $(bash deployment/_shared/scripts/web-target.sh task)` (task resolved from `app-profile#web.target`; default `compatibility` = Kotlin/Wasm + Kotlin/JS fallback).
 - **iOS** — open `cmp-ios/iosApp.xcodeproj` in Xcode and run on a simulator or device (the
   shared Compose framework is wired via `cmp-ios/Package.swift` + the embed Run-Script phase).
 

@@ -2094,10 +2094,10 @@
 |    |    |    |              \--- org.jetbrains.kotlin:kotlin-stdlib:2.0.20 -> 2.4.21 (*)
 |    |    |    +--- io.github.vinceglb:filekit-core:0.14.2
 |    |    |    |    \--- io.github.vinceglb:filekit-core-android:0.14.2
-|    |    |    |         +--- org.jetbrains.kotlinx:kotlinx-io-core:0.9.0
-|    |    |    |         |    \--- org.jetbrains.kotlinx:kotlinx-io-core-jvm:0.9.0
-|    |    |    |         |         +--- org.jetbrains.kotlinx:kotlinx-io-bytestring:0.9.0
-|    |    |    |         |         |    \--- org.jetbrains.kotlinx:kotlinx-io-bytestring-jvm:0.9.0
+|    |    |    |         +--- org.jetbrains.kotlinx:kotlinx-io-core:0.9.0 -> 0.9.1
+|    |    |    |         |    \--- org.jetbrains.kotlinx:kotlinx-io-core-jvm:0.9.1
+|    |    |    |         |         +--- org.jetbrains.kotlinx:kotlinx-io-bytestring:0.9.1
+|    |    |    |         |         |    \--- org.jetbrains.kotlinx:kotlinx-io-bytestring-jvm:0.9.1
 |    |    |    |         |         |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.3.0 -> 2.4.21 (*)
 |    |    |    |         |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.3.0 -> 2.4.21 (*)
 |    |    |    |         +--- org.jetbrains.kotlin:kotlin-stdlib:2.4.0 -> 2.4.21 (*)
@@ -2181,69 +2181,69 @@
 |    |    |    |    |         |    \--- io.ktor:ktor-client-cio-jvm:3.2.1
 |    |    |    |    |         |         +--- org.slf4j:slf4j-api:2.0.17 -> 2.0.18
 |    |    |    |    |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2 -> 1.11.0 (*)
-|    |    |    |    |         |         +--- io.ktor:ktor-client-core:3.2.1 -> 3.5.1
-|    |    |    |    |         |         |    \--- io.ktor:ktor-client-core-jvm:3.5.1
+|    |    |    |    |         |         +--- io.ktor:ktor-client-core:3.2.1 -> 3.5.2
+|    |    |    |    |         |         |    \--- io.ktor:ktor-client-core-jvm:3.5.2
 |    |    |    |    |         |         |         +--- org.slf4j:slf4j-api:2.0.18
 |    |    |    |    |         |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
-|    |    |    |    |         |         |         +--- io.ktor:ktor-http:3.5.1
-|    |    |    |    |         |         |         |    \--- io.ktor:ktor-http-jvm:3.5.1
+|    |    |    |    |         |         |         +--- io.ktor:ktor-http:3.5.2
+|    |    |    |    |         |         |         |    \--- io.ktor:ktor-http-jvm:3.5.2
 |    |    |    |    |         |         |         |         +--- org.slf4j:slf4j-api:2.0.18
 |    |    |    |    |         |         |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
-|    |    |    |    |         |         |         |         +--- io.ktor:ktor-utils:3.5.1
-|    |    |    |    |         |         |         |         |    \--- io.ktor:ktor-utils-jvm:3.5.1
+|    |    |    |    |         |         |         |         +--- io.ktor:ktor-utils:3.5.2
+|    |    |    |    |         |         |         |         |    \--- io.ktor:ktor-utils-jvm:3.5.2
 |    |    |    |    |         |         |         |         |         +--- org.slf4j:slf4j-api:2.0.18
 |    |    |    |    |         |         |         |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
-|    |    |    |    |         |         |         |         |         +--- io.ktor:ktor-io:3.5.1
-|    |    |    |    |         |         |         |         |         |    \--- io.ktor:ktor-io-jvm:3.5.1
+|    |    |    |    |         |         |         |         |         +--- io.ktor:ktor-io:3.5.2
+|    |    |    |    |         |         |         |         |         |    \--- io.ktor:ktor-io-jvm:3.5.2
 |    |    |    |    |         |         |         |         |         |         +--- org.slf4j:slf4j-api:2.0.18
 |    |    |    |    |         |         |         |         |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
-|    |    |    |    |         |         |         |         |         |         +--- org.jetbrains.kotlinx:kotlinx-io-core:0.9.0 (*)
+|    |    |    |    |         |         |         |         |         |         +--- org.jetbrains.kotlinx:kotlinx-io-core:0.9.1 (*)
 |    |    |    |    |         |         |         |         |         |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.3.21 -> 2.4.21 (*)
 |    |    |    |    |         |         |         |         |         +--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.11.0 (*)
 |    |    |    |    |         |         |         |         |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.3.21 -> 2.4.21 (*)
 |    |    |    |    |         |         |         |         +--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.11.0 (*)
 |    |    |    |    |         |         |         |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.3.21 -> 2.4.21 (*)
-|    |    |    |    |         |         |         +--- io.ktor:ktor-http-cio:3.5.1
-|    |    |    |    |         |         |         |    \--- io.ktor:ktor-http-cio-jvm:3.5.1
+|    |    |    |    |         |         |         +--- io.ktor:ktor-http-cio:3.5.2
+|    |    |    |    |         |         |         |    \--- io.ktor:ktor-http-cio-jvm:3.5.2
 |    |    |    |    |         |         |         |         +--- org.slf4j:slf4j-api:2.0.18
-|    |    |    |    |         |         |         |         +--- io.ktor:ktor-network:3.5.1
-|    |    |    |    |         |         |         |         |    \--- io.ktor:ktor-network-jvm:3.5.1
+|    |    |    |    |         |         |         |         +--- io.ktor:ktor-network:3.5.2
+|    |    |    |    |         |         |         |         |    \--- io.ktor:ktor-network-jvm:3.5.2
 |    |    |    |    |         |         |         |         |         +--- org.slf4j:slf4j-api:2.0.18
 |    |    |    |    |         |         |         |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
-|    |    |    |    |         |         |         |         |         +--- io.ktor:ktor-utils:3.5.1 (*)
+|    |    |    |    |         |         |         |         |         +--- io.ktor:ktor-utils:3.5.2 (*)
 |    |    |    |    |         |         |         |         |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.3.21 -> 2.4.21 (*)
 |    |    |    |    |         |         |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
-|    |    |    |    |         |         |         |         +--- io.ktor:ktor-http:3.5.1 (*)
-|    |    |    |    |         |         |         |         +--- io.ktor:ktor-io:3.5.1 (*)
+|    |    |    |    |         |         |         |         +--- io.ktor:ktor-http:3.5.2 (*)
+|    |    |    |    |         |         |         |         +--- io.ktor:ktor-io:3.5.2 (*)
 |    |    |    |    |         |         |         |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.3.21 -> 2.4.21 (*)
-|    |    |    |    |         |         |         +--- io.ktor:ktor-events:3.5.1
-|    |    |    |    |         |         |         |    \--- io.ktor:ktor-events-jvm:3.5.1
+|    |    |    |    |         |         |         +--- io.ktor:ktor-events:3.5.2
+|    |    |    |    |         |         |         |    \--- io.ktor:ktor-events-jvm:3.5.2
 |    |    |    |    |         |         |         |         +--- org.slf4j:slf4j-api:2.0.18
 |    |    |    |    |         |         |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
-|    |    |    |    |         |         |         |         +--- io.ktor:ktor-utils:3.5.1 (*)
+|    |    |    |    |         |         |         |         +--- io.ktor:ktor-utils:3.5.2 (*)
 |    |    |    |    |         |         |         |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.3.21 -> 2.4.21 (*)
-|    |    |    |    |         |         |         +--- io.ktor:ktor-websocket-serialization:3.5.1
-|    |    |    |    |         |         |         |    \--- io.ktor:ktor-websocket-serialization-jvm:3.5.1
+|    |    |    |    |         |         |         +--- io.ktor:ktor-websocket-serialization:3.5.2
+|    |    |    |    |         |         |         |    \--- io.ktor:ktor-websocket-serialization-jvm:3.5.2
 |    |    |    |    |         |         |         |         +--- org.slf4j:slf4j-api:2.0.18
 |    |    |    |    |         |         |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
-|    |    |    |    |         |         |         |         +--- io.ktor:ktor-serialization:3.5.1
-|    |    |    |    |         |         |         |         |    \--- io.ktor:ktor-serialization-jvm:3.5.1
+|    |    |    |    |         |         |         |         +--- io.ktor:ktor-serialization:3.5.2
+|    |    |    |    |         |         |         |         |    \--- io.ktor:ktor-serialization-jvm:3.5.2
 |    |    |    |    |         |         |         |         |         +--- org.slf4j:slf4j-api:2.0.18
 |    |    |    |    |         |         |         |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
-|    |    |    |    |         |         |         |         |         +--- io.ktor:ktor-websockets:3.5.1
-|    |    |    |    |         |         |         |         |         |    \--- io.ktor:ktor-websockets-jvm:3.5.1
+|    |    |    |    |         |         |         |         |         +--- io.ktor:ktor-websockets:3.5.2
+|    |    |    |    |         |         |         |         |         |    \--- io.ktor:ktor-websockets-jvm:3.5.2
 |    |    |    |    |         |         |         |         |         |         +--- org.slf4j:slf4j-api:2.0.18
 |    |    |    |    |         |         |         |         |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
-|    |    |    |    |         |         |         |         |         |         +--- io.ktor:ktor-utils:3.5.1 (*)
-|    |    |    |    |         |         |         |         |         |         +--- io.ktor:ktor-http:3.5.1 (*)
+|    |    |    |    |         |         |         |         |         |         +--- io.ktor:ktor-utils:3.5.2 (*)
+|    |    |    |    |         |         |         |         |         |         +--- io.ktor:ktor-http:3.5.2 (*)
 |    |    |    |    |         |         |         |         |         |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.3.21 -> 2.4.21 (*)
 |    |    |    |    |         |         |         |         |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.3.21 -> 2.4.21 (*)
 |    |    |    |    |         |         |         |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.3.21 -> 2.4.21 (*)
-|    |    |    |    |         |         |         +--- io.ktor:ktor-sse:3.5.1
-|    |    |    |    |         |         |         |    \--- io.ktor:ktor-sse-jvm:3.5.1
+|    |    |    |    |         |         |         +--- io.ktor:ktor-sse:3.5.2
+|    |    |    |    |         |         |         |    \--- io.ktor:ktor-sse-jvm:3.5.2
 |    |    |    |    |         |         |         |         +--- org.slf4j:slf4j-api:2.0.18
 |    |    |    |    |         |         |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
-|    |    |    |    |         |         |         |         +--- io.ktor:ktor-utils:3.5.1 (*)
+|    |    |    |    |         |         |         |         +--- io.ktor:ktor-utils:3.5.2 (*)
 |    |    |    |    |         |         |         |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.3.21 -> 2.4.21 (*)
 |    |    |    |    |         |         |         +--- org.jetbrains.kotlin:kotlin-stdlib:2.3.21 -> 2.4.21 (*)
 |    |    |    |    |         |         |         \--- org.jetbrains.kotlinx:kotlinx-coroutines-slf4j:1.11.0
@@ -2251,15 +2251,15 @@
 |    |    |    |    |         |         |              +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
 |    |    |    |    |         |         |              +--- org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.11.0 (*)
 |    |    |    |    |         |         |              \--- org.jetbrains.kotlin:kotlin-stdlib:2.2.20 -> 2.4.21 (*)
-|    |    |    |    |         |         +--- io.ktor:ktor-http-cio:3.2.1 -> 3.5.1 (*)
-|    |    |    |    |         |         +--- io.ktor:ktor-websockets:3.2.1 -> 3.5.1 (*)
+|    |    |    |    |         |         +--- io.ktor:ktor-http-cio:3.2.1 -> 3.5.2 (*)
+|    |    |    |    |         |         +--- io.ktor:ktor-websockets:3.2.1 -> 3.5.2 (*)
 |    |    |    |    |         |         +--- io.ktor:ktor-network-tls:3.2.1
 |    |    |    |    |         |         |    \--- io.ktor:ktor-network-tls-jvm:3.2.1
 |    |    |    |    |         |         |         +--- org.slf4j:slf4j-api:2.0.17 -> 2.0.18
 |    |    |    |    |         |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2 -> 1.11.0 (*)
-|    |    |    |    |         |         |         +--- io.ktor:ktor-http:3.2.1 -> 3.5.1 (*)
-|    |    |    |    |         |         |         +--- io.ktor:ktor-network:3.2.1 -> 3.5.1 (*)
-|    |    |    |    |         |         |         +--- io.ktor:ktor-utils:3.2.1 -> 3.5.1 (*)
+|    |    |    |    |         |         |         +--- io.ktor:ktor-http:3.2.1 -> 3.5.2 (*)
+|    |    |    |    |         |         |         +--- io.ktor:ktor-network:3.2.1 -> 3.5.2 (*)
+|    |    |    |    |         |         |         +--- io.ktor:ktor-utils:3.2.1 -> 3.5.2 (*)
 |    |    |    |    |         |         |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.1.21 -> 2.4.21 (*)
 |    |    |    |    |         |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.1.21 -> 2.4.21 (*)
 |    |    |    |    |         +--- io.github.mobilebytelabs:cmp-observe:3.5.41 (*)
@@ -2267,23 +2267,23 @@
 |    |    |    |    |         +--- org.jetbrains.kotlinx:kotlinx-datetime:0.8.0 (*)
 |    |    |    |    |         +--- co.touchlab:kermit:2.0.5 -> 2.2.0 (*)
 |    |    |    |    |         +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
-|    |    |    |    |         +--- io.ktor:ktor-client-core:3.2.1 -> 3.5.1 (*)
-|    |    |    |    |         +--- io.ktor:ktor-client-content-negotiation:3.2.1 -> 3.5.1
-|    |    |    |    |         |    \--- io.ktor:ktor-client-content-negotiation-jvm:3.5.1
+|    |    |    |    |         +--- io.ktor:ktor-client-core:3.2.1 -> 3.5.2 (*)
+|    |    |    |    |         +--- io.ktor:ktor-client-content-negotiation:3.2.1 -> 3.5.2
+|    |    |    |    |         |    \--- io.ktor:ktor-client-content-negotiation-jvm:3.5.2
 |    |    |    |    |         |         +--- org.slf4j:slf4j-api:2.0.18
 |    |    |    |    |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
-|    |    |    |    |         |         +--- io.ktor:ktor-client-core:3.5.1 (*)
-|    |    |    |    |         |         +--- io.ktor:ktor-serialization:3.5.1 (*)
+|    |    |    |    |         |         +--- io.ktor:ktor-client-core:3.5.2 (*)
+|    |    |    |    |         |         +--- io.ktor:ktor-serialization:3.5.2 (*)
 |    |    |    |    |         |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.3.21 -> 2.4.21 (*)
-|    |    |    |    |         +--- io.ktor:ktor-serialization-kotlinx-json:3.2.1 -> 3.5.1
-|    |    |    |    |         |    \--- io.ktor:ktor-serialization-kotlinx-json-jvm:3.5.1
+|    |    |    |    |         +--- io.ktor:ktor-serialization-kotlinx-json:3.2.1 -> 3.5.2
+|    |    |    |    |         |    \--- io.ktor:ktor-serialization-kotlinx-json-jvm:3.5.2
 |    |    |    |    |         |         +--- org.slf4j:slf4j-api:2.0.18
 |    |    |    |    |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
-|    |    |    |    |         |         +--- io.ktor:ktor-serialization-kotlinx:3.5.1
-|    |    |    |    |         |         |    \--- io.ktor:ktor-serialization-kotlinx-jvm:3.5.1
+|    |    |    |    |         |         +--- io.ktor:ktor-serialization-kotlinx:3.5.2
+|    |    |    |    |         |         |    \--- io.ktor:ktor-serialization-kotlinx-jvm:3.5.2
 |    |    |    |    |         |         |         +--- org.slf4j:slf4j-api:2.0.18
 |    |    |    |    |         |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
-|    |    |    |    |         |         |         +--- io.ktor:ktor-serialization:3.5.1 (*)
+|    |    |    |    |         |         |         +--- io.ktor:ktor-serialization:3.5.2 (*)
 |    |    |    |    |         |         |         +--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.11.0 (*)
 |    |    |    |    |         |         |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.3.21 -> 2.4.21 (*)
 |    |    |    |    |         |         +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
@@ -2293,7 +2293,7 @@
 |    |    |    |    |         |         |         +--- org.jetbrains.kotlin:kotlin-stdlib:2.3.20 -> 2.4.21 (*)
 |    |    |    |    |         |         |         +--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.11.0 (*)
 |    |    |    |    |         |         |         +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
-|    |    |    |    |         |         |         \--- org.jetbrains.kotlinx:kotlinx-io-core:0.6.0 -> 0.9.0 (*)
+|    |    |    |    |         |         |         \--- org.jetbrains.kotlinx:kotlinx-io-core:0.6.0 -> 0.9.1 (*)
 |    |    |    |    |         |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.3.21 -> 2.4.21 (*)
 |    |    |    |    |         \--- com.russhwolf:multiplatform-settings:1.3.0
 |    |    |    |    |              \--- com.russhwolf:multiplatform-settings-android:1.3.0
@@ -2528,10 +2528,10 @@
 |    |    |    |    +--- project ':core-base:database' (*)
 |    |    |    |    +--- project ':core:model' (*)
 |    |    |    |    +--- project ':core:network'
-|    |    |    |    |    +--- io.ktor:ktor-client-okhttp:3.5.1
-|    |    |    |    |    |    \--- io.ktor:ktor-client-okhttp-jvm:3.5.1
+|    |    |    |    |    +--- io.ktor:ktor-client-okhttp:3.5.2
+|    |    |    |    |    |    \--- io.ktor:ktor-client-okhttp-jvm:3.5.2
 |    |    |    |    |    |         +--- org.slf4j:slf4j-api:2.0.18
-|    |    |    |    |    |         +--- io.ktor:ktor-client-core:3.5.1 (*)
+|    |    |    |    |    |         +--- io.ktor:ktor-client-core:3.5.2 (*)
 |    |    |    |    |    |         +--- com.squareup.okhttp3:okhttp:5.3.2
 |    |    |    |    |    |         |    \--- com.squareup.okhttp3:okhttp-android:5.3.2
 |    |    |    |    |    |         |         +--- androidx.annotation:annotation:1.9.1 -> 1.10.0 (*)
@@ -2545,23 +2545,23 @@
 |    |    |    |    |    +--- project ':core:common' (*)
 |    |    |    |    |    +--- project ':core:model' (*)
 |    |    |    |    |    +--- project ':core-base:network'
-|    |    |    |    |    |    +--- io.ktor:ktor-client-okhttp:3.5.1 (*)
+|    |    |    |    |    |    +--- io.ktor:ktor-client-okhttp:3.5.2 (*)
 |    |    |    |    |    |    +--- io.insert-koin:koin-android:4.2.2 (*)
-|    |    |    |    |    |    +--- io.ktor:ktor-client-core:3.5.1 (*)
-|    |    |    |    |    |    +--- io.ktor:ktor-client-logging:3.5.1
-|    |    |    |    |    |    |    \--- io.ktor:ktor-client-logging-jvm:3.5.1
+|    |    |    |    |    |    +--- io.ktor:ktor-client-core:3.5.2 (*)
+|    |    |    |    |    |    +--- io.ktor:ktor-client-logging:3.5.2
+|    |    |    |    |    |    |    \--- io.ktor:ktor-client-logging-jvm:3.5.2
 |    |    |    |    |    |    |         +--- org.slf4j:slf4j-api:2.0.18
 |    |    |    |    |    |    |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-slf4j:1.11.0 (*)
 |    |    |    |    |    |    |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
-|    |    |    |    |    |    |         +--- io.ktor:ktor-client-core:3.5.1 (*)
+|    |    |    |    |    |    |         +--- io.ktor:ktor-client-core:3.5.2 (*)
 |    |    |    |    |    |    |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.3.21 -> 2.4.21 (*)
-|    |    |    |    |    |    +--- io.ktor:ktor-client-content-negotiation:3.5.1 (*)
-|    |    |    |    |    |    +--- io.ktor:ktor-serialization-kotlinx-json:3.5.1 (*)
-|    |    |    |    |    |    +--- io.ktor:ktor-client-auth:3.5.1
-|    |    |    |    |    |    |    \--- io.ktor:ktor-client-auth-jvm:3.5.1
+|    |    |    |    |    |    +--- io.ktor:ktor-client-content-negotiation:3.5.2 (*)
+|    |    |    |    |    |    +--- io.ktor:ktor-serialization-kotlinx-json:3.5.2 (*)
+|    |    |    |    |    |    +--- io.ktor:ktor-client-auth:3.5.2
+|    |    |    |    |    |    |    \--- io.ktor:ktor-client-auth-jvm:3.5.2
 |    |    |    |    |    |    |         +--- org.slf4j:slf4j-api:2.0.18
 |    |    |    |    |    |    |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
-|    |    |    |    |    |    |         +--- io.ktor:ktor-client-core:3.5.1 (*)
+|    |    |    |    |    |    |         +--- io.ktor:ktor-client-core:3.5.2 (*)
 |    |    |    |    |    |    |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.3.21 -> 2.4.21 (*)
 |    |    |    |    |    |    +--- de.jensklingenberg.ktorfit:ktorfit-lib:2.7.5
 |    |    |    |    |    |    |    \--- de.jensklingenberg.ktorfit:ktorfit-lib-android:2.7.5
@@ -2570,10 +2570,10 @@
 |    |    |    |    |    |    |         |         +--- de.jensklingenberg.ktorfit:ktorfit-annotations:2.7.5
 |    |    |    |    |    |    |         |         |    \--- de.jensklingenberg.ktorfit:ktorfit-annotations-android:2.7.5
 |    |    |    |    |    |    |         |         |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.4.0 -> 2.4.21 (*)
-|    |    |    |    |    |    |         |         +--- io.ktor:ktor-client-core:3.5.0 -> 3.5.1 (*)
+|    |    |    |    |    |    |         |         +--- io.ktor:ktor-client-core:3.5.0 -> 3.5.2 (*)
 |    |    |    |    |    |    |         |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.4.0 -> 2.4.21 (*)
 |    |    |    |    |    |    |         +--- org.jetbrains.kotlin:kotlin-stdlib:2.4.0 -> 2.4.21 (*)
-|    |    |    |    |    |    |         \--- io.ktor:ktor-client-okhttp:3.5.0 -> 3.5.1 (*)
+|    |    |    |    |    |    |         \--- io.ktor:ktor-client-okhttp:3.5.0 -> 3.5.2 (*)
 |    |    |    |    |    |    +--- co.touchlab:kermit:2.1.0 -> 2.2.0 (*)
 |    |    |    |    |    |    +--- io.insert-koin:koin-core:4.2.2 (*)
 |    |    |    |    |    |    +--- io.github.jan-tennert.supabase:postgrest-kt:3.8.0
@@ -2588,9 +2588,9 @@
 |    |    |    |    |    |    |         |         |         +--- org.jetbrains.kotlinx:kotlinx-datetime:0.8.0 (*)
 |    |    |    |    |    |    |         |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
 |    |    |    |    |    |    |         |         |         +--- co.touchlab:kermit:2.1.0 -> 2.2.0 (*)
-|    |    |    |    |    |    |         |         |         +--- io.ktor:ktor-client-core:3.5.1 (*)
-|    |    |    |    |    |    |         |         |         +--- io.ktor:ktor-client-content-negotiation:3.5.1 (*)
-|    |    |    |    |    |    |         |         |         +--- io.ktor:ktor-serialization-kotlinx-json:3.5.1 (*)
+|    |    |    |    |    |    |         |         |         +--- io.ktor:ktor-client-core:3.5.1 -> 3.5.2 (*)
+|    |    |    |    |    |    |         |         |         +--- io.ktor:ktor-client-content-negotiation:3.5.1 -> 3.5.2 (*)
+|    |    |    |    |    |    |         |         |         +--- io.ktor:ktor-serialization-kotlinx-json:3.5.1 -> 3.5.2 (*)
 |    |    |    |    |    |    |         |         |         +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
 |    |    |    |    |    |    |         |         |         +--- org.jetbrains.kotlinx:kotlinx-collections-immutable:0.5.1
 |    |    |    |    |    |    |         |         |         |    \--- org.jetbrains.kotlinx:kotlinx-collections-immutable-jvm:0.5.1
@@ -2628,7 +2628,7 @@
 |    |    |    |    |    |    |         |         |         |    \--- dev.whyoleg.cryptography:cryptography-random-jvm:0.6.0
 |    |    |    |    |    |    |         |         |         |         +--- dev.whyoleg.cryptography:cryptography-bom:0.6.0 (*)
 |    |    |    |    |    |    |         |         |         |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.3.20 -> 2.4.21 (*)
-|    |    |    |    |    |    |         |         |         +--- org.jetbrains.kotlinx:kotlinx-io-core:0.9.0 (*)
+|    |    |    |    |    |    |         |         |         +--- org.jetbrains.kotlinx:kotlinx-io-core:0.9.0 -> 0.9.1 (*)
 |    |    |    |    |    |    |         |         |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.3.20 -> 2.4.21 (*)
 |    |    |    |    |    |    |         |         \--- dev.whyoleg.cryptography:cryptography-provider-optimal:0.6.0
 |    |    |    |    |    |    |         |              \--- dev.whyoleg.cryptography:cryptography-provider-optimal-jvm:0.6.0
@@ -2647,7 +2647,7 @@
 |    |    |    |    |    |    |         |                                       +--- dev.whyoleg.cryptography:cryptography-serialization-pem:0.6.0
 |    |    |    |    |    |    |         |                                       |    \--- dev.whyoleg.cryptography:cryptography-serialization-pem-jvm:0.6.0
 |    |    |    |    |    |    |         |                                       |         +--- dev.whyoleg.cryptography:cryptography-bom:0.6.0 (*)
-|    |    |    |    |    |    |         |                                       |         +--- org.jetbrains.kotlinx:kotlinx-io-core:0.9.0 (*)
+|    |    |    |    |    |    |         |                                       |         +--- org.jetbrains.kotlinx:kotlinx-io-core:0.9.0 -> 0.9.1 (*)
 |    |    |    |    |    |    |         |                                       |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.3.20 -> 2.4.21 (*)
 |    |    |    |    |    |    |         |                                       +--- dev.whyoleg.cryptography:cryptography-serialization-asn1:0.6.0
 |    |    |    |    |    |    |         |                                       |    \--- dev.whyoleg.cryptography:cryptography-serialization-asn1-jvm:0.6.0
@@ -2733,25 +2733,25 @@
 |    |    |    |    |    |    +--- com.russhwolf:multiplatform-settings-no-arg:1.3.0 (*)
 |    |    |    |    |    |    +--- com.russhwolf:multiplatform-settings-serialization:1.3.0 (*)
 |    |    |    |    |    |    \--- com.russhwolf:multiplatform-settings-coroutines:1.3.0 (*)
-|    |    |    |    |    +--- io.ktor:ktor-client-core:3.5.1 (*)
-|    |    |    |    |    +--- io.ktor:ktor-client-json:3.5.1
-|    |    |    |    |    |    \--- io.ktor:ktor-client-json-jvm:3.5.1
+|    |    |    |    |    +--- io.ktor:ktor-client-core:3.5.2 (*)
+|    |    |    |    |    +--- io.ktor:ktor-client-json:3.5.2
+|    |    |    |    |    |    \--- io.ktor:ktor-client-json-jvm:3.5.2
 |    |    |    |    |    |         +--- org.slf4j:slf4j-api:2.0.18
 |    |    |    |    |    |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
-|    |    |    |    |    |         +--- io.ktor:ktor-client-core:3.5.1 (*)
+|    |    |    |    |    |         +--- io.ktor:ktor-client-core:3.5.2 (*)
 |    |    |    |    |    |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.3.21 -> 2.4.21 (*)
-|    |    |    |    |    +--- io.ktor:ktor-client-logging:3.5.1 (*)
-|    |    |    |    |    +--- io.ktor:ktor-client-serialization:3.5.1
-|    |    |    |    |    |    \--- io.ktor:ktor-client-serialization-jvm:3.5.1
+|    |    |    |    |    +--- io.ktor:ktor-client-logging:3.5.2 (*)
+|    |    |    |    |    +--- io.ktor:ktor-client-serialization:3.5.2
+|    |    |    |    |    |    \--- io.ktor:ktor-client-serialization-jvm:3.5.2
 |    |    |    |    |    |         +--- org.slf4j:slf4j-api:2.0.18
 |    |    |    |    |    |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
-|    |    |    |    |    |         +--- io.ktor:ktor-client-core:3.5.1 (*)
+|    |    |    |    |    |         +--- io.ktor:ktor-client-core:3.5.2 (*)
 |    |    |    |    |    |         +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
-|    |    |    |    |    |         +--- io.ktor:ktor-client-json:3.5.1 (*)
+|    |    |    |    |    |         +--- io.ktor:ktor-client-json:3.5.2 (*)
 |    |    |    |    |    |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.3.21 -> 2.4.21 (*)
-|    |    |    |    |    +--- io.ktor:ktor-client-content-negotiation:3.5.1 (*)
-|    |    |    |    |    +--- io.ktor:ktor-client-auth:3.5.1 (*)
-|    |    |    |    |    +--- io.ktor:ktor-serialization-kotlinx-json:3.5.1 (*)
+|    |    |    |    |    +--- io.ktor:ktor-client-content-negotiation:3.5.2 (*)
+|    |    |    |    |    +--- io.ktor:ktor-client-auth:3.5.2 (*)
+|    |    |    |    |    +--- io.ktor:ktor-serialization-kotlinx-json:3.5.2 (*)
 |    |    |    |    |    +--- de.jensklingenberg.ktorfit:ktorfit-lib:2.7.5 (*)
 |    |    |    |    |    \--- com.squareup.okio:okio:3.17.0 -> 3.18.2 (*)
 |    |    |    |    +--- io.github.mobilebytelabs:cmp-network-monitor:3.5.41 (*)

@@ -181,6 +181,7 @@ module AppProfile
     "store.macos.secondary.category"     => "apple.macos.secondary_category",
     "mac.app.category"                   => "apple.macos.app_category",
     # ── web ──
+    "web.target"                         => "web.target",
     "web.cloudflare.project"             => "web.cloudflare_project",
     # ── Windows / Microsoft Store (platforms/windows/windows.yaml, top-level `windows:`) ──
     "store.windows.ms.app.id"            => "windows.ms_app_id",

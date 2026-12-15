@@ -1,5 +1,13 @@
 # app-profile/platforms/web/web.yaml — Web deploy (Cloudflare Pages / hosting) values.
 web:
+  # Web build approach for the Compose Multiplatform app (web.target). One of:
+  #   compatibility — Kotlin/Wasm for modern browsers + Kotlin/JS fallback for the rest (RECOMMENDED,
+  #                   Kotlin's guidance for a shared Compose UI; max reach + best rendering performance)
+  #   wasmJs        — Kotlin/Wasm only (smaller/faster; drops browsers without WasmGC)
+  #   js            — Kotlin/JS only (universal reach; slower; legacy)
+  # The deploy flow derives the Gradle task + dist directory from this via
+  # deployment/_shared/scripts/web-target.sh — never hand-pick the build task.
+  target: compatibility
   cloudflare_project: your-app-web           # PLACEHOLDER — web.cloudflare.project (Cloudflare Pages project name)
   base_url: https://example.com              # PLACEHOLDER — public site base (from org.support_url / marketing_url)
   custom_domain: ""                          # web.custom.domain (optional — Cloudflare Pages custom domain)

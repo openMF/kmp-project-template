@@ -904,8 +904,9 @@ abstract class SyncForkConfigTask : DefaultTask() {
             val body = entitlementsTemplate.readText(Charsets.UTF_8)
                 .replace("{{APPLE_TEAM_ID}}", teamId)
                 .replace("{{APPLE_APP_IDENTIFIER}}", "$teamId.$bundleId")
+                .replace("{{PRIVACY_ENTITLEMENTS}}", macosEntitlementsXml(root))
             entitlementsOut.writeText(body, Charsets.UTF_8)
-            logger.lifecycle("syncForkConfig: wrote cmp-desktop/mac-app-store.entitlements (team=$teamId, appId=$bundleId)")
+            logger.lifecycle("syncForkConfig: wrote cmp-desktop/mac-app-store.entitlements (team=$teamId, appId=$bundleId, ${macosPerms(root).size} sandbox entitlements from privacy.yaml)")
         } else {
             logger.warn("syncForkConfig: cmp-desktop/mac-app-store.entitlements.template missing — skipping entitlements emit")
         }
@@ -1643,6 +1644,98 @@ abstract class SyncForkConfigTask : DefaultTask() {
                 logger.lifecycle("syncForkConfig: regenerated ${ios.size} iOS Info.plist usage descriptions from privacy.yaml")
             }
         }
+
+        // macOS: NS…UsageDescription strings for sandbox-gated privacy capabilities → a generated
+        // Info.plist fragment that cmp-desktop/build.gradle.kts feeds to Compose's macOS.infoPlist.
+        // Only macos[] rows carrying a `usage_key` contribute (camera/mic/location/contacts); the
+        // sandbox entitlement keys themselves are emitted into mac-app-store.entitlements at step 6f.
+        run {
+            val usage = macosPerms(root).filter { it.usageKey.isNotEmpty() }
+            val out = File(root, "cmp-desktop/mac-privacy-infoplist.xml")
+            val sb = StringBuilder()
+            sb.append("<!-- GENERATED from app-profile/privacy.yaml#permissions.macos (usage_key rows). Do not hand-edit. -->\n")
+            for (p in usage) {
+                sb.append("<key>").append(p.usageKey).append("</key>\n")
+                sb.append("<string>").append(xmlText(p.reason)).append("</string>\n")
+            }
+            val next = sb.toString()
+            if (!out.isFile || out.readText() != next) {
+                out.parentFile?.mkdirs()
+                out.writeText(next)
+                logger.lifecycle("syncForkConfig: regenerated ${usage.size} macOS Info.plist usage descriptions from privacy.yaml")
+            }
+        }
+
+        // Web: a Permissions-Policy <meta> gating browser device features, written into each cmp-web
+        // index.html between the permissions markers. Empty web[] → an empty region (no meta) so the
+        // browser's defaults are unchanged. `allow` is the policy allowlist (default `()` = deny).
+        run {
+            val web = ((perms["web"] as? List<*>) ?: emptyList<Any?>())
+                .mapNotNull { it as? Map<*, *> }
+                .mapNotNull { m ->
+                    val id = m["id"]?.toString()?.trim().orEmpty()
+                    if (id.isEmpty()) {
+                        null
+                    } else {
+                        val allow = m["allow"]?.toString()?.trim().takeUnless { it.isNullOrEmpty() } ?: "()"
+                        id to allow
+                    }
+                }
+            val policy = web.joinToString(", ") { (id, allow) -> "$id=$allow" }
+            val sb = StringBuilder()
+            sb.append("    <!-- syncForkConfig:permissions:begin — GENERATED from app-profile/privacy.yaml#permissions.web. Do not hand-edit. -->\n")
+            if (policy.isNotEmpty()) {
+                sb.append("    <meta http-equiv=\"Permissions-Policy\" content=\"").append(xmlText(policy)).append("\">\n")
+            }
+            sb.append("    <!-- syncForkConfig:permissions:end -->")
+            for (sset in listOf("jsMain", "wasmJsMain")) {
+                if (patchSentinel(
+                        File(root, "cmp-web/src/$sset/resources/index.html"),
+                        "    <!-- syncForkConfig:permissions:begin",
+                        "    <!-- syncForkConfig:permissions:end",
+                        sb.toString(),
+                    )
+                ) {
+                    logger.lifecycle("syncForkConfig: regenerated cmp-web/$sset Permissions-Policy (${web.size} feature(s)) from privacy.yaml")
+                }
+            }
+        }
+    }
+
+    /** One macOS permission row: a `com.apple.security.*` entitlement `id`, its `reason`, and an
+     *  optional `usageKey` (NS…UsageDescription) for a privacy-sensitive capability. */
+    private data class MacPerm(val id: String, val reason: String, val usageKey: String)
+
+    /** Parse app-profile/privacy.yaml#permissions.macos. Fail-soft: absent file/key → empty list. */
+    private fun macosPerms(root: File): List<MacPerm> {
+        val pf = File(root, "app-profile/privacy.yaml")
+        if (!pf.isFile) return emptyList()
+        val privacy = runCatching { pf.inputStream().use { Yaml().load<Any?>(it) } }.getOrNull() as? Map<*, *>
+            ?: return emptyList()
+        val perms = privacy["permissions"] as? Map<*, *> ?: return emptyList()
+        return ((perms["macos"] as? List<*>) ?: emptyList<Any?>())
+            .mapNotNull { it as? Map<*, *> }
+            .mapNotNull { m ->
+                val id = m["id"]?.toString()?.trim().orEmpty()
+                if (id.isEmpty()) {
+                    null
+                } else {
+                    MacPerm(id, m["reason"]?.toString()?.trim().orEmpty(), m["usage_key"]?.toString()?.trim().orEmpty())
+                }
+            }
+    }
+
+    /** The `<key>com.apple.security.*</key><true/>` block substituted for `{{PRIVACY_ENTITLEMENTS}}`
+     *  in cmp-desktop/mac-app-store.entitlements.template (each at 4-space dict indent). */
+    private fun macosEntitlementsXml(root: File): String {
+        val sb = StringBuilder()
+        sb.append("<!-- syncForkConfig: GENERATED from app-profile/privacy.yaml#permissions.macos. Do not hand-edit. -->")
+        for (p in macosPerms(root)) {
+            sb.append("\n    ")
+            if (p.reason.isNotEmpty()) sb.append("<!-- ").append(xmlComment(p.reason)).append(" -->\n    ")
+            sb.append("<key>").append(p.id).append("</key>\n    <true/>")
+        }
+        return sb.toString()
     }
 
     /** Escape a string for an XML text node (plist <string> value). */

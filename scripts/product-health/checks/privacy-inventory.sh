@@ -18,6 +18,9 @@
 #   PI-9  the minimum age agrees with the Play target audience
 #   PI-10 every legal output — legal/output/** and the Play data-safety.csv the deploy reads — is a
 #         fresh render (syncForkConfig and the pre-commit hook regenerate them; this catches a bypass)
+#   PI-11 the macOS sandbox entitlements declared match cmp-desktop/mac-app-store.entitlements, and
+#         each `usage_key` matches the generated macOS Info.plist (mac-privacy-infoplist.xml)
+#   PI-12 the web features declared match the Permissions-Policy meta in each cmp-web index.html
 #
 # WHY: the hosted policy named a third-party CORS relay months after the web build moved to its own,
 # and the Play answers said "no data collected" for an app that sends analytics once a user agrees.
@@ -133,6 +136,39 @@ if File.exist?(plist)
 end
 inv.permissions("android").chain(inv.permissions("ios")).each do |p|
   fail.("PI-6", "permission #{p["id"]}: give a `reason`") if p["reason"].to_s.strip.empty?
+end
+
+# PI-11 macOS sandbox entitlements + usage strings ----------------------------------------------
+ent = File.join(root, "cmp-desktop/mac-app-store.entitlements")
+if File.exist?(ent)
+  xml = File.read(ent)
+  # Capability entitlements are the <key>com.apple.security.*</key><true/> pairs; the identity
+  # entitlements (application-identifier, team-identifier) are <string> values and are not declared.
+  granted = xml.scan(%r{<key>(com\.apple\.security\.[^<]+)</key>\s*<true\s*/>}m).flatten.uniq
+  declared = inv.permissions("macos").map { |p| p["id"].to_s }
+  (granted - declared).each { |p| fail.("PI-11", "mac-app-store.entitlements grants #{p} but the inventory does not declare it") }
+  (declared - granted).each { |p| fail.("PI-11", "the inventory declares #{p} but mac-app-store.entitlements does not grant it") }
+end
+plistx = File.join(root, "cmp-desktop/mac-privacy-infoplist.xml")
+used_usage = File.exist?(plistx) ? File.read(plistx).scan(%r{<key>(NS\w+UsageDescription)</key>}).flatten.uniq : []
+declared_usage = inv.permissions("macos").map { |p| p["usage_key"].to_s }.reject(&:empty?)
+(used_usage - declared_usage).each { |p| fail.("PI-11", "the macOS Info.plist declares #{p} but no macos permission names it as `usage_key`") }
+(declared_usage - used_usage).each { |p| fail.("PI-11", "a macos permission names usage_key #{p} but the macOS Info.plist (mac-privacy-infoplist.xml) does not declare it") }
+inv.permissions("macos").each { |p| fail.("PI-11", "macos permission #{p["id"]}: give a `reason`") if p["reason"].to_s.strip.empty? }
+
+# PI-12 web Permissions-Policy ------------------------------------------------------------------
+declared_web = inv.permissions("web").map { |p| p["id"].to_s }.reject(&:empty?)
+%w[jsMain wasmJsMain].each do |sset|
+  html = File.join(root, "cmp-web/src/#{sset}/resources/index.html")
+  next unless File.exist?(html)
+  policy = File.read(html)[%r{<meta\s+http-equiv="Permissions-Policy"\s+content="([^"]*)"}, 1]
+  if declared_web.empty?
+    fail.("PI-12", "cmp-web/#{sset} index.html declares a Permissions-Policy (#{policy}) but the inventory declares no web features") if policy && !policy.strip.empty?
+  elsif policy.nil?
+    fail.("PI-12", "the inventory declares web features #{declared_web.join(", ")} but cmp-web/#{sset} index.html has no Permissions-Policy meta")
+  else
+    declared_web.each { |f| fail.("PI-12", "web feature #{f} is declared but cmp-web/#{sset} index.html Permissions-Policy does not gate it") unless policy.include?(f) }
+  end
 end
 
 # PI-7 security claims --------------------------------------------------------------------------

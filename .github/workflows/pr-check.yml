@@ -53,4 +53,13 @@ jobs:
       shared_module:        cmp-shared
       desktop_package_name: cmp-desktop
       web_package_name:     cmp-web
+      # iOS PR-check runs on the ABUNDANT standard macos-26 image, not the scarce custom
+      # `xcode-27` pool (KMPPT-117). The PR-check is simulator-only / debug / unsigned, so it does
+      # NOT need the iOS 27 SDK — that's an App Store UPLOAD requirement (ITMS-90725), enforced on
+      # the RELEASE lane, which stays on xcode-27. CMP references only 26.x symbols (the 27 SDK is a
+      # superset), so the 26 SDK has every symbol the build needs; this trades toolchain fidelity
+      # with release (27) for fast, non-queued PR feedback. When macos-26 is deprecated, bump both
+      # lines to the then-standard macos-27 image.
+      macos_runner:         'macos-26'
+      xcode_version:        '26'
     secrets: inherit

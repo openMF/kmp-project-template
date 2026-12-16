@@ -210,12 +210,18 @@ web:
     public-data requests through the website's own relay, run by Cloudflare on the same site. No other
     company sees them. The Android, iOS, macOS and desktop apps call the services directly.
 
-# Permissions the app requests (PI-5/6). This is the SINGLE source of truth for every Android
-# permission and iOS usage description. `./gradlew syncForkConfig` GENERATES them into the platform
-# manifests — the `<uses-permission>` list in cmp-android/src/main/AndroidManifest.xml and the
-# NS…UsageDescription keys in cmp-ios/iosApp/Info.plist — between `syncForkConfig:permissions` markers.
-# Declare a permission here (do NOT hand-edit the manifests inside the markers). `reason` is both the
-# user-facing iOS dialog string and the text shown in the privacy policy.
+# Permissions the app requests. This is the SINGLE source of truth for every platform's permission
+# surface — declare here, and `./gradlew syncForkConfig` GENERATES each one (never hand-edit the
+# generated regions):
+#   • android[] → <uses-permission> in cmp-android/src/main/AndroidManifest.xml                    (PI-5)
+#   • ios[]     → NS…UsageDescription keys in cmp-ios/iosApp/Info.plist                             (PI-6)
+#   • macos[]   → com.apple.security.* sandbox entitlements in cmp-desktop/mac-app-store.entitlements,
+#                 plus — for an `id` carrying a `usage_key` (a privacy-sensitive capability) — that
+#                 NS…UsageDescription string in the packaged macOS Info.plist                       (PI-11)
+#   • web[]     → a Permissions-Policy <meta> in cmp-web index.html (browser feature gating)        (PI-12)
+# `reason` is the user-facing permission-dialog string (iOS/macOS) and the privacy-policy text.
+# Windows and Linux desktop have no permission-manifest concept; a browser grants device features at
+# use-time, so web[] only *gates* features via Permissions-Policy (an empty list gates nothing).
 permissions:
   android:
     - id: android.permission.INTERNET
@@ -231,6 +237,22 @@ permissions:
       reason: Declared because a bundled library can request it; the app does not access your contacts
     - id: NSLocationWhenInUseUsageDescription
       reason: Declared because a bundled library can request it; the app does not access your location
+  # macOS (Mac App Store sandbox). `id` is a com.apple.security.* entitlement key. The identity
+  # entitlements (application-identifier, team-identifier) are NOT declared here — syncForkConfig
+  # derives them from app-profile. Add `usage_key: NS…UsageDescription` ONLY for a privacy-sensitive
+  # capability (camera / microphone / location / contacts); `reason` is then its macOS dialog string.
+  macos:
+    - id: com.apple.security.app-sandbox
+      reason: Required for Mac App Store distribution
+    - id: com.apple.security.network.client
+      reason: To download public data
+    - id: com.apple.security.files.user-selected.read-only
+      reason: To read a file you choose, for export features
+  # Web (browser Permissions-Policy — https://www.w3.org/TR/permissions-policy-1/). `id` is a policy
+  # feature (geolocation, camera, microphone, …); `allow` is its allowlist (`self` = this origin,
+  # `()` = deny, `*` = any; default `()`). An empty list emits no Permissions-Policy meta. The app
+  # requests no device features in the browser, so nothing is gated by default.
+  web: []
 
 # Security measures the policy may claim (PI-7). `https` and `release_logging` are verified against
 # app.yaml; every other row needs an `evidence` path that exists in this repository.

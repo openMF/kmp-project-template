@@ -58,6 +58,11 @@ OptionParser.new do |o|
   o.on('--key-id ID')    { |v| opts[:key_id] = v }
   o.on('--issuer ID')    { |v| opts[:issuer] = v }
   o.on('--p8 PATH')      { |v| opts[:p8] = v }
+  # PATH-taking variants (mirror --p8 / asc-appstore-submit.rb). Reading the file HERE keeps the value
+  # off the transcript AND off argv — a caller writing `--key-id "$(cat secrets/live/.../key_id)"` is
+  # refused by the secret guards (RULE-SECRETS-NO-VALUE-EGRESS-001: command substitution on a secret path).
+  o.on('--key-id-file PATH') { |v| opts[:key_id] = File.read(v).strip }
+  o.on('--issuer-file PATH') { |v| opts[:issuer] = File.read(v).strip }
   o.on('--dry-run')      { opts[:dry_run] = true }
   o.on('--require-subscriptions') { opts[:require] = true }
 end.parse!

@@ -37,10 +37,6 @@ OptionParser.new do |o|
   o.on('--key-id V')    { |v| opts[:key_id] = v }
   o.on('--issuer V')    { |v| opts[:issuer] = v }
   o.on('--p8 V')        { |v| opts[:p8] = v }
-  # PATH-taking variants (mirror --p8 / asc-upload-screenshots.rb / asc-appstore-prereqs.rb). Reading the
-  # file HERE keeps the value off the transcript AND off argv: --key-id/--issuer as literal VALUES force
-  # the caller to write `--key-id "$(cat secrets/live/.../key_id)"`, which both secret guards refuse
-  # (RULE-SECRETS-NO-VALUE-EGRESS-001 — command substitution on a secret path is a read).
   o.on('--key-id-file V') { |v| opts[:key_id] = File.read(v).strip }
   o.on('--issuer-file V') { |v| opts[:issuer] = File.read(v).strip }
   o.on('--require-subscriptions') { opts[:require_subs] = true }

@@ -132,10 +132,7 @@ platform :ios do
     # approved+unchanged one has no pending version at all), then submits. Exit 3 = ITA human gate,
     # exit 4 = a subscription could not be attached; both halt rather than submitting a partial review.
     submit_script = File.expand_path("../../_shared/scripts/asc-appstore-submit.rb", __dir__)
-    # Secret paths are repo-root-absolute (anchored at __dir__), NOT cwd-relative: fastlane runs a lane
-    # with cwd set to the fastlane/ folder, so a bare "secrets/live/..." misses with ENOENT (the promote
-    # crashed here mid-submission, 2026-12). --key-id-file/--issuer-file read the value inside the script,
-    # keeping it off the transcript AND off argv.
+    # Repo-root-absolute (anchored at __dir__): a lane's cwd is the fastlane/ folder, so a cwd-relative path misses.
     appstore_secrets = File.expand_path("../../../secrets/live/apple/appstore", __dir__)
     submit_args = [
       "--bundle-id",   ios_config[:app_identifier],
@@ -190,8 +187,6 @@ platform :ios do
       UI.user_error!("missing #{script} — subscriptions cannot be verified, and a release would ship without them")
     end
 
-    # Repo-root-absolute secret paths (anchored at __dir__) — see the note in promoteToAppStore above:
-    # a lane's cwd is the fastlane/ folder, so a cwd-relative "secrets/live/..." misses with ENOENT.
     appstore_secrets = File.expand_path("../../../secrets/live/apple/appstore", __dir__)
     args = [
       "--bundle-id",   ios_config[:app_identifier],

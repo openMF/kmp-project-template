@@ -76,8 +76,10 @@ platform :mac do
 
     UI.success("✅ macOS PKG uploaded to TestFlight — processing in progress.")
   ensure
-    # Local: we use login.keychain-db directly (no custom keychain created), so no cleanup needed.
-    # CI:    composite action owns its own keychain lifecycle.
+    # The dedicated Match signing keychain is reclaimed at the START of the next build
+    # (delete-before-create in _setup_mac_signing_keychain_dedicated) and is never the default keychain
+    # locally, so nothing here can disturb the developer's login/default keychain. CI runners are
+    # ephemeral — no cleanup needed.
   end
 
   desc "One-shot: create proper Mac Installer Distribution cert in Apple Developer Portal + push to Match repo."
@@ -270,8 +272,9 @@ platform :mac do
       skip_metadata:     true,
     )
   ensure
-    # Local: login.keychain-db used directly — no custom keychain to delete.
-    # CI:    composite action owns cleanup.
+    # The dedicated Match signing keychain is reclaimed at the START of the next build
+    # (delete-before-create in _setup_mac_signing_keychain_dedicated) and is never the default keychain
+    # locally. CI runners are ephemeral — no cleanup needed.
   end
 
   # ── Helpers ────────────────────────────────────────────────────────────────
@@ -284,45 +287,54 @@ platform :mac do
   # Local: Match installs cert into login.keychain-db; MAC_KEYCHAIN_PATH points there.
   # CI:    composite action owns the keychain; lane reads build.keychain path + identities.
   def setup_mac_signing_keychain(options, mac_bundle_id)
-    if ENV["CI"].to_s != ""
-      _setup_mac_signing_keychain_ci(options, mac_bundle_id)
-    else
-      _setup_mac_signing_keychain_local(options, mac_bundle_id)
-    end
+    # ALWAYS sign from a dedicated Match-managed keychain (the openMF/ios-provisioning-profile flow),
+    # NEVER the developer's login.keychain. Match (readonly) installs the Apple Distribution + installer
+    # certs into it and we grant codesign/productsign non-interactive access via
+    # `security set-key-partition-list`. Without that grant the inside-out codesign of the Compose .app
+    # blocks on a keychain ACL prompt — on CI that was the ~6h hang in run 29113565899; locally it was a
+    # ~23-min hang → exit 1 (2026-12-17). login.keychain cannot be granted non-interactively (we do not
+    # own its password), so a dedicated keychain is the only reliable path on BOTH CI and local.
+    #
+    # make_default is CI-ONLY: the CI runner is ephemeral so the signing keychain is made default, but a
+    # LOCAL build must NEVER change the developer's default keychain (the "Keychain Not Found" drift
+    # class). Locally the keychain is only added to the search list and targeted explicitly via
+    # `codesign --keychain`.
+    _setup_mac_signing_keychain_dedicated(options, mac_bundle_id, make_default: ENV["CI"].to_s != "")
   end
 
-  # Build a throwaway keychain on CI from Match-managed certificates.
-  # macOS certs live in the same Match repo as iOS, so CI needs only MATCH_PASSWORD and the SSH
-  # key — never a .p12 pasted into a repository secret.
-  def _setup_mac_signing_keychain_ci(options, mac_bundle_id)
-    # macOS certs are managed by Fastlane Match (openMF/ios-provisioning-profile,
-    # OpenSSL-encrypted) — exactly like iOS. The tier-3 composite action only
-    # provides MATCH_PASSWORD + MATCH_GIT_PRIVATE_KEY (+ the ASC API key) and runs
-    # this lane; there is NO manual .p12 import (the MAC_*_CERTIFICATE_B64 secrets
-    # were not plain p12s — they are Match-encrypted, which `security import` rejects
-    # as "Unknown format").
-    #
-    # CI MUST use a DEDICATED keychain with a KNOWN password — not login.keychain-db.
-    # Match (readonly) imports the private key but can only run
-    # `security set-key-partition-list` (which grants codesign non-interactive access)
-    # when it owns the keychain password. Without that grant, codesign blocks FOREVER
-    # on a headless UI ACL prompt → the 6-hour timeout observed in run 29113565899
-    # (build + Match + provisioning all succeeded; codesign hung on "replacing existing
-    # signature"). A dedicated keychain closes that.
+  # Install Match-managed certificates into a DEDICATED keychain (CI and local alike) and grant
+  # codesign/productsign non-interactive access. macOS certs live in the same Match repo as iOS
+  # (openMF/ios-provisioning-profile, OpenSSL-encrypted) — only MATCH_PASSWORD + the SSH key are needed,
+  # never a .p12 pasted into a repository secret (the MAC_*_CERTIFICATE_B64 secrets are Match-encrypted,
+  # which `security import` rejects as "Unknown format").
+  def _setup_mac_signing_keychain_dedicated(options, mac_bundle_id, make_default: false)
+    # A DEDICATED keychain with a KNOWN password is required — not login.keychain-db. Match (readonly)
+    # imports the private key but can only run `security set-key-partition-list` (which grants codesign
+    # non-interactive access) when it owns the keychain password. Without that grant codesign blocks on a
+    # UI ACL prompt → the 6h timeout on CI run 29113565899 and the ~23-min local hang on 2026-12-17.
     kc_name     = "signing_temp.keychain-db"
     kc_password = ENV["MAC_KEYCHAIN_TEMP_PASSWORD"].to_s.empty? ? "mbl-ci-mac-signing" : ENV["MAC_KEYCHAIN_TEMP_PASSWORD"]
     kc_path     = File.expand_path("~/Library/Keychains/#{kc_name}")
 
+    # Local re-runs: the keychain may already exist from a prior build (CI runners are ephemeral, so this
+    # is a no-op there). Delete it first so create_keychain starts clean. It is never the default keychain
+    # locally, so this never touches the developer's login/default keychain.
+    begin
+      delete_keychain(name: kc_name) if File.exist?(kc_path)
+    rescue StandardError => e
+      UI.important("⚠️ could not remove stale signing keychain (#{e.message}); continuing")
+    end
+
     create_keychain(
       name:             kc_name,
       password:         kc_password,
-      default_keychain: true,
+      default_keychain: make_default,   # CI only — a local build must not change the dev's default keychain
       unlock:           true,
       timeout:          21_600,   # 6h — outlive the whole build; never auto-lock mid-codesign
       lock_when_sleeps: false,
       add_to_search_list: true,
     )
-    UI.message("🔐 Created dedicated CI signing keychain: #{kc_path}")
+    UI.message("🔐 Created dedicated Match signing keychain: #{kc_path} (default=#{make_default})")
 
     _setup_mac_signing_keychain_local(
       options, mac_bundle_id,
@@ -343,9 +355,9 @@ platform :mac do
     UI.message("🔓 Granted codesign/productsign partition access on #{kc_name}")
   end
 
-  # Fetch Match certificates into a TEMPORARY keychain for a local build.
-  # The login keychain is never touched, which is what stops a failed build from leaving the
-  # developer's default keychain altered.
+  # Fetch Match certificates into the dedicated signing keychain that the caller
+  # (_setup_mac_signing_keychain_dedicated) created and passes in. The developer's login keychain is
+  # never touched, so a failed build can never leave the default keychain altered.
   def _setup_mac_signing_keychain_local(options, mac_bundle_id, keychain_path: nil, keychain_name: nil, keychain_password: nil)
     cfg        = FastlaneConfig::IosConfig::BUILD_CONFIG
     ssh_key    = File.join(DEPLOYMENT_REPO_ROOT, cfg[:match_ssh_key_path])
@@ -353,8 +365,9 @@ platform :mac do
 
     ENV["MATCH_PASSWORD"] = match_pass.to_s if match_pass && ENV["MATCH_PASSWORD"].to_s.empty?
 
-    # CI passes a dedicated keychain (with a known password so Match sets the
-    # key-partition-list); local dev falls back to the unlocked login.keychain-db.
+    # The caller always passes the dedicated signing keychain (known password → Match can set the
+    # key-partition-list). The login.keychain-db fallback is a defensive last resort only; the normal
+    # path (CI and local) never uses it.
     login_kc = keychain_path || File.expand_path("~/Library/Keychains/login.keychain-db")
     UI.user_error!("signing keychain not found at #{login_kc}") unless File.exist?(login_kc)
 

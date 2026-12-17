@@ -287,18 +287,18 @@ platform :mac do
   # Local: Match installs cert into login.keychain-db; MAC_KEYCHAIN_PATH points there.
   # CI:    composite action owns the keychain; lane reads build.keychain path + identities.
   def setup_mac_signing_keychain(options, mac_bundle_id)
-    # ALWAYS sign from a dedicated Match-managed keychain (the openMF/ios-provisioning-profile flow),
-    # NEVER the developer's login.keychain. Match (readonly) installs the Apple Distribution + installer
+    # ALWAYS sign from the NAMED, PERSISTENT, MANAGED signing keychain `kpt-signing.keychain-db` (populated
+    # by the openMF/ios-provisioning-profile Match flow), NEVER the developer's login.keychain — so the
+    # system keychain stays untouched and safe. Match (readonly) installs the Apple Distribution + installer
     # certs into it and we grant codesign/productsign non-interactive access via
-    # `security set-key-partition-list`. Without that grant the inside-out codesign of the Compose .app
-    # blocks on a keychain ACL prompt — on CI that was the ~6h hang in run 29113565899; locally it was a
-    # ~23-min hang → exit 1 (2026-12-17). login.keychain cannot be granted non-interactively (we do not
-    # own its password), so a dedicated keychain is the only reliable path on BOTH CI and local.
+    # `security set-key-partition-list`. login.keychain cannot be granted non-interactively (we do not own
+    # its password), so a dedicated keychain is the only reliable path on BOTH CI and local.
     #
-    # make_default is CI-ONLY: the CI runner is ephemeral so the signing keychain is made default, but a
-    # LOCAL build must NEVER change the developer's default keychain (the "Keychain Not Found" drift
-    # class). Locally the keychain is only added to the search list and targeted explicitly via
-    # `codesign --keychain`.
+    # The keychain is generated if missing and REUSED thereafter (see _setup_mac_signing_keychain_dedicated):
+    # on a local GUI login the first codesign use of a freshly-imported key prompts once; persisting the
+    # keychain + skipping re-import keeps that a ONE-TIME authorization. make_default is CI-ONLY — a LOCAL
+    # build must NEVER change the developer's default keychain (the "Keychain Not Found" drift class); it is
+    # only added to the search list and targeted explicitly via `codesign --keychain`.
     _setup_mac_signing_keychain_dedicated(options, mac_bundle_id, make_default: ENV["CI"].to_s != "")
   end
 
@@ -308,47 +308,78 @@ platform :mac do
   # never a .p12 pasted into a repository secret (the MAC_*_CERTIFICATE_B64 secrets are Match-encrypted,
   # which `security import` rejects as "Unknown format").
   def _setup_mac_signing_keychain_dedicated(options, mac_bundle_id, make_default: false)
-    # A DEDICATED keychain with a KNOWN password is required — not login.keychain-db. Match (readonly)
-    # imports the private key but can only run `security set-key-partition-list` (which grants codesign
-    # non-interactive access) when it owns the keychain password. Without that grant codesign blocks on a
-    # UI ACL prompt → the 6h timeout on CI run 29113565899 and the ~23-min local hang on 2026-12-17.
-    kc_name     = "signing_temp.keychain-db"
-    kc_password = ENV["MAC_KEYCHAIN_TEMP_PASSWORD"].to_s.empty? ? "mbl-ci-mac-signing" : ENV["MAC_KEYCHAIN_TEMP_PASSWORD"]
+    # A NAMED, PERSISTENT, SHARED signing keychain — `kpt-signing.keychain-db` — owns ALL macOS signing.
+    # It is generated if missing, kept across runs, and whichever team member signs on a machine shares it,
+    # so the developer's login/default keychain is NEVER touched (it stays safe) and no per-run keychain
+    # surgery is needed. Match (readonly) imports the private key; we grant codesign/productsign
+    # non-interactive access via `security set-key-partition-list`.
+    #
+    # WHY PERSISTENT (not delete+recreate each run): on an INTERACTIVE GUI login the FIRST codesign use of a
+    # FRESHLY-IMPORTED key still shows the "allow access to key" dialog even with set-key-partition-list set
+    # (headless CI has no WindowServer, so it is silent there). Deleting + reimporting every local run
+    # re-triggered that dialog every single time — the ~23-min local hang / ~6h CI timeout class (2026-12-17,
+    # CI run 29113565899). By KEEPING the keychain and NOT re-importing when the valid identity is already
+    # present (reuse branch below), the operator authorizes once ("Always Allow") and every later local run
+    # is silent.
+    kc_name     = "kpt-signing.keychain-db"
+    kc_password = ENV["MAC_KEYCHAIN_TEMP_PASSWORD"].to_s.empty? ? "kpt-mac-signing" : ENV["MAC_KEYCHAIN_TEMP_PASSWORD"]
     kc_path     = File.expand_path("~/Library/Keychains/#{kc_name}")
 
-    # Local re-runs: the keychain may already exist from a prior build (CI runners are ephemeral, so this
-    # is a no-op there). Delete it first so create_keychain starts clean. It is never the default keychain
-    # locally, so this never touches the developer's login/default keychain.
-    begin
-      delete_keychain(name: kc_name) if File.exist?(kc_path)
-    rescue StandardError => e
-      UI.important("⚠️ could not remove stale signing keychain (#{e.message}); continuing")
+    # CI (ephemeral runner, make_default) rebuilds the keychain clean each run — headless, so a fresh import
+    # is silent and a clean keychain is more deterministic. A local build NEVER deletes it.
+    if make_default && File.exist?(kc_path)
+      begin
+        delete_keychain(name: kc_name)
+      rescue StandardError => e
+        UI.important("⚠️ could not remove stale signing keychain (#{e.message}); continuing")
+      end
     end
 
-    create_keychain(
-      name:             kc_name,
-      password:         kc_password,
-      default_keychain: make_default,   # CI only — a local build must not change the dev's default keychain
-      unlock:           true,
-      timeout:          21_600,   # 6h — outlive the whole build; never auto-lock mid-codesign
-      lock_when_sleeps: false,
-      add_to_search_list: true,
-    )
-    UI.message("🔐 Created dedicated Match signing keychain: #{kc_path} (default=#{make_default})")
+    # Does the managed keychain already hold a valid Apple Distribution identity? If so we REUSE it and skip
+    # the cert wipe+reimport (see _setup_mac_signing_keychain_local) so the imported key — and the operator's
+    # one-time keychain authorization — survives.
+    reuse_existing_cert = File.exist?(kc_path) &&
+      !`security find-identity -v -p codesigning #{kc_path.shellescape} 2>/dev/null`
+        .scan(/Apple Distribution|3rd Party Mac Developer Application/).empty?
+
+    if File.exist?(kc_path)
+      # Reuse the persistent keychain — unlock it (we own the password → non-interactive, no prompt) so
+      # signing works; it was added to the search list when first created.
+      sh("security unlock-keychain -p #{kc_password.shellescape} #{kc_path.shellescape}", log: false)
+      UI.message(
+        reuse_existing_cert \
+          ? "♻️  Reusing managed signing keychain #{kc_name} (valid identity present — no cert re-import, no re-prompt)" \
+          : "♻️  Reusing managed signing keychain #{kc_name} (no identity yet — Match will import once)",
+      )
+    else
+      # First time on this machine (or a fresh CI runner): generate it. It is only ever added to the search
+      # list; default_keychain is CI-only so a local build never changes the dev's default keychain.
+      create_keychain(
+        name:             kc_name,
+        password:         kc_password,
+        default_keychain: make_default,
+        unlock:           true,
+        timeout:          21_600,   # 6h — outlive the whole build; never auto-lock mid-codesign
+        lock_when_sleeps: false,
+        add_to_search_list: true,
+      )
+      UI.message("🔐 Created managed Match signing keychain: #{kc_path} (default=#{make_default})")
+    end
 
     _setup_mac_signing_keychain_local(
       options, mac_bundle_id,
-      keychain_path:     kc_path,
-      keychain_name:     kc_name,
-      keychain_password: kc_password,
+      keychain_path:       kc_path,
+      keychain_name:       kc_name,
+      keychain_password:   kc_password,
+      reuse_existing_cert: reuse_existing_cert,
     )
 
-    # Belt-and-braces: Match already grants `apple-tool:,apple:` when it owns the
-    # keychain password; explicitly add `codesign:` + `productsign:` so BOTH the .app
-    # codesign and the installer productsign are guaranteed non-interactive (a missing
-    # grant is what hung run 29113565899 for 6h). Idempotent; never fails the lane.
+    # Belt-and-braces: Match already grants `apple-tool:,apple:` when it owns the keychain password; re-assert
+    # it here so BOTH the .app codesign and the installer productsign are non-interactive on CI. Idempotent;
+    # never fails the lane. (On a local GUI session this alone does NOT suppress the first-use dialog for a
+    # freshly-imported key — that is what the persistent/reuse design above handles.)
     sh(
-      "security set-key-partition-list -S apple-tool:,apple:,codesign:,productsign: " \
+      "security set-key-partition-list -S apple-tool:,apple: " \
       "-s -k #{kc_password.shellescape} #{kc_path.shellescape} >/dev/null 2>&1 || true",
       log: false,
     )
@@ -358,7 +389,7 @@ platform :mac do
   # Fetch Match certificates into the dedicated signing keychain that the caller
   # (_setup_mac_signing_keychain_dedicated) created and passes in. The developer's login keychain is
   # never touched, so a failed build can never leave the default keychain altered.
-  def _setup_mac_signing_keychain_local(options, mac_bundle_id, keychain_path: nil, keychain_name: nil, keychain_password: nil)
+  def _setup_mac_signing_keychain_local(options, mac_bundle_id, keychain_path: nil, keychain_name: nil, keychain_password: nil, reuse_existing_cert: false)
     cfg        = FastlaneConfig::IosConfig::BUILD_CONFIG
     ssh_key    = File.join(DEPLOYMENT_REPO_ROOT, cfg[:match_ssh_key_path])
     match_pass = options[:match_password] || ENV["MATCH_PASSWORD"] || cfg[:match_password]
@@ -375,7 +406,13 @@ platform :mac do
     # Match re-installs its cert on every run, causing "ambiguous" errors when a
     # stale copy of the same-named cert remains. Wipe all copies before Match so
     # exactly one cert exists after the install.
-    _remove_duplicate_distribution_certs(login_kc)
+    #
+    # SKIPPED on reuse: when the persistent managed keychain already holds the valid identity, wiping it
+    # would force Match to re-import — minting a FRESH private key that re-triggers the interactive codesign
+    # "allow access" dialog on every local run. Leaving the cert in place lets Match detect it is already
+    # installed and SKIP the re-import, so the key (and the operator's one-time Always-Allow) persists and
+    # later runs are silent. CI always wipes (reuse_existing_cert is false there — the keychain is fresh).
+    _remove_duplicate_distribution_certs(login_kc) unless reuse_existing_cert
 
     match_base = {
       app_identifier:  mac_bundle_id,

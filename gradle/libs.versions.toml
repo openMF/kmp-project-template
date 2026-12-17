@@ -136,7 +136,7 @@ koinAnnotationsVersion = "4.2.2"
 #         (the same `web` entry as js) and needs applicationId/apiKey/projectId/authDomain populated.
 #         Also: cmp-share direct-to-app share (ShareOptions.targetPackage) + file:// → FileProvider
 #         content:// resolution; cmp-remote-config min/max app-version gate.
-kmptoolkit = "3.5.41"
+kmptoolkit = "3.5.44"
 
 # CMP Libraries
 compose-plugin = "1.13.0"

@@ -21,7 +21,7 @@ kotlin {
             implementation(projects.core.model)
             implementation(projects.core.store)
             // Cross-module sync API surface for LoanReminderUseCase.
-            implementation(projects.sync)
+            implementation(projects.coreBase.sync)
 
             implementation(libs.jb.compose.ui)
             implementation(libs.jb.compose.material3)

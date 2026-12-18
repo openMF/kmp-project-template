@@ -63,7 +63,7 @@ Nine files carry fences today:
 | `core/network/build.gradle.kts` · `.../di/ForkNetworkModule.kt` | demo endpoint plumbing |
 | `cmp-navigation/.../ForkShowcaseRegistry.kt` · `ForkBackboneRegistry.kt` | demo destinations |
 | `feature/home/.../di/HomeModule.kt` | the demo dashboard's bindings |
-| `sync/.../DataSyncWorker.kt` | demo sync jobs |
+| `core/sync/.../DataSyncWorker.kt` | demo sync jobs |
 | `app-profile/migration-ledger.yaml` | demo schema history |
 
 A fence that is opened and never closed, or demo code outside any fence, is the failure mode this

@@ -9,8 +9,8 @@
  */
 package kpt.feature.bills.notification
 
-import kpt.sync.NotificationContent
-import kpt.sync.WorkScheduler
+import kpt.core.base.sync.NotificationContent
+import kpt.core.base.sync.WorkScheduler
 import kotlin.time.Clock
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.ExperimentalTime

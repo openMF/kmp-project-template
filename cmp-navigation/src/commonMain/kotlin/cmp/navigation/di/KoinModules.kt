@@ -22,12 +22,13 @@ import kpt.core.base.platform.di.platformModule
 import kpt.core.base.security.DeepLinkValidator
 import kpt.core.base.security.SecurityPolicy
 import kpt.core.base.security.di.SecurityModule
+import kpt.core.base.sync.di.SyncModule
 import kpt.core.data.di.DataModule
 import kpt.core.database.di.DatabaseModule
 import kpt.core.datastore.di.DatastoreModule
 import kpt.core.model.config.AppSecurityConfig
 import kpt.core.store.di.appStoreModule
-import kpt.sync.di.SyncModule
+import kpt.core.sync.di.SyncDemoModule
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.core.qualifier.named
 import org.koin.dsl.module
@@ -93,5 +94,6 @@ object KoinModules {
         AppModule,
         AppLockWiringModule,
         SyncModule,
+        SyncDemoModule,
     )
 }

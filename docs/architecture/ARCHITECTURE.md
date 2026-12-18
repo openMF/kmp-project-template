@@ -38,7 +38,6 @@ Every top-level area of the repository — measured facts, plus authored signifi
 - [`scripts/`](tree/scripts.md)
 - [`secrets/`](tree/secrets.md)
 - [`supabase/`](tree/supabase.md)
-- [`sync/`](tree/sync.md)
 - [`tests/`](tree/tests.md)
 - [`tools/`](tree/tools.md)
 
@@ -60,6 +59,7 @@ One guide per module, named 1:1 with its training-corpus surface.
 - [`core-base/platform`](tree/core-base/platform.md)
 - [`core-base/security`](tree/core-base/security.md)
 - [`core-base/store`](tree/core-base/store.md)
+- [`core-base/sync`](tree/core-base/sync.md)
 - [`core-base/ui`](tree/core-base/ui.md)
 
 **`core/`** — fork-owned implementation; the codegen target
@@ -75,6 +75,7 @@ One guide per module, named 1:1 with its training-corpus surface.
 - [`core/network`](tree/core/network.md)  ·  contracts: `@ApiBinding`
 - [`core/platform`](tree/core/platform.md)
 - [`core/store`](tree/core/store.md)  ·  contracts: `@StoreProvider`, `@CacheKey`
+- [`core/sync`](tree/core/sync.md)
 - [`core/ui`](tree/core/ui.md)
 
 ### Cross-cutting

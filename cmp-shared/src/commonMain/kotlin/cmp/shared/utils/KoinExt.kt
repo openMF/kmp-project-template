@@ -16,7 +16,7 @@ import cmp.shared.generated.WorkerKmpAuto
 import kpt.core.base.common.logging.ReleaseLogPolicy
 import kpt.core.base.security.declareReleaseBuild
 import kpt.core.base.security.isReleaseBuild
-import kpt.sync.infra.initSyncNotifier
+import kpt.core.base.sync.infra.initSyncNotifier
 import org.koin.core.context.startKoin
 import org.koin.dsl.KoinAppDeclaration
 import org.koin.dsl.koinApplication

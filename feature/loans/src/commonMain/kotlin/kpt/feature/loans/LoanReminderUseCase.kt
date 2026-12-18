@@ -11,11 +11,11 @@ package kpt.feature.loans
 
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.atStartOfDayIn
+import kpt.core.base.sync.NotificationContent
+import kpt.core.base.sync.WorkHandle
+import kpt.core.base.sync.WorkMode
+import kpt.core.base.sync.WorkScheduler
 import kpt.core.model.banking.Loan
-import kpt.sync.NotificationContent
-import kpt.sync.WorkHandle
-import kpt.sync.WorkMode
-import kpt.sync.WorkScheduler
 import kotlin.time.Clock
 import kotlin.time.Duration.Companion.days
 import kotlin.time.ExperimentalTime

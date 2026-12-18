@@ -92,7 +92,8 @@ kotlin {
             // convention adds to :sync).
             implementation(libs.worker.compose.all)
             // Worker classes referenced from the @WorkerKmpWorkers annotation live here.
-            implementation(projects.sync)
+            implementation(projects.coreBase.sync)
+            implementation(projects.core.sync)
             // DataSyncWorker's constructor params come from core:data (CurrencyRepository,
             // MacroIndicatorsRepository) + core:datastore (SyncStatePersister). The
             // @WorkerKmpWorkers KSP codegen reads every worker ctor param type for Koin

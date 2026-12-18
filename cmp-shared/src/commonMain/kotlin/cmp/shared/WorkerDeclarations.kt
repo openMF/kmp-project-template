@@ -10,8 +10,8 @@
 package cmp.shared
 
 import io.github.mobilebytelabs.worker.app.WorkerKmpWorkers
-import kpt.sync.infra.DataSyncWorker
-import kpt.sync.infra.NotificationWorker
+import kpt.core.base.sync.infra.NotificationWorker
+import kpt.core.sync.infra.DataSyncWorker
 
 /**
  * Worker registry declaration site for the template's BASE workers (owner: template — do not fork-edit).

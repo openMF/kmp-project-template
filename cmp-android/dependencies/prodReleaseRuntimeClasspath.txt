@@ -12,6 +12,7 @@
 :core-base:platform
 :core-base:security
 :core-base:store
+:core-base:sync
 :core-base:ui
 :core:common
 :core:data
@@ -24,6 +25,7 @@
 :core:network
 :core:platform
 :core:store
+:core:sync
 :core:ui
 :feature:add-to-watchlist
 :feature:alerts
@@ -44,7 +46,6 @@
 :feature:settings
 :feature:showcase
 :feature:watchlist
-:sync
 androidx.activity:activity-compose:1.13.0
 androidx.activity:activity-ktx:1.13.0
 androidx.activity:activity:1.13.0

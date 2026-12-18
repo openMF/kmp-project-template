@@ -1,7 +1,7 @@
 # `core-base/`
 
 > **Kind:** Kotlin Multiplatform module group  
-> **Measured:** 565 tracked files — 483× `.kt`, 28× `.md`, 22× `.xml`, 13× `.kts`, 6× `.gitignore`
+> **Measured:** 582 tracked files — 497× `.kt`, 30× `.md`, 22× `.xml`, 14× `.kts`, 6× `.gitignore`
 
 ## Shape
 
@@ -17,7 +17,8 @@
 | `core-base/platform/` | 30 |
 | `core-base/datastore/` | 25 |
 | `core-base/common/` | 19 |
-| `core-base/data/` | 12 |
+| `core-base/sync/` | 18 |
+| `core-base/data/` | 11 |
 | `core-base/observability/` | 8 |
 | `core-base/firebase/` | 4 |
 | (files at the root) | 1 |
@@ -28,7 +29,7 @@
 |---|---|
 | `core-base:common` | 13 Kotlin files — [guide](core-base/common.md) |
 | `core-base:crypto` | 39 Kotlin files — [guide](core-base/crypto.md) |
-| `core-base:data` | 9 Kotlin files — [guide](core-base/data.md) |
+| `core-base:data` | 8 Kotlin files — [guide](core-base/data.md) |
 | `core-base:database` | 41 Kotlin files — [guide](core-base/database.md) |
 | `core-base:datastore` | 22 Kotlin files — [guide](core-base/datastore.md) |
 | `core-base:designsystem` | 46 Kotlin files — [guide](core-base/designsystem.md) |
@@ -38,6 +39,7 @@
 | `core-base:platform` | 25 Kotlin files — [guide](core-base/platform.md) |
 | `core-base:security` | 50 Kotlin files — [guide](core-base/security.md) |
 | `core-base:store` | 113 Kotlin files — [guide](core-base/store.md) |
+| `core-base:sync` | 15 Kotlin files — [guide](core-base/sync.md) |
 | `core-base:ui` | 85 Kotlin files — [guide](core-base/ui.md) |
 
 ## Docs in the tree
@@ -70,6 +72,8 @@ _Authored beside the code, where the module's own consumers read them._
 | `core-base/store/CONSUMPTION.md` | Consuming `core-base/store` (from `core/store`) |
 | `core-base/store/DEVELOPMENT.md` | `core-base/store` — DEVELOPMENT |
 | `core-base/store/README.md` | `core-base/store` — Framework-Shared State Infrastructure |
+| `core-base/sync/DEVELOPMENT.md` | `sync/` — DEVELOPMENT |
+| `core-base/sync/README.md` | sync/ |
 | `core-base/ui/CONSUMPTION.md` | Consuming `core-base/ui` |
 | `core-base/ui/MOTION.md` | Motion — core-base/ui |
 | `core-base/ui/README.md` | Documentation: core-base/ui Module |

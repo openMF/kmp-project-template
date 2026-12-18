@@ -171,6 +171,7 @@ include(":core-base:observability")
 include(":core-base:platform")
 include(":core-base:security")
 include(":core-base:store")
+include(":core-base:sync")
 include(":core-base:ui")
 
 check(JavaVersion.current().isCompatibleWith(JavaVersion.VERSION_17)) {
@@ -180,7 +181,7 @@ check(JavaVersion.current().isCompatibleWith(JavaVersion.VERSION_17)) {
     https://developer.android.com/build/jdks#jdk-config-in-studio
     """.trimIndent()
 }
-include(":sync")
+include(":core:sync")
 
 // Fork-owned module-include seam (B1/T11 white-label). A fork adds its own `include(":feature:x")`
 // lines in `settings.local.gradle.kts` — never in this template-synced file. Guarded so a `--clean`

@@ -23,18 +23,18 @@ instruction for this module. This guide is the architecture SoT; that surface is
 it reaches codegen. They are kept in step by `/kmp-project-template-retrain`
 (STEP CONTRACT-SCAN).
 
-<!-- api-docs:begin module=core/sync sha=b6c4bbc5c0c63db6dd3ac7d063d72353e355632f -->
+<!-- api-docs:begin module=core/sync sha=c57f98a203c113df0e342b392938c925f64bbf53 -->
 ## API reference
 
-_Generated from `core/sync` at tree `b6c4bbc5c0c6` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/sync` at tree `c57f98a203c1` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
-### `core/sync/src/commonMain/kotlin/kpt/core/sync/di/SyncDemoModule.kt`
+### `core/sync/src/commonMain/kotlin/kpt/core/sync/di/ForkSyncModule.kt`
 
 ```kotlin
-public val SyncDemoModule = module
+public val ForkSyncModule = module
 ```
-Fork-seam Koin module for `core/sync` — registers WHICH worker is the data-sync worker.
+Fork-consumer Koin module for `core/sync` — registers WHICH worker is the data-sync worker.
 
 ### `core/sync/src/commonMain/kotlin/kpt/core/sync/infra/DataSyncWorker.kt`
 

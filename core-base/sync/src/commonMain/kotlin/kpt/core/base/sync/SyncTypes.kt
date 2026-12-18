@@ -130,6 +130,9 @@ public enum class UniqueWorkPolicy {
  * data-sync worker" by this name rather than by a compile-time type, so the framework scheduler never
  * references a demo/fork worker class (which would drag a `core` module into `core-base`). The fork
  * binds this in its own DI — the template's demo binds `DataSyncWorkerClass("DataSyncWorker")` in
- * `core/sync`'s `SyncDemoModule`. When unbound (a notifications-only fork), `enqueueDataSync` fails fast.
+ * `core/sync`'s `ForkSyncModule`. When unbound (a notifications-only fork), `enqueueDataSync` fails fast.
  */
-public data class DataSyncWorkerClass(val value: String)
+public data class DataSyncWorkerClass(
+    /** The data-sync worker's simple class-name, the key worker-kmp resolves a worker by (e.g. `"DataSyncWorker"`). */
+    val value: String,
+)

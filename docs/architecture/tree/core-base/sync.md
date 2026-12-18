@@ -23,10 +23,10 @@ instruction for this module. This guide is the architecture SoT; that surface is
 it reaches codegen. They are kept in step by `/kmp-project-template-retrain`
 (STEP CONTRACT-SCAN).
 
-<!-- api-docs:begin module=core-base/sync sha=fdd07b4129c7b2b41550537f992810dc77ba8988 -->
+<!-- api-docs:begin module=core-base/sync sha=877509cb0c62a88f897309313eab3d6dee0fa727 -->
 ## API reference
 
-_Generated from `core-base/sync` at tree `fdd07b4129c7` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/sync` at tree `877509cb0c62` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is
@@ -170,15 +170,15 @@ What to do when a one-shot UNIQUE data-work is enqueued while one under the same
 </details>
 
 ```kotlin
-public data class DataSyncWorkerClass(val value: String)
+public data class DataSyncWorkerClass(
 ```
 The simple class-NAME of the fork's data-sync worker — the key worker-kmp resolves a worker by.
 
-<details><summary>Used in the template — <code>core/sync/src/commonMain/kotlin/kpt/core/sync/di/SyncDemoModule.kt:28</code></summary>
+<details><summary>Used in the template — <code>core/sync/src/commonMain/kotlin/kpt/core/sync/di/ForkSyncModule.kt:28</code></summary>
 
 ```kotlin
  */
-public val SyncDemoModule = module {
+public val ForkSyncModule = module {
     single { DataSyncWorkerClass(value = "DataSyncWorker") }
 }
 ```

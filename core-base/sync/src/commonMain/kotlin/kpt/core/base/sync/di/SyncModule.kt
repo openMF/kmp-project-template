@@ -31,7 +31,7 @@ import org.koin.dsl.module
  *  - KEPT: the `single<WorkScheduler> { DefaultWorkScheduler(...) }` binding. The scheduler is
  *    demo-agnostic — it schedules the data-sync worker by its registered class-NAME, read from the
  *    optional [DataSyncWorkerClass] the fork binds (the template's demo binds `"DataSyncWorker"` in
- *    `core/sync`'s `SyncDemoModule`). Absent that binding, data-sync enqueues fail fast with a clear
+ *    `core/sync`'s `ForkSyncModule`). Absent that binding, data-sync enqueues fail fast with a clear
  *    message while notification scheduling still works — so a notifications-only fork needs no worker.
  *
  * Requires the host app to have already wired `single<WorkManager> { ... }` via

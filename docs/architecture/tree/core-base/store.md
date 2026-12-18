@@ -18,10 +18,10 @@
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core-base/store sha=ace616352c7cf58830979b31228d6ef6bf339f47 -->
+<!-- api-docs:begin module=core-base/store sha=cbcf23721297b7987304a161d8e3eb9cbff24188 -->
 ## API reference
 
-_Generated from `core-base/store` at tree `ace616352c7c` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/store` at tree `cbcf23721297` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is
@@ -2171,9 +2171,9 @@ A form submission that did not reach the server, kept so it can be RESUMED in it
      */
     suspend fun save(slot: String, draft: FormDraft, failure: String? = null)
 
-    /** Drop the slot's draft — on a successful submit, or Discard. */
-    suspend fun delete(form: String, slot: String)
-}
+    /**
+     * Keep [draft] in its slot as a resume-only DRAFT — the user chose "Save & exit" on a form they
+     * had not finished. Unlike [save] with `failure = null` it is NOT queued for the syncer (there is
 ```
 
 </details>
@@ -2188,13 +2188,13 @@ object FormDraftJson
 ```
 The one JSON configuration drafts are written and read with.
 
-<details><summary>Used in the template — <code>core-base/store/src/commonMain/kotlin/kpt/core/base/store/submit/draft/FormDraftRepository.kt:97</code></summary>
+<details><summary>Used in the template — <code>core-base/store/src/commonMain/kotlin/kpt/core/base/store/submit/draft/FormDraftRepository.kt:112</code></summary>
 
 ```kotlin
                 formKey = draft.form,
                 uniqueKey = slot,
                 payloadJson = FormDraftJson.encode(FormDraft.serializer(), draft),
-                status = if (failure == null) SubmitOutboxStatus.PENDING.name else SubmitOutboxStatus.FAILED.name,
+                status = status.name,
                 createdAtMs = now,
                 updatedAtMs = now,
                 errorMessage = failure,
@@ -2231,6 +2231,7 @@ class FormDraftSlot<S, P>(
 - `fun observe(form: String, slot: String): Flow<SavedFormDraft?>` — The draft in `slot` of `form` — pending, retrying or failed — or null.
 - `fun observeAll(): Flow<List<SavedFormDraft>>` — Every draft of these forms, newest first — what Sync & Drafts lists.
 - `suspend fun save(slot: String, draft: FormDraft, failure: String? = null)` — Keep `draft` in its slot, replacing whatever was there. `failure` null = the submit never reached the server (offline): PENDING, and the syncer sends it on reconnect.
+- `suspend fun saveResumeOnly(slot: String, draft: FormDraft)` — Keep `draft` in its slot as a resume-only DRAFT — the user chose "Save & exit" on a form they had not finished.
 - `suspend fun delete(form: String, slot: String)` — Drop the slot's draft — on a successful submit, or Discard.
 
 ```kotlin
@@ -2295,5 +2296,5 @@ Why a write did not land, for a FAILED draft. `reasonOf` extracts the server's o
 
 ---
 
-_72 type(s), 126 function(s)/property(ies); 183 carry KDoc at source; 22 authored example(s); 80 live call site(s)._
+_72 type(s), 127 function(s)/property(ies); 184 carry KDoc at source; 22 authored example(s); 80 live call site(s)._
 <!-- api-docs:end -->

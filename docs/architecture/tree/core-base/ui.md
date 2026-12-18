@@ -33,10 +33,10 @@ copied after it, where the platform lets the app check:
 `copyText` now only clears its own clip on Android (it used to erase a newer copy), and on the web it
 writes `navigator.clipboard` (it did nothing before).
 
-<!-- api-docs:begin module=core-base/ui sha=ef1cff7b2e6c336646b063fb17d51d0d39dbac4e -->
+<!-- api-docs:begin module=core-base/ui sha=04261329a0320085d4a0c65956e9913803428e00 -->
 ## API reference
 
-_Generated from `core-base/ui` at tree `ef1cff7b2e6c` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/ui` at tree `04261329a032` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is

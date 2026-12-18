@@ -18,6 +18,12 @@ kotlin {
             // `@WorkerKmpWorkers` KSP resolves the supertype + the worker's public constructor param types.
             api(libs.worker.kmp)
 
+            // Re-export the template-owned core-base/sync (WorkScheduler, SyncManager, SyncTypes, SYNC_TAG,
+            // NotificationWorker). Consumers — forks AND feature modules — depend on core/sync ONLY and
+            // reach the whole sync surface through here; core-base/sync is never a direct dependency anywhere
+            // else (encapsulation — the same pattern as core/data re-exporting core-base/data).
+            api(projects.coreBase.sync)
+
             // DataSyncWorker's public constructor exposes core/data repositories + (via core.data's
             // api(coreBase.data)) the Synchronizer contract — `api` so the KSP codegen in cmp-shared
             // resolves those param types, exactly as the old top-level :sync module did.
@@ -25,11 +31,6 @@ kotlin {
 
             // SyncStatePersister + ChangeListVersions — DataSyncWorker's persister param + sync bookkeeping.
             api(projects.coreBase.datastore)
-
-            // DataSyncWorkerClass — SyncDemoModule registers the demo worker's class-name with the
-            // demo-agnostic core-base/sync scheduler. This module IS the fork seam: a fork swaps the
-            // registered name for its own data-sync worker.
-            implementation(projects.coreBase.sync)
 
             implementation(libs.kotlinx.coroutines.core)
             implementation(libs.kotlinx.datetime)

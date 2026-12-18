@@ -14,14 +14,19 @@ package kpt.core.base.sync
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
-/** Unique-work names for the two `sync/` workers. */
-public const val DATA_SYNC_WORK_NAME: String = "kpt.sync.DataSyncWorker"
-
 /**
  * Unique-work name PREFIX for scheduled notifications. A prefix, not a fixed name, because several notifications can
  * be in flight and each needs its own unique-work slot.
  */
 public const val NOTIFICATION_WORK_NAME_PREFIX: String = "kpt.sync.NotificationWorker"
+
+/**
+ * The worker-kmp tag that marks a worker as a DATA SYNC. Every sync worker is registered with this tag
+ * (`@WorkerKmpWorker(..., tags = [SYNC_TAG])` at the aggregation site, or `@WorkerKmp(tags = [SYNC_TAG])`
+ * in a fork module). `SyncManager` operates on the whole group: `isSyncing` observes it and `requestSync()`
+ * enqueues all of it — so there is no singular "the data-sync worker", any number participate.
+ */
+public const val SYNC_TAG: String = "sync"
 
 /**
  * Whether work runs as foreground (user-visible — notification + expedited
@@ -122,17 +127,3 @@ public enum class UniqueWorkPolicy {
     /** Cancel the in-flight run and start fresh. */
     REPLACE,
 }
-
-/**
- * The simple class-NAME of the fork's data-sync worker — the key worker-kmp resolves a worker by.
- *
- * `core-base/sync` is demo-agnostic: [kpt.core.base.sync.infra.DefaultWorkScheduler] schedules "the
- * data-sync worker" by this name rather than by a compile-time type, so the framework scheduler never
- * references a demo/fork worker class (which would drag a `core` module into `core-base`). The fork
- * binds this in its own DI — the template's demo binds `DataSyncWorkerClass("DataSyncWorker")` in
- * `core/sync`'s `ForkSyncModule`. When unbound (a notifications-only fork), `enqueueDataSync` fails fast.
- */
-public data class DataSyncWorkerClass(
-    /** The data-sync worker's simple class-name, the key worker-kmp resolves a worker by (e.g. `"DataSyncWorker"`). */
-    val value: String,
-)

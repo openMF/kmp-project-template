@@ -30,7 +30,6 @@ import io.github.mobilebytelabs.worker.periodicWorkRequest
 import io.github.mobilebytelabs.worker.workDataOf
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
-import kpt.core.base.sync.DATA_SYNC_WORK_NAME
 import kpt.core.base.sync.NOTIFICATION_WORK_NAME_PREFIX
 import kpt.core.base.sync.NotificationContent
 import kpt.core.base.sync.UniqueWorkPolicy
@@ -46,8 +45,6 @@ import kotlin.time.Duration
  * Default [WorkScheduler] — thin façade over worker-kmp's [WorkManager].
  *
  * Encodes the project's policies:
- *  - Data sync is unique-named under [DATA_SYNC_WORK_NAME] with KEEP — silent
- *    no-op if a sync is already in flight.
  *  - Notifications are one-shot with `initialDelay`; tagged with the worker's
  *    Uuid so [observeWork] can re-find them via [WorkManager.getWorkInfosByTag].
  *  - [WorkMode.Foreground] requests Android expedited execution via
@@ -56,31 +53,7 @@ import kotlin.time.Duration
  */
 public class DefaultWorkScheduler(
     private val workManager: WorkManager,
-    // The data-sync worker's registered class-NAME, supplied by the fork (DI, via DataSyncWorkerClass).
-    // core-base/sync is demo-agnostic: it schedules "the data-sync worker" by name, never by a
-    // compile-time reference to a demo/fork worker type — so no `core` worker leaks into `core-base`.
-    // Null = no data-sync worker registered (a notifications-only fork); enqueueDataSync then fails fast.
-    private val dataSyncWorkerClassName: String? = null,
 ) : WorkScheduler {
-
-    override suspend fun enqueueDataSync(mode: WorkMode): WorkHandle {
-        val workerClassName = checkNotNull(dataSyncWorkerClassName) {
-            "No data-sync worker registered — bind DataSyncWorkerClass (core/sync binds it to the demo " +
-                "\"DataSyncWorker\") so core-base/sync can schedule it by name."
-        }
-        val request = OneTimeWorkRequestBuilder<CoroutineWorker>(workerClassName).apply {
-            addTag(DATA_SYNC_WORK_NAME)
-            if (mode == WorkMode.Foreground) {
-                setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
-            }
-        }.build()
-        val id = workManager.enqueueUniqueWork(
-            uniqueWorkName = DATA_SYNC_WORK_NAME,
-            existingWorkPolicy = ExistingWorkPolicy.KEEP,
-            request = request,
-        )
-        return WorkHandle(id = id, uniqueName = DATA_SYNC_WORK_NAME)
-    }
 
     override suspend fun scheduleNotification(
         content: NotificationContent,
@@ -223,8 +196,9 @@ private fun WorkConstraints.toWorkerConstraints(): Constraints = Constraints.Bui
 }.build()
 
 // worker-kmp's workDataOf is vararg-only and WorkData is immutable (no incremental add), so building
-// it from a dynamic map requires a spread — hence this module's SpreadOperator exclude in detekt.yml,
-// the same carve-out the *-ksp processors get for adapting vararg APIs.
+// it from a dynamic map requires a spread — the same carve-out the *-ksp processors get for adapting
+// vararg APIs. Suppressed inline (core-base/sync has no module detekt.yml of its own).
+@Suppress("SpreadOperator")
 private fun Map<String, Any?>.toWorkData(): WorkData =
     workDataOf(*entries.map { it.key to it.value }.toTypedArray())
 

@@ -28,7 +28,6 @@ import kpt.core.database.di.DatabaseModule
 import kpt.core.datastore.di.DatastoreModule
 import kpt.core.model.config.AppSecurityConfig
 import kpt.core.store.di.appStoreModule
-import kpt.core.sync.di.ForkSyncModule
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.core.qualifier.named
 import org.koin.dsl.module
@@ -94,6 +93,5 @@ object KoinModules {
         AppModule,
         AppLockWiringModule,
         SyncModule,
-        ForkSyncModule,
     )
 }

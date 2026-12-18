@@ -10,9 +10,8 @@
 package kpt.core.base.sync.di
 
 import io.github.mobilebytelabs.worker.WorkManager
-import io.github.mobilebytelabs.worker.sync.di.SyncObserverKoinModule
+import io.github.mobilebytelabs.worker.registry.WorkerRegistry
 import kpt.core.base.common.manager.DispatcherManager
-import kpt.core.base.sync.DataSyncWorkerClass
 import kpt.core.base.sync.WorkScheduler
 import kpt.core.base.sync.infra.DefaultSyncManager
 import kpt.core.base.sync.infra.DefaultWorkScheduler
@@ -20,37 +19,26 @@ import kpt.core.base.sync.infra.SyncManager
 import org.koin.dsl.module
 
 /**
- * Framework Koin module for `core-base/sync` — the demo-agnostic scheduling layer.
+ * Framework Koin module for `core-base/sync` — the demo-agnostic, plural scheduling layer.
  *
- * Worker-kmp single-API migration (v4.0.0):
- *  - The 4 per-platform `expect/actual provideSyncManager(...)` files are gone. `SyncManager` is now
- *    bound ONCE in commonMain to [DefaultSyncManager], a thin façade over the worker-kmp single-API:
- *    `isSyncing` ← `UniqueWorkObserver.isRunning(DATA_SYNC_WORK_NAME)` (bound by the included
- *    [SyncObserverKoinModule], commonMain-only, no per-platform actuals — web/wasmJs real as of
- *    worker-kmp 4.0.12); `requestSync()` → [WorkScheduler.enqueueDataSync] on `DispatcherManager.appScope`.
- *  - KEPT: the `single<WorkScheduler> { DefaultWorkScheduler(...) }` binding. The scheduler is
- *    demo-agnostic — it schedules the data-sync worker by its registered class-NAME, read from the
- *    optional [DataSyncWorkerClass] the fork binds (the template's demo binds `"DataSyncWorker"` in
- *    `core/sync`'s `ForkSyncModule`). Absent that binding, data-sync enqueues fail fast with a clear
- *    message while notification scheduling still works — so a notifications-only fork needs no worker.
+ *  - `WorkScheduler` → [DefaultWorkScheduler]: the generic scheduling surface (`enqueueUniqueData<T>` /
+ *    `schedulePeriodicData<T>` / notifications / observe / cancel). It references no concrete worker.
+ *  - `SyncManager` → [DefaultSyncManager]: the global sync affordance over the `SYNC_TAG` worker GROUP —
+ *    `isSyncing` = `WorkManager.isAnyWorkActiveByTag("sync")`, `requestSync()` = `WorkManager.enqueueAllByTag`.
+ *    It takes the single `WorkerRegistry` worker-kmp loads into Koin, and `DispatcherManager.appScope` for
+ *    the advisory (non-suspending) `requestSync`. No per-platform actuals, no per-worker binding — any
+ *    number of `sync`-tagged workers participate.
  *
- * Requires the host app to have already wired `single<WorkManager> { ... }` via
- * `WorkerKmpAuto.install()` (codegen-emitted by `cmp-worker-app-plugin` from the
- * `@WorkerKmpWorkers` annotation in `cmp-shared`), and `DispatcherManager` from `core-base/common`'s
- * `CommonModule` (both already in `KoinModules.allModules`).
+ * Requires the host app to have wired `WorkManager` + the `WorkerRegistry` via `WorkerKmpAuto.install()`
+ * (codegen from the `@WorkerKmpWorker` sites in `cmp-shared`), and `DispatcherManager` from
+ * `core-base/common`'s `CommonModule` — all already in `KoinModules.allModules`.
  */
 public val SyncModule = module {
-    includes(SyncObserverKoinModule)
-    single<WorkScheduler> {
-        DefaultWorkScheduler(
-            workManager = get<WorkManager>(),
-            dataSyncWorkerClassName = getOrNull<DataSyncWorkerClass>()?.value,
-        )
-    }
+    single<WorkScheduler> { DefaultWorkScheduler(workManager = get<WorkManager>()) }
     single<SyncManager> {
         DefaultSyncManager(
-            workScheduler = get(),
-            uniqueWorkObserver = get(),
+            workManager = get<WorkManager>(),
+            registry = get<WorkerRegistry>(),
             scope = get<DispatcherManager>().appScope,
         )
     }

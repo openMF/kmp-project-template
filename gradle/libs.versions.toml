@@ -215,7 +215,17 @@ sqliteWeb = "2.7.0"
 #   so this change ALSO removes the now-obsolete `notCompatibleWithConfigurationCache` workaround in
 #   build-logic's WorkerComposeConventionPlugin — worker codegen is now config-cache-REUSED, not discarded.
 #   (The config-cache discard seen on the prior pin was that pre-fix codegen behavior, NOT a 4.0.12 defect.)
-worker-version = "4.0.12"
+# 4.0.13: @WorkerKmp class-level self-registration + intrinsic tags + WorkManager.isAnyWorkActiveByTag /
+#   enqueueAllByTag + WorkerRegistry tag helpers (observe/enqueue a GROUP of workers by tag).
+# 4.0.14: @Repeatable @WorkerKmpWorker(worker, tags=[...]) — cross-module tagged registration. Placed at the
+#   aggregation site (cmp-shared, which depends on every worker-owning module), the KSP resolves the worker
+#   KClass CROSS-module AND attaches the tags, so a worker in core/sync or core-base/sync lands in the single
+#   WorkerRegistry WITH its tags. This is what lets `sync`-tagged workers across the two-tier split join
+#   isAnyWorkActiveByTag/enqueueAllByTag — so SyncManager is tag-driven (isSyncing = isAnyWorkActiveByTag("sync"),
+#   requestSync = enqueueAllByTag("sync", registry)) and the former per-worker DataSyncWorkerClass binding +
+#   ForkSyncModule are deleted. A fork adds a sync worker by writing one @WorkerKmpWorker(..., tags=["sync"])
+#   line at the cmp-shared site (or @WorkerKmp(tags=["sync"]) in its own module). worker-kmp PRs #85/#87.
+worker-version = "4.0.14"
 # KMPNotifier — Kotlin Multiplatform local + push notifications (Android/iOS/Desktop/Web).
 kmpnotifier = "2.0.0"
 

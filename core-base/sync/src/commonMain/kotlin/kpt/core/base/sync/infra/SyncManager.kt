@@ -14,23 +14,21 @@ import kotlinx.coroutines.flow.Flow
 /**
  * Observer surface for the in-flight sync state. NiA-port.
  *
- * Single binary signal — `isSyncing` — collected by composables that want to
- * surface "Refreshing…" indicators globally (typically the top app bar, the
- * home dashboard hero, etc.). `requestSync()` lets any caller kick off a
- * one-shot data sync without depending on `WorkScheduler` directly.
+ * Single binary signal — `isSyncing` — collected by composables that want to surface "Refreshing…"
+ * indicators globally (top app bar, home dashboard hero, …). `requestSync()` lets any caller kick off a
+ * sync without depending on worker-kmp directly.
  *
- * **One commonMain implementation, every platform.** The implementation is
- * [kpt.core.base.sync.infra.DefaultSyncManager] in the `sync/` module, bound once in
- * `kpt.core.base.sync.di.SyncModule` — there are no per-platform actuals. It is a thin façade over the
- * worker-kmp single-API surface:
- *  - `isSyncing` delegates to worker-kmp's `UniqueWorkObserver.isRunning(DATA_SYNC_WORK_NAME)`
- *    (bound via `SyncObserverKoinModule`, which `SyncModule` includes) — real work-state observation
- *    on Android / iOS / Desktop / Web alike (web incl. wasmJs as of worker-kmp 4.0.12).
- *  - `requestSync()` enqueues a one-shot sync through `WorkScheduler.enqueueDataSync()`.
+ * **One commonMain implementation, every platform, PLURAL.** The implementation is
+ * [kpt.core.base.sync.infra.DefaultSyncManager], bound once in `kpt.core.base.sync.di.SyncModule` — no
+ * per-platform actuals. It operates on the whole group of workers tagged [kpt.core.base.sync.SYNC_TAG], so
+ * it covers ANY NUMBER of sync workers without naming one:
+ *  - `isSyncing` ← `WorkManager.isAnyWorkActiveByTag("sync")` — true while ANY `sync`-tagged worker is
+ *    active, on Android / iOS / Desktop / Web alike (web incl. wasmJs).
+ *  - `requestSync()` ← `WorkManager.enqueueAllByTag("sync", registry)` — enqueues EVERY `sync`-tagged worker.
  *
- * Keeping this template-owned façade (rather than exposing `UniqueWorkObserver`/`WorkScheduler`
- * directly) gives consumers a stable, intention-revealing `isSyncing`/`requestSync()` API decoupled
- * from the worker-kmp types — the same decoupling rationale as `WorkScheduler` over `WorkManager`.
+ * Keeping this template-owned façade (rather than exposing the worker-kmp `WorkManager` tag API directly)
+ * gives consumers a stable, intention-revealing `isSyncing`/`requestSync()` API — the same decoupling
+ * rationale as `WorkScheduler` over `WorkManager`.
  */
 interface SyncManager {
     /** Whether a sync is in flight — drives the refreshing affordance without each screen tracking it. */

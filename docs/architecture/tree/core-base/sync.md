@@ -6,7 +6,7 @@
 
 ## Principal types
 
-`DataSyncWorkerClass`, `DefaultSyncManager`, `DefaultWorkScheduler`, `NotificationContent`, `NotificationWorker`, `SyncManager`, `UniqueWorkPolicy`, `WorkConstraints`, `WorkHandle`, `WorkMode`, `WorkNetwork`, `WorkScheduler`, `WorkStatus`
+`DefaultSyncManager`, `DefaultWorkScheduler`, `NotificationContent`, `NotificationWorker`, `SyncManager`, `UniqueWorkPolicy`, `WorkConstraints`, `WorkHandle`, `WorkMode`, `WorkNetwork`, `WorkScheduler`, `WorkStatus`
 
 <!-- scaffold:end -->
 ## Contract
@@ -23,10 +23,10 @@ instruction for this module. This guide is the architecture SoT; that surface is
 it reaches codegen. They are kept in step by `/kmp-project-template-retrain`
 (STEP CONTRACT-SCAN).
 
-<!-- api-docs:begin module=core-base/sync sha=877509cb0c62a88f897309313eab3d6dee0fa727 -->
+<!-- api-docs:begin module=core-base/sync sha=5228cc2aff64beb768e298f8ebaa528ddee47862 -->
 ## API reference
 
-_Generated from `core-base/sync` at tree `877509cb0c62` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/sync` at tree `5228cc2aff64` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is
@@ -41,7 +41,7 @@ public enum class WorkMode
 ```
 Whether work runs as foreground (user-visible — notification + expedited quota request) or background (silent). On platforms other than Android the distinction collapses to a single execution mode — see `WorkScheduler` KDoc.
 
-<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/LoanReminderUseCase.kt:64</code></summary>
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/LoanReminderUseCase.kt:63</code></summary>
 
 ```kotlin
             ),
@@ -50,7 +50,7 @@ Whether work runs as foreground (user-visible — notification + expedited quota
         )
     }
 
-    /** Pull-to-refresh handler. Returns the in-flight (or just-enqueued) data sync handle. */
+    /**
 ```
 
 </details>
@@ -60,7 +60,7 @@ public data class WorkHandle(
 ```
 Reified result handle of a `WorkScheduler` call. Returned by all enqueue + schedule methods. The `uniqueName` is populated for unique-named enqueues (e.g. data sync); null for one-off notification scheduling.
 
-<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/LoanReminderUseCase.kt:54</code></summary>
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/LoanReminderUseCase.kt:53</code></summary>
 
 ```kotlin
      *   past; otherwise the [WorkHandle] for the scheduled notification.
@@ -79,7 +79,7 @@ public enum class WorkStatus
 ```
 Observable lifecycle state of an enqueued `WorkRequest`. Mirrors `WorkInfo.State` in worker-kmp; collapsed to the user-meaningful slice the `WorkScheduler.observeWork` caller cares about.
 
-<details><summary>Used in the template — <code>feature/loans/src/commonTest/kotlin/kpt/feature/loans/LoanReminderUseCaseTest.kt:69</code></summary>
+<details><summary>Used in the template — <code>feature/loans/src/commonTest/kotlin/kpt/feature/loans/LoanReminderUseCaseTest.kt:64</code></summary>
 
 ```kotlin
         }
@@ -117,7 +117,7 @@ public enum class WorkNetwork
 ```
 The network precondition a scheduled data-work unit must meet before the platform runs it. A sync/-owned enum so consumers never import worker-kmp's `NetworkType` — `kpt.core.base.sync.infra.DefaultWorkScheduler` maps it across.
 
-<details><summary>Used in the template — <code>core-base/sync/src/commonMain/kotlin/kpt/core/base/sync/infra/DefaultWorkScheduler.kt:217</code></summary>
+<details><summary>Used in the template — <code>core-base/sync/src/commonMain/kotlin/kpt/core/base/sync/infra/DefaultWorkScheduler.kt:190</code></summary>
 
 ```kotlin
     setRequiredNetworkType(
@@ -136,7 +136,7 @@ public data class WorkConstraints(
 ```
 Preconditions a scheduled data-work unit must meet before the platform runs it.
 
-<details><summary>Used in the template — <code>feature/loans/src/commonTest/kotlin/kpt/feature/loans/LoanReminderUseCaseTest.kt:76</code></summary>
+<details><summary>Used in the template — <code>feature/loans/src/commonTest/kotlin/kpt/feature/loans/LoanReminderUseCaseTest.kt:71</code></summary>
 
 ```kotlin
             workerClassName: String,
@@ -155,7 +155,7 @@ public enum class UniqueWorkPolicy
 ```
 What to do when a one-shot UNIQUE data-work is enqueued while one under the same name is pending.
 
-<details><summary>Used in the template — <code>feature/loans/src/commonTest/kotlin/kpt/feature/loans/LoanReminderUseCaseTest.kt:78</code></summary>
+<details><summary>Used in the template — <code>feature/loans/src/commonTest/kotlin/kpt/feature/loans/LoanReminderUseCaseTest.kt:73</code></summary>
 
 ```kotlin
             constraints: WorkConstraints,
@@ -165,22 +165,6 @@ What to do when a one-shot UNIQUE data-work is enqueued while one under the same
         ): WorkHandle = WorkHandle(id = fixedId, uniqueName = uniqueName)
 
         override suspend fun schedulePeriodicData(
-```
-
-</details>
-
-```kotlin
-public data class DataSyncWorkerClass(
-```
-The simple class-NAME of the fork's data-sync worker — the key worker-kmp resolves a worker by.
-
-<details><summary>Used in the template — <code>core/sync/src/commonMain/kotlin/kpt/core/sync/di/ForkSyncModule.kt:28</code></summary>
-
-```kotlin
- */
-public val ForkSyncModule = module {
-    single { DataSyncWorkerClass(value = "DataSyncWorker") }
-}
 ```
 
 </details>
@@ -223,7 +207,6 @@ class BillNotificationGatewayImpl(
 
 </details>
 
-- `public suspend fun enqueueDataSync(mode: WorkMode = WorkMode.Background): WorkHandle` — Enqueue a one-shot data sync (fans out the in-process `List<Syncable>` via the `DataSyncWorker`'s explicit awaitAll). Unique-named `DATA_SYNC_WORK_NAME` under KEEP policy so re-invocations don't pile up.
 - `public suspend fun scheduleNotification(` — Schedule a one-shot notification. The `NotificationWorker` posts the notification via the multiplatform KMPNotifier `localNotifier` (see `SyncNotifier.kt`).
 - `public suspend fun schedulePeriodicNotification(` — A notification that repeats every `interval` (a daily reminder, a weekly digest) until cancelled.
 - `public fun observeWork(handle: WorkHandle): Flow<WorkStatus>` — Observe a previously-enqueued work unit. Emits a `WorkStatus` every time the underlying `WorkInfo` transitions.
@@ -237,23 +220,23 @@ class BillNotificationGatewayImpl(
 ```kotlin
 public val SyncModule = module
 ```
-Framework Koin module for `core-base/sync` — the demo-agnostic scheduling layer. Worker-kmp single-API migration (v4.0.0): - The 4 per-platform `expect/actual provideSyncManager(...)` files are gone.
+Framework Koin module for `core-base/sync` — the demo-agnostic, plural scheduling layer.
 
 ### `core-base/sync/src/commonMain/kotlin/kpt/core/base/sync/infra/DefaultSyncManager.kt`
 
 ```kotlin
 public class DefaultSyncManager(
 ```
-The one commonMain `SyncManager` — a thin template-owned façade over the worker-kmp single-API surface, bound once in `kpt.core.base.sync.di.SyncModule`. No per-platform actuals: the cross-platform behavior (incl.
+The one commonMain `SyncManager` — a thin template-owned façade over worker-kmp's tag API, bound once in `kpt.core.base.sync.di.SyncModule`.
 
-<details><summary>Used in the template — <code>core-base/sync/src/commonMain/kotlin/kpt/core/base/sync/di/SyncModule.kt:51</code></summary>
+<details><summary>Used in the template — <code>core-base/sync/src/commonMain/kotlin/kpt/core/base/sync/di/SyncModule.kt:39</code></summary>
 
 ```kotlin
-    }
+    single<WorkScheduler> { DefaultWorkScheduler(workManager = get<WorkManager>()) }
     single<SyncManager> {
         DefaultSyncManager(
-            workScheduler = get(),
-            uniqueWorkObserver = get(),
+            workManager = get<WorkManager>(),
+            registry = get<WorkerRegistry>(),
             scope = get<DispatcherManager>().appScope,
         )
 ```
@@ -265,18 +248,18 @@ The one commonMain `SyncManager` — a thin template-owned façade over the work
 ```kotlin
 public class DefaultWorkScheduler(
 ```
-Default `WorkScheduler` — thin façade over worker-kmp's `WorkManager`. Encodes the project's policies: - Data sync is unique-named under `DATA_SYNC_WORK_NAME` with KEEP — silent no-op if a sync is already in flight.
+Default `WorkScheduler` — thin façade over worker-kmp's `WorkManager`.
 
-<details><summary>Used in the template — <code>core-base/sync/src/commonMain/kotlin/kpt/core/base/sync/di/SyncModule.kt:45</code></summary>
+<details><summary>Used in the template — <code>core-base/sync/src/commonMain/kotlin/kpt/core/base/sync/di/SyncModule.kt:37</code></summary>
 
 ```kotlin
-    includes(SyncObserverKoinModule)
-    single<WorkScheduler> {
-        DefaultWorkScheduler(
+ */
+public val SyncModule = module {
+    single<WorkScheduler> { DefaultWorkScheduler(workManager = get<WorkManager>()) }
+    single<SyncManager> {
+        DefaultSyncManager(
             workManager = get<WorkManager>(),
-            dataSyncWorkerClassName = getOrNull<DataSyncWorkerClass>()?.value,
-        )
-    }
+            registry = get<WorkerRegistry>(),
 ```
 
 </details>
@@ -288,7 +271,7 @@ public class NotificationWorker(
 ```
 One-shot notification worker. Reads `NotificationContent` from `inputData` + posts a local notification via `renderNotification` — backed by the multiplatform KMPNotifier library. See `initSyncNotifier` for the one-time setup.
 
-<details><summary>Used in the template — <code>core-base/sync/src/commonMain/kotlin/kpt/core/base/sync/SyncTypes.kt:24</code></summary>
+<details><summary>Used in the template — <code>core-base/sync/src/commonMain/kotlin/kpt/core/base/sync/SyncTypes.kt:21</code></summary>
 
 ```kotlin
  * be in flight and each needs its own unique-work slot.
@@ -296,8 +279,8 @@ One-shot notification worker. Reads `NotificationContent` from `inputData` + pos
 public const val NOTIFICATION_WORK_NAME_PREFIX: String = "kpt.sync.NotificationWorker"
 
 /**
- * Whether work runs as foreground (user-visible — notification + expedited
- * quota request) or background (silent). On platforms other than Android the
+ * The worker-kmp tag that marks a worker as a DATA SYNC. Every sync worker is registered with this tag
+ * (`@WorkerKmpWorker(..., tags = [SYNC_TAG])` at the aggregation site, or `@WorkerKmp(tags = [SYNC_TAG])`
 ```
 
 </details>
@@ -307,18 +290,17 @@ public const val NOTIFICATION_WORK_NAME_PREFIX: String = "kpt.sync.NotificationW
 ```kotlin
 interface SyncManager
 ```
-Observer surface for the in-flight sync state. NiA-port. Single binary signal — `isSyncing` — collected by composables that want to surface "Refreshing…" indicators globally (typically the top app bar, the home dashboard hero, etc.).
+Observer surface for the in-flight sync state. NiA-port. Single binary signal — `isSyncing` — collected by composables that want to surface "Refreshing…" indicators globally (top app bar, home dashboard hero, …).
 
-<details><summary>Used in the template — <code>core-base/sync/src/commonMain/kotlin/kpt/core/base/sync/di/SyncModule.kt:50</code></summary>
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/LoanReminderUseCase.kt:40</code></summary>
 
 ```kotlin
-        )
-    }
-    single<SyncManager> {
-        DefaultSyncManager(
-            workScheduler = get(),
-            uniqueWorkObserver = get(),
-            scope = get<DispatcherManager>().appScope,
+public class LoanReminderUseCase(
+    private val scheduler: WorkScheduler,
+    private val syncManager: SyncManager,
+    private val now: () -> Instant = { Clock.System.now() },
+    private val timeZone: TimeZone = TimeZone.currentSystemDefault(),
+) {
 ```
 
 </details>
@@ -335,5 +317,5 @@ Local-notification support for the `sync/` module, backed by `KMPNotifier`(https
 
 ---
 
-_13 type(s), 12 function(s)/property(ies); 25 carry KDoc at source; 1 authored example(s); 13 live call site(s)._
+_12 type(s), 11 function(s)/property(ies); 23 carry KDoc at source; 1 authored example(s); 12 live call site(s)._
 <!-- api-docs:end -->

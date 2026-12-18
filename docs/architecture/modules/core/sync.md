@@ -5,24 +5,25 @@
 
 ## Purpose
 
-The **fork seam for data sync** — the project-owned half of the two-tier sync split. It holds the
-demo `DataSyncWorker` and the one binding that tells the demo-agnostic `core-base/sync` scheduler WHICH
-worker is the data-sync worker. This is where a fork customizes sync: swap the demo worker for its own,
-register that worker's class-name, and `WorkScheduler.enqueueDataSync()` / `SyncManager.requestSync()`
-drive it unchanged. Mirrors the `core-base/store` → `core/store` (`ForkScreenStateDefaults`) seam pattern.
+The **fork-consumer tier for sync** and the single sync entry point. It holds the demo `DataSyncWorker`
+and **re-exports the template-owned `core-base/sync`** (`api`), so forks + feature modules depend on
+`core/sync` only and never on `core-base/sync` directly (encapsulation; mirrors `core/data` over
+`core-base/data`). This is where a fork customizes data sync — write a worker here (or in a feature
+module) and it joins the sync group by its tag, with no change to `core-base/sync`.
 
 ## Contract
 
-- **`DataSyncWorker`** — the template's demo data-sync worker. Implements `Synchronizer` (from
-  `core-base/data`) so its two `Syncable` collaborators (`CurrencyRepository`, `MacroIndicatorsRepository`
-  from `core/data`) read/write `ChangeListVersions` through it; persists via `SyncStatePersister`
-  (`core-base/datastore`). `awaitAll` shape = partial failure is full failure → `WorkResult.retry()`.
-  Registered for instantiation by the `@WorkerKmpWorkers` declaration in `cmp-shared` (not bound here).
-- **`ForkSyncModule`** (Koin `Module`) — binds `DataSyncWorkerClass("DataSyncWorker")`, registering the
-  worker's class-name with the template-owned `core-base/sync` scheduler. **This is the fork-customization
-  point** (named like `core/store`'s `ForkStoreModule`): a fork replaces the worker class + this registered
-  name with its own data-sync worker. Aggregated into the app graph via `KoinModules.allModules`.
+- **`api(core-base/sync)`** — re-exports the whole scheduling surface (`WorkScheduler`, `SyncManager`,
+  `SyncTypes`, `SYNC_TAG`, `NotificationWorker`). Consumers reach it through `core/sync`.
+- **`DataSyncWorker`** — the template's demo data-sync worker. Implements `Synchronizer` (`core-base/data`)
+  so its `Syncable` collaborators (`CurrencyRepository`, `MacroIndicatorsRepository` from `core/data`)
+  read/write `ChangeListVersions` through it; persists via `SyncStatePersister` (`core-base/datastore`).
+  `awaitAll` shape = partial failure is full failure → `WorkResult.retry()`. It is registered + tagged at
+  the `cmp-shared` aggregation site via `@WorkerKmpWorker(DataSyncWorker::class, tags = [SYNC_TAG])`, so it
+  joins `SyncManager`'s `sync` group. No per-worker Koin binding exists — worker-kmp's registry + factory
+  handle registration.
 
-A fork adds its own data-sync worker by (1) writing the worker here (or in a feature module), (2) adding it
-to `cmp-shared`'s `@WorkerKmpWorkers`, and (3) binding its class-name via `DataSyncWorkerClass`. No change
-to `core-base/sync` is needed — that is the point of the two-tier split.
+**How a fork adds a sync worker** (any number): write the `CoroutineWorker`, then either annotate the class
+`@WorkerKmp(tags = ["sync"])` in its own module, OR add one `@WorkerKmpWorker(MyWorker::class, tags = ["sync"])`
+line at the `cmp-shared` site. Either carries the `sync` tag, so `SyncManager.isSyncing` / `requestSync()`
+pick it up automatically — and there is no template binding to edit.

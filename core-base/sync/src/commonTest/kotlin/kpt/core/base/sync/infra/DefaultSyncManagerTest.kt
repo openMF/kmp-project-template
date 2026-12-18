@@ -11,113 +11,98 @@
 
 package kpt.core.base.sync.infra
 
+import io.github.mobilebytelabs.worker.ExistingPeriodicWorkPolicy
+import io.github.mobilebytelabs.worker.ExistingWorkPolicy
+import io.github.mobilebytelabs.worker.OneTimeWorkRequest
+import io.github.mobilebytelabs.worker.PeriodicWorkRequest
 import io.github.mobilebytelabs.worker.WorkInfo
-import io.github.mobilebytelabs.worker.sync.UniqueWorkObserver
+import io.github.mobilebytelabs.worker.WorkManager
+import io.github.mobilebytelabs.worker.registry.workerRegistry
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
-import kpt.core.base.sync.DATA_SYNC_WORK_NAME
-import kpt.core.base.sync.NotificationContent
-import kpt.core.base.sync.UniqueWorkPolicy
-import kpt.core.base.sync.WorkConstraints
-import kpt.core.base.sync.WorkHandle
-import kpt.core.base.sync.WorkMode
-import kpt.core.base.sync.WorkScheduler
-import kpt.core.base.sync.WorkStatus
+import kpt.core.base.sync.SYNC_TAG
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import kotlin.time.Duration
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
 /**
- * `DefaultSyncManager` is a thin façade over worker-kmp's single-API surface. These tests pin the
- * two delegations the global "Refreshing…" affordance + manual-refresh rely on: `isSyncing` reads
- * the unique data-sync work name from [UniqueWorkObserver], and `requestSync()` enqueues one sync
- * through [WorkScheduler].
+ * `DefaultSyncManager` is a thin façade over worker-kmp's tag API, and it is PLURAL — it operates on the
+ * whole `SYNC_TAG` worker group, never a single worker. These tests pin the two delegations: `isSyncing`
+ * observes active work under [SYNC_TAG], and `requestSync()` enqueues every worker the registry carries
+ * under [SYNC_TAG].
  */
 class DefaultSyncManagerTest {
 
-    /** Returns a fixed `isRunning` flow and records which unique-work name was observed. */
-    private class FakeUniqueWorkObserver(private val running: Boolean) : UniqueWorkObserver {
-        val observedNames = mutableListOf<String>()
+    /** Records the tag `isSyncing` observes + the unique names `requestSync` enqueues. */
+    private class FakeWorkManager(private val activeByTag: List<WorkInfo>) : WorkManager {
+        var observedTag: String? = null
+        val enqueuedUniqueNames = mutableListOf<String>()
+        private val fixedId = Uuid.random()
 
-        override fun isRunning(uniqueWorkName: String): Flow<Boolean> {
-            observedNames += uniqueWorkName
-            return flowOf(running)
+        override fun getWorkInfosByTag(tag: String): Flow<List<WorkInfo>> {
+            observedTag = tag
+            return flowOf(activeByTag)
         }
 
-        override fun work(uniqueWorkName: String): Flow<List<WorkInfo>> = flowOf(emptyList())
-    }
-
-    /** Records data-sync enqueues; everything else is an inert stub (never exercised here). */
-    private class FakeWorkScheduler : WorkScheduler {
-        var dataSyncEnqueues = 0
-        private val handle = WorkHandle(id = Uuid.random(), uniqueName = DATA_SYNC_WORK_NAME)
-
-        override suspend fun enqueueDataSync(mode: WorkMode): WorkHandle {
-            dataSyncEnqueues++
-            return handle
+        override suspend fun enqueueUniqueWork(
+            uniqueWorkName: String,
+            existingWorkPolicy: ExistingWorkPolicy,
+            request: OneTimeWorkRequest,
+        ): Uuid {
+            enqueuedUniqueNames += uniqueWorkName
+            return fixedId
         }
 
-        override suspend fun scheduleNotification(
-            content: NotificationContent,
-            delay: Duration,
-            mode: WorkMode,
-            uniqueName: String?,
-            tags: List<String>,
-        ): WorkHandle = handle
-
-        override fun observeWork(handle: WorkHandle): Flow<WorkStatus> = flowOf(WorkStatus.Pending)
-        override suspend fun cancelWork(handle: WorkHandle) = Unit
-        override suspend fun cancelWorkByTag(tag: String) = Unit
-
-        override suspend fun enqueueUniqueData(
-            workerClassName: String,
-            uniqueName: String,
-            constraints: WorkConstraints,
-            input: Map<String, Any?>,
-            policy: UniqueWorkPolicy,
-            tags: List<String>,
-        ): WorkHandle = handle
-
-        override suspend fun schedulePeriodicData(
-            workerClassName: String,
-            uniqueName: String,
-            interval: Duration,
-            constraints: WorkConstraints,
-            input: Map<String, Any?>,
-            tags: List<String>,
-        ): WorkHandle = handle
+        override suspend fun enqueue(request: OneTimeWorkRequest): Uuid = fixedId
+        override suspend fun enqueueUniquePeriodicWork(
+            uniqueWorkName: String,
+            existingPeriodicWorkPolicy: ExistingPeriodicWorkPolicy,
+            request: PeriodicWorkRequest,
+        ): Uuid = fixedId
+        override suspend fun cancelWorkById(id: Uuid) = Unit
+        override suspend fun cancelAllWorkByTag(tag: String) = Unit
+        override fun getWorkInfosForUniqueWorkFlow(uniqueWorkName: String): Flow<List<WorkInfo>> = flowOf(emptyList())
+        override suspend fun getWorkInfoById(id: Uuid): WorkInfo? = null
     }
+
+    private fun workInfo(state: WorkInfo.State) =
+        WorkInfo(id = Uuid.random(), state = state, tags = setOf(SYNC_TAG), runAttemptCount = 0)
 
     @Test
-    fun isSyncing_reads_the_running_state_of_the_unique_data_sync_work() = runTest {
-        val observer = FakeUniqueWorkObserver(running = true)
-        val manager = DefaultSyncManager(FakeWorkScheduler(), observer, this)
+    fun isSyncing_reflects_active_work_under_the_sync_tag() = runTest {
+        val wm = FakeWorkManager(activeByTag = listOf(workInfo(WorkInfo.State.RUNNING)))
+        val manager = DefaultSyncManager(wm, workerRegistry { }, this)
 
         val syncing = manager.isSyncing.first()
 
-        assertTrue(syncing, "isSyncing must reflect the observer's isRunning signal")
-        assertEquals(
-            listOf(DATA_SYNC_WORK_NAME),
-            observer.observedNames,
-            "isSyncing must observe the unique DATA_SYNC_WORK_NAME, not some other work",
-        )
+        assertTrue(syncing, "isSyncing must be true while a SYNC_TAG worker is active")
+        assertEquals(SYNC_TAG, wm.observedTag, "isSyncing must observe the SYNC_TAG group, not some other tag")
     }
 
     @Test
-    fun requestSync_enqueues_exactly_one_data_sync() = runTest {
-        val scheduler = FakeWorkScheduler()
-        val manager = DefaultSyncManager(scheduler, FakeUniqueWorkObserver(running = false), this)
+    fun requestSync_enqueues_every_worker_registered_under_the_sync_tag() = runTest {
+        val wm = FakeWorkManager(activeByTag = emptyList())
+        // Two sync workers + one unrelated — requestSync must enqueue ONLY the two tagged "sync".
+        val registry = workerRegistry {
+            registerTags("CurrencySyncWorker", setOf(SYNC_TAG))
+            registerTags("MacroSyncWorker", setOf(SYNC_TAG))
+            registerTags("NotificationWorker", setOf("notification"))
+        }
+        val manager = DefaultSyncManager(wm, registry, this)
 
         manager.requestSync()
         advanceUntilIdle()
 
-        assertEquals(1, scheduler.dataSyncEnqueues, "requestSync must enqueue one data sync via WorkScheduler")
+        assertEquals(
+            listOf("CurrencySyncWorker", "MacroSyncWorker"),
+            wm.enqueuedUniqueNames.sorted(),
+            "requestSync must enqueue exactly the SYNC_TAG-tagged workers (plural), not untagged ones",
+        )
     }
 }

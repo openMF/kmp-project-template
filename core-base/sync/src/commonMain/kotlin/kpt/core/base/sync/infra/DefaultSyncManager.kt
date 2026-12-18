@@ -9,33 +9,38 @@
  */
 package kpt.core.base.sync.infra
 
-import io.github.mobilebytelabs.worker.sync.UniqueWorkObserver
+import io.github.mobilebytelabs.worker.WorkManager
+import io.github.mobilebytelabs.worker.enqueueAllByTag
+import io.github.mobilebytelabs.worker.isAnyWorkActiveByTag
+import io.github.mobilebytelabs.worker.registry.WorkerRegistry
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
-import kpt.core.base.sync.DATA_SYNC_WORK_NAME
-import kpt.core.base.sync.WorkScheduler
+import kpt.core.base.sync.SYNC_TAG
 
 /**
- * The one commonMain [SyncManager] — a thin template-owned façade over the worker-kmp single-API
- * surface, bound once in [kpt.core.base.sync.di.SyncModule]. No per-platform actuals: the cross-platform
- * behavior (incl. web/wasmJs as of worker-kmp 4.0.12) comes from worker-kmp, not from this class.
+ * The one commonMain [SyncManager] — a thin template-owned façade over worker-kmp's tag API, bound once
+ * in [kpt.core.base.sync.di.SyncModule]. No per-platform actuals, and — crucially — **plural**: it knows
+ * nothing about any specific worker. It operates on the group of workers carrying the [SYNC_TAG] tag, so a
+ * fork can have ANY NUMBER of sync workers (each registered with `tags = [SYNC_TAG]`) and this one façade
+ * covers them all.
  *
- * - [isSyncing] delegates to [UniqueWorkObserver.isRunning] for the unique data-sync work name, so the
- *   global "Refreshing…" affordance reflects the ACTUAL worker state on every platform.
- * - [requestSync] enqueues a one-shot [WorkScheduler.enqueueDataSync] on [scope] (the app-lifetime
- *   `DispatcherManager.appScope`), since the interface method is advisory and non-suspending while
- *   `enqueueDataSync` is a suspend call.
+ * - [isSyncing] = [WorkManager.isAnyWorkActiveByTag] for [SYNC_TAG] — true while ANY `sync`-tagged worker is
+ *   enqueued/running, so the global "Refreshing…" affordance reflects every sync at once.
+ * - [requestSync] = [WorkManager.enqueueAllByTag] for [SYNC_TAG] — enqueues EVERY registered `sync`-tagged
+ *   worker (each under its own unique name), launched on [scope] since the interface method is advisory and
+ *   non-suspending while `enqueueAllByTag` is a suspend call. [registry] is the single `WorkerRegistry`
+ *   worker-kmp loads into Koin.
  */
 public class DefaultSyncManager(
-    private val workScheduler: WorkScheduler,
-    uniqueWorkObserver: UniqueWorkObserver,
+    private val workManager: WorkManager,
+    private val registry: WorkerRegistry,
     private val scope: CoroutineScope,
 ) : SyncManager {
 
-    override val isSyncing: Flow<Boolean> = uniqueWorkObserver.isRunning(DATA_SYNC_WORK_NAME)
+    override val isSyncing: Flow<Boolean> = workManager.isAnyWorkActiveByTag(SYNC_TAG)
 
     override fun requestSync() {
-        scope.launch { workScheduler.enqueueDataSync() }
+        scope.launch { workManager.enqueueAllByTag(SYNC_TAG, registry) }
     }
 }

@@ -143,7 +143,6 @@ dependencies {
     implementation(projects.core.data)
     implementation(projects.core.datastore)
     implementation(projects.core.platform)
-    implementation(projects.coreBase.sync)
     implementation(projects.core.sync)
 
     // Compose

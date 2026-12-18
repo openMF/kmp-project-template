@@ -52,7 +52,6 @@ kotlin {
             implementation(projects.feature.onboarding)
             // Fork feature-module deps come from the fork-owned `feature-deps.gradle.kts` seam
             // (applied at the bottom of this file, S7/F4). A fork adds a feature there, never here.
-            implementation(projects.coreBase.sync)
             implementation(projects.core.sync)
 
             // put your multiplatform dependencies here

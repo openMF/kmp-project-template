@@ -41,18 +41,6 @@ import kotlin.time.Duration
  */
 public interface WorkScheduler {
     /**
-     * Enqueue a one-shot data sync (fans out the in-process
-     * `List<Syncable>` via the `DataSyncWorker`'s explicit awaitAll).
-     * Unique-named [DATA_SYNC_WORK_NAME] under KEEP policy so re-invocations
-     * don't pile up.
-     *
-     * @param mode [WorkMode.Foreground] requests Android expedited execution;
-     *   silent on background. [WorkMode.Background] runs under normal
-     *   constraints (connected network).
-     */
-    public suspend fun enqueueDataSync(mode: WorkMode = WorkMode.Background): WorkHandle
-
-    /**
      * Schedule a one-shot notification. The [NotificationWorker] posts the notification via the
      * multiplatform KMPNotifier `localNotifier` (see `SyncNotifier.kt`).
      *

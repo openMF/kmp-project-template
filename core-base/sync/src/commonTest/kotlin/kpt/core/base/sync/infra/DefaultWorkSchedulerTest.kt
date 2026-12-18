@@ -20,7 +20,6 @@ import io.github.mobilebytelabs.worker.WorkManager
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
-import kpt.core.base.sync.DATA_SYNC_WORK_NAME
 import kpt.core.base.sync.NotificationContent
 import kpt.core.base.sync.UniqueWorkPolicy
 import kpt.core.base.sync.WorkConstraints
@@ -85,17 +84,6 @@ class DefaultWorkSchedulerTest {
     }
 
     @Test
-    fun enqueueDataSync_enqueues_unique_work_and_returns_a_named_handle() = runTest {
-        val wm = FakeWorkManager()
-
-        val handle = DefaultWorkScheduler(wm, dataSyncWorkerClassName = "DataSyncWorker").enqueueDataSync()
-
-        assertEquals(DATA_SYNC_WORK_NAME, handle.uniqueName, "data sync must be a uniquely-named work")
-        assertEquals(wm.fixedId, handle.id)
-        assertEquals(listOf(DATA_SYNC_WORK_NAME), wm.enqueuedUniqueNames)
-    }
-
-    @Test
     fun scheduleNotification_enqueues_a_one_time_request_with_no_unique_name() = runTest {
         val wm = FakeWorkManager()
 
@@ -125,9 +113,9 @@ class DefaultWorkSchedulerTest {
     @Test
     fun cancelWork_cancels_by_the_handle_id() = runTest {
         val wm = FakeWorkManager()
-        val scheduler = DefaultWorkScheduler(wm, dataSyncWorkerClassName = "DataSyncWorker")
+        val scheduler = DefaultWorkScheduler(wm)
 
-        val handle = scheduler.enqueueDataSync()
+        val handle = scheduler.enqueueUniqueData(workerClassName = "SyncWorker", uniqueName = "kpt.sync-x")
         scheduler.cancelWork(handle)
 
         assertEquals(listOf(handle.id), wm.cancelledIds)

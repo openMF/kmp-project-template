@@ -24,6 +24,7 @@ import kpt.core.base.sync.WorkHandle
 import kpt.core.base.sync.WorkMode
 import kpt.core.base.sync.WorkScheduler
 import kpt.core.base.sync.WorkStatus
+import kpt.core.base.sync.infra.SyncManager
 import kpt.core.model.banking.Loan
 import kpt.core.model.banking.LoanKind
 import kotlin.test.Test
@@ -47,13 +48,7 @@ class LoanReminderUseCaseTest {
     /** Records the scheduler calls so we can assert the façade contract. */
     private class RecordingScheduler : WorkScheduler {
         val notifications = mutableListOf<Pair<NotificationContent, Duration>>()
-        var dataSyncCount = 0
         val fixedId: Uuid = Uuid.random()
-
-        override suspend fun enqueueDataSync(mode: WorkMode): WorkHandle {
-            dataSyncCount++
-            return WorkHandle(id = fixedId, uniqueName = "kpt.sync.DataSyncWorker")
-        }
 
         override suspend fun scheduleNotification(
             content: NotificationContent,
@@ -89,6 +84,15 @@ class LoanReminderUseCaseTest {
         ): WorkHandle = WorkHandle(id = fixedId, uniqueName = uniqueName)
     }
 
+    /** Records `requestSync()` so the pull-to-refresh contract can be asserted. */
+    private class RecordingSyncManager : SyncManager {
+        var requestCount = 0
+        override val isSyncing: Flow<Boolean> = flowOf(false)
+        override fun requestSync() {
+            requestCount++
+        }
+    }
+
     private fun loan(dueDate: LocalDate) = Loan(
         id = "loan-1",
         name = "Car loan",
@@ -110,8 +114,8 @@ class LoanReminderUseCaseTest {
     // Fixed "now" = 2026-01-01T00:00Z so delay math is deterministic.
     private val fixedNow: Instant = LocalDate(2026, 1, 1).atStartOfDayIn(zone)
 
-    private fun useCase(scheduler: WorkScheduler) =
-        LoanReminderUseCase(scheduler = scheduler, now = { fixedNow }, timeZone = zone)
+    private fun useCase(scheduler: WorkScheduler, syncManager: SyncManager = RecordingSyncManager()) =
+        LoanReminderUseCase(scheduler = scheduler, syncManager = syncManager, now = { fixedNow }, timeZone = zone)
 
     @Test
     fun scheduleDueDateReminder_schedules_a_foreground_notification_one_day_before_due() = runTest {
@@ -139,12 +143,11 @@ class LoanReminderUseCaseTest {
     }
 
     @Test
-    fun refreshLoansData_kicks_a_background_data_sync() = runTest {
-        val scheduler = RecordingScheduler()
+    fun refreshLoansData_requests_a_sync_of_the_whole_sync_group() = runTest {
+        val syncManager = RecordingSyncManager()
 
-        val handle = useCase(scheduler).refreshLoansData()
+        useCase(RecordingScheduler(), syncManager).refreshLoansData()
 
-        assertEquals(1, scheduler.dataSyncCount, "pull-to-refresh enqueues exactly one data sync")
-        assertEquals("kpt.sync.DataSyncWorker", handle.uniqueName)
+        assertEquals(1, syncManager.requestCount, "pull-to-refresh asks SyncManager to sync once")
     }
 }

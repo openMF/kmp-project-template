@@ -204,15 +204,18 @@ sqliteWeb = "2.7.0"
 #   longer force "Configuration cache entry discarded" on every build. Verified by the library's
 #   ConfigCacheCompatTest (runs the codegen task twice with --configuration-cache → "Reusing
 #   configuration cache"). See https://github.com/MobileByteLabs/worker-kmp/releases/tag/v4.0.8.
-# NOTE: 4.0.12 ships full wasmJs web parity (real IndexedDbWorkPersistence replacing the wasmJs
-#   NoOpWorkPersistence, plus OnlineWatcher + BackgroundSync wired on wasmJs) — which this template
-#   wants, since it defaults `web.target = compatibility` (Kotlin/Wasm primary). The bump is HELD at
-#   4.0.8 until worker-kmp restores the config-cache compatibility that 4.0.8 introduced: 4.0.12's new
-#   per-platform codegen tasks (WorkerCodegen{Web,Desktop,AutoShim}Task) are config-cache-INCOMPATIBLE,
-#   so a bump would reintroduce the "Configuration cache entry discarded" tax on every build (and on
-#   every fork that syncs). Adopt the follow-up release that carries BOTH the wasmJs persistence and the
-#   restored config-cache compat.
-worker-version = "4.0.8"
+# 4.0.12: full wasmJs web parity — a real IndexedDbWorkPersistence replaces the wasmJs
+#   NoOpWorkPersistence, and OnlineWatcher (window online/offline) + NetworkType.CONNECTED deferral
+#   (navigator.onLine) + BackgroundSync are wired on wasmJs at jsMain parity. Adopted because this
+#   template defaults `web.target = compatibility` (Kotlin/Wasm primary — see `web-target.sh`), so the
+#   wasm build now gets IndexedDB-backed durable work with no per-platform config
+#   (WebWorkManagerConfig.enablePersistence defaults true; enableBackgroundSync stays opt-in).
+#   4.0.12 ALSO carries the worker-codegen config-cache fix (typed WorkerCodegen* DefaultTask subclasses,
+#   zero Project capture — landed 4.0.10+, worker-kmp a5f5040, verified an ancestor of the 4.0.12 publish),
+#   so this change ALSO removes the now-obsolete `notCompatibleWithConfigurationCache` workaround in
+#   build-logic's WorkerComposeConventionPlugin — worker codegen is now config-cache-REUSED, not discarded.
+#   (The config-cache discard seen on the prior pin was that pre-fix codegen behavior, NOT a 4.0.12 defect.)
+worker-version = "4.0.12"
 # KMPNotifier — Kotlin Multiplatform local + push notifications (Android/iOS/Desktop/Web).
 kmpnotifier = "2.0.0"
 

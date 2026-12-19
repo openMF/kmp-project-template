@@ -2,8 +2,8 @@
 #
 # Runs Android + iOS + Desktop + Web checks in parallel on every PR + push to main/dev.
 #
-# All platforms (incl. iOS) now go through the actionhub reusable pr-check-v2 @v1.0.63, which fixed the
-# KMP/SwiftPM iOS job (macos-26 + Xcode 26, delegates to `fastlane ios build_ios`, konan/SwiftPM caching,
+# All platforms (incl. iOS) now go through the actionhub reusable pr-check-v2 @v1.0.82, which fixed the
+# KMP/SwiftPM iOS job (xcode-27 runner / Xcode 27, delegates to `fastlane ios build_ios`, konan/SwiftPM caching,
 # cancel-in-progress) AND added Gradle dependency/build caching to the desktop (3-OS matrix) + web jobs
 # that previously had none (the intermittent Maven/plugin-portal 429 source). The prior LOCAL iOS
 # workaround — needed only while the actionhub iOS step was broken on KMP (it called the ambiguous
@@ -45,7 +45,7 @@ on:
 
 jobs:
   validate:
-    uses: openMF/mifos-x-actionhub/.github/workflows/pr-check-v2.yaml@v1.0.81
+    uses: openMF/mifos-x-actionhub/.github/workflows/pr-check-v2.yaml@v1.0.82
     with:
       platforms:            'android,ios,desktop,web'
       android_package_name: cmp-android

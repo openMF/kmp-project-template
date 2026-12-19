@@ -1,7 +1,7 @@
 # `core/`
 
 > **Kind:** Kotlin Multiplatform module group  
-> **Measured:** 475 tracked files — 322× `.kt`, 40× `.md`, 30× `.xml`, 25× `.kts`, 14× `.yaml`
+> **Measured:** 476 tracked files — 322× `.kt`, 40× `.md`, 30× `.xml`, 26× `.kts`, 14× `.yaml`
 
 ## Shape
 
@@ -19,7 +19,7 @@
 | `core/domain/` | 14 |
 | `core/common/` | 12 |
 | `core/platform/` | 8 |
-| `core/sync/` | 2 |
+| `core/sync/` | 3 |
 
 ## Modules
 

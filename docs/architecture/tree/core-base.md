@@ -72,8 +72,8 @@ _Authored beside the code, where the module's own consumers read them._
 | `core-base/store/CONSUMPTION.md` | Consuming `core-base/store` (from `core/store`) |
 | `core-base/store/DEVELOPMENT.md` | `core-base/store` — DEVELOPMENT |
 | `core-base/store/README.md` | `core-base/store` — Framework-Shared State Infrastructure |
-| `core-base/sync/DEVELOPMENT.md` | `sync/` — DEVELOPMENT |
-| `core-base/sync/README.md` | sync/ |
+| `core-base/sync/DEVELOPMENT.md` | `core-base/sync` — DEVELOPMENT |
+| `core-base/sync/README.md` | core-base/sync |
 | `core-base/ui/CONSUMPTION.md` | Consuming `core-base/ui` |
 | `core-base/ui/MOTION.md` | Motion — core-base/ui |
 | `core-base/ui/README.md` | Documentation: core-base/ui Module |

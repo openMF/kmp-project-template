@@ -23,10 +23,10 @@ instruction for this module. This guide is the architecture SoT; that surface is
 it reaches codegen. They are kept in step by `/kmp-project-template-retrain`
 (STEP CONTRACT-SCAN).
 
-<!-- api-docs:begin module=core-base/sync sha=5228cc2aff64beb768e298f8ebaa528ddee47862 -->
+<!-- api-docs:begin module=core-base/sync sha=9cf969c39e08d1adb3ff56d96975756bbcf9c1f7 -->
 ## API reference
 
-_Generated from `core-base/sync` at tree `5228cc2aff64` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/sync` at tree `9cf969c39e08` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is
@@ -79,7 +79,7 @@ public enum class WorkStatus
 ```
 Observable lifecycle state of an enqueued `WorkRequest`. Mirrors `WorkInfo.State` in worker-kmp; collapsed to the user-meaningful slice the `WorkScheduler.observeWork` caller cares about.
 
-<details><summary>Used in the template — <code>feature/loans/src/commonTest/kotlin/kpt/feature/loans/LoanReminderUseCaseTest.kt:64</code></summary>
+<details><summary>Used in the template — <code>feature/loans/src/commonTest/kotlin/kpt/feature/loans/LoanReminderUseCaseTest.kt:65</code></summary>
 
 ```kotlin
         }
@@ -136,7 +136,7 @@ public data class WorkConstraints(
 ```
 Preconditions a scheduled data-work unit must meet before the platform runs it.
 
-<details><summary>Used in the template — <code>feature/loans/src/commonTest/kotlin/kpt/feature/loans/LoanReminderUseCaseTest.kt:71</code></summary>
+<details><summary>Used in the template — <code>feature/loans/src/commonTest/kotlin/kpt/feature/loans/LoanReminderUseCaseTest.kt:72</code></summary>
 
 ```kotlin
             workerClassName: String,
@@ -155,7 +155,7 @@ public enum class UniqueWorkPolicy
 ```
 What to do when a one-shot UNIQUE data-work is enqueued while one under the same name is pending.
 
-<details><summary>Used in the template — <code>feature/loans/src/commonTest/kotlin/kpt/feature/loans/LoanReminderUseCaseTest.kt:73</code></summary>
+<details><summary>Used in the template — <code>feature/loans/src/commonTest/kotlin/kpt/feature/loans/LoanReminderUseCaseTest.kt:74</code></summary>
 
 ```kotlin
             constraints: WorkConstraints,
@@ -174,7 +174,7 @@ What to do when a one-shot UNIQUE data-work is enqueued while one under the same
 ```kotlin
 public interface WorkScheduler
 ```
-Koin-injectable façade over worker-kmp's `WorkManager` — the **single API surface** every consumer module (feature/loans, feature/bills, …) uses to schedule data sync + notifications.
+Koin-injectable façade over worker-kmp's `WorkManager` — the generic scheduling API every consumer module (feature/loans, feature/bills, …) uses to schedule workers + notifications.
 
 <details><summary>Example</summary>
 
@@ -187,7 +187,8 @@ class LoanReminderUseCase(private val scheduler: WorkScheduler) {
             mode = WorkMode.Foreground,
         )
     }
-    fun refreshLoans() = scheduler.enqueueDataSync(mode = WorkMode.Background)
+    // Schedule a specific worker by type (unique-named so re-invocations don't pile up):
+    suspend fun refreshLoans() = scheduler.enqueueUniqueData<LoanSyncWorker>(uniqueName = "loan-sync")
 }
 ```
 

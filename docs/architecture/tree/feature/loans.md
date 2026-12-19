@@ -30,10 +30,10 @@ It is a *tracker*, not a ledger: `principalRemaining`, `monthsRemaining` and `to
 user-maintained, not derived from a payment history. That is a deliberate scope line — a "log a payment"
 feature would recompute them, and until it exists the fields must not pretend to be computed.
 
-<!-- api-docs:begin module=feature/loans sha=64e6ffe3c8fee4342a05a6a6694f3c2d60d14741 -->
+<!-- api-docs:begin module=feature/loans sha=de881bec4026faad79fe0827e13700d30c1d1115 -->
 ## API reference
 
-_Generated from `feature/loans` at tree `64e6ffe3c8fe` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/loans` at tree `de881bec4026` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published
@@ -52,7 +52,7 @@ Cross-module proof-of-concept demonstrating consumer use of the sync layer.
 
 ```kotlin
 
-    // Cross-module use case — depends on WorkScheduler from kpt.sync.di.SyncModule.
+    // Cross-module use case — depends on SyncManager from core/sync's SyncModule.
     singleOf(::LoanReminderUseCase)
 }
 ```

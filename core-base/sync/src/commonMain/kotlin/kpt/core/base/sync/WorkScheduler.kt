@@ -16,14 +16,14 @@ import kotlinx.coroutines.flow.Flow
 import kotlin.time.Duration
 
 /**
- * Koin-injectable façade over worker-kmp's `WorkManager` — the **single API
- * surface** every consumer module (feature/loans, feature/bills, …) uses to
- * schedule data sync + notifications.
+ * Koin-injectable façade over worker-kmp's `WorkManager` — the generic scheduling API every consumer
+ * module (feature/loans, feature/bills, …) uses to schedule workers + notifications. Consumers reach it
+ * via `core/sync` (which re-exports this `core-base/sync` type) and NEVER import
+ * `io.github.mobilebytelabs.worker.*` directly: when worker-kmp's `WorkManager` API evolves, only
+ * `DefaultWorkScheduler` (the impl) changes — call sites stay stable.
  *
- * Consumers depend on the `sync` module to get this interface but NEVER
- * import `io.github.mobilebytelabs.worker.*` directly. That decoupling is the
- * point: when worker-kmp's `WorkManager` API evolves, only `DefaultWorkScheduler`
- * (the impl) changes — call sites stay stable.
+ * This interface schedules a SPECIFIC worker by type. For the global "sync everything / is anything
+ * syncing" affordance over the `SYNC_TAG` worker group, use `SyncManager` instead.
  *
  * Example (cross-module use from `feature/loans`):
  * ```kotlin
@@ -35,7 +35,8 @@ import kotlin.time.Duration
  *             mode = WorkMode.Foreground,
  *         )
  *     }
- *     fun refreshLoans() = scheduler.enqueueDataSync(mode = WorkMode.Background)
+ *     // Schedule a specific worker by type (unique-named so re-invocations don't pile up):
+ *     suspend fun refreshLoans() = scheduler.enqueueUniqueData<LoanSyncWorker>(uniqueName = "loan-sync")
  * }
  * ```
  */

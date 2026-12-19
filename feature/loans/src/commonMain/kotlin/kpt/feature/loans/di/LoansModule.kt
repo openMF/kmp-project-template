@@ -33,8 +33,8 @@ import org.koin.dsl.module
  * scoped disposal. A `single<*ViewModel>` here would be refused by the fence gate.
  *
  * The [LoanReminderUseCase] binding is the cross-module proof-of-concept that
- * consumes `kpt.sync.WorkScheduler` (provided by `sync/` module's `SyncModule`)
- * to schedule due-date notifications + trigger background data sync.
+ * consumes `core/sync`'s `SyncManager` (template `SyncModule`, re-exported from
+ * `core-base/sync`) to trigger the global `sync`-tagged data sync.
  */
 val LoansModule = module {
     viewModel { PersonalLoansListViewModel(repository = get()) }
@@ -49,6 +49,6 @@ val LoansModule = module {
         )
     }
 
-    // Cross-module use case — depends on WorkScheduler from kpt.sync.di.SyncModule.
+    // Cross-module use case — depends on SyncManager from core/sync's SyncModule.
     singleOf(::LoanReminderUseCase)
 }

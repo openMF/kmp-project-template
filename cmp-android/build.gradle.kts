@@ -143,7 +143,7 @@ dependencies {
     implementation(projects.core.data)
     implementation(projects.core.datastore)
     implementation(projects.core.platform)
-    implementation(projects.sync)
+    implementation(projects.core.sync)
 
     // Compose
     implementation(libs.androidx.core.ktx)

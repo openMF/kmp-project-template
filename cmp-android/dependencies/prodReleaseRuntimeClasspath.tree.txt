@@ -308,23 +308,23 @@
 |    |    |              |    |         |         +--- androidx.lifecycle:lifecycle-common:2.9.2 -> 2.11.0 (*)
 |    |    |              |    |         |         +--- org.jetbrains.kotlin:kotlin-stdlib:2.1.20 -> 2.5.0 (*)
 |    |    |              |    |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0 -> 1.11.0 (*)
-|    |    |              |    |         |         +--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3 -> 1.11.0
-|    |    |              |    |         |         |    \--- org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.11.0
-|    |    |              |    |         |         |         +--- org.jetbrains.kotlinx:kotlinx-serialization-bom:1.11.0
-|    |    |              |    |         |         |         |    +--- org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.11.0 (c)
-|    |    |              |    |         |         |         |    +--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.11.0 (c)
-|    |    |              |    |         |         |         |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.11.0 (c)
-|    |    |              |    |         |         |         |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (c)
-|    |    |              |    |         |         |         |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json-io:1.11.0 (c)
-|    |    |              |    |         |         |         |    \--- org.jetbrains.kotlinx:kotlinx-serialization-json-io-jvm:1.11.0 (c)
-|    |    |              |    |         |         |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.3.20 -> 2.5.0 (*)
+|    |    |              |    |         |         +--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3 -> 1.13.0
+|    |    |              |    |         |         |    \--- org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.13.0
+|    |    |              |    |         |         |         +--- org.jetbrains.kotlinx:kotlinx-serialization-bom:1.13.0
+|    |    |              |    |         |         |         |    +--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.13.0 (c)
+|    |    |              |    |         |         |         |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.13.0 (c)
+|    |    |              |    |         |         |         |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0 (c)
+|    |    |              |    |         |         |         |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json-io:1.13.0 (c)
+|    |    |              |    |         |         |         |    +--- org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.13.0 (c)
+|    |    |              |    |         |         |         |    \--- org.jetbrains.kotlinx:kotlinx-serialization-json-io-jvm:1.13.0 (c)
+|    |    |              |    |         |         |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.4.10 -> 2.5.0 (*)
 |    |    |              |    |         |         +--- androidx.savedstate:savedstate-compose:1.5.0 (c)
 |    |    |              |    |         |         +--- androidx.savedstate:savedstate-ktx:1.5.0 (c)
 |    |    |              |    |         |         \--- org.jetbrains.androidx.savedstate:savedstate:1.3.5 -> 1.3.6 (c)
 |    |    |              |    |         +--- org.jetbrains.kotlin:kotlin-stdlib:2.1.20 -> 2.5.0 (*)
 |    |    |              |    |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0 -> 1.11.0 (*)
 |    |    |              |    |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0 -> 1.11.0 (*)
-|    |    |              |    |         +--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3 -> 1.11.0 (*)
+|    |    |              |    |         +--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3 -> 1.13.0 (*)
 |    |    |              |    |         +--- androidx.lifecycle:lifecycle-common:2.11.0 (c)
 |    |    |              |    |         +--- androidx.lifecycle:lifecycle-livedata:2.11.0 (c)
 |    |    |              |    |         +--- androidx.lifecycle:lifecycle-livedata-core:2.11.0 (c)
@@ -589,11 +589,11 @@
 |    |    +--- javax.inject:javax.inject:1
 |    |    +--- androidx.annotation:annotation:1.5.0 -> 1.10.0 (*)
 |    |    +--- androidx.datastore:datastore:1.1.7 (*)
-|    |    \--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3 -> 1.11.0
-|    |         \--- org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.11.0
-|    |              +--- org.jetbrains.kotlinx:kotlinx-serialization-bom:1.11.0 (*)
-|    |              +--- org.jetbrains.kotlin:kotlin-stdlib:2.3.20 -> 2.5.0 (*)
-|    |              \--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.11.0 (*)
+|    |    \--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3 -> 1.13.0
+|    |         \--- org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.13.0
+|    |              +--- org.jetbrains.kotlinx:kotlinx-serialization-bom:1.13.0 (*)
+|    |              +--- org.jetbrains.kotlin:kotlin-stdlib:2.4.10 -> 2.5.0 (*)
+|    |              \--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.13.0 (*)
 |    +--- com.google.android.gms:play-services-tasks:18.4.0 (*)
 |    +--- com.google.firebase:firebase-annotations:17.0.0 (*)
 |    +--- com.google.firebase:firebase-common:22.0.1 -> 22.2.0 (*)
@@ -1306,7 +1306,7 @@
 |    |    |         |         |         +--- androidx.lifecycle:lifecycle-viewmodel:2.11.0 (*)
 |    |    |         |         |         +--- androidx.lifecycle:lifecycle-viewmodel-savedstate:2.11.0 (*)
 |    |    |         |         |         +--- org.jetbrains.kotlin:kotlin-stdlib:2.1.20 -> 2.5.0 (*)
-|    |    |         |         |         +--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3 -> 1.11.0 (*)
+|    |    |         |         |         +--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3 -> 1.13.0 (*)
 |    |    |         |         |         +--- androidx.lifecycle:lifecycle-common:2.11.0 (c)
 |    |    |         |         |         +--- androidx.lifecycle:lifecycle-livedata:2.11.0 (c)
 |    |    |         |         |         +--- androidx.lifecycle:lifecycle-livedata-core:2.11.0 (c)
@@ -1356,7 +1356,7 @@
 |    |    |    |    |         +--- androidx.profileinstaller:profileinstaller:1.4.0 -> 1.4.1 (*)
 |    |    |    |    |         +--- androidx.savedstate:savedstate:1.3.0 -> 1.5.0 (*)
 |    |    |    |    |         +--- org.jetbrains.kotlin:kotlin-stdlib -> 2.5.0 (*)
-|    |    |    |    |         +--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3 -> 1.11.0 (*)
+|    |    |    |    |         +--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3 -> 1.13.0 (*)
 |    |    |    |    |         +--- androidx.navigation:navigation-compose:2.9.7 (c)
 |    |    |    |    |         +--- androidx.navigation:navigation-fragment:2.9.7 (c)
 |    |    |    |    |         +--- androidx.navigation:navigation-fragment-ktx:2.9.7 (c)
@@ -1376,7 +1376,7 @@
 |    |    |    |    |         +--- androidx.navigation:navigation-common:2.9.7 (*)
 |    |    |    |    |         +--- org.jetbrains.kotlin:kotlin-stdlib -> 2.5.0 (*)
 |    |    |    |    |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3 -> 1.11.0 (*)
-|    |    |    |    |         +--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3 -> 1.11.0 (*)
+|    |    |    |    |         +--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3 -> 1.13.0 (*)
 |    |    |    |    |         +--- androidx.navigation:navigation-common:2.9.7 (c)
 |    |    |    |    |         +--- androidx.navigation:navigation-compose:2.9.7 (c)
 |    |    |    |    |         +--- androidx.navigation:navigation-fragment:2.9.7 (c)
@@ -1394,7 +1394,7 @@
 |    |    |    |    |         \--- androidx.collection:collection:1.1.0 -> 1.7.0 (*)
 |    |    |    |    +--- org.jetbrains.kotlin:kotlin-stdlib -> 2.5.0 (*)
 |    |    |    |    +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3 -> 1.11.0 (*)
-|    |    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3 -> 1.11.0 (*)
+|    |    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3 -> 1.13.0 (*)
 |    |    |    |    +--- androidx.navigation:navigation-common:2.9.7 (c)
 |    |    |    |    +--- androidx.navigation:navigation-compose:2.9.7 (c)
 |    |    |    |    +--- androidx.navigation:navigation-fragment-ktx:2.9.7 (c)
@@ -1414,7 +1414,7 @@
 |    |         |    \--- io.insert-koin:koin-core-annotations-jvm:4.2.2
 |    |         |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.3.20 -> 2.5.0 (*)
 |    |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.3.20 -> 2.5.0 (*)
-|    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    +--- org.jetbrains.compose.ui:ui-tooling-preview:1.13.0
 |    |    \--- org.jetbrains.compose.ui:ui-tooling-preview-android:1.13.0
 |    |         +--- androidx.annotation:annotation:1.9.1 -> 1.10.0 (*)
@@ -1658,7 +1658,7 @@
 |    |    |    |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0 (*)
 |    |    |    |         |         +--- io.github.mobilebytelabs:cmp-observe:3.5.44 (*)
 |    |    |    |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
-|    |    |    |         |         +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    |         |         +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    |         |         \--- io.insert-koin:koin-core:4.1.1 -> 4.2.2 (*)
 |    |    |    |         +--- org.jetbrains.kotlin:kotlin-stdlib:2.4.20 -> 2.5.0 (*)
 |    |    |    |         +--- org.jetbrains.compose.runtime:runtime:1.12.0 -> 1.13.0 (*)
@@ -1680,7 +1680,7 @@
 |    |    |    |         |         |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.3.21 -> 2.5.0 (*)
 |    |    |    |         |         +--- org.jetbrains.kotlin:kotlin-stdlib:2.4.21 -> 2.5.0 (*)
 |    |    |    |         |         +--- org.jetbrains.compose.foundation:foundation:1.13.0 (*)
-|    |    |    |         |         +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0 -> 1.11.0 (*)
+|    |    |    |         |         +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0 -> 1.13.0 (*)
 |    |    |    |         |         +--- com.squareup.okio:okio:3.18.2 (*)
 |    |    |    |         |         +--- org.jetbrains.kotlinx:atomicfu:0.28.0 -> 0.33.0
 |    |    |    |         |         |    \--- org.jetbrains.kotlinx:atomicfu-jvm:0.33.0
@@ -1702,7 +1702,7 @@
 |    |    |    |         |    \--- io.github.alexzhirkevich:compottie-dot-android:2.4.0
 |    |    |    |         |         +--- io.github.alexzhirkevich:compottie-core:2.4.0 (*)
 |    |    |    |         |         +--- org.jetbrains.kotlin:kotlin-stdlib:2.4.21 -> 2.5.0 (*)
-|    |    |    |         |         +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0 -> 1.11.0 (*)
+|    |    |    |         |         +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0 -> 1.13.0 (*)
 |    |    |    |         |         +--- com.squareup.okio:okio:3.18.2 (*)
 |    |    |    |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
 |    |    |    |         |         \--- org.jetbrains.compose.runtime:runtime:1.13.0 (*)
@@ -1718,7 +1718,7 @@
 |    |    |    +--- io.insert-koin:koin-bom:4.2.2 (*)
 |    |    |    +--- io.insert-koin:koin-core:4.2.2 (*)
 |    |    |    +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    +--- project ':core-base:store'
 |    |    |    |    +--- org.mobilenativefoundation.store:store5:5.1.0-alpha10 -> 5.1.0-beta01
 |    |    |    |    |    \--- org.mobilenativefoundation.store:store5-android:5.1.0-beta01
@@ -1729,7 +1729,7 @@
 |    |    |    |    |         |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.3.21 -> 2.5.0 (*)
 |    |    |    |    |         +--- org.jetbrains.kotlin:kotlin-stdlib:2.3.21 -> 2.5.0 (*)
 |    |    |    |    |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
-|    |    |    |    |         +--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.11.0 (*)
+|    |    |    |    |         +--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.11.0 -> 1.13.0 (*)
 |    |    |    |    |         +--- co.touchlab:kermit:2.1.0 -> 2.2.0
 |    |    |    |    |         |    \--- co.touchlab:kermit-android:2.2.0
 |    |    |    |    |         |         +--- co.touchlab:kermit-core:2.2.0
@@ -1757,7 +1757,7 @@
 |    |    |    |    +--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
 |    |    |    |    +--- io.insert-koin:koin-bom:4.2.2 (*)
 |    |    |    |    +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    |    +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
 |    |    |    |    +--- project ':core-base:common'
 |    |    |    |    |    +--- org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0 (*)
@@ -1768,14 +1768,14 @@
 |    |    |    |    |    +--- io.insert-koin:koin-bom:4.2.2 (*)
 |    |    |    |    |    +--- io.insert-koin:koin-core:4.2.2 (*)
 |    |    |    |    |    +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |    |    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    |    |    \--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
 |    |    |    |    +--- project ':core-base:observability'
 |    |    |    |    |    +--- io.insert-koin:koin-core:4.2.2 (*)
 |    |    |    |    |    +--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
 |    |    |    |    |    +--- io.insert-koin:koin-bom:4.2.2 (*)
 |    |    |    |    |    +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |    |    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    |    |    \--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
 |    |    |    |    \--- project ':core-base:database'
 |    |    |    |         +--- androidx.sqlite:sqlite-bundled:2.7.0 -> 2.8.0-alpha01
@@ -1832,7 +1832,7 @@
 |    |    |    |         +--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
 |    |    |    |         +--- io.insert-koin:koin-bom:4.2.2 (*)
 |    |    |    |         +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |    |    |         +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    |         +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
 |    |    |    |         \--- project ':core-base:common' (*)
 |    |    |    +--- project ':core-base:designsystem'
@@ -1935,7 +1935,7 @@
 |    |    |    |    +--- io.insert-koin:koin-bom:4.2.2 (*)
 |    |    |    |    +--- io.insert-koin:koin-core:4.2.2 (*)
 |    |    |    |    +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    |    +--- org.jetbrains.compose.ui:ui:1.13.0 (*)
 |    |    |    |    +--- org.jetbrains.compose.material3:material3:1.13.0 (*)
 |    |    |    |    +--- org.jetbrains.compose.foundation:foundation:1.13.0 (*)
@@ -2021,7 +2021,7 @@
 |    |    |    |    |         +--- androidx.savedstate:savedstate-compose:1.3.0 -> 1.5.0 (*)
 |    |    |    |    |         +--- org.jetbrains.kotlin:kotlin-stdlib -> 2.5.0 (*)
 |    |    |    |    |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3 -> 1.11.0 (*)
-|    |    |    |    |         +--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3 -> 1.11.0 (*)
+|    |    |    |    |         +--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3 -> 1.13.0 (*)
 |    |    |    |    |         +--- androidx.navigation:navigation-common:2.9.7 (c)
 |    |    |    |    |         +--- androidx.navigation:navigation-fragment:2.9.7 (c)
 |    |    |    |    |         +--- androidx.navigation:navigation-fragment-ktx:2.9.7 (c)
@@ -2042,7 +2042,7 @@
 |    |    |    |    |    +--- org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-savedstate:2.9.6 -> 2.11.0 (*)
 |    |    |    |    |    +--- org.jetbrains.androidx.savedstate:savedstate:1.3.6 (*)
 |    |    |    |    |    +--- org.jetbrains.kotlin:kotlin-stdlib -> 2.5.0 (*)
-|    |    |    |    |    \--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3 -> 1.11.0 (*)
+|    |    |    |    |    \--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3 -> 1.13.0 (*)
 |    |    |    |    +--- org.jetbrains.androidx.navigation:navigation-runtime:2.9.2
 |    |    |    |    |    +--- androidx.annotation:annotation:1.9.1 -> 1.10.0 (*)
 |    |    |    |    |    +--- androidx.collection:collection:1.5.0 -> 1.7.0 (*)
@@ -2054,7 +2054,7 @@
 |    |    |    |    |    +--- org.jetbrains.androidx.navigation:navigation-common:2.9.2 (*)
 |    |    |    |    |    +--- org.jetbrains.androidx.savedstate:savedstate:1.3.6 (*)
 |    |    |    |    |    +--- org.jetbrains.kotlin:kotlin-stdlib -> 2.5.0 (*)
-|    |    |    |    |    \--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3 -> 1.11.0 (*)
+|    |    |    |    |    \--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3 -> 1.13.0 (*)
 |    |    |    |    +--- org.jetbrains.androidx.savedstate:savedstate:1.3.6 (*)
 |    |    |    |    +--- org.jetbrains.androidx.savedstate:savedstate-compose:1.3.6 (*)
 |    |    |    |    +--- org.jetbrains.compose.animation:animation:1.8.2 -> 1.13.0 (*)
@@ -2063,7 +2063,7 @@
 |    |    |    |    +--- org.jetbrains.compose.runtime:runtime:1.9.3 -> 1.13.0 (*)
 |    |    |    |    +--- org.jetbrains.compose.runtime:runtime-saveable:1.9.3 -> 1.13.0 (*)
 |    |    |    |    +--- org.jetbrains.kotlin:kotlin-stdlib -> 2.5.0 (*)
-|    |    |    |    \--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3 -> 1.11.0 (*)
+|    |    |    |    \--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3 -> 1.13.0 (*)
 |    |    |    +--- org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-savedstate:2.11.0 (*)
 |    |    |    +--- io.coil-kt.coil3:coil:3.6.3
 |    |    |    |    \--- io.coil-kt.coil3:coil-android:3.6.3
@@ -2105,7 +2105,7 @@
 |    |    |    |         +--- androidx.startup:startup-runtime:1.2.0 (*)
 |    |    |    |         +--- androidx.exifinterface:exifinterface:1.4.2 (*)
 |    |    |    |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
-|    |    |    |         +--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.11.0 (*)
+|    |    |    |         +--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.11.0 -> 1.13.0 (*)
 |    |    |    |         \--- androidx.annotation:annotation:1.10.0 (*)
 |    |    |    +--- io.github.vinceglb:filekit-dialogs-compose:0.14.2
 |    |    |    |    \--- io.github.vinceglb:filekit-dialogs-compose-android:0.14.2
@@ -2136,7 +2136,7 @@
 |    |    +--- io.insert-koin:koin-bom:4.2.2 (*)
 |    |    +--- io.insert-koin:koin-core:4.2.2 (*)
 |    |    +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    +--- project ':core:firebase'
 |    |    |    +--- project ':core-base:firebase'
 |    |    |    |    +--- io.github.mobilebytelabs:cmp-firebase:3.5.44
@@ -2155,7 +2155,7 @@
 |    |    |    |    |         |         |         +--- com.google.firebase:firebase-common -> 22.2.0 (*)
 |    |    |    |    |         |         |         +--- com.google.firebase:firebase-bom:34.18.0 (*)
 |    |    |    |    |         |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.10.2 -> 1.11.0 (*)
-|    |    |    |    |         |         |         +--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.9.0 -> 1.11.0 (*)
+|    |    |    |    |         |         |         +--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.9.0 -> 1.13.0 (*)
 |    |    |    |    |         |         |         +--- org.jetbrains.kotlin:kotlin-stdlib:2.4.0 -> 2.5.0 (*)
 |    |    |    |    |         |         |         \--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2 -> 1.11.0 (*)
 |    |    |    |    |         |         \--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2 -> 1.11.0 (*)
@@ -2199,9 +2199,9 @@
 |    |    |    |    |         |         |         |         |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
 |    |    |    |    |         |         |         |         |         |         +--- org.jetbrains.kotlinx:kotlinx-io-core:0.9.1 (*)
 |    |    |    |    |         |         |         |         |         |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.3.21 -> 2.5.0 (*)
-|    |    |    |    |         |         |         |         |         +--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.11.0 (*)
+|    |    |    |    |         |         |         |         |         +--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.11.0 -> 1.13.0 (*)
 |    |    |    |    |         |         |         |         |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.3.21 -> 2.5.0 (*)
-|    |    |    |    |         |         |         |         +--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.11.0 (*)
+|    |    |    |    |         |         |         |         +--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.11.0 -> 1.13.0 (*)
 |    |    |    |    |         |         |         |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.3.21 -> 2.5.0 (*)
 |    |    |    |    |         |         |         +--- io.ktor:ktor-http-cio:3.5.2
 |    |    |    |    |         |         |         |    \--- io.ktor:ktor-http-cio-jvm:3.5.2
@@ -2266,7 +2266,7 @@
 |    |    |    |    |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
 |    |    |    |    |         +--- org.jetbrains.kotlinx:kotlinx-datetime:0.8.0 (*)
 |    |    |    |    |         +--- co.touchlab:kermit:2.0.5 -> 2.2.0 (*)
-|    |    |    |    |         +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    |    |         +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    |    |         +--- io.ktor:ktor-client-core:3.2.1 -> 3.5.2 (*)
 |    |    |    |    |         +--- io.ktor:ktor-client-content-negotiation:3.2.1 -> 3.5.2
 |    |    |    |    |         |    \--- io.ktor:ktor-client-content-negotiation-jvm:3.5.2
@@ -2284,15 +2284,15 @@
 |    |    |    |    |         |         |         +--- org.slf4j:slf4j-api:2.0.18
 |    |    |    |    |         |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
 |    |    |    |    |         |         |         +--- io.ktor:ktor-serialization:3.5.2 (*)
-|    |    |    |    |         |         |         +--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.11.0 (*)
+|    |    |    |    |         |         |         +--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.11.0 -> 1.13.0 (*)
 |    |    |    |    |         |         |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.3.21 -> 2.5.0 (*)
-|    |    |    |    |         |         +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
-|    |    |    |    |         |         +--- org.jetbrains.kotlinx:kotlinx-serialization-json-io:1.11.0
-|    |    |    |    |         |         |    \--- org.jetbrains.kotlinx:kotlinx-serialization-json-io-jvm:1.11.0
-|    |    |    |    |         |         |         +--- org.jetbrains.kotlinx:kotlinx-serialization-bom:1.11.0 (*)
-|    |    |    |    |         |         |         +--- org.jetbrains.kotlin:kotlin-stdlib:2.3.20 -> 2.5.0 (*)
-|    |    |    |    |         |         |         +--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.11.0 (*)
-|    |    |    |    |         |         |         +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    |    |         |         +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
+|    |    |    |    |         |         +--- org.jetbrains.kotlinx:kotlinx-serialization-json-io:1.11.0 -> 1.13.0
+|    |    |    |    |         |         |    \--- org.jetbrains.kotlinx:kotlinx-serialization-json-io-jvm:1.13.0
+|    |    |    |    |         |         |         +--- org.jetbrains.kotlinx:kotlinx-serialization-bom:1.13.0 (*)
+|    |    |    |    |         |         |         +--- org.jetbrains.kotlin:kotlin-stdlib:2.4.10 -> 2.5.0 (*)
+|    |    |    |    |         |         |         +--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.13.0 (*)
+|    |    |    |    |         |         |         +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0 (*)
 |    |    |    |    |         |         |         \--- org.jetbrains.kotlinx:kotlinx-io-core:0.6.0 -> 0.9.1 (*)
 |    |    |    |    |         |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.3.21 -> 2.5.0 (*)
 |    |    |    |    |         \--- com.russhwolf:multiplatform-settings:1.3.0
@@ -2310,12 +2310,12 @@
 |    |    |    |    +--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
 |    |    |    |    +--- io.insert-koin:koin-bom:4.2.2 (*)
 |    |    |    |    +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |    |    |    \--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    |    \--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    +--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
 |    |    |    +--- io.insert-koin:koin-bom:4.2.2 (*)
 |    |    |    +--- io.insert-koin:koin-core:4.2.2 (*)
 |    |    |    +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    +--- org.jetbrains.compose.runtime:runtime:1.13.0 (*)
 |    |    |    +--- org.jetbrains.compose.material3:material3:1.13.0 (*)
 |    |    |    \--- org.jetbrains.compose.ui:ui:1.13.0 (*)
@@ -2381,7 +2381,7 @@
 |    |    |    |    |    +--- io.insert-koin:koin-bom:4.2.2 (*)
 |    |    |    |    |    +--- io.insert-koin:koin-core:4.2.2 (*)
 |    |    |    |    |    +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |    |    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    |    |    +--- org.jetbrains.compose.ui:ui:1.13.0 (*)
 |    |    |    |    |    +--- org.jetbrains.compose.runtime:runtime:1.13.0 (*)
 |    |    |    |    |    +--- org.jetbrains.compose.foundation:foundation:1.13.0 (*)
@@ -2466,12 +2466,12 @@
 |    |    |    |    +--- io.insert-koin:koin-bom:4.2.2 (*)
 |    |    |    |    +--- io.insert-koin:koin-core:4.2.2 (*)
 |    |    |    |    +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |    |    |    \--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    |    \--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    +--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
 |    |    |    +--- io.insert-koin:koin-bom:4.2.2 (*)
 |    |    |    +--- io.insert-koin:koin-core:4.2.2 (*)
 |    |    |    +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    +--- project ':core:store'
 |    |    |    |    +--- project ':core-base:store' (*)
 |    |    |    |    +--- project ':core-base:ui' (*)
@@ -2479,7 +2479,7 @@
 |    |    |    |    +--- io.insert-koin:koin-bom:4.2.2 (*)
 |    |    |    |    +--- io.insert-koin:koin-core:4.2.2 (*)
 |    |    |    |    +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    |    +--- org.jetbrains.compose.runtime:runtime:1.13.0 (*)
 |    |    |    |    +--- org.jetbrains.compose.components:components-resources:1.13.0 (*)
 |    |    |    |    +--- project ':core:database'
@@ -2492,14 +2492,14 @@
 |    |    |    |    |    |    +--- io.insert-koin:koin-bom:4.2.2 (*)
 |    |    |    |    |    |    +--- io.insert-koin:koin-core:4.2.2 (*)
 |    |    |    |    |    |    +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |    |    |    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    |    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    |    |    |    \--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
 |    |    |    |    |    +--- project ':core-base:database' (*)
 |    |    |    |    |    +--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
 |    |    |    |    |    +--- io.insert-koin:koin-bom:4.2.2 (*)
 |    |    |    |    |    +--- io.insert-koin:koin-core:4.2.2 (*)
 |    |    |    |    |    +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |    |    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    |    |    +--- androidx.room3:room3-runtime:3.1.0-alpha01 (*)
 |    |    |    |    |    +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
 |    |    |    |    |    +--- co.touchlab:kermit:2.1.0 -> 2.2.0 (*)
@@ -2508,7 +2508,7 @@
 |    |    |    |    |    |    +--- io.insert-koin:koin-bom:4.2.2 (*)
 |    |    |    |    |    |    +--- io.insert-koin:koin-core:4.2.2 (*)
 |    |    |    |    |    |    +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |    |    |    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    |    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    |    |    |    +--- project ':core:common' (*)
 |    |    |    |    |    |    \--- org.jetbrains.kotlinx:kotlinx-datetime:0.8.0 (*)
 |    |    |    |    |    \--- project ':core-base:crypto'
@@ -2522,7 +2522,7 @@
 |    |    |    |    |         +--- io.insert-koin:koin-bom:4.2.2 (*)
 |    |    |    |    |         +--- io.insert-koin:koin-core:4.2.2 (*)
 |    |    |    |    |         +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |    |    |    |         +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    |    |         +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    |    |         +--- project ':core-base:common' (*)
 |    |    |    |    |         \--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
 |    |    |    |    +--- project ':core-base:database' (*)
@@ -2591,7 +2591,7 @@
 |    |    |    |    |    |    |         |         |         +--- io.ktor:ktor-client-core:3.5.1 -> 3.5.2 (*)
 |    |    |    |    |    |    |         |         |         +--- io.ktor:ktor-client-content-negotiation:3.5.1 -> 3.5.2 (*)
 |    |    |    |    |    |    |         |         |         +--- io.ktor:ktor-serialization-kotlinx-json:3.5.1 -> 3.5.2 (*)
-|    |    |    |    |    |    |         |         |         +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    |    |    |    |         |         |         +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    |    |    |    |         |         |         +--- org.jetbrains.kotlinx:kotlinx-collections-immutable:0.5.1
 |    |    |    |    |    |    |         |         |         |    \--- org.jetbrains.kotlinx:kotlinx-collections-immutable-jvm:0.5.1
 |    |    |    |    |    |    |         |         |         |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.3.0 -> 2.5.0 (*)
@@ -2653,7 +2653,7 @@
 |    |    |    |    |    |    |         |                                       |    \--- dev.whyoleg.cryptography:cryptography-serialization-asn1-jvm:0.6.0
 |    |    |    |    |    |    |         |                                       |         +--- dev.whyoleg.cryptography:cryptography-bom:0.6.0 (*)
 |    |    |    |    |    |    |         |                                       |         +--- dev.whyoleg.cryptography:cryptography-bigint:0.6.0 (*)
-|    |    |    |    |    |    |         |                                       |         +--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.10.0 -> 1.11.0 (*)
+|    |    |    |    |    |    |         |                                       |         +--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.10.0 -> 1.13.0 (*)
 |    |    |    |    |    |    |         |                                       |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.3.20 -> 2.5.0 (*)
 |    |    |    |    |    |    |         |                                       +--- dev.whyoleg.cryptography:cryptography-serialization-asn1-modules:0.6.0
 |    |    |    |    |    |    |         |                                       |    \--- dev.whyoleg.cryptography:cryptography-serialization-asn1-modules-jvm:0.6.0
@@ -2661,7 +2661,7 @@
 |    |    |    |    |    |    |         |                                       |         +--- dev.whyoleg.cryptography:cryptography-serialization-asn1:0.6.0 (*)
 |    |    |    |    |    |    |         |                                       |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.3.20 -> 2.5.0 (*)
 |    |    |    |    |    |    |         |                                       +--- org.jetbrains.kotlin:kotlin-stdlib:2.3.20 -> 2.5.0 (*)
-|    |    |    |    |    |    |         |                                       \--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.10.0 -> 1.11.0 (*)
+|    |    |    |    |    |    |         |                                       \--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.10.0 -> 1.13.0 (*)
 |    |    |    |    |    |    |         +--- org.jetbrains.kotlin:kotlin-reflect:2.4.0
 |    |    |    |    |    |    |         |    \--- org.jetbrains.kotlin:kotlin-stdlib:2.4.0 -> 2.5.0 (*)
 |    |    |    |    |    |    |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.4.0 -> 2.5.0 (*)
@@ -2669,7 +2669,7 @@
 |    |    |    |    |    |    +--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
 |    |    |    |    |    |    +--- io.insert-koin:koin-bom:4.2.2 (*)
 |    |    |    |    |    |    +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |    |    |    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    |    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    |    |    |    +--- project ':core-base:security'
 |    |    |    |    |    |    |    +--- androidx.security:security-crypto:1.1.0 (*)
 |    |    |    |    |    |    |    +--- androidx.biometric:biometric:1.1.0
@@ -2685,7 +2685,7 @@
 |    |    |    |    |    |    |    +--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
 |    |    |    |    |    |    |    +--- io.insert-koin:koin-bom:4.2.2 (*)
 |    |    |    |    |    |    |    +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |    |    |    |    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    |    |    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    |    |    |    |    +--- project ':core-base:common' (*)
 |    |    |    |    |    |    |    +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
 |    |    |    |    |    |    |    +--- org.jetbrains.compose.runtime:runtime:1.13.0 (*)
@@ -2698,7 +2698,7 @@
 |    |    |    |    |    +--- io.insert-koin:koin-bom:4.2.2 (*)
 |    |    |    |    |    +--- io.insert-koin:koin-core:4.2.2 (*)
 |    |    |    |    |    +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |    |    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    |    |    +--- org.jetbrains.compose.runtime:runtime:1.13.0 (*)
 |    |    |    |    |    +--- org.jetbrains.compose.components:components-resources:1.13.0 (*)
 |    |    |    |    |    +--- project ':core:datastore'
@@ -2709,7 +2709,7 @@
 |    |    |    |    |    |    |    +--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
 |    |    |    |    |    |    |    +--- io.insert-koin:koin-bom:4.2.2 (*)
 |    |    |    |    |    |    |    +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |    |    |    |    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    |    |    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    |    |    |    |    +--- project ':core-base:common' (*)
 |    |    |    |    |    |    |    +--- project ':core-base:crypto' (*)
 |    |    |    |    |    |    |    +--- com.russhwolf:multiplatform-settings-no-arg:1.3.0 (*)
@@ -2717,14 +2717,14 @@
 |    |    |    |    |    |    |    |    \--- com.russhwolf:multiplatform-settings-serialization-android:1.3.0
 |    |    |    |    |    |    |    |         +--- org.jetbrains.kotlin:kotlin-stdlib:2.1.0 -> 2.5.0 (*)
 |    |    |    |    |    |    |    |         +--- com.russhwolf:multiplatform-settings:1.3.0 (*)
-|    |    |    |    |    |    |    |         \--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3 -> 1.11.0 (*)
+|    |    |    |    |    |    |    |         \--- org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3 -> 1.13.0 (*)
 |    |    |    |    |    |    |    +--- com.russhwolf:multiplatform-settings-coroutines:1.3.0 (*)
 |    |    |    |    |    |    |    \--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
 |    |    |    |    |    |    +--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
 |    |    |    |    |    |    +--- io.insert-koin:koin-bom:4.2.2 (*)
 |    |    |    |    |    |    +--- io.insert-koin:koin-core:4.2.2 (*)
 |    |    |    |    |    |    +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |    |    |    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    |    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    |    |    |    +--- project ':core:model' (*)
 |    |    |    |    |    |    +--- project ':core:common' (*)
 |    |    |    |    |    |    +--- project ':core-base:common' (*)
@@ -2746,7 +2746,7 @@
 |    |    |    |    |    |         +--- org.slf4j:slf4j-api:2.0.18
 |    |    |    |    |    |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
 |    |    |    |    |    |         +--- io.ktor:ktor-client-core:3.5.2 (*)
-|    |    |    |    |    |         +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    |    |    |         +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    |    |    |         +--- io.ktor:ktor-client-json:3.5.2 (*)
 |    |    |    |    |    |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.3.21 -> 2.5.0 (*)
 |    |    |    |    |    +--- io.ktor:ktor-client-content-negotiation:3.5.2 (*)
@@ -2795,7 +2795,7 @@
 |    |    |    +--- io.insert-koin:koin-bom:4.2.2 (*)
 |    |    |    +--- io.insert-koin:koin-core:4.2.2 (*)
 |    |    |    +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    +--- project ':core-base:datastore' (*)
 |    |    |    +--- project ':core-base:common' (*)
 |    |    |    +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
@@ -2806,7 +2806,7 @@
 |    |    +--- io.insert-koin:koin-bom:4.2.2 (*)
 |    |    +--- io.insert-koin:koin-core:4.2.2 (*)
 |    |    +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    +--- org.jetbrains.compose.runtime:runtime:1.13.0 (*)
 |    |    +--- org.jetbrains.compose.components:components-resources:1.13.0 (*)
 |    |    +--- project ':core:common' (*)
@@ -2839,9 +2839,9 @@
 |    |         \--- org.jetbrains.kotlin:kotlin-stdlib:1.9.24 -> 2.5.0 (*)
 |    +--- org.jetbrains.androidx.navigation:navigation-compose:2.9.2 (*)
 |    +--- org.jetbrains.kotlinx:kotlinx-collections-immutable:0.5.1 (*)
-|    +--- io.github.mobilebytelabs:worker-app-annotations:4.0.8
-|    |    \--- io.github.mobilebytelabs:worker-app-annotations-android:4.0.8
-|    |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.4.20 -> 2.5.0 (*)
+|    +--- io.github.mobilebytelabs:worker-app-annotations:4.0.14
+|    |    \--- io.github.mobilebytelabs:worker-app-annotations-android:4.0.14
+|    |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
 |    +--- project ':cmp-navigation'
 |    |    +--- io.insert-koin:koin-bom:4.2.2 (*)
 |    |    +--- io.insert-koin:koin-android:4.2.2 (*)
@@ -2851,7 +2851,7 @@
 |    |    +--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
 |    |    +--- io.insert-koin:koin-core:4.2.2 (*)
 |    |    +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    +--- org.jetbrains.compose.ui:ui-tooling-preview:1.13.0 (*)
 |    |    +--- project ':core:ui' (*)
 |    |    +--- project ':core:designsystem' (*)
@@ -2884,7 +2884,7 @@
 |    |    |    +--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
 |    |    |    +--- io.insert-koin:koin-core:4.2.2 (*)
 |    |    |    +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    +--- org.jetbrains.compose.ui:ui-tooling-preview:1.13.0 (*)
 |    |    |    +--- project ':core:ui' (*)
 |    |    |    +--- project ':core:designsystem' (*)
@@ -2925,7 +2925,7 @@
 |    |    |    +--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
 |    |    |    +--- io.insert-koin:koin-core:4.2.2 (*)
 |    |    |    +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    +--- org.jetbrains.compose.ui:ui-tooling-preview:1.13.0 (*)
 |    |    |    +--- project ':core:ui' (*)
 |    |    |    +--- project ':core:designsystem' (*)
@@ -2958,7 +2958,7 @@
 |    |    |    +--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
 |    |    |    +--- io.insert-koin:koin-core:4.2.2 (*)
 |    |    |    +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    +--- org.jetbrains.compose.ui:ui-tooling-preview:1.13.0 (*)
 |    |    |    +--- project ':core:ui' (*)
 |    |    |    +--- project ':core:designsystem' (*)
@@ -2983,7 +2983,7 @@
 |    |    |    |         +--- com.mikepenz:aboutlibraries-core:15.0.3
 |    |    |    |         |    \--- com.mikepenz:aboutlibraries-core-android:15.0.3
 |    |    |    |         |         +--- org.jetbrains.kotlin:kotlin-stdlib:2.4.0 -> 2.5.0 (*)
-|    |    |    |         |         \--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    |         |         \--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    |         +--- com.mikepenz:aboutlibraries-compose-core:15.0.3
 |    |    |    |         |    \--- com.mikepenz:aboutlibraries-compose-core-android:15.0.3
 |    |    |    |         |         +--- com.mikepenz:aboutlibraries-core:15.0.3 (*)
@@ -3016,7 +3016,7 @@
 |    |    |    +--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
 |    |    |    +--- io.insert-koin:koin-core:4.2.2 (*)
 |    |    |    +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    +--- org.jetbrains.compose.ui:ui-tooling-preview:1.13.0 (*)
 |    |    |    +--- project ':core:ui' (*)
 |    |    |    +--- project ':core:designsystem' (*)
@@ -3049,7 +3049,7 @@
 |    |    |    +--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
 |    |    |    +--- io.insert-koin:koin-core:4.2.2 (*)
 |    |    |    +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    +--- org.jetbrains.compose.ui:ui-tooling-preview:1.13.0 (*)
 |    |    |    +--- project ':core:ui' (*)
 |    |    |    +--- project ':core:designsystem' (*)
@@ -3072,147 +3072,53 @@
 |    |    |    +--- org.jetbrains.compose.foundation:foundation:1.13.0 (*)
 |    |    |    +--- org.jetbrains.compose.material3:material3:1.13.0 (*)
 |    |    |    \--- org.jetbrains.compose.components:components-resources:1.13.0 (*)
-|    |    +--- project ':sync'
-|    |    |    +--- io.insert-koin:koin-bom:4.2.2 (*)
-|    |    |    +--- io.insert-koin:koin-android:4.2.2 (*)
-|    |    |    +--- io.insert-koin:koin-androidx-compose:4.2.2 (*)
-|    |    |    +--- io.insert-koin:koin-androidx-navigation:4.2.2 (*)
-|    |    |    +--- io.insert-koin:koin-core-viewmodel:4.2.2 (*)
-|    |    |    +--- project ':core:data' (*)
-|    |    |    +--- project ':core-base:datastore' (*)
-|    |    |    +--- io.github.mobilebytelabs:worker-kmp:4.0.8
-|    |    |    |    \--- io.github.mobilebytelabs:worker-kmp-jvm:4.0.8
+|    |    +--- project ':core:sync'
+|    |    |    +--- io.github.mobilebytelabs:worker-kmp:4.0.14
+|    |    |    |    \--- io.github.mobilebytelabs:worker-kmp-jvm:4.0.14
 |    |    |    |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
 |    |    |    |         +--- org.jetbrains.kotlinx:kotlinx-datetime:0.8.0 (*)
 |    |    |    |         +--- co.touchlab:kermit:2.2.0 (*)
-|    |    |    |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.4.20 -> 2.5.0 (*)
+|    |    |    |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
+|    |    |    +--- project ':core-base:sync'
+|    |    |    |    +--- io.github.mobilebytelabs:worker-kmp:4.0.14 (*)
+|    |    |    |    +--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
+|    |    |    |    +--- io.insert-koin:koin-bom:4.2.2 (*)
+|    |    |    |    +--- io.insert-koin:koin-core:4.2.2 (*)
+|    |    |    |    +--- io.insert-koin:koin-annotations:4.2.2 (*)
+|    |    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
+|    |    |    |    +--- io.github.mobilebytelabs:worker-sync:4.0.14
+|    |    |    |    |    \--- io.github.mobilebytelabs:worker-sync-jvm:4.0.14
+|    |    |    |    |         +--- io.github.mobilebytelabs:worker-kmp:4.0.14 (*)
+|    |    |    |    |         +--- io.github.mobilebytelabs:worker-koin:4.0.14
+|    |    |    |    |         |    \--- io.github.mobilebytelabs:worker-koin-jvm:4.0.14
+|    |    |    |    |         |         +--- io.github.mobilebytelabs:worker-kmp:4.0.14 (*)
+|    |    |    |    |         |         +--- io.insert-koin:koin-core:4.2.2 (*)
+|    |    |    |    |         |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
+|    |    |    |    |         +--- io.insert-koin:koin-core:4.2.2 (*)
+|    |    |    |    |         +--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
+|    |    |    |    |         \--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
+|    |    |    |    +--- project ':core-base:common' (*)
+|    |    |    |    +--- io.github.mirzemehdi:kmpnotifier-local:2.0.0
+|    |    |    |    |    \--- io.github.mirzemehdi:kmpnotifier-local-android:2.0.0
+|    |    |    |    |         +--- io.github.mirzemehdi:kmpnotifier-core:2.0.0
+|    |    |    |    |         |    \--- io.github.mirzemehdi:kmpnotifier-core-android:2.0.0
+|    |    |    |    |         |         +--- org.jetbrains.kotlin:kotlin-stdlib:2.4.0 -> 2.5.0 (*)
+|    |    |    |    |         |         +--- androidx.startup:startup-runtime:1.2.0 (*)
+|    |    |    |    |         |         +--- androidx.core:core-ktx:1.19.0 (*)
+|    |    |    |    |         |         +--- androidx.activity:activity-ktx:1.13.0 (*)
+|    |    |    |    |         |         \--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
+|    |    |    |    |         +--- org.jetbrains.kotlin:kotlin-stdlib:2.4.0 -> 2.5.0 (*)
+|    |    |    |    |         +--- androidx.core:core-ktx:1.19.0 (*)
+|    |    |    |    |         \--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
+|    |    |    |    +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
+|    |    |    |    \--- org.jetbrains.kotlinx:kotlinx-datetime:0.8.0 (*)
+|    |    |    +--- project ':core:data' (*)
+|    |    |    +--- project ':core-base:datastore' (*)
 |    |    |    +--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
+|    |    |    +--- io.insert-koin:koin-bom:4.2.2 (*)
 |    |    |    +--- io.insert-koin:koin-core:4.2.2 (*)
 |    |    |    +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
-|    |    |    +--- org.jetbrains.compose.ui:ui-tooling-preview:1.13.0 (*)
-|    |    |    +--- project ':core:ui' (*)
-|    |    |    +--- project ':core:designsystem' (*)
-|    |    |    +--- project ':core:firebase' (*)
-|    |    |    +--- io.insert-koin:koin-compose:4.2.2 (*)
-|    |    |    +--- io.insert-koin:koin-compose-viewmodel:4.2.2 (*)
-|    |    |    +--- org.jetbrains.compose.runtime:runtime:1.13.0 (*)
-|    |    |    +--- org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0 (*)
-|    |    |    +--- org.jetbrains.androidx.lifecycle:lifecycle-viewmodel:2.11.0 (*)
-|    |    |    +--- org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose:2.11.0 (*)
-|    |    |    +--- org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-savedstate:2.11.0 (*)
-|    |    |    +--- org.jetbrains.androidx.savedstate:savedstate:1.4.0 -> 1.3.6 (*)
-|    |    |    +--- org.jetbrains.androidx.core:core-bundle:1.0.1 (*)
-|    |    |    +--- org.jetbrains.androidx.navigation:navigation-compose:2.9.2 (*)
-|    |    |    +--- org.jetbrains.kotlinx:kotlinx-collections-immutable:0.5.1 (*)
-|    |    |    +--- io.github.mobilebytelabs:worker-app-annotations:4.0.8 (*)
-|    |    |    +--- io.github.mobilebytelabs:worker-compose-all:4.0.8
-|    |    |    |    \--- io.github.mobilebytelabs:worker-compose-all-android:4.0.8
-|    |    |    |         +--- io.github.mobilebytelabs:worker-android:4.0.8
-|    |    |    |         |    \--- io.github.mobilebytelabs:worker-android-android:4.0.8
-|    |    |    |         |         +--- io.github.mobilebytelabs:worker-kmp:4.0.8 (*)
-|    |    |    |         |         +--- org.jetbrains.kotlin:kotlin-stdlib:2.4.20 -> 2.5.0 (*)
-|    |    |    |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0 (*)
-|    |    |    |         |         +--- androidx.work:work-runtime-ktx:2.11.2
-|    |    |    |         |         |    +--- androidx.work:work-runtime:2.11.2
-|    |    |    |         |         |    |    +--- androidx.annotation:annotation-experimental:1.4.1 -> 1.5.1 (*)
-|    |    |    |         |         |    |    +--- androidx.concurrent:concurrent-futures-ktx:1.1.0
-|    |    |    |         |         |    |    |    +--- androidx.concurrent:concurrent-futures:1.1.0 (*)
-|    |    |    |         |         |    |    |    +--- org.jetbrains.kotlin:kotlin-stdlib:1.3.71 -> 2.5.0 (*)
-|    |    |    |         |         |    |    |    \--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.3.4 -> 1.11.0 (*)
-|    |    |    |         |         |    |    +--- androidx.core:core:1.12.0 -> 1.19.0 (*)
-|    |    |    |         |         |    |    +--- androidx.lifecycle:lifecycle-livedata:2.6.2 -> 2.11.0 (*)
-|    |    |    |         |         |    |    +--- androidx.lifecycle:lifecycle-service:2.6.2 -> 2.11.0 (*)
-|    |    |    |         |         |    |    +--- androidx.room:room-runtime:2.7.0
-|    |    |    |         |         |    |    |    \--- androidx.room:room-runtime-android:2.7.0
-|    |    |    |         |         |    |    |         +--- androidx.annotation:annotation:1.8.1 -> 1.10.0 (*)
-|    |    |    |         |         |    |    |         +--- androidx.annotation:annotation-experimental:1.4.1 -> 1.5.1 (*)
-|    |    |    |         |         |    |    |         +--- androidx.arch.core:core-runtime:2.2.0 (*)
-|    |    |    |         |         |    |    |         +--- androidx.collection:collection:1.4.2 -> 1.7.0 (*)
-|    |    |    |         |         |    |    |         +--- androidx.room:room-common:2.7.0
-|    |    |    |         |         |    |    |         |    \--- androidx.room:room-common-jvm:2.7.0
-|    |    |    |         |         |    |    |         |         +--- androidx.annotation:annotation:1.9.1 -> 1.10.0 (*)
-|    |    |    |         |         |    |    |         |         +--- org.jetbrains.kotlin:kotlin-stdlib -> 2.5.0 (*)
-|    |    |    |         |         |    |    |         |         +--- androidx.room:room-runtime:2.7.0 (c)
-|    |    |    |         |         |    |    |         |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.1.10 -> 2.5.0 (c)
-|    |    |    |         |         |    |    |         +--- androidx.sqlite:sqlite:2.5.0 -> 2.8.0-alpha01 (*)
-|    |    |    |         |         |    |    |         +--- androidx.sqlite:sqlite-framework:2.5.0 -> 2.8.0-alpha01 (*)
-|    |    |    |         |         |    |    |         +--- org.jetbrains.kotlin:kotlin-stdlib -> 2.5.0 (*)
-|    |    |    |         |         |    |    |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3 -> 1.11.0 (*)
-|    |    |    |         |         |    |    |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3 -> 1.11.0 (*)
-|    |    |    |         |         |    |    |         +--- org.jspecify:jspecify:1.0.0
-|    |    |    |         |         |    |    |         +--- androidx.room:room-common:2.7.0 (c)
-|    |    |    |         |         |    |    |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.1.10 -> 2.5.0 (c)
-|    |    |    |         |         |    |    +--- androidx.startup:startup-runtime:1.1.1 -> 1.2.0 (*)
-|    |    |    |         |         |    |    +--- androidx.tracing:tracing-ktx:1.2.0 -> 1.3.0 (*)
-|    |    |    |         |         |    |    +--- com.google.guava:listenablefuture:1.0 -> 9999.0-empty-to-avoid-conflict-with-guava
-|    |    |    |         |         |    |    +--- org.jetbrains.kotlin:kotlin-stdlib -> 2.5.0 (*)
-|    |    |    |         |         |    |    +--- org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0 -> 1.11.0 (*)
-|    |    |    |         |         |    |    +--- org.jspecify:jspecify:1.0.0
-|    |    |    |         |         |    |    +--- androidx.work:work-runtime-ktx:2.11.2 (c)
-|    |    |    |         |         |    |    \--- org.jetbrains.kotlin:kotlin-stdlib:2.1.20 -> 2.5.0 (c)
-|    |    |    |         |         |    \--- androidx.work:work-runtime:2.11.2 (c)
-|    |    |    |         |         +--- org.jetbrains.compose.runtime:runtime:1.12.0 -> 1.13.0 (*)
-|    |    |    |         |         +--- androidx.activity:activity-compose:1.13.0 (*)
-|    |    |    |         |         \--- io.insert-koin:koin-android:4.2.2 (*)
-|    |    |    |         +--- io.github.mobilebytelabs:worker-kmp:4.0.8 (*)
-|    |    |    |         +--- io.github.mobilebytelabs:worker-compose:4.0.8
-|    |    |    |         |    \--- io.github.mobilebytelabs:worker-compose-android:4.0.8
-|    |    |    |         |         +--- io.github.mobilebytelabs:worker-kmp:4.0.8 (*)
-|    |    |    |         |         +--- org.jetbrains.compose.runtime:runtime:1.12.0 -> 1.13.0 (*)
-|    |    |    |         |         +--- org.jetbrains.compose.ui:ui:1.12.0 -> 1.13.0 (*)
-|    |    |    |         |         +--- org.jetbrains.compose.foundation:foundation:1.12.0 -> 1.13.0 (*)
-|    |    |    |         |         +--- org.jetbrains.compose.material3:material3:1.9.0 -> 1.13.0 (*)
-|    |    |    |         |         +--- org.jetbrains.kotlin:kotlin-stdlib:2.4.20 -> 2.5.0 (*)
-|    |    |    |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0 (*)
-|    |    |    |         |         \--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
-|    |    |    |         +--- io.github.mobilebytelabs:worker-koin:4.0.8
-|    |    |    |         |    \--- io.github.mobilebytelabs:worker-koin-jvm:4.0.8
-|    |    |    |         |         +--- io.github.mobilebytelabs:worker-kmp:4.0.8 (*)
-|    |    |    |         |         +--- io.insert-koin:koin-core:4.2.2 (*)
-|    |    |    |         |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.4.20 -> 2.5.0 (*)
-|    |    |    |         +--- io.github.mobilebytelabs:worker-sync:4.0.8
-|    |    |    |         |    \--- io.github.mobilebytelabs:worker-sync-jvm:4.0.8
-|    |    |    |         |         +--- io.github.mobilebytelabs:worker-kmp:4.0.8 (*)
-|    |    |    |         |         +--- io.github.mobilebytelabs:worker-koin:4.0.8 (*)
-|    |    |    |         |         +--- io.insert-koin:koin-core:4.2.2 (*)
-|    |    |    |         |         +--- org.jetbrains.kotlin:kotlin-stdlib:2.4.20 -> 2.5.0 (*)
-|    |    |    |         |         \--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
-|    |    |    |         +--- io.github.mobilebytelabs:worker-scheduler:4.0.8
-|    |    |    |         |    \--- io.github.mobilebytelabs:worker-scheduler-android:4.0.8
-|    |    |    |         |         +--- io.github.mobilebytelabs:worker-android:4.0.8 (*)
-|    |    |    |         |         +--- io.github.mobilebytelabs:worker-kmp:4.0.8 (*)
-|    |    |    |         |         +--- org.jetbrains.kotlin:kotlin-stdlib:2.4.20 -> 2.5.0 (*)
-|    |    |    |         |         +--- androidx.work:work-runtime-ktx:2.11.2 (*)
-|    |    |    |         |         +--- io.github.mobilebytelabs:worker-koin:4.0.8 (*)
-|    |    |    |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
-|    |    |    |         |         +--- org.jetbrains.kotlinx:kotlinx-datetime:0.8.0 (*)
-|    |    |    |         |         +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
-|    |    |    |         |         \--- io.insert-koin:koin-core:4.2.2 (*)
-|    |    |    |         +--- io.github.mobilebytelabs:worker-store5:4.0.8
-|    |    |    |         |    \--- io.github.mobilebytelabs:worker-store5-jvm:4.0.8
-|    |    |    |         |         +--- io.github.mobilebytelabs:worker-kmp:4.0.8 (*)
-|    |    |    |         |         +--- io.github.mobilebytelabs:worker-scheduler:4.0.8 (*)
-|    |    |    |         |         +--- org.mobilenativefoundation.store:store5:5.1.0-beta01 (*)
-|    |    |    |         |         +--- io.insert-koin:koin-core:4.2.2 (*)
-|    |    |    |         |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.4.20 -> 2.5.0 (*)
-|    |    |    |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.4.20 -> 2.5.0 (*)
-|    |    |    +--- project ':core:common' (*)
-|    |    |    +--- project ':core:datastore' (*)
-|    |    |    +--- project ':core:model' (*)
-|    |    |    +--- io.github.mobilebytelabs:worker-sync:4.0.8 (*)
-|    |    |    +--- io.github.mirzemehdi:kmpnotifier-local:2.0.0
-|    |    |    |    \--- io.github.mirzemehdi:kmpnotifier-local-android:2.0.0
-|    |    |    |         +--- io.github.mirzemehdi:kmpnotifier-core:2.0.0
-|    |    |    |         |    \--- io.github.mirzemehdi:kmpnotifier-core-android:2.0.0
-|    |    |    |         |         +--- org.jetbrains.kotlin:kotlin-stdlib:2.4.0 -> 2.5.0 (*)
-|    |    |    |         |         +--- androidx.startup:startup-runtime:1.2.0 (*)
-|    |    |    |         |         +--- androidx.core:core-ktx:1.19.0 (*)
-|    |    |    |         |         +--- androidx.activity:activity-ktx:1.13.0 (*)
-|    |    |    |         |         \--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
-|    |    |    |         +--- org.jetbrains.kotlin:kotlin-stdlib:2.4.0 -> 2.5.0 (*)
-|    |    |    |         +--- androidx.core:core-ktx:1.19.0 (*)
-|    |    |    |         \--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
+|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
 |    |    |    \--- org.jetbrains.kotlinx:kotlinx-datetime:0.8.0 (*)
 |    |    +--- io.github.mobilebytelabs:cmp-deep-link:3.5.44
@@ -3222,7 +3128,7 @@
 |    |    |         +--- androidx.lifecycle:lifecycle-process:2.8.7 -> 2.11.0 (*)
 |    |    |         +--- io.github.mobilebytelabs:cmp-observe:3.5.44 (*)
 |    |    |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
-|    |    |         +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |         +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |         +--- org.jetbrains.kotlinx:kotlinx-datetime:0.8.0 (*)
 |    |    |         \--- io.insert-koin:koin-core:4.1.1 -> 4.2.2 (*)
 |    |    +--- org.jetbrains.compose.material3:material3:1.13.0 (*)
@@ -3241,7 +3147,7 @@
 |    |    |    +--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
 |    |    |    +--- io.insert-koin:koin-core:4.2.2 (*)
 |    |    |    +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    +--- org.jetbrains.compose.ui:ui-tooling-preview:1.13.0 (*)
 |    |    |    +--- project ':core:ui' (*)
 |    |    |    +--- project ':core:designsystem' (*)
@@ -3266,7 +3172,7 @@
 |    |    |    |    +--- io.insert-koin:koin-bom:4.2.2 (*)
 |    |    |    |    +--- io.insert-koin:koin-core:4.2.2 (*)
 |    |    |    |    +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    |    \--- project ':core:common' (*)
 |    |    |    +--- org.jetbrains.compose.ui:ui:1.13.0 (*)
 |    |    |    +--- org.jetbrains.compose.material3:material3:1.13.0 (*)
@@ -3282,7 +3188,7 @@
 |    |    |    +--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
 |    |    |    +--- io.insert-koin:koin-core:4.2.2 (*)
 |    |    |    +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    +--- org.jetbrains.compose.ui:ui-tooling-preview:1.13.0 (*)
 |    |    |    +--- project ':core:ui' (*)
 |    |    |    +--- project ':core:designsystem' (*)
@@ -3315,7 +3221,7 @@
 |    |    |    +--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
 |    |    |    +--- io.insert-koin:koin-core:4.2.2 (*)
 |    |    |    +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    +--- org.jetbrains.compose.ui:ui-tooling-preview:1.13.0 (*)
 |    |    |    +--- project ':core:ui' (*)
 |    |    |    +--- project ':core:designsystem' (*)
@@ -3336,7 +3242,7 @@
 |    |    |    +--- project ':core:domain' (*)
 |    |    |    +--- project ':core:model' (*)
 |    |    |    +--- project ':core:store' (*)
-|    |    |    +--- project ':sync' (*)
+|    |    |    +--- project ':core:sync' (*)
 |    |    |    +--- org.jetbrains.compose.ui:ui:1.13.0 (*)
 |    |    |    +--- org.jetbrains.compose.material3:material3:1.13.0 (*)
 |    |    |    +--- org.jetbrains.compose.foundation:foundation:1.13.0 (*)
@@ -3352,7 +3258,7 @@
 |    |    |    +--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
 |    |    |    +--- io.insert-koin:koin-core:4.2.2 (*)
 |    |    |    +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    +--- org.jetbrains.compose.ui:ui-tooling-preview:1.13.0 (*)
 |    |    |    +--- project ':core:ui' (*)
 |    |    |    +--- project ':core:designsystem' (*)
@@ -3373,7 +3279,7 @@
 |    |    |    +--- project ':core:domain' (*)
 |    |    |    +--- project ':core:model' (*)
 |    |    |    +--- project ':core:store' (*)
-|    |    |    +--- project ':sync' (*)
+|    |    |    +--- project ':core:sync' (*)
 |    |    |    +--- org.jetbrains.compose.ui:ui:1.13.0 (*)
 |    |    |    +--- org.jetbrains.compose.material3:material3:1.13.0 (*)
 |    |    |    +--- org.jetbrains.compose.foundation:foundation:1.13.0 (*)
@@ -3389,7 +3295,7 @@
 |    |    |    +--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
 |    |    |    +--- io.insert-koin:koin-core:4.2.2 (*)
 |    |    |    +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    +--- org.jetbrains.compose.ui:ui-tooling-preview:1.13.0 (*)
 |    |    |    +--- project ':core:ui' (*)
 |    |    |    +--- project ':core:designsystem' (*)
@@ -3425,7 +3331,7 @@
 |    |    |    +--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
 |    |    |    +--- io.insert-koin:koin-core:4.2.2 (*)
 |    |    |    +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    +--- org.jetbrains.compose.ui:ui-tooling-preview:1.13.0 (*)
 |    |    |    +--- project ':core:ui' (*)
 |    |    |    +--- project ':core:designsystem' (*)
@@ -3461,7 +3367,7 @@
 |    |    |    +--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
 |    |    |    +--- io.insert-koin:koin-core:4.2.2 (*)
 |    |    |    +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    +--- org.jetbrains.compose.ui:ui-tooling-preview:1.13.0 (*)
 |    |    |    +--- project ':core:ui' (*)
 |    |    |    +--- project ':core:designsystem' (*)
@@ -3496,7 +3402,7 @@
 |    |    |    +--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
 |    |    |    +--- io.insert-koin:koin-core:4.2.2 (*)
 |    |    |    +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    +--- org.jetbrains.compose.ui:ui-tooling-preview:1.13.0 (*)
 |    |    |    +--- project ':core:ui' (*)
 |    |    |    +--- project ':core:designsystem' (*)
@@ -3531,7 +3437,7 @@
 |    |    |    +--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
 |    |    |    +--- io.insert-koin:koin-core:4.2.2 (*)
 |    |    |    +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    +--- org.jetbrains.compose.ui:ui-tooling-preview:1.13.0 (*)
 |    |    |    +--- project ':core:ui' (*)
 |    |    |    +--- project ':core:designsystem' (*)
@@ -3566,7 +3472,7 @@
 |    |    |    +--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
 |    |    |    +--- io.insert-koin:koin-core:4.2.2 (*)
 |    |    |    +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    +--- org.jetbrains.compose.ui:ui-tooling-preview:1.13.0 (*)
 |    |    |    +--- project ':core:ui' (*)
 |    |    |    +--- project ':core:designsystem' (*)
@@ -3598,7 +3504,7 @@
 |    |    |    +--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
 |    |    |    +--- io.insert-koin:koin-core:4.2.2 (*)
 |    |    |    +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    +--- org.jetbrains.compose.ui:ui-tooling-preview:1.13.0 (*)
 |    |    |    +--- project ':core:ui' (*)
 |    |    |    +--- project ':core:designsystem' (*)
@@ -3632,7 +3538,7 @@
 |    |    |    +--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
 |    |    |    +--- io.insert-koin:koin-core:4.2.2 (*)
 |    |    |    +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    +--- org.jetbrains.compose.ui:ui-tooling-preview:1.13.0 (*)
 |    |    |    +--- project ':core:ui' (*)
 |    |    |    +--- project ':core:designsystem' (*)
@@ -3666,7 +3572,7 @@
 |    |    |    +--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
 |    |    |    +--- io.insert-koin:koin-core:4.2.2 (*)
 |    |    |    +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |    |    +--- org.jetbrains.compose.ui:ui-tooling-preview:1.13.0 (*)
 |    |    |    +--- project ':core:ui' (*)
 |    |    |    +--- project ':core:designsystem' (*)
@@ -3700,7 +3606,7 @@
 |    |         +--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
 |    |         +--- io.insert-koin:koin-core:4.2.2 (*)
 |    |         +--- io.insert-koin:koin-annotations:4.2.2 (*)
-|    |         +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 (*)
+|    |         +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
 |    |         +--- org.jetbrains.compose.ui:ui-tooling-preview:1.13.0 (*)
 |    |         +--- project ':core:ui' (*)
 |    |         +--- project ':core:designsystem' (*)
@@ -3729,9 +3635,89 @@
 |    +--- project ':core-base:common' (*)
 |    +--- project ':core-base:security' (*)
 |    +--- io.coil-kt.coil3:coil-compose-core:3.6.3 (*)
-|    +--- io.github.mobilebytelabs:worker-kmp:4.0.8 (*)
-|    +--- io.github.mobilebytelabs:worker-compose-all:4.0.8 (*)
-|    +--- project ':sync' (*)
+|    +--- io.github.mobilebytelabs:worker-kmp:4.0.14 (*)
+|    +--- io.github.mobilebytelabs:worker-compose-all:4.0.14
+|    |    \--- io.github.mobilebytelabs:worker-compose-all-android:4.0.14
+|    |         +--- io.github.mobilebytelabs:worker-android:4.0.14
+|    |         |    \--- io.github.mobilebytelabs:worker-android-android:4.0.14
+|    |         |         +--- io.github.mobilebytelabs:worker-kmp:4.0.14 (*)
+|    |         |         +--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
+|    |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0 (*)
+|    |         |         +--- androidx.work:work-runtime-ktx:2.11.2
+|    |         |         |    +--- androidx.work:work-runtime:2.11.2
+|    |         |         |    |    +--- androidx.annotation:annotation-experimental:1.4.1 -> 1.5.1 (*)
+|    |         |         |    |    +--- androidx.concurrent:concurrent-futures-ktx:1.1.0
+|    |         |         |    |    |    +--- androidx.concurrent:concurrent-futures:1.1.0 (*)
+|    |         |         |    |    |    +--- org.jetbrains.kotlin:kotlin-stdlib:1.3.71 -> 2.5.0 (*)
+|    |         |         |    |    |    \--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.3.4 -> 1.11.0 (*)
+|    |         |         |    |    +--- androidx.core:core:1.12.0 -> 1.19.0 (*)
+|    |         |         |    |    +--- androidx.lifecycle:lifecycle-livedata:2.6.2 -> 2.11.0 (*)
+|    |         |         |    |    +--- androidx.lifecycle:lifecycle-service:2.6.2 -> 2.11.0 (*)
+|    |         |         |    |    +--- androidx.room:room-runtime:2.7.0
+|    |         |         |    |    |    \--- androidx.room:room-runtime-android:2.7.0
+|    |         |         |    |    |         +--- androidx.annotation:annotation:1.8.1 -> 1.10.0 (*)
+|    |         |         |    |    |         +--- androidx.annotation:annotation-experimental:1.4.1 -> 1.5.1 (*)
+|    |         |         |    |    |         +--- androidx.arch.core:core-runtime:2.2.0 (*)
+|    |         |         |    |    |         +--- androidx.collection:collection:1.4.2 -> 1.7.0 (*)
+|    |         |         |    |    |         +--- androidx.room:room-common:2.7.0
+|    |         |         |    |    |         |    \--- androidx.room:room-common-jvm:2.7.0
+|    |         |         |    |    |         |         +--- androidx.annotation:annotation:1.9.1 -> 1.10.0 (*)
+|    |         |         |    |    |         |         +--- org.jetbrains.kotlin:kotlin-stdlib -> 2.5.0 (*)
+|    |         |         |    |    |         |         +--- androidx.room:room-runtime:2.7.0 (c)
+|    |         |         |    |    |         |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.1.10 -> 2.5.0 (c)
+|    |         |         |    |    |         +--- androidx.sqlite:sqlite:2.5.0 -> 2.8.0-alpha01 (*)
+|    |         |         |    |    |         +--- androidx.sqlite:sqlite-framework:2.5.0 -> 2.8.0-alpha01 (*)
+|    |         |         |    |    |         +--- org.jetbrains.kotlin:kotlin-stdlib -> 2.5.0 (*)
+|    |         |         |    |    |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3 -> 1.11.0 (*)
+|    |         |         |    |    |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3 -> 1.11.0 (*)
+|    |         |         |    |    |         +--- org.jspecify:jspecify:1.0.0
+|    |         |         |    |    |         +--- androidx.room:room-common:2.7.0 (c)
+|    |         |         |    |    |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.1.10 -> 2.5.0 (c)
+|    |         |         |    |    +--- androidx.startup:startup-runtime:1.1.1 -> 1.2.0 (*)
+|    |         |         |    |    +--- androidx.tracing:tracing-ktx:1.2.0 -> 1.3.0 (*)
+|    |         |         |    |    +--- com.google.guava:listenablefuture:1.0 -> 9999.0-empty-to-avoid-conflict-with-guava
+|    |         |         |    |    +--- org.jetbrains.kotlin:kotlin-stdlib -> 2.5.0 (*)
+|    |         |         |    |    +--- org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0 -> 1.11.0 (*)
+|    |         |         |    |    +--- org.jspecify:jspecify:1.0.0
+|    |         |         |    |    +--- androidx.work:work-runtime-ktx:2.11.2 (c)
+|    |         |         |    |    \--- org.jetbrains.kotlin:kotlin-stdlib:2.1.20 -> 2.5.0 (c)
+|    |         |         |    \--- androidx.work:work-runtime:2.11.2 (c)
+|    |         |         +--- org.jetbrains.compose.runtime:runtime:1.13.0 (*)
+|    |         |         +--- androidx.activity:activity-compose:1.13.0 (*)
+|    |         |         \--- io.insert-koin:koin-android:4.2.2 (*)
+|    |         +--- io.github.mobilebytelabs:worker-kmp:4.0.14 (*)
+|    |         +--- io.github.mobilebytelabs:worker-compose:4.0.14
+|    |         |    \--- io.github.mobilebytelabs:worker-compose-android:4.0.14
+|    |         |         +--- io.github.mobilebytelabs:worker-kmp:4.0.14 (*)
+|    |         |         +--- org.jetbrains.compose.runtime:runtime:1.13.0 (*)
+|    |         |         +--- org.jetbrains.compose.ui:ui:1.13.0 (*)
+|    |         |         +--- org.jetbrains.compose.foundation:foundation:1.13.0 (*)
+|    |         |         +--- org.jetbrains.compose.material3:material3:1.9.0 -> 1.13.0 (*)
+|    |         |         +--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
+|    |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0 (*)
+|    |         |         \--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
+|    |         +--- io.github.mobilebytelabs:worker-koin:4.0.14 (*)
+|    |         +--- io.github.mobilebytelabs:worker-sync:4.0.14 (*)
+|    |         +--- io.github.mobilebytelabs:worker-scheduler:4.0.14
+|    |         |    \--- io.github.mobilebytelabs:worker-scheduler-android:4.0.14
+|    |         |         +--- io.github.mobilebytelabs:worker-android:4.0.14 (*)
+|    |         |         +--- io.github.mobilebytelabs:worker-kmp:4.0.14 (*)
+|    |         |         +--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
+|    |         |         +--- androidx.work:work-runtime-ktx:2.11.2 (*)
+|    |         |         +--- io.github.mobilebytelabs:worker-koin:4.0.14 (*)
+|    |         |         +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
+|    |         |         +--- org.jetbrains.kotlinx:kotlinx-datetime:0.8.0 (*)
+|    |         |         +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0 (*)
+|    |         |         \--- io.insert-koin:koin-core:4.2.2 (*)
+|    |         +--- io.github.mobilebytelabs:worker-store5:4.0.14
+|    |         |    \--- io.github.mobilebytelabs:worker-store5-jvm:4.0.14
+|    |         |         +--- io.github.mobilebytelabs:worker-kmp:4.0.14 (*)
+|    |         |         +--- io.github.mobilebytelabs:worker-scheduler:4.0.14 (*)
+|    |         |         +--- org.mobilenativefoundation.store:store5:5.1.0-beta01 (*)
+|    |         |         +--- io.insert-koin:koin-core:4.2.2 (*)
+|    |         |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
+|    |         \--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
+|    +--- project ':core:sync' (*)
 |    \--- project ':core:datastore' (*)
 +--- project ':core:ui' (*)
 +--- project ':core:firebase' (*)
@@ -3739,7 +3725,7 @@
 +--- project ':core:data' (*)
 +--- project ':core:datastore' (*)
 +--- project ':core:platform' (*)
-+--- project ':sync' (*)
++--- project ':core:sync' (*)
 +--- androidx.core:core-ktx:1.19.0 (*)
 +--- androidx.appcompat:appcompat:1.7.1 (*)
 +--- androidx.activity:activity-compose:1.13.0 (*)

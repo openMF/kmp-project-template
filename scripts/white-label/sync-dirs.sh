@@ -98,7 +98,7 @@ SYNC_DIRS=(
     "cmp-web"
     "cmp-shared"
     "cmp-navigation" # shared root-nav module (include(":cmp-navigation")) — was missing pre-2026-07
-    "sync"           # shared :sync module (include(":sync")) — was missing pre-2026-07
+    # (the former top-level "sync" module is now core-base/sync + core/sync — covered by "core-base" + "core" below)
     "core-base"
     "core"          # framework infra (incl. core/*/infra) syncs; **/demo/** + core/store seam preserved per-fork by sync_directory's convention block (base-branch re-assert)
     "build-logic"

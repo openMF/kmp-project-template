@@ -12,7 +12,7 @@ How this file is produced and kept current: `docs/architecture/cross-cutting/thi
 | Licence | Libraries |
 |---|---|
 | [Android Software Development Kit License](https://developer.android.com/studio/terms.html) | 13 |
-| [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) | 330 |
+| [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) | 315 |
 | [Bouncy Castle Licence](https://www.bouncycastle.org/licence.html) | 1 |
 | [BSD 3-Clause "New" or "Revised" License](https://spdx.org/licenses/BSD-3-Clause.html) | 1 |
 | [GNU Lesser General Public License v2.1 or later](https://spdx.org/licenses/LGPL-2.1-or-later.html) | 2 |
@@ -21,7 +21,7 @@ How this file is produced and kept current: `docs/architecture/cross-cutting/thi
 
 A library listed under two licences is offered under either.
 
-## Libraries (362)
+## Libraries (347)
 
 | Library | Artifact | Licence |
 |---|---|---|
@@ -65,7 +65,6 @@ A library listed under two licences is offered under either.
 | Compose Unit | `androidx.compose.ui:ui-unit-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | Compose Util | `androidx.compose.ui:ui-util-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | AndroidX Futures | `androidx.concurrent:concurrent-futures` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
-| AndroidX Futures Kotlin Extensions | `androidx.concurrent:concurrent-futures-ktx` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | Core | `androidx.core:core` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | Core Kotlin Extensions | `androidx.core:core-ktx` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | androidx.core:core-viewtree | `androidx.core:core-viewtree` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
@@ -99,7 +98,6 @@ A library listed under two licences is offered under either.
 | Lifecycle Runtime | `androidx.lifecycle:lifecycle-runtime-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | Lifecycle Runtime Compose | `androidx.lifecycle:lifecycle-runtime-compose-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | Lifecycle Kotlin Extensions | `androidx.lifecycle:lifecycle-runtime-ktx-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
-| Lifecycle Service | `androidx.lifecycle:lifecycle-service` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | Lifecycle ViewModel | `androidx.lifecycle:lifecycle-viewmodel-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | Lifecycle ViewModel Compose | `androidx.lifecycle:lifecycle-viewmodel-compose-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | Lifecycle ViewModel Kotlin Extensions | `androidx.lifecycle:lifecycle-viewmodel-ktx` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
@@ -121,8 +119,6 @@ A library listed under two licences is offered under either.
 | Android Resource Inspection - Annotations | `androidx.resourceinspection:resourceinspection-annotation` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | Room-Common | `androidx.room3:room3-common-jvm` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | Room-Runtime | `androidx.room3:room3-runtime-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
-| Room-Common | `androidx.room:room-common-jvm` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
-| Room-Runtime | `androidx.room:room-runtime-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | Saved State | `androidx.savedstate:savedstate-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | Saved State Compose | `androidx.savedstate:savedstate-compose-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | SavedState Kotlin Extensions | `androidx.savedstate:savedstate-ktx` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
@@ -143,8 +139,6 @@ A library listed under two licences is offered under either.
 | Support View Pager | `androidx.viewpager:viewpager` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | WindowManager | `androidx.window:window` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | WindowManager Core | `androidx.window:window-core-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
-| WorkManager Runtime | `androidx.work:work-runtime` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
-| WorkManager Kotlin Extensions | `androidx.work:work-runtime-ktx` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | Kermit | `co.touchlab:kermit-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | Stately | `co.touchlab:stately-concurrency-jvm` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | dbus-java-core | `com.github.hypfvieh:dbus-java-core` | [MIT License](https://spdx.org/licenses/MIT.html) |
@@ -250,17 +244,9 @@ A library listed under two licences is offered under either.
 | CMP Share | `io.github.mobilebytelabs:cmp-share-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | CMP Share Compose | `io.github.mobilebytelabs:cmp-share-compose-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | CMP Toast | `io.github.mobilebytelabs:cmp-toast-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
-| worker-android | `io.github.mobilebytelabs:worker-android-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
-| worker-app-annotations | `io.github.mobilebytelabs:worker-app-annotations-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
-| worker-compose-all | `io.github.mobilebytelabs:worker-compose-all-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
-| worker-compose | `io.github.mobilebytelabs:worker-compose-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
-| worker-desktop | `io.github.mobilebytelabs:worker-desktop-jvm` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | worker-kmp | `io.github.mobilebytelabs:worker-kmp-jvm` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | worker-koin | `io.github.mobilebytelabs:worker-koin-jvm` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
-| worker-scheduler | `io.github.mobilebytelabs:worker-scheduler-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
-| worker-store5 | `io.github.mobilebytelabs:worker-store5-jvm` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | worker-sync | `io.github.mobilebytelabs:worker-sync-jvm` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
-| worker-web | `io.github.mobilebytelabs:worker-web-js` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | Sealite | `io.github.pasichdev:sealite-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | FileKit | `io.github.vinceglb:filekit-coil-android` | [MIT License](https://spdx.org/licenses/MIT.html) |
 | Koin | `io.insert-koin:koin-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
@@ -378,7 +364,6 @@ A library listed under two licences is offered under either.
 | jbr-api | `org.jetbrains.runtime:jbr-api` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | Skiko KMP | `org.jetbrains.skiko:skiko` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | Skiko Awt | `org.jetbrains.skiko:skiko-awt` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
-| Skiko JVM Runtime | `org.jetbrains.skiko:skiko-awt-runtime-<host>` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | Composition of all Skiko AWT Runtimes | `org.jetbrains.skiko:skiko-awt-runtime-all` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | Skiko Js | `org.jetbrains.skiko:skiko-js` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | Skiko WasmJs | `org.jetbrains.skiko:skiko-wasm-js` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |

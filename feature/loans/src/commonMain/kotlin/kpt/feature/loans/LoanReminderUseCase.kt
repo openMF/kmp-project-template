@@ -11,34 +11,33 @@ package kpt.feature.loans
 
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.atStartOfDayIn
+import kpt.core.base.sync.NotificationContent
+import kpt.core.base.sync.WorkHandle
+import kpt.core.base.sync.WorkMode
+import kpt.core.base.sync.WorkScheduler
+import kpt.core.base.sync.infra.SyncManager
 import kpt.core.model.banking.Loan
-import kpt.sync.NotificationContent
-import kpt.sync.WorkHandle
-import kpt.sync.WorkMode
-import kpt.sync.WorkScheduler
 import kotlin.time.Clock
 import kotlin.time.Duration.Companion.days
 import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
 
 /**
- * Cross-module proof-of-concept demonstrating consumer use of [WorkScheduler].
+ * Cross-module proof-of-concept demonstrating consumer use of the sync layer.
  *
- * The `feature/loans` module has ZERO direct dep on `worker-kmp` / `sync/`'s
- * internals — it consumes only `kpt.sync.WorkScheduler` + the helper types
- * (`NotificationContent`, `WorkMode`, `WorkHandle`). The implementation is in
- * the `sync/` module's `DefaultWorkScheduler`.
+ * The `feature/loans` module has ZERO direct dep on `worker-kmp` internals — it consumes only
+ * `core-base/sync`'s [WorkScheduler] (schedule a specific notification) + [SyncManager] (the global
+ * sync affordance). The implementations live in `core-base/sync`.
  *
  * Two demo behaviours:
- *  1. **Due-date reminder** — schedules a foreground notification 1 day before
- *     the loan's `dueAt`. Demonstrates the scheduling + delay semantics.
- *  2. **Pull-to-refresh** — kicks the background data sync. Demonstrates the
- *     unique-named de-duplication (KEEP policy in
- *     [DefaultWorkScheduler.enqueueDataSync]).
+ *  1. **Due-date reminder** — schedules a foreground notification 1 day before the loan's `dueAt`.
+ *  2. **Pull-to-refresh** — triggers a data sync via [SyncManager.requestSync], which enqueues every
+ *     `sync`-tagged worker (plural); observe progress via [SyncManager.isSyncing].
  */
 @OptIn(ExperimentalTime::class)
 public class LoanReminderUseCase(
     private val scheduler: WorkScheduler,
+    private val syncManager: SyncManager,
     private val now: () -> Instant = { Clock.System.now() },
     private val timeZone: TimeZone = TimeZone.currentSystemDefault(),
 ) {
@@ -65,8 +64,11 @@ public class LoanReminderUseCase(
         )
     }
 
-    /** Pull-to-refresh handler. Returns the in-flight (or just-enqueued) data sync handle. */
-    public suspend fun refreshLoansData(): WorkHandle = scheduler.enqueueDataSync(mode = WorkMode.Background)
+    /**
+     * Pull-to-refresh handler — kicks every `sync`-tagged worker.
+     * Progress is observable via [SyncManager.isSyncing].
+     */
+    public fun refreshLoansData(): Unit = syncManager.requestSync()
 
     private fun formatAmount(value: Double): String {
         val rounded = (value * 100).toLong() / 100.0

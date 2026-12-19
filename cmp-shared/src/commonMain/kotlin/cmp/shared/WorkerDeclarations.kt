@@ -9,40 +9,38 @@
  */
 package cmp.shared
 
-import io.github.mobilebytelabs.worker.app.WorkerKmpWorkers
-import kpt.sync.infra.DataSyncWorker
-import kpt.sync.infra.NotificationWorker
+import io.github.mobilebytelabs.worker.app.WorkerKmpWorker
+import kpt.core.base.sync.SYNC_TAG
+import kpt.core.base.sync.infra.NotificationWorker
+import kpt.core.sync.infra.DataSyncWorker
 
 /**
  * Worker registry declaration site for the template's BASE workers (owner: template — do not fork-edit).
  * A fork declares ITS OWN workers in ForkWorkerDeclarations.kt (owner: fork); the KSP processor scans
- * cmp-shared/commonMain for every @WorkerKmpWorkers site and aggregates both. This keeps the module
+ * cmp-shared/commonMain for every registration site and aggregates both. This keeps the module
  * white-label: a template sync full-copies this file while the fork's workers survive in the seam file.
  *
- * KSP processor (`cmp-worker-app-ksp`) reads this annotation and generates per-platform
+ * Uses worker-kmp's `@WorkerKmpWorker(worker, tags)` (4.0.14, `@Repeatable`): placed HERE — the module that
+ * depends on every worker-owning module — the KSP resolves each worker KClass CROSS-module (so the workers
+ * can live in `core/sync` / `core-base/sync`) AND attaches its `tags` into the single `WorkerRegistry`. The
+ * `"sync"` tag is what makes `DataSyncWorker` join the tag-group that `SyncManager` drives
+ * (`isAnyWorkActiveByTag("sync")` / `enqueueAllByTag("sync", registry)`). `NotificationWorker` is registered
+ * WITHOUT the `"sync"` tag — it is a notification worker, not a data sync, and must NOT be swept by a
+ * "refresh all syncs".
+ *
+ * KSP processor (`cmp-worker-app-ksp`) reads these annotations and generates per-platform
  * `installWorkerKmp{Platform}()` files under `cmp-shared/build/generated/worker-kmp-app/...`.
  * The commonMain `initKoin()` (cmp-shared/utils/KoinExt.kt) calls `WorkerKmpAuto.install()`
  * (the codegen-emitted commonMain shim) ONCE — every platform (Android / iOS / Desktop / Web)
- * funnels through `initKoin()`, so one call wires them all. It is NOT called from any single
- * platform's app class — see docs/guides/framework/KMP_MULTIPLATFORM_ARCHITECTURE.md.
+ * funnels through `initKoin()`, so one call wires them all.
  *
- * To add a new worker:
- *   1. Add the class to the `workers = [...]` array below.
- *   2. The codegen scans its primary constructor — make sure all params are `public` types,
- *      `WorkerContext` is the first param, and any default-valued params are skipped from
- *      Koin autowiring automatically.
- *   3. Re-build; the registry update is picked up via the Gradle plugin's task `inputs.files`.
- *
- * For platform-specific workers (e.g. `WebPushSubscriptionWorker` only on `wasmJsMain`),
- * annotate the worker class with `@WorkerForPlatforms([Platform.Web])` — the codegen will
- * skip it on other platforms' init files.
+ * To add a sync worker: add one `@WorkerKmpWorker(MyWorker::class, tags = ["sync"])` line below (or, if the
+ * worker lives in a fork module, annotate the class itself with `@WorkerKmp(tags = ["sync"])` — both carry
+ * the tag). Every listed class's primary-constructor params must be `public`, `WorkerContext` first;
+ * default-valued params are skipped from Koin autowiring.
  *
  * See https://github.com/MobileByteLabs/worker-kmp/wiki/single-api-guide for full reference.
  */
-@WorkerKmpWorkers(
-    workers = [
-        DataSyncWorker::class,
-        NotificationWorker::class,
-    ],
-)
+@WorkerKmpWorker(DataSyncWorker::class, tags = [SYNC_TAG])
+@WorkerKmpWorker(NotificationWorker::class)
 public fun workerDeclarations(): Unit = Unit

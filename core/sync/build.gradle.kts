@@ -1,0 +1,53 @@
+/*
+ * Copyright 2026 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+ *
+ * See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+ */
+plugins {
+    alias(libs.plugins.kmp.library.convention)
+}
+
+kotlin {
+    sourceSets {
+        commonMain.dependencies {
+            // worker-kmp core — DataSyncWorker extends CoroutineWorker. MUST be `api`: cmp-shared's
+            // `@WorkerKmpWorkers` KSP resolves the supertype + the worker's public constructor param types.
+            api(libs.worker.kmp)
+
+            // Re-export the template-owned core-base/sync (WorkScheduler, SyncManager, SyncTypes, SYNC_TAG,
+            // NotificationWorker). Consumers — forks AND feature modules — depend on core/sync ONLY and
+            // reach the whole sync surface through here; core-base/sync is never a direct dependency anywhere
+            // else (encapsulation — the same pattern as core/data re-exporting core-base/data).
+            api(projects.coreBase.sync)
+
+            // DataSyncWorker's public constructor exposes core/data repositories + (via core.data's
+            // api(coreBase.data)) the Synchronizer contract — `api` so the KSP codegen in cmp-shared
+            // resolves those param types, exactly as the old top-level :sync module did.
+            api(projects.core.data)
+
+            // SyncStatePersister + ChangeListVersions — DataSyncWorker's persister param + sync bookkeeping.
+            api(projects.coreBase.datastore)
+
+            implementation(libs.kotlinx.coroutines.core)
+            implementation(libs.kotlinx.datetime)
+        }
+
+        commonTest.dependencies {
+            implementation(libs.kotlin.test)
+            implementation(libs.kotlinx.coroutines.test)
+        }
+    }
+}
+
+// ── Fork-owned dependency seam (white-label, mirrors every other `core/*` module) ──────────────
+// A fork adds its OWN dependencies for this module in `core/sync/module-deps.gradle.kts` — never in
+// this file. That lets THIS build file stay `owner: template` and FULL-COPY on a template sync: the
+// fork's deps live in a file the sync never touches, so a template plugin/version bump can't drop
+// them and no 3-way merge is needed. String `"commonMainImplementation"(...)` notation is used in
+// the seam — the type-safe `libs.`/`projects.` accessors are NOT generated for `apply(from = ...)`.
+// Guarded: a fork that adopted the template before this seam existed may not have the file yet.
+project.file("module-deps.gradle.kts").takeIf { it.exists() }?.let { apply(from = it) }

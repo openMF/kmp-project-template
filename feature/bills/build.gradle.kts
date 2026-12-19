@@ -22,7 +22,7 @@ kotlin {
             implementation(projects.core.store)
             // sync provides WorkScheduler + NotificationContent — the cross-platform (worker-kmp +
             // KMPNotifier) infra the bill-reminder gateway schedules through.
-            implementation(projects.sync)
+            implementation(projects.core.sync)
 
             implementation(libs.jb.compose.ui)
             implementation(libs.jb.compose.material3)

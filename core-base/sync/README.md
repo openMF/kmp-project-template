@@ -1,0 +1,81 @@
+# core-base/sync
+
+Background scheduling + notification + global sync affordance for `openMF/kmp-project-template`, powered by
+[worker-kmp](https://github.com/MobileByteLabs/worker-kmp).
+
+This is the **template-owned, demo-agnostic scheduling layer**. It references no concrete worker. Consumers
+(forks + feature modules) depend on **`core/sync`**, which re-exports this module (`api`) and adds the demo
+`DataSyncWorker` — they never depend on `core-base/sync` directly and never import
+`io.github.mobilebytelabs.worker.*`. Two Koin-injectable surfaces: [`WorkScheduler`](src/commonMain/kotlin/kpt/core/base/sync/WorkScheduler.kt)
+(schedule a SPECIFIC worker by type) and `SyncManager` (the global sync group — see below).
+
+## What ships
+
+| Surface | File | Purpose |
+|---------|------|---------|
+| `WorkScheduler` + `DefaultWorkScheduler` | `WorkScheduler.kt`, `infra/DefaultWorkScheduler.kt` | Generic façade over worker-kmp's `WorkManager`: `enqueueUniqueData<T>` / `schedulePeriodicData<T>` (schedule a specific worker), `scheduleNotification` / `schedulePeriodicNotification`, `observeWork`, `cancelWork` / `cancelWorkByTag`. No concrete worker is referenced. |
+| `SyncManager` + `DefaultSyncManager` | `infra/SyncManager.kt`, `infra/DefaultSyncManager.kt` | The **plural** global affordance over the `SYNC_TAG` group: `isSyncing` = `WorkManager.isAnyWorkActiveByTag("sync")`, `requestSync()` = `WorkManager.enqueueAllByTag("sync", registry)`. Covers ANY NUMBER of `sync`-tagged workers; names none. |
+| `NotificationWorker` | `infra/NotificationWorker.kt` | `CoroutineWorker` rendering a local notification via KMPNotifier's multiplatform `localNotifier` (`SyncNotifier.kt` + per-platform `syncNotifierConfiguration()` actuals). |
+| `SyncTypes` | `SyncTypes.kt` | Sync-owned value types so consumers avoid worker-kmp types (`WorkMode`, `WorkHandle`, `WorkStatus`, `WorkConstraints`, `NotificationContent`, …) + **`SYNC_TAG = "sync"`** (the tag SoT). |
+| `SyncModule` (Koin) | `di/SyncModule.kt` | Binds `WorkScheduler` + `SyncManager`. Needs `WorkManager` + `WorkerRegistry` (from `WorkerKmpAuto.install()`) + `DispatcherManager` (`core-base/common`). |
+
+The demo `DataSyncWorker` (`CoroutineWorker` + `Synchronizer`, fans out `currencyRepository`/`macroIndicatorsRepository`
+`syncWith` via explicit `awaitAll` — **no `getAll<Syncable>()`**) lives in **`core/sync`** (the fork tier).
+
+## Registering a sync worker
+
+Registration is tag-driven (worker-kmp 4.0.14). At the `cmp-shared` aggregation site:
+```kotlin
+@WorkerKmpWorker(DataSyncWorker::class, tags = [SYNC_TAG])   // joins the "sync" group
+@WorkerKmpWorker(NotificationWorker::class)                  // registered, NOT a data sync
+public fun workerDeclarations(): Unit = Unit
+```
+A fork adds a worker with one `@WorkerKmpWorker(MyWorker::class, tags = ["sync"])` line in
+`ForkWorkerDeclarations.kt` (or `@WorkerKmp(tags = ["sync"])` on the class in its own module). The KSP resolves
+the class cross-module, registers it + its tags into the single `WorkerRegistry`, and `WorkerKmpAuto.install()`
+wires the factory + autowires its constructor from Koin. No DI binding to edit; the `"sync"` tag puts it under
+`SyncManager` automatically.
+
+## Sync flow
+
+```
+{platform} entry → initKoin { }                              // commonMain — cmp-shared/utils/KoinExt.kt
+  → startKoin { modules(KoinModules.allModules) }
+  → WorkerKmpAuto.install()                                  // ONE commonMain call, EVERY platform:
+                                                             //   builds WorkManager + WorkerRegistry from the
+                                                             //   @WorkerKmpWorker sites, loads the work Koin module.
+  → SyncManager.requestSync()                                // → WorkManager.enqueueAllByTag("sync", registry)
+      → each sync-tagged worker enqueued unique → DataSyncWorker.doWork()
+          → persister.read() → awaitAll { currencyRepo.syncWith; macroRepo.syncWith } → persister.write()
+  → SyncManager.isSyncing                                    // WorkManager.isAnyWorkActiveByTag("sync") → Boolean
+```
+
+## The forced-refresh seam
+
+The `Syncable` adopters force the Store5 cache to re-fetch via `store.stream(StoreReadRequest.fresh(key))`,
+collecting the first terminal (`Data`/`Error`) emission — `fresh` bypasses cache, hits the network fetcher,
+writes through `SourceOfTruth`, and a cold `stream(fresh)` COMPLETES on that first terminal, so the worker
+returns promptly. (Not `asScreenStream(NETWORK_ONLY)` — that launches perpetual coroutines and never terminates.)
+This ships **zero edits to `core-base/store/**`** — the seam already exists at the Store5 library level.
+
+## How to add a Syncable adopter (to the demo `DataSyncWorker`, in `core/sync`)
+
+1. `: Syncable` on the repository interface; implement `syncWith(synchronizer)` calling
+   `synchronizer.snapshotSync("…") { store.stream(StoreReadRequest.fresh(key)).first { terminal } }`.
+2. Add it as a `DataSyncWorker` constructor param + an `async { repo.syncWith(this@DataSyncWorker) }` line.
+   The param auto-wires from Koin via the `@WorkerKmpWorker` codegen. Explicit (not `getAll`) by design.
+
+## Offline-submit drafts (a separate subsystem)
+
+Reconnect retry of offline FORM submits is `core-base/store`'s `OfflineSubmitSyncer` + `SubmitOutbox` +
+`DraftInventory` (the Settings "Sync & Drafts" screen). Each draft type's reconnect watch is a
+`@DataProvider(createdAtStart = true)` `OfflineSubmitSyncer<P,P>(...).start()` (see `core/data` banking/alerts
+providers), started at app launch by `createEagerInstances()`. That is distinct from the `WorkScheduler`/`SyncManager`
+worker layer here.
+
+## Related
+
+- [worker-kmp](https://github.com/MobileByteLabs/worker-kmp) — the underlying library.
+- [`build-logic/.../WorkerComposeConventionPlugin.kt`](../../build-logic/convention/src/main/kotlin/WorkerComposeConventionPlugin.kt) — applied by `cmp-shared` to wire worker-kmp's app plugin + the `worker-compose-all` bundle.
+- [`core-base/data/.../infra/Synchronizer.kt`](../data/src/commonMain/kotlin/kpt/core/base/data/infra/Synchronizer.kt) — the `Synchronizer` / `Syncable` / `changeListSync` / `snapshotSync` contracts.
+- [`core/sync`](../../core/sync) — the fork tier: re-exports this module + holds `DataSyncWorker`.

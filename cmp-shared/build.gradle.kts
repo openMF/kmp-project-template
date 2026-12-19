@@ -78,7 +78,7 @@ kotlin {
             // (cmp.shared.WorkerDeclarations.kt). Codegen runs in this module's build/
             // directory (consumer-side, not in published worker-kmp jars).
             implementation(libs.worker.app.annotations)
-            // worker-kmp core — required DIRECTLY here (not just transitively via :sync) so the
+            // worker-kmp core — required DIRECTLY here (not just transitively via core/sync) so the
             // @WorkerKmpWorkers KSP codegen can resolve the referenced workers' `CoroutineWorker`
             // supertype during commonMain metadata processing. KSP metadata resolution does not
             // traverse transitive klibs, so a transitive-only dep fails supertype resolution
@@ -89,15 +89,15 @@ kotlin {
             // platform's WorkManager factory (desktopWorkManagerFactory, androidWorkManagerFactory,
             // …). The `worker-compose-all` umbrella supplies the koin integration + all platform
             // factories the generated code compiles against (same dep the worker-compose
-            // convention adds to :sync).
+            // convention adds to core/sync).
             implementation(libs.worker.compose.all)
             // Worker classes referenced from the @WorkerKmpWorkers annotation live here.
-            implementation(projects.sync)
+            implementation(projects.core.sync)
             // DataSyncWorker's constructor params come from core:data (CurrencyRepository,
             // MacroIndicatorsRepository) + core:datastore (SyncStatePersister). The
             // @WorkerKmpWorkers KSP codegen reads every worker ctor param type for Koin
             // autowiring, and KSP metadata resolution needs them on the DIRECT classpath
-            // (transitive-via-:sync klibs are not resolved) — else "could not resolve type
+            // (transitive-via-core/sync klibs are not resolved) — else "could not resolve type
             // of constructor parameter ...".
             implementation(projects.core.data)
             implementation(projects.core.datastore)

@@ -15,10 +15,12 @@ import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
 /**
- * Unique-work name PREFIX for scheduled notifications. A prefix, not a fixed name, because several notifications can
- * be in flight and each needs its own unique-work slot.
+ * Unique-work name PREFIX for scheduled notifications — also the tag `observeWork` falls back to. A prefix, not a
+ * fixed name, because several notifications can be in flight and each needs its own unique-work slot. The value
+ * mirrors [NotificationWorker]'s fully-qualified name; it is an opaque internal identifier (set as a tag on enqueue,
+ * read back on observe), not a reflective lookup.
  */
-public const val NOTIFICATION_WORK_NAME_PREFIX: String = "kpt.sync.NotificationWorker"
+public const val NOTIFICATION_WORK_NAME_PREFIX: String = "kpt.core.base.sync.infra.NotificationWorker"
 
 /**
  * The worker-kmp tag that marks a worker as a DATA SYNC. Every sync worker is registered with this tag

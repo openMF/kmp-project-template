@@ -23,10 +23,10 @@ instruction for this module. This guide is the architecture SoT; that surface is
 it reaches codegen. They are kept in step by `/kmp-project-template-retrain`
 (STEP CONTRACT-SCAN).
 
-<!-- api-docs:begin module=core-base/sync sha=9cf969c39e08d1adb3ff56d96975756bbcf9c1f7 -->
+<!-- api-docs:begin module=core-base/sync sha=7eeebf54f4928523b9b7466c3b27142ca9b0898c -->
 ## API reference
 
-_Generated from `core-base/sync` at tree `9cf969c39e08` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/sync` at tree `7eeebf54f492` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is
@@ -272,12 +272,12 @@ public class NotificationWorker(
 ```
 One-shot notification worker. Reads `NotificationContent` from `inputData` + posts a local notification via `renderNotification` — backed by the multiplatform KMPNotifier library. See `initSyncNotifier` for the one-time setup.
 
-<details><summary>Used in the template — <code>core-base/sync/src/commonMain/kotlin/kpt/core/base/sync/SyncTypes.kt:21</code></summary>
+<details><summary>Used in the template — <code>core-base/sync/src/commonMain/kotlin/kpt/core/base/sync/SyncTypes.kt:23</code></summary>
 
 ```kotlin
- * be in flight and each needs its own unique-work slot.
+ * read back on observe), not a reflective lookup.
  */
-public const val NOTIFICATION_WORK_NAME_PREFIX: String = "kpt.sync.NotificationWorker"
+public const val NOTIFICATION_WORK_NAME_PREFIX: String = "kpt.core.base.sync.infra.NotificationWorker"
 
 /**
  * The worker-kmp tag that marks a worker as a DATA SYNC. Every sync worker is registered with this tag

@@ -42,3 +42,12 @@ kotlin {
         }
     }
 }
+
+// ── Fork-owned dependency seam (white-label, mirrors every other `core/*` module) ──────────────
+// A fork adds its OWN dependencies for this module in `core/sync/module-deps.gradle.kts` — never in
+// this file. That lets THIS build file stay `owner: template` and FULL-COPY on a template sync: the
+// fork's deps live in a file the sync never touches, so a template plugin/version bump can't drop
+// them and no 3-way merge is needed. String `"commonMainImplementation"(...)` notation is used in
+// the seam — the type-safe `libs.`/`projects.` accessors are NOT generated for `apply(from = ...)`.
+// Guarded: a fork that adopted the template before this seam existed may not have the file yet.
+project.file("module-deps.gradle.kts").takeIf { it.exists() }?.let { apply(from = it) }

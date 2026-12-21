@@ -14,12 +14,14 @@ package kpt.core.sync.infra
 import io.github.mobilebytelabs.worker.CoroutineWorker
 import io.github.mobilebytelabs.worker.WorkResult
 import io.github.mobilebytelabs.worker.WorkerContext
+import io.github.mobilebytelabs.worker.app.WorkerKmp
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kpt.core.base.data.infra.Synchronizer
 import kpt.core.base.datastore.infra.ChangeListVersions
 import kpt.core.base.datastore.infra.SyncStatePersister
+import kpt.core.base.sync.SYNC_TAG
 import kpt.core.data.currency.CurrencyRepository
 import kpt.core.data.economic.MacroIndicatorsRepository
 
@@ -36,7 +38,14 @@ import kpt.core.data.economic.MacroIndicatorsRepository
  * throws, the entire sync is `Result.retry()`. This matches NiA's surface
  * (single `Flow<Boolean>` to observers) and is what the template's home
  * dashboard expects.
+ *
+ * Self-registers into the single `WorkerRegistry` via [WorkerKmp] in THIS module (worker-kmp 4.0.15
+ * cross-module aggregation) — the `tags = [SYNC_TAG]` join the `sync` group that `SyncManager` drives
+ * (`isAnyWorkActiveByTag("sync")` / `enqueueAllByTag("sync")`). No central `@WorkerKmpWorker` manifest
+ * edit in `cmp-shared`; the worker-app Gradle plugin scans the dependency-closure commonMain, resolves
+ * the `SYNC_TAG` const, and reads the primary-constructor param types for Koin autowiring.
  */
+@WorkerKmp(tags = [SYNC_TAG])
 public class DataSyncWorker(
     context: WorkerContext,
     // demo:begin

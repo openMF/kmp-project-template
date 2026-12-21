@@ -1834,7 +1834,7 @@ enum class DrainResult
 ```
 Outcome of a single `OfflineSubmitSyncer.drainOnce` pass.
 
-<details><summary>Used in the template — <code>core/sync/src/commonMain/kotlin/kpt/core/sync/infra/DraftDrainWorker.kt:51</code></summary>
+<details><summary>Used in the template — <code>core/sync/src/commonMain/kotlin/kpt/core/sync/infra/DraftDrainWorker.kt:60</code></summary>
 
 ```kotlin
             // Drain every outbox (don't short-circuit — one Incomplete must not skip the rest).

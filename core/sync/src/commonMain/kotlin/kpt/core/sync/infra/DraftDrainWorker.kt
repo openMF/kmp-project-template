@@ -14,13 +14,15 @@ package kpt.core.sync.infra
 import io.github.mobilebytelabs.worker.CoroutineWorker
 import io.github.mobilebytelabs.worker.WorkResult
 import io.github.mobilebytelabs.worker.WorkerContext
+import io.github.mobilebytelabs.worker.app.WorkerKmp
 import kpt.core.base.store.submit.DrainResult
 import kpt.core.base.store.submit.OfflineSubmitSyncer
+import kpt.core.base.sync.WorkerTags
 import org.koin.mp.KoinPlatform
 
 /**
  * The template's default, always-registered OFFLINE-DRAFT drain worker — the SCHEDULED counterpart to the
- * connectivity-edge [OfflineSubmitSyncer] coroutine. Registered in `cmp-shared`'s `WorkerDeclarations` with
+ * connectivity-edge [OfflineSubmitSyncer] coroutine. Self-registers via `@WorkerKmp` on the class below with
  * `tags = [DRAFT_TAG, "every:15m", "net:connected"]`, so `WorkerBootstrap` auto-schedules it at app start:
  * roughly every 15 minutes on a connected network the platform wakes the process — **even if the app was
  * killed** — and drains every pending draft. That dead-process case is exactly the gap the live
@@ -38,7 +40,14 @@ import org.koin.mp.KoinPlatform
  * mid-run, [DrainResult.Incomplete]) so the platform reschedules; [WorkResult.success] once every outbox is
  * drained. Delivery is at-least-once (the outbox contract) — an overlap with the live loop at worst re-sends
  * a draft the next drain would have sent anyway.
+ *
+ * Self-registers via [WorkerKmp] in THIS module (worker-kmp 4.0.15 cross-module aggregation): the
+ * `WorkerTags.DRAFT_TAG` joins the `DraftSyncManager` group and the `every:`/`net:` convention tags make
+ * `WorkerBootstrap` auto-schedule it at app start — no central `@WorkerKmpWorker` manifest edit. The
+ * worker-app Gradle plugin resolves the `WorkerTags.DRAFT_TAG` const (qualified ref) over the scanned
+ * dependency-closure commonMain; the `"every:15m"`/`"net:connected"` literals pass through verbatim.
  */
+@WorkerKmp(tags = [WorkerTags.DRAFT_TAG, "every:15m", "net:connected"])
 public class DraftDrainWorker(
     context: WorkerContext,
 ) : CoroutineWorker(context) {

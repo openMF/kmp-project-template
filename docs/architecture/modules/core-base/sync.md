@@ -30,8 +30,10 @@ forks + feature modules depend on `core/sync` only (encapsulation; same as `core
   `WorkManager.isAnyWorkActiveByTag("draft")`, `drainNow()` = `WorkManager.enqueueAllByTag("draft", registry)`.
   Covers any number of `@WorkerKmp(tags = [DRAFT_TAG, …])` draft-drain workers (which also get declarative
   periodic scheduling + constraint-gating via the `every:`/`net:` tags) — the template ships one by default,
-  `DraftDrainWorker` (`core/sync`, registered at `cmp-shared` with `tags = [DRAFT_TAG, "every:15m",
-  "net:connected"]`), which drains every Koin-bound `OfflineSubmitSyncer` so a fork's new form drafts
+  `DraftDrainWorker` (`core/sync`, self-registered via `@WorkerKmp(tags = [WorkerTags.DRAFT_TAG, "every:15m",
+  "net:connected"])` on the class — worker-kmp 4.0.15 cross-module aggregation; worker-kmp 4.0.16 synthesizes
+  the registration-only codegen model from the scan so cmp-shared needs no anchor at all), which
+  drains every Koin-bound `OfflineSubmitSyncer` so a fork's new form drafts
   background-sync with no new worker. It does NOT drive the connectivity-edge
   `OfflineSubmitSyncer` (`core-base/store/submit`) — that coroutine-based outbox path is unchanged and observed
   via `DraftInventory`. Two mechanisms, each for its job: worker drain for scheduled/bulk/constraint-bound
@@ -61,7 +63,8 @@ forks + feature modules depend on `core/sync` only (encapsulation; same as `core
   constructor param and no `koinInject()`. Fire-and-forget only — use the injected `WorkScheduler` to observe
   or cancel.
 - **`SyncModule`** (Koin) — binds `WorkScheduler` + `SyncManager` + `WorkerBootstrap`. Requires `WorkManager` +
-  `WorkerRegistry` (wired by `WorkerKmpAuto.install()` from the `@WorkerKmpWorker` sites in `cmp-shared`) and
+  `WorkerRegistry` (wired by `WorkerKmpAuto.install()`, which the worker-app plugin on `cmp-shared` generates
+  by aggregating every `@WorkerKmp` worker cross-module — worker-kmp 4.0.15) and
   `DispatcherManager` (`core-base/common`'s `CommonModule`) — all already in `KoinModules.allModules`.
 
 Framework-shared and **READ-ONLY to generators** (D9). A change here is a TEMPLATE change and flows upstream

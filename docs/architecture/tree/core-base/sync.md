@@ -23,10 +23,10 @@ instruction for this module. This guide is the architecture SoT; that surface is
 it reaches codegen. They are kept in step by `/kmp-project-template-retrain`
 (STEP CONTRACT-SCAN).
 
-<!-- api-docs:begin module=core-base/sync sha=2e412315198733bb89d5bca35ff06874fad4c29b -->
+<!-- api-docs:begin module=core-base/sync sha=5d50e10d3d4cda7053732af27d15afaef3e8a5fa -->
 ## API reference
 
-_Generated from `core-base/sync` at tree `2e4123151987` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/sync` at tree `5d50e10d3d4c` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is
@@ -233,16 +233,15 @@ class MyFeatureSyncWorker(ctx: WorkerContext, repo: MyRepository) : CoroutineWor
 
 </details>
 
-<details><summary>Used in the template — <code>core-base/sync/src/commonMain/kotlin/kpt/core/base/sync/infra/DefaultDraftSyncManager.kt:39</code></summary>
+<details><summary>Used in the template — <code>core/sync/src/commonMain/kotlin/kpt/core/sync/infra/DraftDrainWorker.kt:50</code></summary>
 
 ```kotlin
-) : DraftSyncManager {
-
-    override val isDraining: Flow<Boolean> = workManager.isAnyWorkActiveByTag(WorkerTags.DRAFT_TAG)
-
-    override fun drainNow() {
-        scope.launch { workManager.enqueueAllByTag(WorkerTags.DRAFT_TAG, registry) }
-    }
+ * dependency-closure commonMain; the `"every:15m"`/`"net:connected"` literals pass through verbatim.
+ */
+@WorkerKmp(tags = [WorkerTags.DRAFT_TAG, "every:15m", "net:connected"])
+public class DraftDrainWorker(
+    context: WorkerContext,
+) : CoroutineWorker(context) {
 ```
 
 </details>

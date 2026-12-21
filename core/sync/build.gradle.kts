@@ -14,9 +14,18 @@ plugins {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            // worker-kmp core — DataSyncWorker extends CoroutineWorker. MUST be `api`: cmp-shared's
-            // `@WorkerKmpWorkers` KSP resolves the supertype + the worker's public constructor param types.
+            // worker-kmp core — DataSyncWorker extends CoroutineWorker. MUST be `api`: the generated
+            // register<DataSyncWorker>{…} code in cmp-shared resolves the supertype + the worker's public
+            // constructor param types, so they must reach cmp-shared's compile classpath transitively.
             api(libs.worker.kmp)
+
+            // worker-kmp app annotations — carries @WorkerKmp (io.github.mobilebytelabs.worker.app).
+            // DataSyncWorker + DraftDrainWorker self-annotate @WorkerKmp(tags = […]) HERE and the worker-app
+            // Gradle plugin (applied on cmp-shared) scans this module's commonMain cross-module to aggregate
+            // them into the single WorkerRegistry — worker-kmp 4.0.15, no central @WorkerKmpWorker manifest.
+            // `implementation`: the annotation is source-retained metadata read by the scan, not part of this
+            // module's public API.
+            implementation(libs.worker.app.annotations)
 
             // Re-export the template-owned core-base/sync (WorkScheduler, SyncManager, SyncTypes, SYNC_TAG,
             // NotificationWorker). Consumers — forks AND feature modules — depend on core/sync ONLY and

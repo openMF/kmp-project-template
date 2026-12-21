@@ -65,7 +65,12 @@ fun initKoin(isRelease: Boolean = isReleaseBuild(), config: KoinAppDeclaration? 
     // the Application from the `androidContext(...)` the caller bound inside `config`, so
     // NO per-platform (cmp-android) worker code is required. This is the whole point of the
     // single-API commonMain design: platform-neutral wiring lives here, not in a platform
-    // app class. Declared worker set: cmp-shared/WorkerDeclarations.kt (@WorkerKmpWorkers).
+    // app class. Worker set: aggregated cross-module (worker-kmp 4.0.16) from every @WorkerKmp
+    // self-annotated worker on cmp-shared's dependency closure — DataSyncWorker + DraftDrainWorker
+    // (core/sync), NotificationWorker (core-base/sync) — plus any @WorkerKmpWorker in the fork seam
+    // (ForkWorkerDeclarations.kt). cmp-shared carries NO worker-app annotation of its own: 4.0.16
+    // synthesizes the registration-only codegen model from the cross-module scan when KSP emits none,
+    // so WorkerKmpAuto generates from the scanned workers alone. Adding a worker needs no edit here.
     WorkerKmpAuto.install()
 
     // Declarative periodic scheduling: now that WorkerKmpAuto.install() has populated the WorkerRegistry,

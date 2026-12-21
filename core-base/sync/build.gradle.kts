@@ -20,6 +20,13 @@ kotlin {
             // transitively (an `implementation` dep would not leak and KSP would fail supertype resolution).
             api(libs.worker.kmp)
 
+            // worker-kmp app annotations — carries @WorkerKmp (io.github.mobilebytelabs.worker.app).
+            // NotificationWorker self-annotates @WorkerKmp HERE; the worker-app Gradle plugin (applied on
+            // cmp-shared) scans this module's commonMain cross-module and aggregates it into the single
+            // WorkerRegistry — worker-kmp 4.0.15, no central @WorkerKmpWorker manifest. `implementation`:
+            // the annotation is source-retained metadata read by the scan, not part of this module's API.
+            implementation(libs.worker.app.annotations)
+
             // worker-kmp v4 single-API — UniqueWorkObserver backs DefaultSyncManager.isSyncing; its Koin
             // binding ships in SyncObserverKoinModule (included by this module's SyncModule).
             implementation(libs.worker.sync)

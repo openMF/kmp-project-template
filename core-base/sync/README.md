@@ -24,17 +24,22 @@ The demo `DataSyncWorker` (`CoroutineWorker` + `Synchronizer`, fans out `currenc
 
 ## Registering a sync worker
 
-Registration is tag-driven (worker-kmp 4.0.14). At the `cmp-shared` aggregation site:
+Registration is tag-driven and cross-module (worker-kmp 4.0.15+). A worker self-annotates `@WorkerKmp` on the
+class in its OWN module:
 ```kotlin
-@WorkerKmpWorker(DataSyncWorker::class, tags = [SYNC_TAG])   // joins the "sync" group
-@WorkerKmpWorker(NotificationWorker::class)                  // registered, NOT a data sync
-public fun workerDeclarations(): Unit = Unit
+@WorkerKmp(tags = [SYNC_TAG])    // joins the "sync" group
+public class DataSyncWorker(ctx: WorkerContext, …) : CoroutineWorker(ctx) { … }
+
+@WorkerKmp                        // registered, NOT a data sync (no tag)
+public class NotificationWorker(ctx: WorkerContext, …) : CoroutineWorker(ctx) { … }
 ```
-A fork adds a worker with one `@WorkerKmpWorker(MyWorker::class, tags = ["sync"])` line in
-`ForkWorkerDeclarations.kt` (or `@WorkerKmp(tags = ["sync"])` on the class in its own module). The KSP resolves
-the class cross-module, registers it + its tags into the single `WorkerRegistry`, and `WorkerKmpAuto.install()`
-wires the factory + autowires its constructor from Koin. No DI binding to edit; the `"sync"` tag puts it under
-`SyncManager` automatically.
+The worker-app plugin on `cmp-shared` scans the dependency closure, resolves each class cross-module, and
+registers it + its tags into the single `WorkerRegistry`; `WorkerKmpAuto.install()` wires the factory +
+autowires its constructor from Koin. `cmp-shared` carries no central manifest — worker-kmp 4.0.16 synthesizes
+the registration-only codegen model from the scan when KSP emits none. A fork adds a worker the same way
+(annotate `@WorkerKmp` in its module), or, to list one centrally, with one
+`@WorkerKmpWorker(MyWorker::class, tags = ["sync"])` line in `ForkWorkerDeclarations.kt`. No DI binding to
+edit; the `"sync"` tag puts it under `SyncManager` automatically.
 
 ## Sync flow
 

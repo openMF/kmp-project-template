@@ -23,10 +23,10 @@ instruction for this module. This guide is the architecture SoT; that surface is
 it reaches codegen. They are kept in step by `/kmp-project-template-retrain`
 (STEP CONTRACT-SCAN).
 
-<!-- api-docs:begin module=core/sync sha=c243c152d81780e747a66ecd7809ae872b44de12 -->
+<!-- api-docs:begin module=core/sync sha=bff2a41ef7a68d924b7e1cc728a1421a6ea52b94 -->
 ## API reference
 
-_Generated from `core/sync` at tree `c243c152d817` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/sync` at tree `bff2a41ef7a6` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/sync/src/commonMain/kotlin/kpt/core/sync/infra/DataSyncWorker.kt`

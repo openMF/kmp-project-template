@@ -16,14 +16,17 @@ write a worker here (or in a feature module) and it joins the sync group by its 
 
 - **`api(core-base/sync)`** — re-exports the whole scheduling surface (`WorkScheduler`, `SyncManager`,
   `SyncTypes`, `SYNC_TAG`, `NotificationWorker`). Consumers reach it through `core/sync`.
-- **`DataSyncWorker`** — the template's demo data-sync worker. Implements `Synchronizer` (`core-base/data`)
-  so its `Syncable` collaborators (`CurrencyRepository`, `MacroIndicatorsRepository` from `core/data`)
-  read/write `ChangeListVersions` through it; persists via `SyncStatePersister` (`core-base/datastore`).
-  `awaitAll` shape = partial failure is full failure → `WorkResult.retry()`. It **self-registers** via
-  `@WorkerKmp(tags = [SYNC_TAG])` on the class in THIS module (worker-kmp 4.0.15 cross-module aggregation —
-  the worker-app Gradle plugin on `cmp-shared` scans the dependency-closure commonMain, resolves the
-  `SYNC_TAG` const and the ctor param types), so it joins `SyncManager`'s `sync` group with no edit at the
-  app shell. No per-worker Koin binding exists — worker-kmp's registry + factory handle registration.
+- **`DataSyncWorker`** — the template's single data-sync worker, **empty of any concrete repository**.
+  Implements `Synchronizer` (`core-base/data`) and resolves EVERY `Syncable` bound in Koin at runtime —
+  `KoinPlatform.getKoin().getAll<Syncable>()` — running each against `this` (the same runtime-discovery
+  shape `DraftDrainWorker` uses for `OfflineSubmitSyncer`). Its only ctor param is `SyncStatePersister`
+  (`core-base/datastore`); there are **no demo markers and no repo params** to strip. `awaitAll` shape =
+  partial failure is full failure → `WorkResult.retry()`; with no `Syncable` bound (the stripped demo) the
+  run is a no-op `WorkResult.success()`. It **self-registers** via `@WorkerKmp(tags = [SYNC_TAG])` on the
+  class in THIS module (worker-kmp 4.0.15 cross-module aggregation), so it joins `SyncManager`'s `sync`
+  group with no edit at the app shell. The demo's `CurrencyRepository` + `MacroIndicatorsRepository` join
+  the group by binding themselves as `Syncable` — `@RepositoryBinding(binds = X::class, alsoBinds =
+  [Syncable::class])` (the `data-ksp` generator emits the Koin `.binds(Syncable::class)`).
 
 - **`DraftDrainWorker`** — the template's default, always-registered OFFLINE-DRAFT drain worker: the
   SCHEDULED counterpart to the connectivity-edge `OfflineSubmitSyncer` coroutine (`core-base/store`).
@@ -41,13 +44,18 @@ write a worker here (or in a feature module) and it joins the sync group by its 
   `implementation(core-base/store)` dependency (the only consumer of `OfflineSubmitSyncer` + `DrainResult`
   — `implementation`, not `api`, as the worker's public constructor exposes only `WorkerContext`).
 
-**How a fork adds a sync worker** (any number): write the `CoroutineWorker`, then annotate the class
-`@WorkerKmp(tags = [SYNC_TAG])` in its OWN module (worker-kmp 4.0.15 cross-module aggregation — the worker-app
-plugin on `cmp-shared` scans the dependency closure and picks it up with ZERO app-shell edit; the module just
-needs `implementation(libs.worker.app.annotations)` to carry the annotation). The `sync` tag makes
-`SyncManager.isSyncing` / `requestSync()` cover it automatically — no template binding, no per-worker
-central list, and no anchor in `cmp-shared` at all (worker-kmp 4.0.16 synthesizes the registration-only
-codegen model from the cross-module scan when KSP emits none, so `WorkerKmpAuto` generates from the
-self-annotated workers alone). A fork that prefers to list a worker centrally may add one
-`@WorkerKmpWorker(MyWorker::class, tags = [SYNC_TAG])` line in the fork seam `ForkWorkerDeclarations.kt`
-(never the template's files); both paths are aggregated and deduped.
+**How a fork adds data to the sync (the common path — no new worker):** make the repository a `Syncable`
+(implement `syncWith(synchronizer)`) and bind it as one — `@RepositoryBinding(binds = MyRepository::class,
+alsoBinds = [Syncable::class])` on the impl. `DataSyncWorker` discovers it through `getAll<Syncable>()` and
+runs it the next time the `sync` group fires. No new worker, no app-shell edit, no central list.
+
+**How a fork adds a dedicated sync worker** (a distinct `CoroutineWorker` with its own schedule): write the
+worker, then annotate the class `@WorkerKmp(tags = [SYNC_TAG])` in its OWN module (worker-kmp 4.0.15
+cross-module aggregation — the worker-app plugin on `cmp-shared` scans the dependency closure and picks it up
+with ZERO app-shell edit; the module just needs `implementation(libs.worker.app.annotations)` to carry the
+annotation). The `sync` tag makes `SyncManager.isSyncing` / `requestSync()` cover it automatically — no
+template binding, no per-worker central list, and no anchor in `cmp-shared` at all (worker-kmp 4.0.16
+synthesizes the registration-only codegen model from the cross-module scan when KSP emits none, so
+`WorkerKmpAuto` generates from the self-annotated workers alone). A fork that prefers to list a worker
+centrally may add one `@WorkerKmpWorker(MyWorker::class, tags = [SYNC_TAG])` line in the fork seam
+`ForkWorkerDeclarations.kt` (never the template's files); both paths are aggregated and deduped.

@@ -40,6 +40,14 @@ forks + feature modules depend on `core/sync` only (encapsulation; same as `core
   replay; `OfflineSubmitSyncer` for instant reconnect-edge per-form retry.
 - **`NotificationWorker`** (`CoroutineWorker`) + **`SyncNotifier`** — local notifications via KMPNotifier
   `localNotifier`; `initSyncNotifier()` + per-platform `syncNotifierConfiguration()` actuals.
+- **`Notifier`** (interface) + **`DefaultNotifier`** — the discoverable local-notification façade over
+  `WorkScheduler`, the notification-side twin of `SyncManager`: `notifyNow` (immediate, foreground),
+  `scheduleAfter` (one-shot after a delay), `schedulePeriodic` (repeating, UPDATE-in-place by `uniqueName`),
+  `cancel` (by that name). A consumer hands it title + body and picks when; it builds `NotificationContent`
+  and drives the framework `NotificationWorker`, so a feature never names worker classes or imports
+  worker-kmp. The inject-nothing `WorkerUtils.notifyNow(title, body)` top-level fires one from anywhere.
+  (The Android channel is configured once at init in `syncNotifierConfiguration()`; `channelId` is advisory
+  on the current KMPNotifier backend — see `NotificationContent.channelId`.)
 - **`SyncTypes`** — the sync-owned value types (so consumers avoid worker-kmp types): `WorkMode`,
   `WorkHandle`, `WorkStatus`, `WorkConstraints`/`WorkNetwork`, `NotificationContent`, `UniqueWorkPolicy`,
   the `NOTIFICATION_WORK_NAME_PREFIX` constant, and **`SYNC_TAG`** (`"sync"`) — the single source of truth

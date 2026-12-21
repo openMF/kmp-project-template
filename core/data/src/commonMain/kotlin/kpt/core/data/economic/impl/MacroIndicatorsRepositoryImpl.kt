@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kpt.core.base.data.annotation.FromStore
 import kpt.core.base.data.annotation.RepositoryBinding
+import kpt.core.base.data.infra.Syncable
 import kpt.core.base.data.infra.Synchronizer
 import kpt.core.base.data.infra.snapshotSync
 import kpt.core.base.store.screen.FetchPolicy
@@ -46,7 +47,7 @@ private val PINNED_MACRO_KEYS = listOf(
 /**
  * Default `MacroIndicatorsRepository` over the World Bank macro-indicator Store.
  */
-@RepositoryBinding(binds = MacroIndicatorsRepository::class)
+@RepositoryBinding(binds = MacroIndicatorsRepository::class, alsoBinds = [Syncable::class])
 class MacroIndicatorsRepositoryImpl(
     @FromStore(AppStoreIds.MacroIndicator) private val macroIndicatorStore: Store<MacroIndicatorKey, MacroIndicator>,
 ) : MacroIndicatorsRepository {

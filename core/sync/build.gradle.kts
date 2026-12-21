@@ -33,13 +33,20 @@ kotlin {
             // else (encapsulation — the same pattern as core/data re-exporting core-base/data).
             api(projects.coreBase.sync)
 
-            // DataSyncWorker's public constructor exposes core/data repositories + (via core.data's
-            // api(coreBase.data)) the Synchronizer contract — `api` so the KSP codegen in cmp-shared
-            // resolves those param types, exactly as the old top-level :sync module did.
-            api(projects.core.data)
+            // DataSyncWorker no longer injects any concrete repository — it resolves every `Syncable`
+            // from Koin at runtime (`getAll<Syncable>()`), so this module has NO compile dependency on
+            // core/data. A repository joins the data-sync group by binding itself as `Syncable`
+            // (`@RepositoryBinding(alsoBinds = [Syncable::class])`), wired into the app graph by cmp-shared,
+            // which depends on core/data directly — not transitively through here. The `Synchronizer` /
+            // `Syncable` contracts come from core-base/data (via core-base/datastore + core-base/sync).
 
-            // SyncStatePersister + ChangeListVersions — DataSyncWorker's persister param + sync bookkeeping.
+            // SyncStatePersister + ChangeListVersions — DataSyncWorker's persister param + sync bookkeeping;
+            // `api` so the worker-app KSP in cmp-shared resolves the persister ctor param type.
             api(projects.coreBase.datastore)
+
+            // The Synchronizer / Syncable contracts DataSyncWorker implements + discovers. `api` so the
+            // cmp-shared KSP sees the supertype on the public worker class.
+            api(projects.coreBase.data)
 
             // DraftDrainWorker resolves every OfflineSubmitSyncer + its DrainResult from Koin to background-drain
             // offline drafts. `implementation` (not api): the worker's public constructor exposes only

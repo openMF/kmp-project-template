@@ -13,6 +13,7 @@ import io.github.mobilebytelabs.worker.CoroutineWorker
 import kotlinx.coroutines.launch
 import kpt.core.base.common.manager.DispatcherManager
 import kpt.core.base.sync.infra.DraftSyncManager
+import kpt.core.base.sync.infra.Notifier
 import kpt.core.base.sync.infra.SyncManager
 import org.koin.mp.KoinPlatform
 
@@ -91,3 +92,29 @@ public fun requestSync(): Unit = KoinPlatform.getKoin().get<SyncManager>().reque
  * reconnect edge on their own; this covers worker-based draft drains.)
  */
 public fun drainDrafts(): Unit = KoinPlatform.getKoin().get<DraftSyncManager>().drainNow()
+
+/**
+ * Post a local notification NOW from anywhere — the inject-nothing shortcut to [Notifier.notifyNow]. Hand
+ * it the title + body; it resolves the [Notifier] from the started Koin and launches the enqueue on the app
+ * scope, fire-and-forget. Pass a [uniqueName] to claim a replaceable, cancellable slot. For a scheduled or
+ * repeating notification, inject [Notifier] and call [Notifier.scheduleAfter] / [Notifier.schedulePeriodic]
+ * (those return a handle this shortcut deliberately does not).
+ */
+public fun notifyNow(
+    title: String,
+    body: String,
+    channelId: String? = null,
+    uniqueName: String? = null,
+    tags: List<String> = emptyList(),
+) {
+    val koin = KoinPlatform.getKoin()
+    koin.get<DispatcherManager>().appScope.launch {
+        koin.get<Notifier>().notifyNow(
+            title = title,
+            body = body,
+            channelId = channelId,
+            uniqueName = uniqueName,
+            tags = tags,
+        )
+    }
+}

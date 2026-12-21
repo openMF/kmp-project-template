@@ -3099,10 +3099,10 @@
 |    |    |    |    |         +--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
 |    |    |    |    |         \--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
 |    |    |    |    +--- project ':core-base:common' (*)
-|    |    |    |    +--- io.github.mirzemehdi:kmpnotifier-local:2.0.0
-|    |    |    |    |    \--- io.github.mirzemehdi:kmpnotifier-local-android:2.0.0
-|    |    |    |    |         +--- io.github.mirzemehdi:kmpnotifier-core:2.0.0
-|    |    |    |    |         |    \--- io.github.mirzemehdi:kmpnotifier-core-android:2.0.0
+|    |    |    |    +--- io.github.mirzemehdi:kmpnotifier-local:2.0.2
+|    |    |    |    |    \--- io.github.mirzemehdi:kmpnotifier-local-android:2.0.2
+|    |    |    |    |         +--- io.github.mirzemehdi:kmpnotifier-core:2.0.2
+|    |    |    |    |         |    \--- io.github.mirzemehdi:kmpnotifier-core-android:2.0.2
 |    |    |    |    |         |         +--- org.jetbrains.kotlin:kotlin-stdlib:2.4.0 -> 2.5.0 (*)
 |    |    |    |    |         |         +--- androidx.startup:startup-runtime:1.2.0 (*)
 |    |    |    |    |         |         +--- androidx.core:core-ktx:1.19.0 (*)
@@ -3113,8 +3113,8 @@
 |    |    |    |    |         \--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
 |    |    |    |    +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
 |    |    |    |    \--- org.jetbrains.kotlinx:kotlinx-datetime:0.8.0 (*)
-|    |    |    +--- project ':core:data' (*)
 |    |    |    +--- project ':core-base:datastore' (*)
+|    |    |    +--- project ':core-base:data' (*)
 |    |    |    +--- org.jetbrains.kotlin:kotlin-stdlib:2.5.0 (*)
 |    |    |    +--- io.insert-koin:koin-bom:4.2.2 (*)
 |    |    |    +--- io.insert-koin:koin-core:4.2.2 (*)

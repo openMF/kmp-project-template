@@ -253,7 +253,7 @@ sqliteWeb = "2.7.0"
 #   interleaved-comment scanner fix). See CSS-38/CSS-39/CSS-40/CSS-41/CSS-42/CSS-43.
 worker-version = "4.0.17"
 # KMPNotifier — Kotlin Multiplatform local + push notifications (Android/iOS/Desktop/Web).
-kmpnotifier = "2.0.0"
+kmpnotifier = "2.0.2"
 
 [libraries]
 kmp-product-flavors-plugin = { group = "io.github.mobilebytelabs.kmpflavors", name = "flavor-plugin", version.ref = "kmpProductFlavors" }

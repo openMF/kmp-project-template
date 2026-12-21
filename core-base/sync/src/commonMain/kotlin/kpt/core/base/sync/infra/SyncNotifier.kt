@@ -20,7 +20,7 @@ import kpt.core.base.sync.NotificationContent
  * [KMPNotifier](https://github.com/mirzemehdi/KMPNotifier) — a Kotlin Multiplatform
  * notification library covering Android, iOS, Desktop and Web from commonMain.
  *
- * Uses the 2.0.0 `kmpnotifier-local` module — the **Firebase-free** local-notification
+ * Uses the 2.0.2 `kmpnotifier-local` module — the **Firebase-free** local-notification
  * split (no FCM / no Firebase iOS pods). [renderNotification] is pure commonMain; only
  * the one-time [initSyncNotifier] configuration varies per platform (see the
  * `syncNotifierConfiguration` actuals). Invoked once at app start from the shared
@@ -33,6 +33,11 @@ public fun initSyncNotifier() {
 /**
  * Posts a local notification via KMPNotifier's multiplatform local notifier.
  * Requires [initSyncNotifier] to have run once at app start.
+ *
+ * [NotificationContent.channelId] is intentionally NOT passed here: KMPNotifier 2.0.2's local
+ * `notify(title, body, …)` has no per-call channel — the channel is created once at init by
+ * [syncNotifierConfiguration]. `channelId` is carried for forward-compat (see its KDoc) and is a no-op on
+ * this backend.
  */
 internal fun renderNotification(content: NotificationContent) {
     KMPNotifier.localNotifier.notify(title = content.title, body = content.body)

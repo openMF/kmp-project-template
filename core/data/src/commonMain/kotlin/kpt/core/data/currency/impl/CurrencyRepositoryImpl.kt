@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kpt.core.base.data.annotation.FromStore
 import kpt.core.base.data.annotation.RepositoryBinding
+import kpt.core.base.data.infra.Syncable
 import kpt.core.base.data.infra.Synchronizer
 import kpt.core.base.data.infra.snapshotSync
 import kpt.core.base.store.screen.FetchPolicy
@@ -43,7 +44,7 @@ private val PINNED_BASE_CURRENCIES = listOf("USD", "EUR", "INR")
 /**
  * Default `CurrencyRepository` over the Frankfurter-backed exchange-rate and history Stores.
  */
-@RepositoryBinding(binds = CurrencyRepository::class)
+@RepositoryBinding(binds = CurrencyRepository::class, alsoBinds = [Syncable::class])
 class CurrencyRepositoryImpl(
     @FromStore(AppStoreIds.ExchangeRates) private val exchangeRatesStore: Store<String, ExchangeRates>,
     @FromStore(AppStoreIds.RateHistory) private val rateHistoryStore: Store<RateHistoryKey, RateHistory>,

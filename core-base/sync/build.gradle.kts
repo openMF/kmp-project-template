@@ -35,7 +35,7 @@ kotlin {
             // requestSync() on. (Koin-core comes from the core-base library convention.)
             implementation(projects.coreBase.common)
 
-            // KMPNotifier 2.0.0 local (Firebase-free) — NotificationWorker renders via
+            // KMPNotifier 2.0.2 local (Firebase-free) — NotificationWorker renders via
             // KMPNotifier.localNotifier; the per-platform syncNotifierConfiguration() actuals supply setup.
             implementation(libs.kmpnotifier.local)
 

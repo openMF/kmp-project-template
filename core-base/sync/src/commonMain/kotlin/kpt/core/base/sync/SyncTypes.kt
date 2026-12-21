@@ -82,8 +82,11 @@ public enum class WorkStatus {
  *
  * @property title required headline.
  * @property body required body text.
- * @property channelId optional Android notification channel; defaults to a
- *   sync-related channel created by the host app's `App.onCreate`.
+ * @property channelId optional Android notification channel. **Advisory on the current KMPNotifier 2.0.2
+ *   local backend**, whose `notify(...)` takes no per-call channel — the single channel is created once at
+ *   init by `syncNotifierConfiguration()` (per-platform). The value is carried end-to-end (into the
+ *   worker's input data) so a fork with a multi-channel backend, or a future KMPNotifier that accepts a
+ *   per-notification channel, has it without an API change. Leave `null` otherwise.
  */
 public data class NotificationContent(
     val title: String,

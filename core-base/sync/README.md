@@ -16,11 +16,15 @@ This is the **template-owned, demo-agnostic scheduling layer**. It references no
 | `WorkScheduler` + `DefaultWorkScheduler` | `WorkScheduler.kt`, `infra/DefaultWorkScheduler.kt` | Generic façade over worker-kmp's `WorkManager`: `enqueueUniqueData<T>` / `schedulePeriodicData<T>` (schedule a specific worker), `scheduleNotification` / `schedulePeriodicNotification`, `observeWork`, `cancelWork` / `cancelWorkByTag`. No concrete worker is referenced. |
 | `SyncManager` + `DefaultSyncManager` | `infra/SyncManager.kt`, `infra/DefaultSyncManager.kt` | The **plural** global affordance over the `SYNC_TAG` group: `isSyncing` = `WorkManager.isAnyWorkActiveByTag("sync")`, `requestSync()` = `WorkManager.enqueueAllByTag("sync", registry)`. Covers ANY NUMBER of `sync`-tagged workers; names none. |
 | `NotificationWorker` | `infra/NotificationWorker.kt` | `CoroutineWorker` rendering a local notification via KMPNotifier's multiplatform `localNotifier` (`SyncNotifier.kt` + per-platform `syncNotifierConfiguration()` actuals). |
+| `Notifier` + `DefaultNotifier` | `infra/Notifier.kt`, `infra/DefaultNotifier.kt` | The discoverable local-notification façade over `WorkScheduler`: `notifyNow` (immediate), `scheduleAfter` (one-shot delayed), `schedulePeriodic` (repeating), `cancel`. Hand it title + body; pick when. The inject-nothing `notifyNow(...)` top-level shortcut (`WorkerUtils.kt`) fires one from anywhere. The Android notification CHANNEL is configured once at init by `syncNotifierConfiguration()`. |
 | `SyncTypes` | `SyncTypes.kt` | Sync-owned value types so consumers avoid worker-kmp types (`WorkMode`, `WorkHandle`, `WorkStatus`, `WorkConstraints`, `NotificationContent`, …) + **`SYNC_TAG = "sync"`** (the tag SoT). |
 | `SyncModule` (Koin) | `di/SyncModule.kt` | Binds `WorkScheduler` + `SyncManager`. Needs `WorkManager` + `WorkerRegistry` (from `WorkerKmpAuto.install()`) + `DispatcherManager` (`core-base/common`). |
 
-The demo `DataSyncWorker` (`CoroutineWorker` + `Synchronizer`, fans out `currencyRepository`/`macroIndicatorsRepository`
-`syncWith` via explicit `awaitAll` — **no `getAll<Syncable>()`**) lives in **`core/sync`** (the fork tier).
+The template's `DataSyncWorker` (`CoroutineWorker` + `Synchronizer`) lives in **`core/sync`** (the fork tier).
+It is **empty of any concrete repository** — it resolves every `Syncable` bound in Koin via
+`getAll<Syncable>()` and fans them out with `awaitAll`, the same runtime-discovery shape `DraftDrainWorker`
+uses for `OfflineSubmitSyncer`. The demo's `CurrencyRepository`/`MacroIndicatorsRepository` join by binding
+themselves as `Syncable` (`@RepositoryBinding(… alsoBinds = [Syncable::class])`), so there is nothing to strip.
 
 ## Registering a sync worker
 
@@ -63,12 +67,14 @@ writes through `SourceOfTruth`, and a cold `stream(fresh)` COMPLETES on that fir
 returns promptly. (Not `asScreenStream(NETWORK_ONLY)` — that launches perpetual coroutines and never terminates.)
 This ships **zero edits to `core-base/store/**`** — the seam already exists at the Store5 library level.
 
-## How to add a Syncable adopter (to the demo `DataSyncWorker`, in `core/sync`)
+## How to add a Syncable adopter (picked up by `DataSyncWorker` automatically)
 
 1. `: Syncable` on the repository interface; implement `syncWith(synchronizer)` calling
    `synchronizer.snapshotSync("…") { store.stream(StoreReadRequest.fresh(key)).first { terminal } }`.
-2. Add it as a `DataSyncWorker` constructor param + an `async { repo.syncWith(this@DataSyncWorker) }` line.
-   The param auto-wires from Koin via the `@WorkerKmpWorker` codegen. Explicit (not `getAll`) by design.
+2. Bind the impl as a `Syncable`: `@RepositoryBinding(binds = MyRepository::class, alsoBinds =
+   [Syncable::class])` (the `data-ksp` generator emits the Koin `.binds(Syncable::class)`). `DataSyncWorker`
+   discovers it through `getAll<Syncable>()` at runtime — **no edit to the worker**, no constructor param,
+   no central list. Deleting the package removes its binding, so a stripped demo simply syncs fewer things.
 
 ## Offline-submit drafts (a separate subsystem)
 

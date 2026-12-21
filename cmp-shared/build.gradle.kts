@@ -98,11 +98,14 @@ kotlin {
             // generated register<Worker>{…} code compiles against these classes, so core/sync stays a
             // DIRECT dep even though no cmp-shared source references the workers any more.
             implementation(projects.core.sync)
-            // DataSyncWorker's constructor params come from core:data (CurrencyRepository,
-            // MacroIndicatorsRepository) + core:datastore (SyncStatePersister). The worker-app codegen reads
-            // every worker ctor param type for Koin autowiring, and metadata resolution needs them on the
-            // DIRECT classpath (transitive-via-core/sync klibs are not resolved) — else "could not resolve
-            // type of constructor parameter ...".
+            // core:data carries the demo's `Syncable` repositories (CurrencyRepository,
+            // MacroIndicatorsRepository), bound via `@RepositoryBinding(alsoBinds = [Syncable::class])`.
+            // DataSyncWorker discovers them at runtime through `getAll<Syncable>()`, so they are no longer
+            // worker ctor params — but core:data must still be on the app graph (DIRECT dep) so those
+            // generated Syncable bindings exist for the worker to find; a stripped demo drops both the
+            // package and its bindings, leaving the discovery empty. core:datastore provides
+            // SyncStatePersister (DataSyncWorker's one remaining ctor param); the worker-app codegen reads
+            // it off the DIRECT classpath (transitive-via-core/sync klibs are not resolved for metadata).
             implementation(projects.core.data)
             implementation(projects.core.datastore)
         }

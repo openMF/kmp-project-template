@@ -14,9 +14,11 @@ import io.github.mobilebytelabs.worker.registry.WorkerRegistry
 import kpt.core.base.common.manager.DispatcherManager
 import kpt.core.base.sync.WorkScheduler
 import kpt.core.base.sync.infra.DefaultDraftSyncManager
+import kpt.core.base.sync.infra.DefaultNotifier
 import kpt.core.base.sync.infra.DefaultSyncManager
 import kpt.core.base.sync.infra.DefaultWorkScheduler
 import kpt.core.base.sync.infra.DraftSyncManager
+import kpt.core.base.sync.infra.Notifier
 import kpt.core.base.sync.infra.SyncManager
 import kpt.core.base.sync.infra.WorkerBootstrap
 import org.koin.dsl.module
@@ -38,6 +40,9 @@ import org.koin.dsl.module
  */
 public val SyncModule = module {
     single<WorkScheduler> { DefaultWorkScheduler(workManager = get<WorkManager>()) }
+    // The discoverable local-notification façade over WorkScheduler (notifyNow / scheduleAfter /
+    // schedulePeriodic / cancel). Backed by the same NotificationWorker + KMPNotifier path.
+    single<Notifier> { DefaultNotifier(scheduler = get<WorkScheduler>()) }
     single<SyncManager> {
         DefaultSyncManager(
             workManager = get<WorkManager>(),

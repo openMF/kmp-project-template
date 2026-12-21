@@ -391,10 +391,10 @@ io.github.jan-tennert.supabase:postgrest-kt-android:3.8.0
 io.github.jan-tennert.supabase:postgrest-kt:3.8.0
 io.github.jan-tennert.supabase:supabase-kt-android:3.8.0
 io.github.jan-tennert.supabase:supabase-kt:3.8.0
-io.github.mirzemehdi:kmpnotifier-core-android:2.0.0
-io.github.mirzemehdi:kmpnotifier-core:2.0.0
-io.github.mirzemehdi:kmpnotifier-local-android:2.0.0
-io.github.mirzemehdi:kmpnotifier-local:2.0.0
+io.github.mirzemehdi:kmpnotifier-core-android:2.0.2
+io.github.mirzemehdi:kmpnotifier-core:2.0.2
+io.github.mirzemehdi:kmpnotifier-local-android:2.0.2
+io.github.mirzemehdi:kmpnotifier-local:2.0.2
 io.github.mobilebytelabs:cmp-app-intents-android:3.5.44
 io.github.mobilebytelabs:cmp-app-intents-compose-android:3.5.44
 io.github.mobilebytelabs:cmp-app-intents-compose:3.5.44

@@ -154,6 +154,10 @@ codegen_contracts:
       RepositoryModule carries ZERO domain imports by design — that is what lets a template sync
       blind-copy it, and lets a stripped fork generate fewer bindings because deleting a package
       takes its annotations with it. A hand-written single<XRepository> breaks both.
+      `alsoBinds = [T::class, …]` (optional) emits Koin `.binds(arrayOf(T::class))` so the SAME single is
+      also resolvable under each secondary type for `getAll<T>()` group discovery — a repository joins the
+      data-sync group with `alsoBinds = [Syncable::class]` (DataSyncWorker discovers every Syncable at
+      runtime), no worker edit and no central list. Dropping the package drops its secondary bind too.
 
   - annotation: DataProvider
     defined_in: core-base/data

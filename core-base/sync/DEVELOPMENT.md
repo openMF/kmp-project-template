@@ -47,17 +47,27 @@ pulling worker-kmp fixtures — follow that pattern for new scheduler/manager te
 
 ## The demo worker (`core/sync`)
 
-`DataSyncWorker` implements `Synchronizer` and fans out its `Syncable` collaborators via an **explicit `awaitAll`**
-— deliberately **no `getAll<Syncable>()`**. Partial failure is full failure (`WorkResult.retry()`). The
+`DataSyncWorker` implements `Synchronizer` and is **empty of any concrete repository**: it resolves every
+`Syncable` bound in Koin via `getAll<Syncable>()` and fans them out with `awaitAll` (the same runtime-discovery
+shape `DraftDrainWorker` uses for `OfflineSubmitSyncer`). Partial failure is full failure (`WorkResult.retry()`);
+no `Syncable` bound → no-op `success()`. A repository joins by binding itself as a `Syncable`
+(`@RepositoryBinding(… alsoBinds = [Syncable::class])`), so there is nothing to strip and no worker edit. The
 forced-refresh seam is Store5-native: adopters force a re-fetch via `store.stream(StoreReadRequest.fresh(key)).first { terminal }`
 (a one-shot cold collect that terminates, unlike `asScreenStream` which would hang the worker) — so the integration
 ships **zero edits to `core-base/store/**`**. See `README.md` for the full rationale + the "add a Syncable adopter" recipe.
 
 ## How to extend/modify safely
 
-- **Add a sync worker**: write the `CoroutineWorker`, then one `@WorkerKmpWorker(MyWorker::class, tags = ["sync"])`
-  line at the `cmp-shared` site (or `@WorkerKmp(tags = ["sync"])` on the class in a module that runs the worker-app KSP).
-  The `"sync"` tag puts it under `SyncManager` automatically; constructor params auto-wire from Koin. No DI binding.
+- **Add data to the sync (common path, no new worker)**: make the repository `Syncable` and bind it as one —
+  `@RepositoryBinding(binds = MyRepository::class, alsoBinds = [Syncable::class])`. `DataSyncWorker` discovers it
+  via `getAll<Syncable>()`; nothing else to wire.
+- **Add a dedicated sync worker**: write the `CoroutineWorker`, then `@WorkerKmp(tags = ["sync"])` on the class in
+  its OWN module (cross-module aggregation — no `cmp-shared` edit; a fork may instead list it centrally with
+  `@WorkerKmpWorker(MyWorker::class, tags = ["sync"])` in `ForkWorkerDeclarations.kt`). The `"sync"` tag puts it
+  under `SyncManager` automatically; constructor params auto-wire from Koin. No DI binding.
+- **Add a scheduled/periodic local notification**: inject `Notifier` and call `scheduleAfter` / `schedulePeriodic`
+  (or `notifyNow` for an immediate one); the inject-nothing `notifyNow(title, body)` top-level helper fires one from
+  anywhere. No worker to write — it rides the framework `NotificationWorker`.
 - **New notification platform actual**: mirror `SyncNotifier.android.kt` — only `syncNotifierConfiguration()` is
   per-platform; `renderNotification`/`initSyncNotifier` stay common.
 - **Retry/backoff**: `DataSyncWorker.doWork()` returns `WorkResult.retry()` on any failure; backoff is worker-kmp's.

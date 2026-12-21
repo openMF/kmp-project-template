@@ -16,6 +16,7 @@ import cmp.shared.generated.WorkerKmpAuto
 import kpt.core.base.common.logging.ReleaseLogPolicy
 import kpt.core.base.security.declareReleaseBuild
 import kpt.core.base.security.isReleaseBuild
+import kpt.core.base.sync.infra.WorkerBootstrap
 import kpt.core.base.sync.infra.initSyncNotifier
 import org.koin.core.context.startKoin
 import org.koin.dsl.KoinAppDeclaration
@@ -66,6 +67,11 @@ fun initKoin(isRelease: Boolean = isReleaseBuild(), config: KoinAppDeclaration? 
     // single-API commonMain design: platform-neutral wiring lives here, not in a platform
     // app class. Declared worker set: cmp-shared/WorkerDeclarations.kt (@WorkerKmpWorkers).
     WorkerKmpAuto.install()
+
+    // Declarative periodic scheduling: now that WorkerKmpAuto.install() has populated the WorkerRegistry,
+    // auto-schedule every worker carrying an `every:<dur>` tag (see WorkerTags). A fork makes a worker
+    // periodic by adding the tag — no scheduling code. Idempotent (UPDATE policy), so safe on every launch.
+    KoinPlatform.getKoin().get<WorkerBootstrap>().start()
 
     // KMPNotifier one-time setup — commonMain, every platform. NotificationWorker posts
     // local notifications through NotifierManager.getLocalNotifier() (all worker code lives in sync/).

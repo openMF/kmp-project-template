@@ -32,6 +32,11 @@ kotlin {
             // SyncStatePersister + ChangeListVersions — DataSyncWorker's persister param + sync bookkeeping.
             api(projects.coreBase.datastore)
 
+            // DraftDrainWorker resolves every OfflineSubmitSyncer + its DrainResult from Koin to background-drain
+            // offline drafts. `implementation` (not api): the worker's public constructor exposes only
+            // WorkerContext, so the KSP in cmp-shared never needs to resolve these types.
+            implementation(projects.coreBase.store)
+
             implementation(libs.kotlinx.coroutines.core)
             implementation(libs.kotlinx.datetime)
         }

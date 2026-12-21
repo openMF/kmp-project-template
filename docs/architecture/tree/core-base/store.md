@@ -10,7 +10,7 @@
 
 ## Principal types
 
-`BatchResult`, `BatchSubmitHandler`, `BatchSubmitMode`, `BlockReason`, `CacheKey`, `CombinedState`, `CommandSpec`, `ConflictEntry`, `ConflictInbox`, `ConflictReport`, `ConflictResolution`, `ConflictStrategy`, `DataOrigin`, `DecisionEngine`  …and 59 more
+`BatchResult`, `BatchSubmitHandler`, `BatchSubmitMode`, `BlockReason`, `CacheKey`, `CombinedState`, `CommandSpec`, `ConflictEntry`, `ConflictInbox`, `ConflictReport`, `ConflictResolution`, `ConflictStrategy`, `DataOrigin`, `DecisionEngine`  …and 60 more
 
 <!-- scaffold:end -->
 
@@ -18,10 +18,10 @@
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core-base/store sha=cbcf23721297b7987304a161d8e3eb9cbff24188 -->
+<!-- api-docs:begin module=core-base/store sha=9bbb338532836273c70fd5ad3deefd77615162c5 -->
 ## API reference
 
-_Generated from `core-base/store` at tree `cbcf23721297` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/store` at tree `9bbb33853283` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is
@@ -1830,6 +1830,24 @@ syncer.start()
 </details>
 
 ```kotlin
+enum class DrainResult
+```
+Outcome of a single `OfflineSubmitSyncer.drainOnce` pass.
+
+<details><summary>Used in the template — <code>core/sync/src/commonMain/kotlin/kpt/core/sync/infra/DraftDrainWorker.kt:51</code></summary>
+
+```kotlin
+            // Drain every outbox (don't short-circuit — one Incomplete must not skip the rest).
+            val results = syncers.map { it.drainOnce() }
+            if (results.all { it == DrainResult.Drained }) WorkResult.success() else WorkResult.retry()
+        }.getOrElse { WorkResult.retry() }
+    }
+}
+```
+
+</details>
+
+```kotlin
 fun <P, R> CoroutineScope.offlineSubmitSyncer(
 ```
 Creates an `OfflineSubmitSyncer` bound to this `CoroutineScope`.
@@ -2296,5 +2314,5 @@ Why a write did not land, for a FAILED draft. `reasonOf` extracts the server's o
 
 ---
 
-_72 type(s), 127 function(s)/property(ies); 184 carry KDoc at source; 22 authored example(s); 80 live call site(s)._
+_73 type(s), 127 function(s)/property(ies); 185 carry KDoc at source; 22 authored example(s); 81 live call site(s)._
 <!-- api-docs:end -->

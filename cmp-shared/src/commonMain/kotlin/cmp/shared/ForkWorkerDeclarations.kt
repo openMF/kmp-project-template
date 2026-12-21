@@ -30,6 +30,16 @@ package cmp.shared
  * Omit the tag for a worker that is not a data sync (e.g. a one-off notification). Equivalently, a worker
  * in a module that runs the worker-app KSP can self-register with `@WorkerKmp(tags = ["sync"])` on the class.
  *
+ * Other tag groups + conventions (all in `WorkerTags`): `WorkerTags.DRAFT_TAG` joins the write-side
+ * draft-drain group (`DraftSyncManager.isDraining` / `drainNow()`); and a worker becomes PERIODIC — scheduled
+ * automatically at app start by `WorkerBootstrap`, no scheduling code — by adding `every:<dur>` (plus optional
+ * `net:connected`/`charge`). So a scheduled offline-draft drain is just a tagged class:
+ * ```
+ * @io.github.mobilebytelabs.worker.app.WorkerKmp(tags = [DRAFT_TAG, "every:15m", "net:connected"])
+ * public class ReceiptDraftDrainWorker(ctx: WorkerContext, outbox: ReceiptOutbox) : CoroutineWorker(ctx) { … }
+ * ```
+ * For a one-off from anywhere, skip the registry entirely: `enqueueWorkerNow<MyWorker>()` (`WorkerUtils.kt`).
+ *
  * Leave it un-annotated (as shipped) when the fork has no extra workers — the KSP finds nothing to add and
  * uses the template's base worker set. The declaration itself is a no-op anchor keeping this a valid seam file.
  */

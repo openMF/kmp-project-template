@@ -3119,6 +3119,7 @@
 |    |    |    +--- io.insert-koin:koin-core:4.2.2 (*)
 |    |    |    +--- io.insert-koin:koin-annotations:4.2.2 (*)
 |    |    |    +--- org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0 -> 1.13.0 (*)
+|    |    |    +--- project ':core-base:store' (*)
 |    |    |    +--- org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0 (*)
 |    |    |    \--- org.jetbrains.kotlinx:kotlinx-datetime:0.8.0 (*)
 |    |    +--- io.github.mobilebytelabs:cmp-deep-link:3.5.44

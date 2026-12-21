@@ -11,8 +11,10 @@ package cmp.shared
 
 import io.github.mobilebytelabs.worker.app.WorkerKmpWorker
 import kpt.core.base.sync.SYNC_TAG
+import kpt.core.base.sync.WorkerTags
 import kpt.core.base.sync.infra.NotificationWorker
 import kpt.core.sync.infra.DataSyncWorker
+import kpt.core.sync.infra.DraftDrainWorker
 
 /**
  * Worker registry declaration site for the template's BASE workers (owner: template — do not fork-edit).
@@ -34,6 +36,12 @@ import kpt.core.sync.infra.DataSyncWorker
  * (the codegen-emitted commonMain shim) ONCE — every platform (Android / iOS / Desktop / Web)
  * funnels through `initKoin()`, so one call wires them all.
  *
+ * `DraftDrainWorker` is the template's default OFFLINE-DRAFT drain, registered with
+ * `tags = [DRAFT_TAG, "every:15m", "net:connected"]`: the `DRAFT_TAG` joins the `DraftSyncManager` group,
+ * and the `every:`/`net:` convention tags make `WorkerBootstrap` auto-schedule it at app start — so pending
+ * drafts drain in the background (even with the app killed) on top of the instant reconnect-edge
+ * `OfflineSubmitSyncer`. It drains EVERY registered syncer, so a fork never edits it.
+ *
  * To add a sync worker: add one `@WorkerKmpWorker(MyWorker::class, tags = ["sync"])` line below (or, if the
  * worker lives in a fork module, annotate the class itself with `@WorkerKmp(tags = ["sync"])` — both carry
  * the tag). Every listed class's primary-constructor params must be `public`, `WorkerContext` first;
@@ -43,4 +51,8 @@ import kpt.core.sync.infra.DataSyncWorker
  */
 @WorkerKmpWorker(DataSyncWorker::class, tags = [SYNC_TAG])
 @WorkerKmpWorker(NotificationWorker::class)
+@WorkerKmpWorker(
+    DraftDrainWorker::class,
+    tags = [WorkerTags.DRAFT_TAG, "every:15m", "net:connected"],
+)
 public fun workerDeclarations(): Unit = Unit

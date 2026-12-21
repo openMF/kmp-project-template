@@ -350,41 +350,47 @@ class RepositoryBindingProcessor(
             append(" * Pulled in by `DataModule` via `includes(GeneratedRepositoryBindings)`.\n")
             append(" */\n")
             append("val GeneratedRepositoryBindings: Module = module {\n")
-            providers.forEach { p ->
-                val eager = if (p.eager) "(createdAtStart = true)" else ""
-                val q = if (p.qualifier.isNotBlank()) {
-                    if (p.eager) "(qualifier = named(\"${p.qualifier}\"), createdAtStart = true)"
-                    else "(qualifier = named(\"${p.qualifier}\"))"
-                } else {
-                    eager
-                }
-                append("    single<${p.returns}>$q {\n")
-                append("        ${p.fnName}(\n")
-                p.args.forEach { (n, v) -> append("            $n = $v,\n") }
-                append("        )\n")
-                append("    }\n")
-            }
-            rows.forEach { r ->
-                val iface = r.iface.substringAfterLast('.')
-                val impl = r.impl.substringAfterLast('.')
-                // `.binds(arrayOf(Syncable::class, …))` registers the SAME single under each secondary
-                // type so `getAll<T>()` discovers it (empty = plain single, no suffix).
-                val also = if (r.alsoBinds.isEmpty()) {
-                    ""
-                } else {
-                    ".binds(arrayOf(${r.alsoBinds.joinToString { "${it.substringAfterLast('.')}::class" }}))"
-                }
-                if (r.args.isEmpty()) {
-                    append("    single<$iface> { $impl() }$also\n")
-                } else {
-                    append("    single<$iface> {\n")
-                    append("        $impl(\n")
-                    r.args.forEach { (n, v) -> append("            $n = $v,\n") }
-                    append("        )\n")
-                    append("    }$also\n")
-                }
-            }
+            providers.forEach { append(renderProvider(it)) }
+            rows.forEach { append(renderRow(it)) }
             append("}\n")
+        }
+    }
+
+    /** One `@DataProvider` factory → its `single<Return>(qualifier?) { fn(args) }` block. */
+    private fun renderProvider(p: Prov): String = buildString {
+        val q = when {
+            p.qualifier.isBlank() && !p.eager -> ""
+            p.qualifier.isBlank() -> "(createdAtStart = true)"
+            p.eager -> "(qualifier = named(\"${p.qualifier}\"), createdAtStart = true)"
+            else -> "(qualifier = named(\"${p.qualifier}\"))"
+        }
+        append("    single<${p.returns}>$q {\n")
+        append("        ${p.fnName}(\n")
+        p.args.forEach { (n, v) -> append("            $n = $v,\n") }
+        append("        )\n")
+        append("    }\n")
+    }
+
+    /**
+     * One `@RepositoryBinding` row → its `single<Iface> { Impl(args) }` block, with a trailing
+     * `.binds(arrayOf(T::class, …))` when `alsoBinds` is set (so the SAME single is `getAll<T>()`-discoverable).
+     */
+    private fun renderRow(r: Row): String = buildString {
+        val iface = r.iface.substringAfterLast('.')
+        val impl = r.impl.substringAfterLast('.')
+        val also = if (r.alsoBinds.isEmpty()) {
+            ""
+        } else {
+            ".binds(arrayOf(${r.alsoBinds.joinToString { "${it.substringAfterLast('.')}::class" }}))"
+        }
+        if (r.args.isEmpty()) {
+            append("    single<$iface> { $impl() }$also\n")
+        } else {
+            append("    single<$iface> {\n")
+            append("        $impl(\n")
+            r.args.forEach { (n, v) -> append("            $n = $v,\n") }
+            append("        )\n")
+            append("    }$also\n")
         }
     }
 

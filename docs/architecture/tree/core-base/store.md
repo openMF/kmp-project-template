@@ -18,10 +18,10 @@
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core-base/store sha=0a7eb11352600acd9f362fd2fda12f9767079c3c -->
+<!-- api-docs:begin module=core-base/store sha=3c0180c8fad693c58a70d982d9bf7a712ed2307d -->
 ## API reference
 
-_Generated from `core-base/store` at tree `0a7eb1135260` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/store` at tree `3c0180c8fad6` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is
@@ -1158,7 +1158,7 @@ Presents an owner-partitioned KEYED `Store` as an ordinary `Store<K, V>`, foldin
 ### `core-base/store/src/commonMain/kotlin/kpt/core/base/store/scope/OwnerScope.kt`
 
 ```kotlin
-data class OwnerScope(val ownerId: Long?)
+data class OwnerScope(
 ```
 WHOSE records a scoped store should read — the key of an owner-partitioned `Store<OwnerScope, T>`. `ownerId` `null` means UNSCOPED: a principal entitled to the whole set (an office-level or admin user).
 

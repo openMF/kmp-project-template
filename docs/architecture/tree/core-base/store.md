@@ -2,7 +2,7 @@
 
 > **Layer:** core-base — framework-shared; generators CONSUME, never write
 > **Corpus surface:** `CORE_BASE_STORE.md`
-> **Measured:** 113 Kotlin files, 51 test files
+> **Measured:** 120 Kotlin files, 53 test files
 
 **Defines annotations:** `@CacheKey`, `@ExperimentalScreenDataStreamTestingApi`, `@FromQualifier`, `@StoreProvider`
 
@@ -10,7 +10,7 @@
 
 ## Principal types
 
-`BatchResult`, `BatchSubmitHandler`, `BatchSubmitMode`, `BlockReason`, `CacheKey`, `CombinedState`, `CommandSpec`, `ConflictEntry`, `ConflictInbox`, `ConflictReport`, `ConflictResolution`, `ConflictStrategy`, `DataOrigin`, `DecisionEngine`  …and 60 more
+`BatchResult`, `BatchSubmitHandler`, `BatchSubmitMode`, `BlockReason`, `CacheKey`, `CombinedState`, `CommandSpec`, `ConflictEntry`, `ConflictInbox`, `ConflictReport`, `ConflictResolution`, `ConflictStrategy`, `CurrentOwner`, `DataOrigin`  …and 66 more
 
 <!-- scaffold:end -->
 
@@ -18,10 +18,10 @@
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core-base/store sha=9bbb338532836273c70fd5ad3deefd77615162c5 -->
+<!-- api-docs:begin module=core-base/store sha=0a7eb11352600acd9f362fd2fda12f9767079c3c -->
 ## API reference
 
-_Generated from `core-base/store` at tree `9bbb33853283` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/store` at tree `0a7eb1135260` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is
@@ -70,6 +70,11 @@ fun provideAlertsStore(dao: AlertDao): Store<Unit, List<PriceAlert>> = StoreFact
 ```
 
 </details>
+
+```kotlin
+enum class StoreScope
+```
+Whose records a `@StoreProvider` serves — the records-scoping facet that makes owner-partitioning the default, out-of-box behaviour for owned-record stores rather than a per-store hand-wiring.
 
 ```kotlin
 annotation class CacheKey(
@@ -1097,6 +1102,94 @@ Bridges a transport-side `Flow` of `PushEvent`s into a Store5 `MutableStore`, ap
             events = flowOf<PushEvent<String, String>>(PushEvent.Insert("k1", "v1")),
             scope = TestScope(testScheduler),
         )
+```
+
+</details>
+
+### `core-base/store/src/commonMain/kotlin/kpt/core/base/store/scope/CurrentOwner.kt`
+
+```kotlin
+fun interface CurrentOwner
+```
+The records-scoping SoT: who is signed in, as an `OwnerScope`, re-emitted on every change. A PORT — the fork binds the implementation (as it binds its session source), resolving the stored session into an `OwnerScope`.
+
+### `core-base/store/src/commonMain/kotlin/kpt/core/base/store/scope/OwnerKey.kt`
+
+```kotlin
+data class OwnerKey<out K>(
+```
+The composite Store5 key of an owner-partitioned KEYED store — the signed-in `owner` paired with the caller's own key `key`.
+
+<details><summary>Used in the template — <code>core-base/store/src/commonMain/kotlin/kpt/core/base/store/scope/OwnerKeyedStore.kt:46</code></summary>
+
+```kotlin
+class OwnerKeyedStore<K : Any, V : Any>(
+    private val owner: CurrentOwner,
+    private val byOwner: Store<OwnerKey<K>, V>,
+) : Store<K, V> {
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    override fun stream(request: StoreReadRequest<K>): Flow<StoreReadResponse<V>> =
+```
+
+</details>
+
+### `core-base/store/src/commonMain/kotlin/kpt/core/base/store/scope/OwnerKeyedStore.kt`
+
+```kotlin
+class OwnerKeyedStore<K : Any, V : Any>(
+```
+Presents an owner-partitioned KEYED `Store` as an ordinary `Store<K, V>`, folding the signed-in owner from `CurrentOwner` into the inner store's `OwnerKey`.
+
+<details><summary>Used in the template — <code>core-base/store/src/commonTest/kotlin/kpt/core/base/store/scope/OwnerKeyedStoreTest.kt:76</code></summary>
+
+```kotlin
+    fun aResolvedOwnerReadsTheRecordForTheirOwnerPlusKey() = runTest {
+        val inner = FakeOwnerKeyedStore(mapOf(OwnerKey(OwnerScope(5L), 42) to "office-5 loan-42"))
+        val store = OwnerKeyedStore(ownerEmitting(data(OwnerScope(5L))), inner)
+
+        store.stream(StoreReadRequest.cached(42, refresh = false)).test {
+            firstData("office-5 loan-42")(awaitItem())
+            cancelAndIgnoreRemainingEvents()
+```
+
+</details>
+
+### `core-base/store/src/commonMain/kotlin/kpt/core/base/store/scope/OwnerScope.kt`
+
+```kotlin
+data class OwnerScope(val ownerId: Long?)
+```
+WHOSE records a scoped store should read — the key of an owner-partitioned `Store<OwnerScope, T>`. `ownerId` `null` means UNSCOPED: a principal entitled to the whole set (an office-level or admin user).
+
+<details><summary>Used in the template — <code>core-base/store/src/commonMain/kotlin/kpt/core/base/store/scope/CurrentOwner.kt:35</code></summary>
+
+```kotlin
+fun interface CurrentOwner {
+    /** The signed-in owner, re-emitted on every change. See the fail-closed contract above. */
+    fun scope(): Flow<StoreReadResponse<OwnerScope>>
+}
+```
+
+</details>
+
+### `core-base/store/src/commonMain/kotlin/kpt/core/base/store/scope/OwnerScopedStore.kt`
+
+```kotlin
+class OwnerScopedStore<T : Any>(
+```
+Presents an owner-partitioned `Store` as an unscoped `Store<Unit, T>`, injecting the signed-in owner from `CurrentOwner` as the inner store's key.
+
+<details><summary>Used in the template — <code>core-base/store/src/commonTest/kotlin/kpt/core/base/store/scope/OwnerScopedStoreTest.kt:76</code></summary>
+
+```kotlin
+    fun aResolvedOfficerReadsOnlyTheirOwnRows() = runTest {
+        val inner = FakeOwnerStore(mapOf(5L to "officer-5 clients"))
+        val store = OwnerScopedStore(ownerEmitting(data(OwnerScope(5L))), inner)
+
+        store.stream(StoreReadRequest.cached(Unit, refresh = false)).test {
+            firstData("officer-5 clients")(awaitItem())
+            cancelAndIgnoreRemainingEvents()
 ```
 
 </details>
@@ -2314,5 +2407,5 @@ Why a write did not land, for a FAILED draft. `reasonOf` extracts the server's o
 
 ---
 
-_73 type(s), 127 function(s)/property(ies); 185 carry KDoc at source; 22 authored example(s); 81 live call site(s)._
+_78 type(s), 128 function(s)/property(ies); 191 carry KDoc at source; 22 authored example(s); 85 live call site(s)._
 <!-- api-docs:end -->

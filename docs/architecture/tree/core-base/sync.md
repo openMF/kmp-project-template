@@ -2,11 +2,11 @@
 
 > **Layer:** core-base — framework-shared; generators CONSUME, never write
 > **Corpus surface:** `CORE_BASE_SYNC.md`
-> **Measured:** 15 Kotlin files, 2 test files
+> **Measured:** 24 Kotlin files, 4 test files
 
 ## Principal types
 
-`DefaultSyncManager`, `DefaultWorkScheduler`, `NotificationContent`, `NotificationWorker`, `SyncManager`, `UniqueWorkPolicy`, `WorkConstraints`, `WorkHandle`, `WorkMode`, `WorkNetwork`, `WorkScheduler`, `WorkStatus`
+`DefaultDraftSyncManager`, `DefaultNotifier`, `DefaultSyncManager`, `DefaultWorkScheduler`, `DraftSyncManager`, `NotificationContent`, `NotificationWorker`, `Notifier`, `PeriodicSpec`, `SyncManager`, `UniqueWorkPolicy`, `WorkConstraints`, `WorkHandle`, `WorkMode`  …and 5 more
 
 <!-- scaffold:end -->
 ## Contract
@@ -23,10 +23,10 @@ instruction for this module. This guide is the architecture SoT; that surface is
 it reaches codegen. They are kept in step by `/kmp-project-template-retrain`
 (STEP CONTRACT-SCAN).
 
-<!-- api-docs:begin module=core-base/sync sha=7eeebf54f4928523b9b7466c3b27142ca9b0898c -->
+<!-- api-docs:begin module=core-base/sync sha=b0df644a4dd2a84dd254170c0692d3477e77f1a7 -->
 ## API reference
 
-_Generated from `core-base/sync` at tree `7eeebf54f492` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/sync` at tree `b0df644a4dd2` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is
@@ -117,16 +117,16 @@ public enum class WorkNetwork
 ```
 The network precondition a scheduled data-work unit must meet before the platform runs it. A sync/-owned enum so consumers never import worker-kmp's `NetworkType` — `kpt.core.base.sync.infra.DefaultWorkScheduler` maps it across.
 
-<details><summary>Used in the template — <code>core-base/sync/src/commonMain/kotlin/kpt/core/base/sync/infra/DefaultWorkScheduler.kt:190</code></summary>
+<details><summary>Used in the template — <code>core-base/sync/src/commonMain/kotlin/kpt/core/base/sync/WorkerTags.kt:99</code></summary>
 
 ```kotlin
-    setRequiredNetworkType(
-        when (network) {
-            WorkNetwork.ANY -> NetworkType.NOT_REQUIRED
-            WorkNetwork.CONNECTED -> NetworkType.CONNECTED
-            WorkNetwork.UNMETERED -> NetworkType.UNMETERED
-        },
-    )
+                ?.removePrefix(WorkerTags.NET_TAG_PREFIX)
+                ?.let(::parseNetwork)
+                ?: WorkNetwork.CONNECTED
+            return PeriodicSpec(
+                interval = interval,
+                constraints = WorkConstraints(
+                    network = network,
 ```
 
 </details>
@@ -216,12 +216,105 @@ class BillNotificationGatewayImpl(
 - `public suspend fun enqueueUniqueData(` — Enqueue a one-shot UNIQUE data-sync worker — `workerClassName` is a `CoroutineWorker` subclass's simple name, the identifier worker-kmp resolves a worker by. Prefer the reified `enqueueUniqueData` overload, which fills it from the type.
 - `public suspend fun schedulePeriodicData(` — Schedule a UNIQUE PERIODIC data-sync worker `workerClassName` every `interval`, UPDATE-ing the existing schedule in place — so calling this on every app start neither resets the period nor stacks duplicates.
 
+### `core-base/sync/src/commonMain/kotlin/kpt/core/base/sync/WorkerTags.kt`
+
+```kotlin
+public object WorkerTags
+```
+The worker tag TAXONOMY — the single vocabulary the whole scheduling layer keys on.
+
+<details><summary>Example</summary>
+
+```kotlin
+// Fork module — runs every 6h on any connected network, auto-scheduled at app start:
+@WorkerKmp(tags = [SYNC_TAG, "every:6h", "net:connected"])
+class MyFeatureSyncWorker(ctx: WorkerContext, repo: MyRepository) : CoroutineWorker(ctx) { ... }
+```
+
+</details>
+
+<details><summary>Used in the template — <code>core/sync/src/commonMain/kotlin/kpt/core/sync/infra/DraftDrainWorker.kt:50</code></summary>
+
+```kotlin
+ * dependency-closure commonMain; the `"every:15m"`/`"net:connected"` literals pass through verbatim.
+ */
+@WorkerKmp(tags = [WorkerTags.DRAFT_TAG, "every:15m", "net:connected"])
+public class DraftDrainWorker(
+    context: WorkerContext,
+) : CoroutineWorker(context) {
+```
+
+</details>
+
+- `public const val DRAFT_TAG: String = "draft"` — Write-side offline-draft drain group. See `DraftSyncManager`. Mirrors `SYNC_TAG`'s role for the read side.
+- `public const val NOTIFY_TAG: String = "notify"` — Notification-worker group — observe/cancel semantics (notifications carry per-call content).
+- `public const val EVERY_TAG_PREFIX: String = "every:"` — Prefix of the periodic-interval tag, e.g. `every:15m`; the sole marker that makes a worker periodic.
+- `public const val NET_TAG_PREFIX: String = "net:"` — Prefix of the network-precondition convention tag, e.g. `net:connected`. Defaults to `connected` when absent.
+- `public const val CHARGING_TAG: String = "charge"` — Convention tag: hold a periodic run until the device is charging. Present ⟹ `requiresCharging = true`.
+
+```kotlin
+public data class PeriodicSpec(
+```
+The declarative periodic schedule parsed from a worker's intrinsic tag set — see the convention in `WorkerTags`. `null` means the worker declared no `every:` tag, so it is NOT auto-scheduled.
+
+<details><summary>Used in the template — <code>core-base/sync/src/commonMain/kotlin/kpt/core/base/sync/infra/WorkerBootstrap.kt:62</code></summary>
+
+```kotlin
+        scope.launch {
+            registry.registeredClassNames().forEach { className ->
+                val spec = PeriodicSpec.fromTags(registry.tagsFor(className)) ?: return@forEach
+                scheduler.schedulePeriodicData(
+                    workerClassName = className,
+                    uniqueName = className,
+                    interval = spec.interval,
+```
+
+</details>
+
+### `core-base/sync/src/commonMain/kotlin/kpt/core/base/sync/WorkerUtils.kt`
+
+```kotlin
+public fun requestSync(): Unit = KoinPlatform.getKoin().get<SyncManager>().requestSync()
+```
+Kick a sync of the whole `SYNC_TAG` worker group — the inject-nothing shortcut to `SyncManager.requestSync`. Advisory: the manager coalesces it with any sync already running.
+
+```kotlin
+public fun drainDrafts(): Unit = KoinPlatform.getKoin().get<DraftSyncManager>().drainNow()
+```
+Drain every `draft`-tagged worker now — the inject-nothing shortcut to `DraftSyncManager.drainNow`. Advisory: the platform coalesces with any drain already active.
+
+```kotlin
+public fun notifyNow(
+```
+Post a local notification NOW from anywhere — the inject-nothing shortcut to `Notifier.notifyNow`. Hand it the title + body; it resolves the `Notifier` from the started Koin and launches the enqueue on the app scope, fire-and-forget.
+
 ### `core-base/sync/src/commonMain/kotlin/kpt/core/base/sync/di/SyncModule.kt`
 
 ```kotlin
 public val SyncModule = module
 ```
 Framework Koin module for `core-base/sync` — the demo-agnostic, plural scheduling layer.
+
+### `core-base/sync/src/commonMain/kotlin/kpt/core/base/sync/infra/DefaultDraftSyncManager.kt`
+
+```kotlin
+public class DefaultDraftSyncManager(
+```
+The one commonMain `DraftSyncManager` — the write-side twin of `DefaultSyncManager`, a thin template-owned façade over worker-kmp's tag API, bound once in `kpt.core.base.sync.di.SyncModule`.
+
+<details><summary>Used in the template — <code>core-base/sync/src/commonMain/kotlin/kpt/core/base/sync/di/SyncModule.kt:54</code></summary>
+
+```kotlin
+    }
+    single<DraftSyncManager> {
+        DefaultDraftSyncManager(
+            workManager = get<WorkManager>(),
+            registry = get<WorkerRegistry>(),
+            scope = get<DispatcherManager>().appScope,
+        )
+```
+
+</details>
 
 ### `core-base/sync/src/commonMain/kotlin/kpt/core/base/sync/infra/DefaultSyncManager.kt`
 
@@ -230,10 +323,10 @@ public class DefaultSyncManager(
 ```
 The one commonMain `SyncManager` — a thin template-owned façade over worker-kmp's tag API, bound once in `kpt.core.base.sync.di.SyncModule`.
 
-<details><summary>Used in the template — <code>core-base/sync/src/commonMain/kotlin/kpt/core/base/sync/di/SyncModule.kt:39</code></summary>
+<details><summary>Used in the template — <code>core-base/sync/src/commonMain/kotlin/kpt/core/base/sync/di/SyncModule.kt:47</code></summary>
 
 ```kotlin
-    single<WorkScheduler> { DefaultWorkScheduler(workManager = get<WorkManager>()) }
+    single<Notifier> { DefaultNotifier(scheduler = get<WorkScheduler>()) }
     single<SyncManager> {
         DefaultSyncManager(
             workManager = get<WorkManager>(),
@@ -251,19 +344,43 @@ public class DefaultWorkScheduler(
 ```
 Default `WorkScheduler` — thin façade over worker-kmp's `WorkManager`.
 
-<details><summary>Used in the template — <code>core-base/sync/src/commonMain/kotlin/kpt/core/base/sync/di/SyncModule.kt:37</code></summary>
+<details><summary>Used in the template — <code>core-base/sync/src/commonMain/kotlin/kpt/core/base/sync/di/SyncModule.kt:42</code></summary>
 
 ```kotlin
  */
 public val SyncModule = module {
     single<WorkScheduler> { DefaultWorkScheduler(workManager = get<WorkManager>()) }
+    // The discoverable local-notification façade over WorkScheduler (notifyNow / scheduleAfter /
+    // schedulePeriodic / cancel). Backed by the same NotificationWorker + KMPNotifier path.
+    single<Notifier> { DefaultNotifier(scheduler = get<WorkScheduler>()) }
     single<SyncManager> {
-        DefaultSyncManager(
-            workManager = get<WorkManager>(),
-            registry = get<WorkerRegistry>(),
 ```
 
 </details>
+
+### `core-base/sync/src/commonMain/kotlin/kpt/core/base/sync/infra/DraftSyncManager.kt`
+
+```kotlin
+interface DraftSyncManager
+```
+The global, PLURAL draft-drain affordance — the write-side twin of `SyncManager`.
+
+<details><summary>Used in the template — <code>core-base/sync/src/commonMain/kotlin/kpt/core/base/sync/WorkerUtils.kt:94</code></summary>
+
+```kotlin
+ * reconnect edge on their own; this covers worker-based draft drains.)
+ */
+public fun drainDrafts(): Unit = KoinPlatform.getKoin().get<DraftSyncManager>().drainNow()
+
+/**
+ * Post a local notification NOW from anywhere — the inject-nothing shortcut to [Notifier.notifyNow]. Hand
+ * it the title + body; it resolves the [Notifier] from the started Koin and launches the enqueue on the app
+```
+
+</details>
+
+- `val isDraining: Flow<Boolean>` — Whether any draft drain is in flight — drives a global "Syncing drafts…" affordance.
+- `fun drainNow()` — Requests a drain of every `draft`-tagged worker. Advisory: coalesced with any run already active.
 
 ### `core-base/sync/src/commonMain/kotlin/kpt/core/base/sync/infra/NotificationWorker.kt`
 
@@ -285,6 +402,32 @@ public const val NOTIFICATION_WORK_NAME_PREFIX: String = "kpt.core.base.sync.inf
 ```
 
 </details>
+
+### `core-base/sync/src/commonMain/kotlin/kpt/core/base/sync/infra/Notifier.kt`
+
+```kotlin
+public interface Notifier
+```
+The single, discoverable local-notification surface — the notification-side façade that `SyncManager` and `DraftSyncManager` are for the sync/draft worker groups.
+
+<details><summary>Used in the template — <code>core-base/sync/src/commonMain/kotlin/kpt/core/base/sync/WorkerUtils.kt:112</code></summary>
+
+```kotlin
+    val koin = KoinPlatform.getKoin()
+    koin.get<DispatcherManager>().appScope.launch {
+        koin.get<Notifier>().notifyNow(
+            title = title,
+            body = body,
+            channelId = channelId,
+            uniqueName = uniqueName,
+```
+
+</details>
+
+- `public suspend fun notifyNow(` — Post a notification immediately (foreground/user-visible).
+- `public suspend fun scheduleAfter(` — Post a notification once, after `delay`. `uniqueName` (when set) claims a replaceable slot — a later schedule under the same name replaces the pending one (e.g.
+- `public suspend fun schedulePeriodic(` — Post a notification every `interval`, starting after `initialDelay`, until `cancel`led.
+- `public suspend fun cancel(uniqueName: String)` — Cancel every notification carrying `uniqueName` (scheduled with that name, which is also its tag).
 
 ### `core-base/sync/src/commonMain/kotlin/kpt/core/base/sync/infra/SyncManager.kt`
 
@@ -316,7 +459,37 @@ public fun initSyncNotifier()
 ```
 Local-notification support for the `sync/` module, backed by `KMPNotifier`(https://github.com/mirzemehdi/KMPNotifier) — a Kotlin Multiplatform notification library covering Android, iOS, Desktop and Web from commonMain.
 
+### `core-base/sync/src/commonMain/kotlin/kpt/core/base/sync/infra/WorkerBootstrap.kt`
+
+```kotlin
+public class WorkerBootstrap(
+```
+Auto-schedules every PERIODIC worker at app start — the "periodic is injected, you write no scheduling code" half of the streamlined worker system.
+
+<details><summary>Example</summary>
+
+```kotlin
+@WorkerKmp(tags = [SYNC_TAG, "every:6h", "net:connected"])
+class MyFeatureSyncWorker(...) : CoroutineWorker(...)   // ← auto-scheduled, zero wiring
+```
+
+</details>
+
+<details><summary>Used in the template — <code>core-base/sync/src/commonMain/kotlin/kpt/core/base/sync/di/SyncModule.kt:62</code></summary>
+
+```kotlin
+    // Auto-schedules every worker carrying an `every:<dur>` tag at app start (declarative periodic). Started
+    // from cmp-shared's initKoin() right after WorkerKmpAuto.install(), so the registry is populated first.
+    single<WorkerBootstrap> {
+        WorkerBootstrap(
+            registry = get<WorkerRegistry>(),
+            scheduler = get<WorkScheduler>(),
+            scope = get<DispatcherManager>().appScope,
+```
+
+</details>
+
 ---
 
-_12 type(s), 11 function(s)/property(ies); 23 carry KDoc at source; 1 authored example(s); 12 live call site(s)._
+_18 type(s), 25 function(s)/property(ies); 43 carry KDoc at source; 3 authored example(s); 18 live call site(s)._
 <!-- api-docs:end -->

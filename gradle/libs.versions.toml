@@ -225,9 +225,35 @@ sqliteWeb = "2.7.0"
 #   requestSync = enqueueAllByTag("sync", registry)) and the former per-worker DataSyncWorkerClass binding +
 #   ForkSyncModule are deleted. A fork adds a sync worker by writing one @WorkerKmpWorker(..., tags=["sync"])
 #   line at the cmp-shared site (or @WorkerKmp(tags=["sync"]) in its own module). worker-kmp PRs #85/#87.
-worker-version = "4.0.14"
+# 4.0.15: CROSS-MODULE @WorkerKmp aggregation — a worker annotated @WorkerKmp(tags=[...]) in its OWN module
+#   auto-registers into the single WorkerRegistry with ZERO edit at the aggregation site, the @FeatureDestination
+#   symmetry. The worker-app Gradle plugin resolves the dependency-closure commonMain source roots lazily
+#   (post-eval, config-cache-safe) and scans them — since KSP getSymbolsWithAnnotation is single-compilation-scoped
+#   — merging each worker (fqn + tags + Koin ctor deps) into the codegen model. A const-map pass over the SAME
+#   scanned closure resolves const tag refs (SYNC_TAG / WorkerTags.DRAFT_TAG → "sync"/"draft"); unresolved consts
+#   are dropped (never a bogus token); literals + consts mixable, order preserved. Multi-param Koin ctors autowire
+#   identically to the within-module KSP path. So the template's three base workers now self-annotate @WorkerKmp in
+#   core/sync + core-base/sync with ZERO central manifest: worker-kmp 4.0.16 SYNTHESIZES a Shape-2 registration-only
+#   model (appGeneration=false) when the worker-app plugin is applied + the cross-module scan finds >=1 @WorkerKmp but
+#   KSP emitted no codegen-model.json for the applied module — so WorkerKmpAuto + the per-platform init generate from
+#   the scanned workers alone (launcher/app path untouched, our synthesized app identity untouched, nothing hardcoded).
+#   cmp-shared therefore carries NO worker-app annotation at all (WorkerDeclarations.kt DELETED); the shim stays at
+#   cmp.shared.generated.WorkerKmpAuto via the applied module's own commonMain package prefix. Adding a worker =
+#   annotate @WorkerKmp in its own module, zero app-shell edit. ForkWorkerDeclarations.kt stays as the fork seam.
+# 4.0.17: interleaved-ctor-comment param-name fix. 4.0.16's Gradle CrossModuleWorkerScanner mis-read a ctor
+#   parameter's NAME when a // line or /* */ block comment was interleaved in the param list — it took the comment's
+#   trailing identifier as the next param's name (our DataSyncWorker's `// demo:begin`/`// demo:end` white-label strip
+#   markers made currencyRepository + persister both emit as `demo`, a non-compiling duplicate-key init). 4.0.17 strips
+#   Kotlin // and nestable /* */ comments whole-file ONCE up front, string-literal aware (a const like "https://x" is
+#   never truncated), so EVERY source read — ctor param names, tag consts, class name, const map, annotation detection —
+#   is immunized against interleaved comments. Additive/internal: no public API change (apiCheck clean); the 4.0.15 KSP
+#   paths are byte-for-byte untouched. So the template keeps its // demo:begin/end strip markers verbatim and the
+#   generated init now compiles with the real names (currencyRepository, macroIndicatorsRepository, persister).
+#   worker-kmp PR #89 (4.0.15 cross-module aggregation) + PR #91 (4.0.16 zero-anchor synthesis) + PR #92 (4.0.17
+#   interleaved-comment scanner fix). See CSS-38/CSS-39/CSS-40/CSS-41/CSS-42/CSS-43.
+worker-version = "4.0.17"
 # KMPNotifier — Kotlin Multiplatform local + push notifications (Android/iOS/Desktop/Web).
-kmpnotifier = "2.0.0"
+kmpnotifier = "2.0.2"
 
 [libraries]
 kmp-product-flavors-plugin = { group = "io.github.mobilebytelabs.kmpflavors", name = "flavor-plugin", version.ref = "kmpProductFlavors" }

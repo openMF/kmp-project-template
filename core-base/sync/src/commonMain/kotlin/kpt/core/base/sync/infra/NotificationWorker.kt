@@ -14,13 +14,19 @@ package kpt.core.base.sync.infra
 import io.github.mobilebytelabs.worker.CoroutineWorker
 import io.github.mobilebytelabs.worker.WorkResult
 import io.github.mobilebytelabs.worker.WorkerContext
+import io.github.mobilebytelabs.worker.app.WorkerKmp
 import kpt.core.base.sync.NotificationContent
 
 /**
  * One-shot notification worker. Reads [NotificationContent] from `inputData`
  * + posts a local notification via [renderNotification] — backed by the
  * multiplatform KMPNotifier library. See [initSyncNotifier] for the one-time setup.
+ *
+ * Self-registers via [WorkerKmp] in THIS module (worker-kmp 4.0.15 cross-module aggregation) with NO tags
+ * — it is a one-shot local notification, deliberately NOT in any `sync`/`draft` group, so a "refresh all
+ * syncs" never sweeps it. No central `@WorkerKmpWorker` manifest edit in `cmp-shared`.
  */
+@WorkerKmp
 public class NotificationWorker(
     context: WorkerContext,
 ) : CoroutineWorker(context) {

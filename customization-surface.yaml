@@ -387,9 +387,13 @@ rules:
     owner: fork
   - glob: "cmp-navigation/**/registry/**"
     owner: fork
-  # Worker seam — the fork-owned @WorkerKmpWorkers site (cmp-shared). The template WorkerDeclarations.kt
-  # (base workers) stays owner:template; the KSP processor aggregates both. A fork declares its workers
-  # here, so a sync full-copies cmp-shared while the fork's workers survive.
+  # Worker seam — the fork-owned @WorkerKmpWorker site (cmp-shared). As of worker-kmp 4.0.15 the template's
+  # base workers SELF-ANNOTATE @WorkerKmp in their own modules (core/sync, core-base/sync) and the worker-app
+  # Gradle plugin aggregates them cross-module. cmp-shared carries NO central manifest and NO worker-app
+  # annotation of its own: worker-kmp 4.0.16 synthesizes the registration-only codegen model from the scan
+  # when KSP emits none, so WorkerKmpAuto generates from the self-annotated workers alone. A fork may still
+  # list a worker centrally HERE (owner:fork), so a sync full-copies cmp-shared while the fork's own
+  # declarations survive. The plugin aggregates self-annotated + here-listed workers alike.
   - glob: "cmp-shared/**/ForkWorkerDeclarations.kt"
     owner: fork
   # demo showcase stores/data — the DISTINCT `demo-showcase` class (WS01 / epic AC8). Covers

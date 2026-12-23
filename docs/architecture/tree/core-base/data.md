@@ -16,10 +16,10 @@
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core-base/data sha=fb12360652c3a47d48b22d8097e2c3290c65bba2 -->
+<!-- api-docs:begin module=core-base/data sha=c840f1226b7961c34708c1ee3865c94db231198f -->
 ## API reference
 
-_Generated from `core-base/data` at tree `fb12360652c3` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/data` at tree `c840f1226b79` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is
@@ -30,7 +30,7 @@ framework defect. A change here is a TEMPLATE change and flows upstream as a dra
 ### `core-base/data/src/commonMain/kotlin/kpt/core/base/data/annotation/RepositoryBinding.kt`
 
 ```kotlin
-annotation class RepositoryBinding(val binds: KClass<*>)
+annotation class RepositoryBinding(val binds: KClass<*>, val alsoBinds: Array<KClass<*>> = [])
 ```
 Marks a repository implementation so its Koin binding is DERIVED, not hand-written.
 
@@ -43,6 +43,8 @@ internal class LoanRepositoryImpl(
     @FromStore("loansMutable") private val loansWriteStore: MutableStore<String, Loan>,
     private val loanDao: LoanDao,
 ) : LoanRepository
+@RepositoryBinding(binds = CurrencyRepository::class, alsoBinds = [Syncable::class])
+internal class CurrencyRepositoryImpl(…) : CurrencyRepository   // : Syncable via CurrencyRepository
 ```
 
 </details>

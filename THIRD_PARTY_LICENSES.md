@@ -12,7 +12,7 @@ How this file is produced and kept current: `docs/architecture/cross-cutting/thi
 | Licence | Libraries |
 |---|---|
 | [Android Software Development Kit License](https://developer.android.com/studio/terms.html) | 13 |
-| [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) | 315 |
+| [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) | 316 |
 | [Bouncy Castle Licence](https://www.bouncycastle.org/licence.html) | 1 |
 | [BSD 3-Clause "New" or "Revised" License](https://spdx.org/licenses/BSD-3-Clause.html) | 1 |
 | [GNU Lesser General Public License v2.1 or later](https://spdx.org/licenses/LGPL-2.1-or-later.html) | 2 |
@@ -21,7 +21,7 @@ How this file is produced and kept current: `docs/architecture/cross-cutting/thi
 
 A library listed under two licences is offered under either.
 
-## Libraries (347)
+## Libraries (348)
 
 | Library | Artifact | Licence |
 |---|---|---|
@@ -244,6 +244,7 @@ A library listed under two licences is offered under either.
 | CMP Share | `io.github.mobilebytelabs:cmp-share-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | CMP Share Compose | `io.github.mobilebytelabs:cmp-share-compose-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | CMP Toast | `io.github.mobilebytelabs:cmp-toast-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
+| worker-app-annotations | `io.github.mobilebytelabs:worker-app-annotations-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | worker-kmp | `io.github.mobilebytelabs:worker-kmp-jvm` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | worker-koin | `io.github.mobilebytelabs:worker-koin-jvm` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | worker-sync | `io.github.mobilebytelabs:worker-sync-jvm` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |

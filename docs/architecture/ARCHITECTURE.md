@@ -213,6 +213,7 @@ Each re-exports its `core-base` counterpart where one exists and carries the for
 |---|---|
 | **core/store** | the fork's Store5 seam — `@StoreProvider` providers, `KptScreenStateDefaults` branding, `KptErrorMapper`, `ForkStoreModule` |
 | **core/data** | repositories — `@RepositoryBinding` + `@FromStore`; no DAO calls, no store construction |
+| **core/sync** | fork-owned sync-worker tier — adopt a `Syncable` (`@RepositoryBinding(alsoBinds = [Syncable::class])`, auto-discovered by the template-owned `DataSyncWorker`) or annotate a `@WorkerKmp` worker; `DataSyncWorker`/`DraftDrainWorker` are template-owned |
 | **core/database** | Room entities, DAOs and converters (`@DbEntity` / `@DbDao` / `@DbConverters`) |
 | **core/network** | Ktorfit/Supabase APIs, one package per access point (`@ApiBinding`) |
 | **core/model** | domain models and value objects shared by UI and network |
@@ -236,6 +237,7 @@ This is the architecture. Fixes flow upstream, never locally.
 | **core-base/network** | `HttpClient` factory, `NetworkResult`, `DynamicBaseUrlPlugin`, `@ApiBinding`, `NetworkBaseModule` |
 | **core-base/database** | Room plumbing and the `@DbEntity` / `@DbDao` / `@DbConverters` annotations |
 | **core-base/data** | `Synchronizer` and shared data infrastructure |
+| **core-base/sync** | `WorkScheduler`, `SyncManager`, `DraftSyncManager`, `Notifier`, `WorkerTags`/`PeriodicSpec`, `WorkerBootstrap` — scheduling + local notifications (worker-kmp + KMPNotifier); CALLED, never redeclared |
 | **core-base/datastore** | preference primitives, plain and secure |
 | **core-base/platform** | `AppContext` and the platform capability interfaces |
 | **core-base/security** | biometrics, tamper detection, certificate pinning |

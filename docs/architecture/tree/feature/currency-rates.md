@@ -29,10 +29,10 @@ The chart's window length is *part of the store key*, so widening it is a differ
 re-fetch rather than a page append. Getting that wrong produces a chart that silently shows a short
 window's data under a long window's axis.
 
-<!-- api-docs:begin module=feature/currency-rates sha=595a19e7b72c6f57f12cf682a0164de6a82e8052 -->
+<!-- api-docs:begin module=feature/currency-rates sha=b7c51113088ab4dbe647324547b5c161359e4a8e -->
 ## API reference
 
-_Generated from `feature/currency-rates` at tree `595a19e7b72c` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/currency-rates` at tree `b7c51113088a` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published
@@ -105,7 +105,7 @@ Live FX rates for a base currency, with search and an inline converter.
 ```kotlin
 class CurrencyRatesViewModel(
 ```
-**Archetype showcase: CACHE_ONLY + NETWORK_ONLY** In addition to the regular exchange-rates stream (NETWORK_WITH_CACHE default), this ViewModel demonstrates policy routing based on network status: - Online → `FetchPolicy.NETWORK_ONLY` (always-fresh spot rate, no stale cache) - Offline → `FetchPolicy.CACHE_ONLY` (read cached value, never call API) The `spotConversionRate` property is the canonical reference implementation for this archetype pattern. See `AppStoreRegistry.SpotRate` for the store registration.
+**Archetype showcase: CACHE_ONLY + NETWORK_ONLY** In addition to the regular exchange-rates stream (NETWORK_WITH_CACHE default), this ViewModel demonstrates policy routing based on network status: - Online → `FetchPolicy.NETWORK_ONLY` (always-fresh spot rate, no stale cache) - Offline → `FetchPolicy.CACHE_ONLY` (read cached value, never call API) The `spotRate` property is the canonical reference implementation for this archetype pattern. See `AppStoreRegistry.SpotRate` for the store registration. Both reads are EXPOSED as streams: the screen hands `rates` to `ScreenContent(stream = …)` and collects `rates.freshness` for the TopAppBar indicator. The local form state (`RatesLocalState`: search query, converter inputs) stays in `S`; the store's state never does.
 
 <details><summary>Used in the template — <code>feature/currency-rates/src/commonMain/kotlin/kpt/feature/currencyrates/di/CurrencyRatesModule.kt:20</code></summary>
 
@@ -143,7 +143,7 @@ What the screen can be asked to do.
                 spotState = spotState,
                 onAmountChange = { viewModel.trySendAction(RatesAction.ConverterAmount(it)) },
                 onTargetChange = { viewModel.trySendAction(RatesAction.ConverterTarget(it)) },
-                onRetry = viewModel::onRetry,
+                onRetry = viewModel.spotRate::retry,
                 modifier = Modifier
                     .padding(horizontal = sp.lg, vertical = sp.sm)
 ```
@@ -175,7 +175,7 @@ Historical FX chart for a pair, over a selectable window.
 ```kotlin
 class RateHistoryViewModel(
 ```
-Drives the historical chart. The pair and window form the store key, so changing either re-keys the stream rather than filtering in memory.
+Drives the historical chart — the DYNAMIC-KEY read shape. The pair and window form the store key, so changing either re-keys the stream rather than filtering in memory.
 
 <details><summary>Used in the template — <code>feature/currency-rates/src/commonMain/kotlin/kpt/feature/currencyrates/di/CurrencyRatesModule.kt:25</code></summary>
 
@@ -198,7 +198,7 @@ sealed interface HistoryAction
 ```
 What the chart can be asked to do.
 
-<details><summary>Used in the template — <code>feature/currency-rates/src/commonMain/kotlin/kpt/feature/currencyrates/ui/RateHistoryScreen.kt:139</code></summary>
+<details><summary>Used in the template — <code>feature/currency-rates/src/commonMain/kotlin/kpt/feature/currencyrates/ui/RateHistoryScreen.kt:137</code></summary>
 
 ```kotlin
                         selectedPeriod = localState.periodDays,

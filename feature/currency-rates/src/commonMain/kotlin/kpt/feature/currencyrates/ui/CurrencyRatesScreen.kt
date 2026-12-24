@@ -40,6 +40,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kpt.core.base.designsystem.component.AppCard
+import kpt.core.base.store.freshness.FreshnessSignal
 import kpt.core.base.store.screen.ScreenState
 import kpt.core.base.ui.freshness.FreshnessIndicator
 import kpt.core.base.ui.screen.ScreenContent
@@ -67,9 +68,9 @@ fun CurrencyRatesScreen(
     modifier: Modifier = Modifier,
     viewModel: CurrencyRatesViewModel = koinViewModel(),
 ) {
-    val screenState by viewModel.screenState.collectAsStateWithLifecycle()
     val localState by viewModel.stateFlow.collectAsStateWithLifecycle()
-    val freshness by viewModel.freshness.collectAsStateWithLifecycle()
+    // The header indicator sits outside the content slot, so it collects the stream's freshness itself.
+    val freshness by viewModel.rates.freshness.collectAsStateWithLifecycle(FreshnessSignal.initial())
 
     Scaffold(
         modifier = modifier.testTag(TestTags.CurrencyRates.ROOT),
@@ -96,7 +97,7 @@ fun CurrencyRatesScreen(
             )
         },
     ) { padding ->
-        val spotState by viewModel.spotConversionRate.collectAsStateWithLifecycle()
+        val spotState by viewModel.spotRate.state.collectAsStateWithLifecycle(ScreenState.Loading)
         val sp = MaterialTheme.spacing
         Column(
             modifier = Modifier
@@ -104,23 +105,21 @@ fun CurrencyRatesScreen(
                 .padding(padding),
         ) {
             // Archetype showcase surface: the NETWORK_ONLY (online) / CACHE_ONLY
-            // (offline) spot-rate stream is now rendered by a real converter input,
-            // turning the previously UI-dead `spotConversionRate` into a reachable
-            // feature.
+            // (offline) spot-rate stream is rendered by a real converter input. Its retry
+            // targets the SPOT stream (the one that failed), not the rates list.
             CurrencyConverterCard(
                 amount = localState.converterAmount,
                 targetCode = localState.converterTarget,
                 spotState = spotState,
                 onAmountChange = { viewModel.trySendAction(RatesAction.ConverterAmount(it)) },
                 onTargetChange = { viewModel.trySendAction(RatesAction.ConverterTarget(it)) },
-                onRetry = viewModel::onRetry,
+                onRetry = viewModel.spotRate::retry,
                 modifier = Modifier
                     .padding(horizontal = sp.lg, vertical = sp.sm)
                     .testTag(TestTags.CurrencyRates.CONVERTER),
             )
             ScreenContent(
-                state = screenState,
-                onRetry = viewModel::onRetry,
+                stream = viewModel.rates,
                 modifier = Modifier
                     .fillMaxSize()
                     .weight(1f),

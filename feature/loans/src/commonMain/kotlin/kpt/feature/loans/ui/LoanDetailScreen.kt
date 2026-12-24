@@ -41,7 +41,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kpt.core.base.designsystem.component.AppCard
 import kpt.core.base.designsystem.component.HeroCard
 import kpt.core.base.ui.screen.ScreenContent
@@ -87,7 +86,6 @@ fun LoanDetailScreen(
     modifier: Modifier = Modifier,
     viewModel: LoanDetailViewModel = koinViewModel(key = loanId) { parametersOf(loanId) },
 ) {
-    val screenState by viewModel.screenState.collectAsStateWithLifecycle()
     var showDeleteDialog by remember { mutableStateOf(false) }
 
     Scaffold(
@@ -107,8 +105,7 @@ fun LoanDetailScreen(
         },
     ) { padding ->
         ScreenContent(
-            state = screenState,
-            onRetry = viewModel::onRetry,
+            stream = viewModel.loan,
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding),

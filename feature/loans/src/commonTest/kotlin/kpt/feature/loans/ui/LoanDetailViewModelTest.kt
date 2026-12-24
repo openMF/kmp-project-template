@@ -44,9 +44,10 @@ class LoanDetailViewModelTest {
         val repo = FakeLoanRepository()
         val vm = LoanDetailViewModel(repository = repo, loanId = "missing")
 
-        vm.screenState.test {
-            assertEquals(ScreenState.Loading, awaitItem())
-            assertEquals(ScreenState.Empty, awaitItem())
+        vm.loan.state.test {
+            var item = awaitItem()
+            while (item is ScreenState.Loading) item = awaitItem()
+            assertEquals(ScreenState.Empty, item)
             cancelAndIgnoreRemainingEvents()
         }
     }
@@ -58,7 +59,7 @@ class LoanDetailViewModelTest {
         repo.upsert(loan)
         val vm = LoanDetailViewModel(repository = repo, loanId = "L1")
 
-        vm.screenState.test {
+        vm.loan.state.test {
             // Skip Loading.
             var item = awaitItem()
             while (item is ScreenState.Loading) item = awaitItem()
@@ -74,11 +75,11 @@ class LoanDetailViewModelTest {
     }
 
     /**
-     * **Archetype showcase: asLoadOnceStream**
+     * **Archetype showcase: load-once**
      *
-     * [LoanDetailViewModel.loadOnceScreenState] must stop emitting after the first
-     * [ScreenState.Content] so that background Room updates never overwrite in-progress
-     * user edits on the detail/edit screen.
+     * [LoanDetailViewModel.loanOnce] must stop emitting after the first [ScreenState.Content] so
+     * that background Room updates never overwrite in-progress user edits on the detail/edit
+     * screen — and because it is a DERIVED stream, its `retry()` must still reach the source.
      *
      * Verifies: after Content arrives the stream completes (no further emissions), meaning
      * a subsequent Room write does NOT push a new state downstream.
@@ -90,10 +91,10 @@ class LoanDetailViewModelTest {
         repo.upsert(loan)
         val vm = LoanDetailViewModel(repository = repo, loanId = "L2")
 
-        // loadOnceScreenState is wired and observable.
-        assertNotNull(vm.loadOnceScreenState)
+        // The edit side is exposed beside it for MutationScreenContent(stream = loanOnce, submitState = …).
+        assertNotNull(vm.editSubmit)
 
-        vm.loadOnceScreenState.test {
+        vm.loanOnce.state.test {
             // Skip Loading emission.
             var item = awaitItem()
             while (item is ScreenState.Loading) item = awaitItem()
@@ -107,10 +108,10 @@ class LoanDetailViewModelTest {
             repo.upsert(updated)
             dispatcher.scheduler.advanceUntilIdle()
 
-            // The stream must NOT emit the updated value — asLoadOnceStream semantics
-            // guarantee termination after first Content so in-progress edits are safe.
-            expectNoEvents()
-            cancelAndIgnoreRemainingEvents()
+            // The stream must NOT emit the updated value — load-once semantics terminate the stream
+            // after the first Content, so the only remaining event is completion and a later Room
+            // write can never reach the screen.
+            awaitComplete()
         }
     }
 }

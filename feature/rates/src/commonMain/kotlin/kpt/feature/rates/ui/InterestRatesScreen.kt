@@ -41,6 +41,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kpt.core.base.designsystem.component.AppCard
+import kpt.core.base.store.freshness.FreshnessSignal
 import kpt.core.base.store.screen.ScreenState
 import kpt.core.base.ui.freshness.FreshnessIndicator
 import kpt.core.base.ui.screen.ScreenContent
@@ -75,8 +76,14 @@ internal fun InterestRatesScreen(
     modifier: Modifier = Modifier,
     viewModel: InterestRatesViewModel = koinViewModel(),
 ) {
-    val state by viewModel.stateFlow.collectAsStateWithLifecycle()
-    val aggregateFreshness by viewModel.aggregateFreshness.collectAsStateWithLifecycle()
+    // Four independent streams, collected here for four independent rows; the ViewModel exposes the
+    // streams and never copies their states into a dashboard object, so no row can lag its series.
+    val fedFunds by viewModel.fedFunds.state.collectAsStateWithLifecycle(ScreenState.Loading)
+    val prime by viewModel.prime.state.collectAsStateWithLifecycle(ScreenState.Loading)
+    val mortgage30Y by viewModel.mortgage30Y.state.collectAsStateWithLifecycle(ScreenState.Loading)
+    val treasury10Y by viewModel.treasury10Y.state.collectAsStateWithLifecycle(ScreenState.Loading)
+    // The header indicator sits outside any row, so it collects the aggregate freshness itself.
+    val aggregateFreshness by viewModel.aggregateFreshness.collectAsStateWithLifecycle(FreshnessSignal.initial())
 
     Scaffold(
         modifier = modifier,
@@ -123,23 +130,25 @@ internal fun InterestRatesScreen(
                 .testTag(TestTags.Rates.RATES_SCROLL),
             verticalArrangement = Arrangement.spacedBy(sp.md),
         ) {
+            // Each row is its own stream: one failed series renders its own error + retry while the
+            // others keep their content.
             RateRowCard(
-                state = state.fedFunds,
+                state = fedFunds,
                 onRetry = { viewModel.trySendAction(RatesAction.RetryFedFunds) },
                 onSeriesClick = onSeriesClick,
             )
             RateRowCard(
-                state = state.prime,
+                state = prime,
                 onRetry = { viewModel.trySendAction(RatesAction.RetryPrime) },
                 onSeriesClick = onSeriesClick,
             )
             RateRowCard(
-                state = state.mortgage30Y,
+                state = mortgage30Y,
                 onRetry = { viewModel.trySendAction(RatesAction.RetryMortgage30Y) },
                 onSeriesClick = onSeriesClick,
             )
             RateRowCard(
-                state = state.treasury10Y,
+                state = treasury10Y,
                 onRetry = { viewModel.trySendAction(RatesAction.RetryTreasury10Y) },
                 onSeriesClick = onSeriesClick,
             )
@@ -148,6 +157,7 @@ internal fun InterestRatesScreen(
     }
 }
 
+/** One rate row over an explicit state — the stateless preview/test seam; the screen above collects the stream. */
 @Composable
 internal fun RateRowCard(
     state: ScreenState<InterestRateSeries>,

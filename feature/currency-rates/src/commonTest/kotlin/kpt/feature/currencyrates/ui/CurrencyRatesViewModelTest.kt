@@ -46,11 +46,11 @@ import kotlin.test.assertTrue
  *  - `onRetry()` and `onRefresh()` both fan out to the underlying stream.
  *
  *  **Archetype showcase — CACHE_ONLY + NETWORK_ONLY:**
- *  - [spotConversionRate_usesNetworkOnlyPolicyWhenOnline]: online → NETWORK_ONLY policy
- *    (spotConversionRate emits from the store, starting at Loading).
- *  - [spotConversionRate_usesCacheOnlyPolicyWhenOffline]: offline → CACHE_ONLY policy
- *    (spotConversionRate emits from the store, starting at Loading; no API call attempted).
- *  - [spotConversionRate_switchesPolicyWhenConnectivityChanges]: when connectivity flips
+ *  - [spotRate_usesNetworkOnlyPolicyWhenOnline]: online → NETWORK_ONLY policy
+ *    (spotRate emits from the store, starting at Loading).
+ *  - [spotRate_usesCacheOnlyPolicyWhenOffline]: offline → CACHE_ONLY policy
+ *    (spotRate emits from the store, starting at Loading; no API call attempted).
+ *  - [spotRate_switchesPolicyWhenConnectivityChanges]: when connectivity flips
  *    from offline to online the stream rebuilds with NETWORK_ONLY so the UI picks up a
  *    fresh rate automatically.
  */
@@ -83,7 +83,7 @@ class CurrencyRatesViewModelTest {
     fun initialScreenStateIsLoading() = runTest {
         val repo = FakeCurrencyRepository()
         val vm = buildViewModel(repo = repo)
-        val state = vm.screenState.first()
+        val state = vm.rates.state.first()
         assertEquals(ScreenState.Loading, state)
     }
 
@@ -100,7 +100,7 @@ class CurrencyRatesViewModelTest {
         )
         dispatcher.scheduler.advanceUntilIdle()
 
-        vm.screenState.test {
+        vm.rates.state.test {
             // Drain initial Loading + Content-with-all-rates.
             awaitItem()
 
@@ -130,7 +130,7 @@ class CurrencyRatesViewModelTest {
         vm.trySendAction(RatesAction.Search("ZZZ"))
         dispatcher.scheduler.advanceUntilIdle()
 
-        val state = vm.screenState.first { it is ScreenState.Empty }
+        val state = vm.rates.state.first { it is ScreenState.Empty }
         assertTrue(state is ScreenState.Empty)
     }
 
@@ -167,32 +167,32 @@ class CurrencyRatesViewModelTest {
     // region Archetype: CACHE_ONLY + NETWORK_ONLY
 
     /**
-     * When the device is online, [spotConversionRate] starts in Loading and the VM
+     * When the device is online, [spotRate] starts in Loading and the VM
      * has selected the NETWORK_ONLY path. The store integration test is minimal (no
      * Room in unit tests) — we assert that the state is observable and starts at Loading.
      */
     @Test
-    fun spotConversionRate_usesNetworkOnlyPolicyWhenOnline() = runTest {
+    fun spotRate_usesNetworkOnlyPolicyWhenOnline() = runTest {
         val networkMonitor = FakeNetworkMonitor(online = true)
         val vm = buildViewModel(networkMonitor = networkMonitor)
 
-        val state = vm.spotConversionRate.first()
+        val state = vm.spotRate.state.first()
         // Loading is the initial value (store hasn't responded yet) — the NETWORK_ONLY
         // path was chosen (the stream is wired and waiting for the network fetch).
         assertEquals(ScreenState.Loading, state)
     }
 
     /**
-     * When the device is offline, [spotConversionRate] starts in Loading and the VM
+     * When the device is offline, [spotRate] starts in Loading and the VM
      * has selected the CACHE_ONLY path. CACHE_ONLY never fires a network request, so
      * if the cache is empty the stream stays at Loading then transitions to Empty.
      */
     @Test
-    fun spotConversionRate_usesCacheOnlyPolicyWhenOffline() = runTest {
+    fun spotRate_usesCacheOnlyPolicyWhenOffline() = runTest {
         val networkMonitor = FakeNetworkMonitor(online = false)
         val vm = buildViewModel(networkMonitor = networkMonitor)
 
-        val state = vm.spotConversionRate.first()
+        val state = vm.spotRate.state.first()
         // Loading is the initial value; the CACHE_ONLY path was chosen.
         assertEquals(ScreenState.Loading, state)
     }
@@ -203,20 +203,20 @@ class CurrencyRatesViewModelTest {
      * adopts the new policy as soon as connectivity is restored.
      */
     @Test
-    fun spotConversionRate_switchesPolicyWhenConnectivityChanges() = runTest {
+    fun spotRate_switchesPolicyWhenConnectivityChanges() = runTest {
         val networkMonitor = FakeNetworkMonitor(online = false)
         val vm = buildViewModel(networkMonitor = networkMonitor)
         dispatcher.scheduler.advanceUntilIdle()
 
         // Verify initial state exists (CACHE_ONLY path, no network fetch).
-        assertNotNull(vm.spotConversionRate)
+        assertNotNull(vm.spotRate)
 
-        // Flip to online — the flatMapLatest rebuilds with NETWORK_ONLY.
+        // Flip to online — switchScreenStream rebuilds with NETWORK_ONLY.
         networkMonitor.setOnline(true)
         dispatcher.scheduler.advanceUntilIdle()
 
         // The stream is still observable and starts at Loading after rebuild.
-        val state = vm.spotConversionRate.first()
+        val state = vm.spotRate.state.first()
         assertEquals(ScreenState.Loading, state)
     }
 

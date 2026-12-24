@@ -30,10 +30,10 @@ It is a *tracker*, not a ledger: `principalRemaining`, `monthsRemaining` and `to
 user-maintained, not derived from a payment history. That is a deliberate scope line — a "log a payment"
 feature would recompute them, and until it exists the fields must not pretend to be computed.
 
-<!-- api-docs:begin module=feature/loans sha=de881bec4026faad79fe0827e13700d30c1d1115 -->
+<!-- api-docs:begin module=feature/loans sha=3da75d8d5bd17d4fba30a9e79f7306bcf3ac2ca4 -->
 ## API reference
 
-_Generated from `feature/loans` at tree `de881bec4026` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/loans` at tree `3da75d8d5bd1` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published
@@ -171,7 +171,7 @@ One loan's detail — figures, next due-date and a link to its amortization sche
 ```kotlin
 class LoanDetailViewModel(
 ```
-Read-side ViewModel for `LoanDetailScreen`.
+ViewModel for `LoanDetailScreen` — the SINGLE-KEY DETAIL read shape, plus its two edit-side companions.
 
 <details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/di/LoansModule.kt:42</code></summary>
 
@@ -218,7 +218,7 @@ The loan list, with per-row swipe actions and a summary header.
 ```kotlin
 class PersonalLoansListViewModel(
 ```
-Read-side ViewModel for `PersonalLoansListScreen`.
+Read-side ViewModel for `PersonalLoansListScreen` — the LOCAL-LIST read shape.
 
 <details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/di/LoansModule.kt:40</code></summary>
 
@@ -239,7 +239,7 @@ data class LoansListUiState(
 ```
 Aggregated read-model for the loans list screen: the user-visible loans plus the consolidated totals tile rendered at the top of the screen.
 
-<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListScreen.kt:181</code></summary>
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListScreen.kt:178</code></summary>
 
 ```kotlin
 

@@ -23,6 +23,29 @@ Declared in [`../../CONTRACT.yaml`](../../CONTRACT.yaml); that file is the machi
 
 _Authored prose below this marker is preserved by the scaffolder._
 
+**What this module is for.** One `provide<Name>Store` function per read surface, keyed by its
+`store_archetype`, returning `Store<Key, Domain>` from `core-base/store`'s `StoreFactory`. The function
+IS the declaration: `@StoreProvider(id, ttl, logout)` + `@CacheKey` and `tools/store-ksp` generates the
+qualifier, `AppStoreRegistry.Ttl`, `AppCacheKeys`, the Koin binding and the logout purge — nothing is
+registered by hand, and a hand-built cache-key string at a call site is the defect
+`cache-key-call-sites.sh` fails on. The entity→domain map lives INSIDE `SourceOfTruth.reader`, so the
+store emits the DOMAIN model and no consumer ever sees a Room entity.
+
+**Pick the archetype first** (`STORE_ARCHETYPES.yaml`, guarded by `store-archetype-coverage.sh`):
+`createStore` (network + Room cache — `CoinMarketsStore`, `ExchangeRatesStore`) ·
+`createOfflineMutableStore` (local-only, read + write over one table — `LoansStore`, `AlertsStore`) ·
+`createMutableStore` + `Bookkeeper` + `ConflictResolver` (two-way sync — `CloudTodoStore`) ·
+`createMemoryStore` (no SoT; cheap public data — `MacroIndicatorStore`) · `NETWORK_ONLY` via
+`fresh(fallBackToSourceOfTruth = true)` where stale data misleads (`SpotRateLookupStore`).
+
+**What a store is NOT.** It is not something a ViewModel or a screen touches: `core/data` wraps it in a
+`ScreenDataStream` (`asScreenStream` / `asPagingScreenStream`) and that stream is the only read seam
+above this module. Nor is it one read path among several — a DAO `Flow` read over rows a store already
+serves is the S5-2 split-read defect (`vm-stream-idiom.sh` VS-4). The seams a fork edits are here too:
+`ForkScreenStateDefaults` (brand visuals/copy for Loading/Empty/Error/NoNetwork) and `ForkErrorMapper`
+(domain error → user copy). End-to-end: [`cross-cutting/store-architecture.md`](../../cross-cutting/store-architecture.md);
+the ViewModel/screen half: [`core/store-implementation.md`](store-implementation.md).
+
 <!-- api-docs:begin module=core/store sha=625e8305ec1666eab50a20f3e6cb892b4c192601 -->
 ## API reference
 
@@ -118,16 +141,16 @@ data class AmortizationCalcParams(
 ```
 Store key for one amortization calculation — the calculator's inputs. An amortization schedule for a 240-month loan is a 240-row list rebuilt on every keystroke when it is derived straight off a form `StateFlow`.
 
-<details><summary>Used in the template — <code>feature/calculators/src/commonMain/kotlin/kpt/feature/calculators/amortizationcalc/AmortizationViewModel.kt:65</code></summary>
+<details><summary>Used in the template — <code>feature/calculators/src/commonMain/kotlin/kpt/feature/calculators/amortizationcalc/AmortizationViewModel.kt:59</code></summary>
 
 ```kotlin
-    @OptIn(ExperimentalCoroutinesApi::class)
-    val breakdownState: StateFlow<ScreenState<AmortizationBreakdown>> = stateFlow
+     */
+    val breakdown: ScreenDataStream<AmortizationBreakdown> = stateFlow
         .map { AmortizationCalcParams(it.principal, it.ratePercent, it.tenureMonths) }
-        .distinctUntilChanged()
-        .flatMapLatest { params ->
-            if (params.isComputable) {
-                calcRepository.breakdownStream(params, viewModelScope)
+        .switchScreenStream { params ->
+            // Incomplete inputs are Empty (a null build), not Error — the user hasn't finished typing.
+            if (params.isComputable) calcRepository.breakdownStream(params, viewModelScope) else null
+        }
 ```
 
 </details>
@@ -423,7 +446,7 @@ data class InterestRateSeriesKey(
 ```
 Composite key identifying a single FRED series request.
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/ui/HomeViewModel.kt:207</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/ui/HomeViewModel.kt:126</code></summary>
 
 ```kotlin
 
@@ -451,16 +474,15 @@ data class MacroIndicatorKey(
 ```
 Composite key identifying a single World Bank macro-indicator request.
 
-<details><summary>Used in the template — <code>feature/macro/src/commonMain/kotlin/kpt/feature/macro/ui/CountryMacroViewModel.kt:64</code></summary>
+<details><summary>Used in the template — <code>feature/macro/src/commonMain/kotlin/kpt/feature/macro/ui/CountryMacroViewModel.kt:52</code></summary>
 
 ```kotlin
-
-        TRACKED_INDICATORS.forEach { kind ->
-            val key = MacroIndicatorKey(countryCode = countryCode, indicator = kind)
-            val stream = repository.macroIndicatorStream(key = key, scope = viewModelScope)
-            streams[kind] = stream
-            // Reset the per-cell state to Loading on re-subscription so the
-            // card visibly indicates "fetching for new country" instead of
+        countryCode.switchScreenStream { code ->
+            repository.macroIndicatorStream(
+                key = MacroIndicatorKey(countryCode = code, indicator = kind),
+                scope = viewModelScope,
+            )
+        }
 ```
 
 </details>
@@ -479,16 +501,16 @@ data class EmiParams(
 ```
 The Store key for a single EMI computation — the calculator's inputs. A calculator has no remote resource to key on, so the INPUTS are the key: two identical parameter sets are the same cache entry, and changing any field is a new entry.
 
-<details><summary>Used in the template — <code>feature/emi-calculator/src/commonMain/kotlin/kpt/feature/emicalculator/ui/EmiCalculatorViewModel.kt:46</code></summary>
+<details><summary>Used in the template — <code>feature/emi-calculator/src/commonMain/kotlin/kpt/feature/emicalculator/ui/EmiCalculatorViewModel.kt:35</code></summary>
 
 ```kotlin
-    @OptIn(ExperimentalCoroutinesApi::class)
-    val emiState: StateFlow<ScreenState<EmiResult>> = stateFlow
+    /** The computed EMI, derived from [stateFlow] so it cannot disagree with the inputs on screen. */
+    val emi: ScreenDataStream<EmiResult> = stateFlow
         .map { EmiParams(it.principal, it.ratePercent, it.tenureMonths) }
-        .distinctUntilChanged()
-        .flatMapLatest { params ->
-            if (params.isComputable) {
-                repository.emiStream(params, viewModelScope)
+        .switchScreenStream { params ->
+            // Incomplete inputs are Empty (a null build), not Error — the user simply hasn't finished
+            // typing. Emitting Error here would render a failure for a valid in-progress form.
+            if (params.isComputable) repository.emiStream(params, viewModelScope) else null
 ```
 
 </details>

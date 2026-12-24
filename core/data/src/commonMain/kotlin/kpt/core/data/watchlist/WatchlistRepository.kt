@@ -29,6 +29,7 @@ interface WatchlistRepository {
     fun watchlistStream(scope: CoroutineScope): ScreenDataStream<List<WatchlistItem>>
 
     /** Reactive in-membership check. Used by the star toggle to render filled/outline. */
+    // raw-flow: a Boolean for a star icon, not a screen — AddToWatchlistStar has no ScreenState to render
     fun contains(coinId: String): Flow<Boolean>
 
     /** Add a coin. Idempotent — re-adds touch the addedAtMs timestamp to "now". */

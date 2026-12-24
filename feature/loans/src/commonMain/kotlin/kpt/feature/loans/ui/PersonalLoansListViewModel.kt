@@ -10,38 +10,33 @@
 package kpt.feature.loans.ui
 
 import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import kpt.core.base.store.screen.ScreenState
+import kpt.core.base.store.screen.ScreenDataStream
 import kpt.core.base.store.screen.mapContent
 import kpt.core.base.ui.viewmodel.BaseViewModel
 import kpt.core.data.banking.LoanRepository
 import kpt.core.model.banking.Loan
 
 /**
- * Read-side ViewModel for [PersonalLoansListScreen].
+ * Read-side ViewModel for [PersonalLoansListScreen] — the LOCAL-LIST read shape.
  *
- * Consumes the repository's offline-local [LoanRepository.loansStream]
- * ([kpt.core.base.store.screen.ScreenDataStream]) `.state` and folds in the two dashboard totals
- * (`observeTotalMonthlyEmi` / `observeTotalPrincipalRemaining`) via [combineContent] to build the
- * [LoansListUiState]. The Store decides Loading/Empty/Content (empty portfolio → Empty); the VM
- * never hand-lifts a Flow into ScreenState.
+ * Derives the header totals from the repository's offline-local [LoanRepository.loansStream] with
+ * the stream-preserving [mapContent] and EXPOSES the stream: the screen hands [loans] to
+ * `ScreenContent(stream = …)`, which owns Loading / Empty / Error / NoNetwork and is already wired
+ * to `retry()`. `S = Unit` because the stream owns the state — nothing here is re-wrapped in a
+ * `StateFlow`, and there is no `onRetry` to keep in step with the stream.
  */
 class PersonalLoansListViewModel(
     private val repository: LoanRepository,
 ) : BaseViewModel<Unit, Nothing, LoansListAction>(Unit) {
-
-    private val stream = repository.loansStream(viewModelScope)
 
     // Portfolio totals are DERIVED from the store's own list — they were two extra
     // `loanDao.observeAll()` queries summing the SAME rows this stream already
     // carries, i.e. a second read path over identical data (the S5-2 split-read defect) and
     // three concurrent collectors on one table. Deriving here means one read, one source of
     // truth, and totals that can never disagree with the list rendered beside them.
-    /** The list as a screen state, from the paging stream. */
-    val screenState: StateFlow<ScreenState<LoansListUiState>> = stream.state
+    /** The loans plus the header totals, as ONE stream — the screen renders it directly. */
+    val loans: ScreenDataStream<LoansListUiState> = repository.loansStream(viewModelScope)
         .mapContent { loans, _ ->
             LoansListUiState(
                 loans = loans,
@@ -49,10 +44,6 @@ class PersonalLoansListViewModel(
                 totalPrincipalRemaining = loans.sumOf { it.principalRemaining },
             )
         }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ScreenState.Loading)
-
-    /** Re-run the read (no-op refresh for the offline-local store; wired for ScreenContent). */
-    fun onRetry() = stream.retry()
 
     override fun handleAction(action: LoansListAction) {
         when (action) {

@@ -81,7 +81,7 @@ fun KptAreaChart(
 ```
 Filled area chart for the detail-screen Hero. Same geometry contract as `KptSparkline` but adds a gradient fill under the line via `ChartTokens.areaFillBrush`.
 
-<details><summary>Used in the template — <code>feature/rates/src/commonMain/kotlin/kpt/feature/rates/ui/InterestRateDetailScreen.kt:183</code></summary>
+<details><summary>Used in the template — <code>feature/rates/src/commonMain/kotlin/kpt/feature/rates/ui/InterestRateDetailScreen.kt:185</code></summary>
 
 ```kotlin
     AppCard {
@@ -152,7 +152,7 @@ fun KptSparkline(
 ```
 Minimal Canvas-based sparkline — a one-pass connected polyline whose y-axis is normalized to the series's own `[min, max]` range. No external chart dependency.
 
-<details><summary>Used in the template — <code>feature/rates/src/commonMain/kotlin/kpt/feature/rates/ui/InterestRatesScreen.kt:232</code></summary>
+<details><summary>Used in the template — <code>feature/rates/src/commonMain/kotlin/kpt/feature/rates/ui/InterestRatesScreen.kt:242</code></summary>
 
 ```kotlin
         }
@@ -173,7 +173,7 @@ fun AmountDisplay(
 ```
 Big-and-bold currency presentation used at the top of dashboards and detail screens. Layout: optional label (small, dimmed) → large amount → optional supporting metadata row.
 
-<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:164</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:161</code></summary>
 
 ```kotlin
 internal fun UpcomingSummaryHero(totalAmount: Double, upcomingCount: Int) {
@@ -194,7 +194,7 @@ fun MoneyText(
 ```
 Currency text that picks its color from `MaterialTheme.finance` based on the amount's sign (or a forced `MoneyTone`). Use everywhere a monetary value is rendered so the app has a single visual grammar for money.
 
-<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:222</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:219</code></summary>
 
 ```kotlin
                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
@@ -215,7 +215,7 @@ enum class MoneyTone
 ```
 Money tone — how a monetary amount should be colored regardless of the raw value's sign.
 
-<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:224</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:221</code></summary>
 
 ```kotlin
             MoneyText(
@@ -235,7 +235,7 @@ fun RateBadge(delta: String, direction: RateDirection, modifier: Modifier = Modi
 ```
 Compact rate-change indicator — directional icon + percentage / delta text, both colored from `MaterialTheme.finance` (rateUp / rateDown / rateFlat). Renders inside a tinted container so it reads as a single visual unit.
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:742</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:747</code></summary>
 
 ```kotlin
         )
@@ -256,7 +256,7 @@ enum class RateDirection
 ```
 Direction of a rate / price / metric change relative to the prior period.
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:585</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:590</code></summary>
 
 ```kotlin
                         rates.fedFundsPercent.formatDecimal(2),
@@ -277,7 +277,7 @@ fun SectionHeader(
 ```
 Section header — title (+ optional supporting text) + optional trailing action button. Use to break dashboards into scannable groups (Loans, Bills, Rates, Currencies).
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:207</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:212</code></summary>
 
 ```kotlin
 
@@ -285,7 +285,7 @@ Section header — title (+ optional supporting text) + optional trailing action
         SectionHeader(title = stringResource(Res.string.screens_home_section_this_week))
 
         BillsQuickCard(
-            state = state.bills,
+            state = bills,
             onSeeAll = onNavigateToBills,
 ```
 
@@ -298,7 +298,7 @@ fun StatusChip(text: String, intent: StatusChipIntent, modifier: Modifier = Modi
 ```
 Compact colored pill used to convey state at a glance — bill status, loan stage, rate direction, sync state. Stays one line; no icons (use `UrgencyDot` when you want a leading accent).
 
-<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:238</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:235</code></summary>
 
 ```kotlin
             horizontalArrangement = Arrangement.spacedBy(sp.sm),
@@ -319,7 +319,7 @@ enum class StatusChipIntent
 ```
 Semantic intent of a `StatusChip`. Maps to a (container, content) color pair derived from the active Material color scheme + finance palette.
 
-<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:192</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:189</code></summary>
 
 ```kotlin
     }
@@ -340,7 +340,7 @@ enum class Urgency
 ```
 Due-date urgency tier — informs the color of a leading dot on a list row.
 
-<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:186</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:183</code></summary>
 
 ```kotlin
     val diff = bill.dueDay - today
@@ -361,7 +361,7 @@ fun UrgencyDot(urgency: Urgency, modifier: Modifier = Modifier, size: Dp = 10.dp
 ```
 Solid colored dot used as the leading accent on a list row (bill reminder, loan due, task). Pairs cheaply with any list-item layout to encode urgency at a glance without stealing focus from the row's text content.
 
-<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:214</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:211</code></summary>
 
 ```kotlin
             horizontalArrangement = Arrangement.spacedBy(sp.md),

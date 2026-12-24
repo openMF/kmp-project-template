@@ -12,16 +12,11 @@ package kpt.feature.currencyrates.ui
 import androidx.lifecycle.viewModelScope
 import io.github.mobilebytelabs.kmptoolkit.networkmonitor.NetworkMonitor
 import io.github.mobilebytelabs.kmptoolkit.networkmonitor.NetworkStatus
-import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.stateIn
-import kpt.core.base.store.freshness.FreshnessSignal
-import kpt.core.base.store.screen.ScreenState
+import kpt.core.base.store.screen.ScreenDataStream
 import kpt.core.base.store.screen.combineContent
 import kpt.core.base.store.screen.emptyIfContent
+import kpt.core.base.store.screen.switchScreenStream
 import kpt.core.base.ui.viewmodel.BaseViewModel
 import kpt.core.data.currency.CurrencyRepository
 import kpt.core.model.currency.ExchangeRates
@@ -35,8 +30,12 @@ import kpt.core.store.config.AppStoreRegistry
  * - Online  → [FetchPolicy.NETWORK_ONLY]  (always-fresh spot rate, no stale cache)
  * - Offline → [FetchPolicy.CACHE_ONLY]    (read cached value, never call API)
  *
- * The [spotConversionRate] property is the canonical reference implementation for
- * this archetype pattern. See [AppStoreRegistry.SpotRate] for the store registration.
+ * The [spotRate] property is the canonical reference implementation for this archetype pattern.
+ * See [AppStoreRegistry.SpotRate] for the store registration.
+ *
+ * Both reads are EXPOSED as streams: the screen hands [rates] to `ScreenContent(stream = …)` and
+ * collects `rates.freshness` for the TopAppBar indicator. The local form state ([RatesLocalState]:
+ * search query, converter inputs) stays in `S`; the store's state never does.
  */
 class CurrencyRatesViewModel(
     private val currencyRepository: CurrencyRepository,
@@ -49,10 +48,11 @@ class CurrencyRatesViewModel(
     )
 
     /**
-     * The rates as a screen state — the `NETWORK_WITH_CACHE` archetype, so a cached set renders immediately and is
-     * replaced when the fetch lands.
+     * The rates filtered by the search query — the `NETWORK_WITH_CACHE` archetype, so a cached set
+     * renders immediately and is replaced when the fetch lands. [combineContent] folds the local
+     * query into the Content; a filter that leaves nothing is [ScreenState.Empty], not an empty list.
      */
-    val screenState: StateFlow<ScreenState<RatesDisplay>> = stream.state
+    val rates: ScreenDataStream<RatesDisplay> = stream
         .combineContent(stateFlow) { rates, local, _ ->
             RatesDisplay(
                 base = rates.base,
@@ -63,19 +63,6 @@ class CurrencyRatesViewModel(
             )
         }
         .emptyIfContent { it.rates.isEmpty() }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), ScreenState.Loading)
-
-    /**
-     * Per-screen freshness — drives the [FreshnessIndicator] info icon in the TopAppBar.
-     * Pure time-based staleness derived from the same StoreDataStream snapshot;
-     * network connectivity is rendered separately by the global `ConnectivityBanner`.
-     */
-    val freshness: StateFlow<FreshnessSignal> = stream.freshness
-        .stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5000),
-            initialValue = FreshnessSignal.initial(),
-        )
 
     /**
      * **Archetype: CACHE_ONLY + NETWORK_ONLY**
@@ -86,21 +73,14 @@ class CurrencyRatesViewModel(
      * - Offline → [FetchPolicy.CACHE_ONLY]:    read from cache, never call the API
      *   (avoids an error-state flicker when the user is known to be offline).
      *
-     * The stream is rebuilt via [flatMapLatest] whenever connectivity flips so the
-     * displayed rate immediately reflects the right freshness contract.
+     * [switchScreenStream] re-keys on every connectivity flip, so the displayed rate immediately
+     * reflects the right freshness contract — and `retry()` reaches whichever stream is live now.
      */
-    @OptIn(ExperimentalCoroutinesApi::class)
-    val spotConversionRate: StateFlow<ScreenState<ExchangeRates>> =
-        networkMonitor.networkStatus
-            .map { status -> status is NetworkStatus.Available }
-            .flatMapLatest { isOnline ->
-                currencyRepository.spotRateStream(baseCurrency = "USD", online = isOnline, scope = viewModelScope).state
-            }
-            .stateIn(
-                scope = viewModelScope,
-                started = SharingStarted.WhileSubscribed(5_000),
-                initialValue = ScreenState.Loading,
-            )
+    val spotRate: ScreenDataStream<ExchangeRates> = networkMonitor.networkStatus
+        .map { status -> status is NetworkStatus.Available }
+        .switchScreenStream { isOnline ->
+            currencyRepository.spotRateStream(baseCurrency = "USD", online = isOnline, scope = viewModelScope)
+        }
 
     /** Retries the failed fetch. */
     fun onRetry() {

@@ -120,17 +120,13 @@ class AmortizationScheduleViewModelTest {
 
     // ── ViewModel state tests ────────────────────────────────────────────────
 
-    @Test
-    fun screenState_emitsLoading_initially() = runTest {
-        val vm = viewModel("x")
-        assertIs<ScreenState.Loading>(vm.screenState.value)
-    }
-
+    // The stream is cold and the fake answers at once, so there is no ViewModel-side "initial
+    // Loading" to assert any more — the screen wrapper supplies it per collector. The first
+    // emission IS the decision.
     @Test
     fun screenState_emitsEmpty_whenLoanNotFound() = runTest {
         val vm = viewModel("nonexistent")
-        vm.screenState.test {
-            skipItems(1) // Loading
+        vm.schedule.state.test {
             assertIs<ScreenState.Empty>(awaitItem())
             cancelAndIgnoreRemainingEvents()
         }
@@ -141,8 +137,7 @@ class AmortizationScheduleViewModelTest {
         val loan = sampleLoan(id = "l2", monthsRemaining = 6)
         repo.seed(loan)
         val vm = viewModel("l2")
-        vm.screenState.test {
-            skipItems(1) // Loading
+        vm.schedule.state.test {
             val state = awaitItem()
             assertIs<ScreenState.Content<List<*>>>(state)
             assertEquals(6, state.data.size)
@@ -155,8 +150,7 @@ class AmortizationScheduleViewModelTest {
         val loan = sampleLoan(id = "l3", monthsRemaining = 0)
         repo.seed(loan)
         val vm = viewModel("l3")
-        vm.screenState.test {
-            skipItems(1)
+        vm.schedule.state.test {
             assertIs<ScreenState.Empty>(awaitItem())
             cancelAndIgnoreRemainingEvents()
         }

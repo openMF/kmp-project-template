@@ -58,7 +58,7 @@ class BillRemindersListViewModelTest {
             scheduler = FakeBillReminderScheduler(),
         )
         dispatcher.scheduler.advanceUntilIdle()
-        assertEquals(ScreenState.Empty, viewModel.screenState.first { it !is ScreenState.Loading })
+        assertEquals(ScreenState.Empty, viewModel.reminders.state.first { it !is ScreenState.Loading })
     }
 
     @Test
@@ -72,7 +72,7 @@ class BillRemindersListViewModelTest {
             scheduler = FakeBillReminderScheduler(),
         )
         dispatcher.scheduler.advanceUntilIdle()
-        val state = viewModel.screenState.first { it is ScreenState.Content<*> }
+        val state = viewModel.reminders.state.first { it is ScreenState.Content<*> }
         val content = state as ScreenState.Content<BillRemindersUiState>
         assertEquals(2, content.data.all.size)
         // Sum is whatever the fake's "upcoming amount" returns; the fake aggregates ALL rows

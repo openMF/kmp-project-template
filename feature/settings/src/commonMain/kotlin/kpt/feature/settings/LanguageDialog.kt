@@ -46,11 +46,12 @@ import org.koin.compose.viewmodel.koinViewModel
 /** Language picker, resolving its own ViewModel. The entry point a screen calls. */
 @Composable
 fun LanguageDialog(onDismiss: () -> Unit, viewModel: SettingsViewModel = koinViewModel()) {
-    val settingsState by viewModel.settingsState.collectAsStateWithLifecycle()
+    // Collected here (not in the ViewModel) so the stateless overload below stays the preview/test seam.
+    val settingsState by viewModel.settings.state.collectAsStateWithLifecycle(ScreenState.Loading)
     LanguageDialog(
         onDismiss = onDismiss,
         settingsState = settingsState,
-        onRetry = viewModel::onRetry,
+        onRetry = viewModel.settings::retry,
         onChangeLanguage = viewModel::updateLanguage,
     )
 }

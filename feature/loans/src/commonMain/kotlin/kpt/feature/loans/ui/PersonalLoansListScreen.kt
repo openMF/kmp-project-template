@@ -41,7 +41,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kpt.core.base.designsystem.component.HeroCard
 import kpt.core.base.ui.screen.ScreenContent
 import kpt.core.designsystem.component.AmountDisplay
@@ -72,7 +71,6 @@ fun PersonalLoansListScreen(
     modifier: Modifier = Modifier,
     viewModel: PersonalLoansListViewModel = retainedKoinViewModel(),
 ) {
-    val screenState by viewModel.screenState.collectAsStateWithLifecycle()
     var pendingDelete by remember { mutableStateOf<Loan?>(null) }
 
     val sp = MaterialTheme.spacing
@@ -114,8 +112,7 @@ fun PersonalLoansListScreen(
         containerColor = MaterialTheme.colorScheme.background,
     ) { padding ->
         ScreenContent(
-            state = screenState,
-            onRetry = viewModel::onRetry,
+            stream = viewModel.loans,
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding),

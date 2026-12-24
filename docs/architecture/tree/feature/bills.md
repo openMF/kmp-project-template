@@ -29,10 +29,10 @@ seam, so the feature spans `core/data` and `core/platform` rather than staying i
 `dueDay` is a day-of-month clamped to the month's length at read time, so 31 is safe in February — the
 kind of detail a screen must not re-derive per render.
 
-<!-- api-docs:begin module=feature/bills sha=1f80026c52a24e5edf17541c19fbebb7ec61a7ed -->
+<!-- api-docs:begin module=feature/bills sha=b289fa6078e01b2d51045773f77b408a84558a6c -->
 ## API reference
 
-_Generated from `feature/bills` at tree `1f80026c52a2` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/bills` at tree `b289fa6078e0` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published
@@ -210,7 +210,7 @@ Combined dashboard state — surfaced as the `data` slot of a single `ScreenStat
 
 ```kotlin
         dispatcher.scheduler.advanceUntilIdle()
-        val state = viewModel.screenState.first { it is ScreenState.Content<*> }
+        val state = viewModel.reminders.state.first { it is ScreenState.Content<*> }
         val content = state as ScreenState.Content<BillRemindersUiState>
         assertEquals(2, content.data.all.size)
         // Sum is whatever the fake's "upcoming amount" returns; the fake aggregates ALL rows

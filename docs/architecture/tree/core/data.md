@@ -25,10 +25,32 @@ Declared in [`../../CONTRACT.yaml`](../../CONTRACT.yaml); that file is the machi
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core/data sha=5af96a5c91fdd3d2904db69fc62048a811923d95 -->
+**What this module is for.** The repository is the ONLY seam a ViewModel talks to. Each repository
+owns one or more `Store`s from `core/store` and turns them into `ScreenDataStream<T>`s
+(`store.asScreenStream(key, cacheKey = AppCacheKeys.X.LIST, scope, fetchPolicy)`, or
+`asPagingScreenStream` for infinite lists); writes go THROUGH the store (`MutationGateway` /
+`store.write`, the offline `MutableStore`'s write) — never a DAO write, never a DAO read beside a
+stream (`vm-stream-idiom.sh` VS-4). The `Impl` is annotated `@RepositoryBinding` and `data-ksp`
+generates its Koin binding; `RepositoryModule` carries zero domain imports so a template sync can
+replace it. Bookkeepers for two-way stores are `@DataProvider` functions here, not in `core/store`.
+
+**The shape of a repository, by read:** whole-list → `fun xsStream(scope): ScreenDataStream<List<X>>`
+(`LoanRepository.loansStream`) · single key → `fun xDetailStream(id, scope)` (`loanDetailStream`) ·
+dynamic key → `fun xStream(keyFlow: Flow<K>, scope)` (`CurrencyRepository.rateHistoryStream`) ·
+paged → `PagingScreenStream<X>` (`CryptoRepository.coinMarketsStream`) · policy switch →
+`spotRateStream(online = …)` (`FetchPolicy.NETWORK_ONLY` vs `CACHE_ONLY`). A derived figure (a total,
+a count) is NOT a repository function — the ViewModel derives it with `mapContent` on the stream so it
+can never disagree with the list rendered beside it.
+
+**What happens above it.** The ViewModel EXPOSES the stream (deriving with `mapContent` /
+`combineContent` / `combineScreenStreams` / `switchScreenStream`) and the screen hands it to
+`ScreenContent(stream = …)`; nothing is re-wrapped in a `StateFlow` (`vm-stream-idiom.sh` VS-1..3).
+Walkthrough: [`core/store-implementation.md`](store-implementation.md) · contract: [`core/data/CONSUMPTION.md`](../../../../core/data/CONSUMPTION.md).
+
+<!-- api-docs:begin module=core/data sha=cf1e5b3d3499b4d10802fca1711c7497d576f672 -->
 ## API reference
 
-_Generated from `core/data` at tree `5af96a5c91fd` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/data` at tree `cf1e5b3d3499` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/data/src/commonMain/kotlin/kpt/core/data/alerts/AlertsDataProviders.kt`
@@ -196,7 +218,7 @@ interface BillReminderRepository
 ```
 User's bill reminders — purely local persistence, no remote sync. Backs the B4 Bill Reminders feature. Reads are reactive `Flow`s; writes are `suspend`.
 
-<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListViewModel.kt:41</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListViewModel.kt:39</code></summary>
 
 ```kotlin
  */
@@ -211,10 +233,10 @@ class BillRemindersListViewModel(
 
 - `fun billRemindersStream(scope: CoroutineScope): ScreenDataStream<List<BillReminder>>` — Observe all reminders as a Store5-backed `ScreenDataStream` (offline-local) for read screens.
 - `fun billReminderDetailStream(id: String, scope: CoroutineScope): ScreenDataStream<BillReminder>` — Store-backed detail read for ONE reminder — the read path an edit form hydrates from. Mirrors `kpt.core.data.banking.LoanRepository.loanDetailStream`; absent id → Empty.
-- `fun observeUpcoming(maxDays: Int): Flow<List<BillReminder>>` — Observe enabled bill reminders whose `dueDay` falls within the next `maxDays` starting from today. The window wraps across the month boundary — a reminder on day 3 *is* "upcoming" when today is day 30 and `maxDays` >= 4.
+- `fun observeUpcoming(maxDays: Int): Flow<List<BillReminder>>`
 - `suspend fun upsert(bill: BillReminder)` — Insert-or-replace. Idempotent.
 - `suspend fun delete(id: String)` — Delete by id. No-op if absent.
-- `fun observeTotalUpcomingAmount(maxDays: Int): Flow<Double>` — Sum of `BillReminder.amount` across upcoming reminders within the same window semantics as `observeUpcoming`. Powers the dashboard "Due in next X days" tile.
+- `fun observeTotalUpcomingAmount(maxDays: Int): Flow<Double>`
 
 ### `core/data/src/commonMain/kotlin/kpt/core/data/banking/LoanRepository.kt`
 
@@ -223,7 +245,7 @@ interface LoanRepository
 ```
 User's personal loan portfolio — purely local persistence, no remote sync. Backs the B1 Loan Tracker feature. Reads are reactive `Flow`s; writes are `suspend` and go through `upsert` / `delete`.
 
-<details><summary>Used in the template — <code>feature/amortization/src/commonMain/kotlin/kpt/feature/amortization/ui/AmortizationScheduleViewModel.kt:44</code></summary>
+<details><summary>Used in the template — <code>feature/amortization/src/commonMain/kotlin/kpt/feature/amortization/ui/AmortizationScheduleViewModel.kt:41</code></summary>
 
 ```kotlin
  */
@@ -249,7 +271,7 @@ interface AmortizationCalcRepository
 ```
 Read surface for the amortization calculator (`calculator_multi`, MEMORY_ONLY).
 
-<details><summary>Used in the template — <code>feature/calculators/src/commonMain/kotlin/kpt/feature/calculators/amortizationcalc/AmortizationViewModel.kt:48</code></summary>
+<details><summary>Used in the template — <code>feature/calculators/src/commonMain/kotlin/kpt/feature/calculators/amortizationcalc/AmortizationViewModel.kt:43</code></summary>
 
 ```kotlin
 class AmortizationViewModel(
@@ -258,7 +280,7 @@ class AmortizationViewModel(
     private val loanId: String? = null,
 ) : BaseViewModel<AmortizationState, Nothing, AmortizationAction>(AmortizationState()) {
 
-    /** The stream backing the CURRENT key — retained so [onRetry] re-runs the live one. */
+    /**
 ```
 
 </details>
@@ -330,7 +352,7 @@ interface CryptoRepository
 ```
 Read surface for CoinGecko-backed crypto data. Returns `ScreenDataStream` / `PagingScreenStream`, never raw values: loading, empty, error and no-network are decided in the Store, so no screen re-derives them.
 
-<details><summary>Used in the template — <code>feature/crypto/src/commonMain/kotlin/kpt/feature/crypto/ui/CoinDetailViewModel.kt:40</code></summary>
+<details><summary>Used in the template — <code>feature/crypto/src/commonMain/kotlin/kpt/feature/crypto/ui/CoinDetailViewModel.kt:36</code></summary>
 
 ```kotlin
 internal class CoinDetailViewModel(
@@ -361,7 +383,7 @@ interface CurrencyRepository : Syncable
 ```
 Repository surface for exchange rates + historical rate data.
 
-<details><summary>Used in the template — <code>feature/currency-rates/src/commonMain/kotlin/kpt/feature/currencyrates/ui/CurrencyRatesViewModel.kt:42</code></summary>
+<details><summary>Used in the template — <code>feature/currency-rates/src/commonMain/kotlin/kpt/feature/currencyrates/ui/CurrencyRatesViewModel.kt:41</code></summary>
 
 ```kotlin
  */
@@ -463,14 +485,14 @@ interface EconomicRatesRepository
 ```
 Repository surface for FRED-sourced interest-rate time series.
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/ui/HomeViewModel.kt:57</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/ui/HomeViewModel.kt:49</code></summary>
 
 ```kotlin
-    private val loanRepository: LoanRepository,
-    private val billReminderRepository: BillReminderRepository,
-    private val economicRatesRepository: EconomicRatesRepository,
-    private val currencyRepository: CurrencyRepository,
-) : BaseViewModel<HomeUiState, Nothing, HomeAction>(HomeUiState()) {
+    loanRepository: LoanRepository,
+    billReminderRepository: BillReminderRepository,
+    economicRatesRepository: EconomicRatesRepository,
+    currencyRepository: CurrencyRepository,
+) : BaseViewModel<Unit, Nothing, HomeAction>(Unit) {
 
     /**
 ```
@@ -487,14 +509,14 @@ interface MacroIndicatorsRepository : Syncable
 ```
 Repository surface for World Bank macro-indicator series.
 
-<details><summary>Used in the template — <code>feature/macro/src/commonMain/kotlin/kpt/feature/macro/ui/CountryMacroViewModel.kt:43</code></summary>
+<details><summary>Used in the template — <code>feature/macro/src/commonMain/kotlin/kpt/feature/macro/ui/CountryMacroViewModel.kt:42</code></summary>
 
 ```kotlin
 class CountryMacroViewModel(
     initialCountryCode: String,
     private val repository: MacroIndicatorsRepository,
-) : BaseViewModel<MacroUiState, Nothing, MacroAction>(
-    MacroUiState(countryCode = initialCountryCode),
+) : BaseViewModel<MacroLocalState, Nothing, MacroAction>(
+    MacroLocalState(countryCode = initialCountryCode),
 ) {
 ```
 
@@ -510,7 +532,7 @@ object SupportedCountries
 ```
 Curated list of countries the Banking Utility Toolkit's macro-snapshot screen ships with out of the box. Selection criteria: - The G20 plus a handful of other large economies the template's adopters are most likely to demo against.
 
-<details><summary>Used in the template — <code>feature/macro/src/commonMain/kotlin/kpt/feature/macro/ui/CountryMacroScreen.kt:123</code></summary>
+<details><summary>Used in the template — <code>feature/macro/src/commonMain/kotlin/kpt/feature/macro/ui/CountryMacroScreen.kt:135</code></summary>
 
 ```kotlin
     modifier: Modifier = Modifier,
@@ -564,7 +586,7 @@ interface EmiCalculatorRepository
 ```
 Read surface for the EMI calculator (`calculator_pure`, MEMORY_ONLY). The repository owns the Store and exposes exactly one function, matching the read-path contract every other feature follows — the ViewModel never touches a `Store`.
 
-<details><summary>Used in the template — <code>feature/emi-calculator/src/commonMain/kotlin/kpt/feature/emicalculator/ui/EmiCalculatorViewModel.kt:37</code></summary>
+<details><summary>Used in the template — <code>feature/emi-calculator/src/commonMain/kotlin/kpt/feature/emicalculator/ui/EmiCalculatorViewModel.kt:30</code></summary>
 
 ```kotlin
  */
@@ -572,8 +594,8 @@ class EmiCalculatorViewModel(
     private val repository: EmiCalculatorRepository,
 ) : BaseViewModel<EmiState, Nothing, EmiAction>(EmiState()) {
 
-    /** The stream backing the CURRENT key — retained so [onRetry] re-runs the live one. */
-    private var currentStream: ScreenDataStream<EmiResult>? = null
+    /** The computed EMI, derived from [stateFlow] so it cannot disagree with the inputs on screen. */
+    val emi: ScreenDataStream<EmiResult> = stateFlow
 ```
 
 </details>
@@ -776,11 +798,11 @@ class AddToWatchlistViewModel(
 </details>
 
 - `fun watchlistStream(scope: CoroutineScope): ScreenDataStream<List<WatchlistItem>>` — Observe the watchlist as a Store5-backed `ScreenDataStream` (offline-local, newest-added first).
-- `fun contains(coinId: String): Flow<Boolean>` — Reactive in-membership check. Used by the star toggle to render filled/outline.
+- `fun contains(coinId: String): Flow<Boolean>`
 - `suspend fun add(coinId: String)` — Add a coin. Idempotent — re-adds touch the addedAtMs timestamp to "now".
 - `suspend fun remove(coinId: String)` — Remove a coin. Idempotent — no-op if not present.
 
 ---
 
-_31 type(s), 72 function(s)/property(ies); 101 carry KDoc at source; 2 authored example(s); 26 live call site(s)._
+_31 type(s), 72 function(s)/property(ies); 98 carry KDoc at source; 2 authored example(s); 26 live call site(s)._
 <!-- api-docs:end -->

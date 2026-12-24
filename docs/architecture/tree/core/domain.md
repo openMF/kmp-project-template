@@ -63,7 +63,7 @@ data class AmortizationRow(
 ```
 A single line in an amortization schedule.
 
-<details><summary>Used in the template — <code>feature/amortization/src/commonMain/kotlin/kpt/feature/amortization/ui/AmortizationScheduleScreen.kt:100</code></summary>
+<details><summary>Used in the template — <code>feature/amortization/src/commonMain/kotlin/kpt/feature/amortization/ui/AmortizationScheduleScreen.kt:96</code></summary>
 
 ```kotlin
 

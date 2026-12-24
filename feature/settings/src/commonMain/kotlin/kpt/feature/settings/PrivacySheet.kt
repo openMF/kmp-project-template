@@ -67,12 +67,13 @@ import org.koin.compose.viewmodel.koinViewModel
  */
 @Composable
 fun PrivacySheet(onDismiss: () -> Unit, viewModel: SettingsViewModel = koinViewModel()) {
-    val settingsState by viewModel.settingsState.collectAsStateWithLifecycle()
+    // Collected here (not in the ViewModel) so the stateless overload below stays the preview/test seam.
+    val settingsState by viewModel.settings.state.collectAsStateWithLifecycle(ScreenState.Loading)
     val urlLauncher = LocalUrlLauncher.current
     PrivacySheet(
         settingsState = settingsState,
         onDismiss = onDismiss,
-        onRetry = viewModel::onRetry,
+        onRetry = viewModel.settings::retry,
         onChangeAnalyticsConsent = viewModel::updateAnalyticsConsent,
         onChangeCrashReportingConsent = viewModel::updateCrashReportingConsent,
         // No link when the fork has not set org.privacy_url, rather than one that opens nothing.

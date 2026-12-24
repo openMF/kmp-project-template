@@ -10,10 +10,6 @@
 package kpt.feature.crypto.ui
 
 import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.stateIn
-import kpt.core.base.store.freshness.FreshnessSignal
 import kpt.core.base.store.screen.ScreenDataStream
 import kpt.core.base.ui.viewmodel.BaseViewModel
 import kpt.core.data.crypto.CryptoRepository
@@ -29,8 +25,8 @@ import kpt.core.model.crypto.CoinDetail
  *
  * Mirrors `feature/rates`'s `InterestRateDetailViewModel` shape verbatim: the
  * repository builds the stream, the screen renders it directly via
- * `ScreenContent(stream = detail)`, and the ViewModel owns only the freshness
- * projection + retry/refresh dispatch.
+ * `ScreenContent(stream = detail)` and collects `detail.freshness` for the TopAppBar
+ * indicator, and the ViewModel owns only retry/refresh dispatch.
  *
  * @param coinId CoinGecko coin id (e.g. `"bitcoin"`) — supplied by the nav route
  *   via `koinViewModel { parametersOf(coinId) }`.
@@ -45,14 +41,6 @@ internal class CoinDetailViewModel(
         coinId = coinId,
         scope = viewModelScope,
     )
-
-    /**
-     * Per-screen freshness — drives the TopAppBar [FreshnessIndicator] info icon.
-     * Pure time-based staleness; network connectivity is rendered separately by
-     * the global `ConnectivityBanner`.
-     */
-    val freshness: StateFlow<FreshnessSignal> = detail.freshness
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), FreshnessSignal.initial())
 
     fun onRetry() {
         trySendAction(CoinDetailAction.Retry)

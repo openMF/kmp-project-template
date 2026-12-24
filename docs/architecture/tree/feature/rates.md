@@ -29,10 +29,10 @@ The point is the **4-way fan-in**: one slow or failing series must not blank the
 series means extending `RateSeriesCatalog.kt`; no client change is needed, which is the seam a fork
 exercises when it points the feature at its own data.
 
-<!-- api-docs:begin module=feature/rates sha=d9fb594cef4e187beace07aea94d47468cf2a2a2 -->
+<!-- api-docs:begin module=feature/rates sha=efcda66adf0b8c27706f10b3742c8885281fa71d -->
 ## API reference
 
-_Generated from `feature/rates` at tree `d9fb594cef4e` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/rates` at tree `efcda66adf0b` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published
@@ -89,11 +89,6 @@ What the detail screen can be asked to do.
 ### `feature/rates/src/commonMain/kotlin/kpt/feature/rates/ui/InterestRatesViewModel.kt`
 
 ```kotlin
-data class RatesUiState(
-```
-Aggregate state for the rate-tracker dashboard. Each slot is an independent `ScreenState` so the screen can render per-row Loading / Empty / Error / Content transitions without spinning up a master `combineScreenStates` reduce.
-
-```kotlin
 sealed interface RatesAction
 ```
 What the dashboard can be asked to do.
@@ -105,7 +100,7 @@ What the dashboard can be asked to do.
                 spotState = spotState,
                 onAmountChange = { viewModel.trySendAction(RatesAction.ConverterAmount(it)) },
                 onTargetChange = { viewModel.trySendAction(RatesAction.ConverterTarget(it)) },
-                onRetry = viewModel::onRetry,
+                onRetry = viewModel.spotRate::retry,
                 modifier = Modifier
                     .padding(horizontal = sp.lg, vertical = sp.sm)
 ```
@@ -139,5 +134,5 @@ Append-only test-tag registry for the interest-rates feature. Consumed by: - Com
 
 ---
 
-_7 type(s), 7 function(s)/property(ies); 14 carry KDoc at source; 0 authored example(s); 2 live call site(s)._
+_6 type(s), 7 function(s)/property(ies); 13 carry KDoc at source; 0 authored example(s); 2 live call site(s)._
 <!-- api-docs:end -->

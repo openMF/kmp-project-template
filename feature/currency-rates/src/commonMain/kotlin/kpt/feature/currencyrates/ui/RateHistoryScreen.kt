@@ -43,7 +43,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kpt.core.base.designsystem.component.AppCard
 import kpt.core.base.store.freshness.FreshnessBand
-import kpt.core.base.store.screen.ScreenState
+import kpt.core.base.store.freshness.FreshnessSignal
 import kpt.core.base.ui.freshness.FreshnessIndicator
 import kpt.core.base.ui.screen.ScreenContent
 import kpt.core.common.format.formatDecimal
@@ -70,9 +70,9 @@ fun RateHistoryScreen(
     modifier: Modifier = Modifier,
     viewModel: RateHistoryViewModel = koinViewModel(),
 ) {
-    val screenState by viewModel.screenState.collectAsStateWithLifecycle()
     val localState by viewModel.stateFlow.collectAsStateWithLifecycle()
-    val freshness by viewModel.freshness.collectAsStateWithLifecycle()
+    // The header indicator sits outside the content slot, so it collects the stream's freshness itself.
+    val freshness by viewModel.history.freshness.collectAsStateWithLifecycle(FreshnessSignal.initial())
 
     val currencies = listOf("INR", "EUR", "GBP", "JPY", "AUD")
     val periods = listOf(7, 14, 30, 90)
@@ -109,14 +109,12 @@ fun RateHistoryScreen(
                 .padding(padding),
         ) {
             ScreenContent(
-                state = screenState,
-                onRetry = viewModel::onRetry,
+                stream = viewModel.history,
                 modifier = Modifier.fillMaxSize(),
             ) { history, freshnessSignal ->
                 if (freshnessSignal.band == FreshnessBand.Stale || freshnessSignal.band == FreshnessBand.VeryStale) {
-                    val fetchedAt = (screenState as? ScreenState.Content)?.fetchedAt
                     OfflineDataBanner(
-                        fetchedAt = fetchedAt,
+                        fetchedAt = freshnessSignal.lastSyncedAt,
                         modifier = Modifier.padding(
                             horizontal = MaterialTheme.spacing.lg,
                             vertical = MaterialTheme.spacing.xs,

@@ -71,7 +71,8 @@ fun EmiCalculatorScreen(
     viewModel: EmiCalculatorViewModel = koinViewModel(),
 ) {
     val state by viewModel.stateFlow.collectAsStateWithLifecycle()
-    val emiState by viewModel.emiState.collectAsStateWithLifecycle()
+    // Collected here (not in the ViewModel) so the stateless body below stays the preview/test seam.
+    val emiState by viewModel.emi.state.collectAsStateWithLifecycle(ScreenState.Loading)
 
     EmiCalculatorScreenContent(
         state = state,
@@ -80,7 +81,7 @@ fun EmiCalculatorScreen(
         onPrincipalChange = { viewModel.trySendAction(EmiAction.UpdatePrincipal(it)) },
         onRateChange = { viewModel.trySendAction(EmiAction.UpdateRate(it)) },
         onTenureChange = { viewModel.trySendAction(EmiAction.UpdateTenure(it)) },
-        onRetry = viewModel::onRetry,
+        onRetry = viewModel.emi::retry,
         modifier = modifier,
     )
 }

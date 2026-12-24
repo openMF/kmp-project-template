@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kpt.core.base.designsystem.component.AppCard
 import kpt.core.base.designsystem.component.HeroCard
+import kpt.core.base.store.freshness.FreshnessSignal
 import kpt.core.base.ui.freshness.FreshnessIndicator
 import kpt.core.base.ui.screen.ScreenContent
 import kpt.core.common.format.formatDecimal
@@ -72,7 +73,8 @@ internal fun InterestRateDetailScreen(
     modifier: Modifier = Modifier,
     viewModel: InterestRateDetailViewModel = koinViewModel { parametersOf(seriesId) },
 ) {
-    val freshness by viewModel.freshness.collectAsStateWithLifecycle()
+    // The header indicator sits outside the content slot, so it collects the stream's freshness itself.
+    val freshness by viewModel.series.freshness.collectAsStateWithLifecycle(FreshnessSignal.initial())
 
     Scaffold(
         modifier = modifier.testTag(TestTags.RateDetail.DETAIL_ROOT),

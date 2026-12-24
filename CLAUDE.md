@@ -12,7 +12,7 @@
 > |---|---|
 > | [`ARCHITECTURE.md`](docs/architecture/ARCHITECTURE.md) | high-level design + generated TOC |
 > | [`CONTRACT.yaml`](docs/architecture/CONTRACT.yaml) | machine-verified low-level contract — every module, annotation, processor, generated aggregate, seam |
-> | [`modules/`](docs/architecture/modules/) | one guide per module (25), named 1:1 with its training-corpus surface |
+> | [`tree/`](docs/architecture/tree/) | one page per module and top-level area (generated API reference + authored `## Notes` / `## Significance`), named 1:1 with its training-corpus surface |
 > | [`cross-cutting/`](docs/architecture/cross-cutting/) | store architecture, source sets, flavors, customization surface, style guide, migration |
 > | [`patterns/`](docs/architecture/patterns/) | named recipes spanning two or more modules |
 >

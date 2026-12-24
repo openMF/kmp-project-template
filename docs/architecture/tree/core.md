@@ -104,5 +104,5 @@ remember.
 
 ### Per-module detail
 
-Each module has its own guide with a generated API reference:
-[`docs/architecture/modules/core/`](../modules/core/).
+Each module has its own page with a generated API reference and authored notes:
+[`docs/architecture/tree/core/`](core/).

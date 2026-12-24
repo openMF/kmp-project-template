@@ -10,10 +10,7 @@
 package kpt.feature.amortization.ui
 
 import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.stateIn
-import kpt.core.base.store.screen.ScreenState
+import kpt.core.base.store.screen.ScreenDataStream
 import kpt.core.base.store.screen.emptyIfContent
 import kpt.core.base.store.screen.mapContent
 import kpt.core.base.ui.viewmodel.BaseViewModel
@@ -47,25 +44,14 @@ class AmortizationScheduleViewModel(
 
     override fun handleAction(action: Nothing): Unit = Unit
 
-    // Read-path contract: consume the repository's per-loan ScreenDataStream (absent loan → Empty)
-    // and project the computed schedule via mapContent; a fully-paid loan yields no rows → Empty.
-    private val stream = repository.loanDetailStream(loanId, viewModelScope)
-
     /**
-     * The schedule as a screen state, projected from the loan repository — `OFFLINE_LOCAL_ONLY`, so it works with no
-     * network at all.
+     * The schedule, projected from the repository's per-loan stream (absent loan → Empty) with the
+     * stream-preserving [mapContent]; a fully-paid loan yields no rows → Empty. `OFFLINE_LOCAL_ONLY`,
+     * so it works with no network at all. The screen hands it to `ScreenContent(stream = …)`.
      */
-    val screenState: StateFlow<ScreenState<List<AmortizationRow>>> = stream.state
+    val schedule: ScreenDataStream<List<AmortizationRow>> = repository.loanDetailStream(loanId, viewModelScope)
         .mapContent { loan, _ -> if (loan.monthsRemaining <= 0) emptyList() else computeSchedule(loan) }
         .emptyIfContent { it.isEmpty() }
-        .stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5_000),
-            initialValue = ScreenState.Loading,
-        )
-
-    /** Re-run the read (no-op refresh for the offline-local store; wired for ScreenContent). */
-    fun onRetry() = stream.retry()
 }
 
 /**

@@ -11,11 +11,8 @@ package kpt.feature.settings
 
 import androidx.lifecycle.viewModelScope
 import io.github.mobilebytelabs.kmptoolkit.firebase.analytics.AnalyticsHelper
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import kpt.core.base.store.screen.ScreenState
+import kpt.core.base.store.screen.ScreenDataStream
 import kpt.core.base.store.screen.mapContent
 import kpt.core.base.ui.viewmodel.BaseViewModel
 import kpt.core.data.user.UserDataRepository
@@ -27,14 +24,15 @@ import kpt.core.model.user.ThemeBrand
  * Settings ViewModel — the toolkit's `local_only_prefs` demo, on the MVI `BaseViewModel`
  * idiom (typed actions) with a Store5 read path. Preferences are read through
  * [UserDataRepository.userDataStream] (a `createOfflineStore` over the preferences SoT) and
- * PROJECTED to [UserEditableSettings] via `.mapContent { }` — the same shape
- * `feature/amortization` uses, so the dialogs render it with `ScreenContent(state = …)`.
+ * PROJECTED to [UserEditableSettings] with the stream-preserving `.mapContent { }` and EXPOSED as
+ * [settings] — the same shape `feature/amortization` uses; the dialogs collect its state and render
+ * it with `ScreenContent`, retry wired to the stream.
  *
  * There is deliberately NO bespoke `SettingsUiState` envelope any more: a hand-rolled
  * `Loading | Success` pair is a reimplementation of `ScreenState`, and it silently had no error
  * arm — a failed preferences read left the dialog stuck on "Loading…" forever with nothing to
- * retry. `ScreenState` carries Loading / Content / Empty / Error / NoNetwork and [onRetry] is
- * wired to the store, so that state is now representable and recoverable.
+ * retry. `ScreenState` carries Loading / Content / Empty / Error / NoNetwork and the stream's own
+ * `retry()` re-runs the store read, so that state is now representable and recoverable.
  *
  * WRITES stay on the repository's typed setters (`setThemeBrand`, `setLanguage`, …): routing
  * them through `store.write` would funnel every individual preference through one whole-`UserData`
@@ -45,11 +43,8 @@ class SettingsViewModel(
     private val analyticsHelper: AnalyticsHelper,
 ) : BaseViewModel<Unit, Nothing, SettingsAction>(Unit) {
 
-    /** The store-backed preferences read — retained so [onRetry] re-runs it. */
-    private val stream = settingsRepository.userDataStream(viewModelScope)
-
-    /** Projected preferences as the framework state model — the dialogs render this. */
-    val settingsState: StateFlow<ScreenState<UserEditableSettings>> = stream.state
+    /** The store-backed preferences read, projected to what the dialogs edit — they render this stream. */
+    val settings: ScreenDataStream<UserEditableSettings> = settingsRepository.userDataStream(viewModelScope)
         .mapContent { userData, _ ->
             UserEditableSettings(
                 brand = userData.themeBrand,
@@ -60,10 +55,6 @@ class SettingsViewModel(
                 crashReportingConsent = userData.crashReportingConsent,
             )
         }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ScreenState.Loading)
-
-    /** Re-run the preferences read (wired to ScreenContent's retry affordance). */
-    fun onRetry() = stream.retry()
 
     override fun handleAction(action: SettingsAction) {
         when (action) {

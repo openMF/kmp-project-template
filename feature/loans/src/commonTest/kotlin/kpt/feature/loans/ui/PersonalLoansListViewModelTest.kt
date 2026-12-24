@@ -45,10 +45,11 @@ class PersonalLoansListViewModelTest {
         val repo = FakeLoanRepository()
         val vm = PersonalLoansListViewModel(repo)
 
-        vm.screenState.test {
-            // Initial state is Loading; the first downstream emission produces Empty.
-            assertEquals(ScreenState.Loading, awaitItem())
-            assertEquals(ScreenState.Empty, awaitItem())
+        vm.loans.state.test {
+            // The stream starts Loading; the first settled emission for an empty portfolio is Empty.
+            var current = awaitItem()
+            while (current is ScreenState.Loading) current = awaitItem()
+            assertEquals(ScreenState.Empty, current)
             cancelAndIgnoreRemainingEvents()
         }
     }
@@ -83,7 +84,7 @@ class PersonalLoansListViewModelTest {
 
         val vm = PersonalLoansListViewModel(repo)
 
-        vm.screenState.test {
+        vm.loans.state.test {
             // Skip the initial Loading; await the first Content.
             var current = awaitItem()
             while (current !is ScreenState.Content<LoansListUiState>) {
@@ -122,7 +123,7 @@ class PersonalLoansListViewModelTest {
 
         val vm = PersonalLoansListViewModel(repo)
 
-        vm.screenState.test {
+        vm.loans.state.test {
             var current = awaitItem()
             while (current !is ScreenState.Content<LoansListUiState>) {
                 current = awaitItem()
@@ -139,7 +140,7 @@ class PersonalLoansListViewModelTest {
         repo.upsert(sampleLoan(id = "L1"))
         val vm = PersonalLoansListViewModel(repo)
 
-        vm.screenState.test {
+        vm.loans.state.test {
             var current = awaitItem()
             while (current !is ScreenState.Content<LoansListUiState>) {
                 current = awaitItem()

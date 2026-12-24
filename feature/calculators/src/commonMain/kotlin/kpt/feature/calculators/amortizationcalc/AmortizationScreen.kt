@@ -71,7 +71,6 @@ fun AmortizationScreen(
     viewModel: AmortizationViewModel = koinViewModel { parametersOf(loanId) },
 ) {
     val state by viewModel.stateFlow.collectAsStateWithLifecycle()
-    val breakdownState by viewModel.breakdownState.collectAsStateWithLifecycle()
 
     Scaffold(
         modifier = modifier.testTag(TestTags.Amortization.SCREEN),
@@ -145,12 +144,9 @@ fun AmortizationScreen(
                 }
             }
 
-            // Store5 read surface: schedule + summary arrive as ONE ScreenState, rendered
-            // through the same ScreenContent wrapper as every other read screen.
-            ScreenContent(
-                state = breakdownState,
-                onRetry = viewModel::onRetry,
-            ) { breakdown, _ ->
+            // Store5 read surface: schedule + summary arrive as ONE stream, rendered through the
+            // same ScreenContent wrapper as every other read screen — retry is the stream's own.
+            ScreenContent(stream = viewModel.breakdown) { breakdown, _ ->
                 Column(verticalArrangement = Arrangement.spacedBy(sp.md)) {
                     HeroCard {
                         AmountDisplay(

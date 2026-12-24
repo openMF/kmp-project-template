@@ -1,7 +1,7 @@
 # `scripts/product-health/`
 
 > Part of [`scripts/`](../scripts.md)  
-> **Measured:** 510 tracked files — 186× `.kt`, 98× `.sh`, 76× `.md`, 55× `.yaml`, 12× `.gitkeep`
+> **Measured:** 512 tracked files — 186× `.kt`, 100× `.sh`, 76× `.md`, 55× `.yaml`, 12× `.gitkeep`
 
 ### Scripts
 
@@ -38,7 +38,7 @@
 | `self-test-canaries.sh` | runs every product-health canary (tests/*/run.sh) so the RED/GREEN |
 | `shell-portability.sh` | tracked shell scripts must run on the RUNNERS, not just on a Mac. |
 
-_…and 68 more._
+_…and 70 more._
 
 <!-- tree-scaffold:end -->
 ## Significance

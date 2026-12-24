@@ -35,8 +35,8 @@ import kotlin.test.assertTrue
 /**
  * Locks the [InterestRatesViewModel] contract:
  *
- *  - Each of the 4 series slots evolves **independently** (one card may be in
- *    `Content` while another is still `Loading`).
+ *  - Each of the 4 series is EXPOSED as its own stream and evolves **independently**
+ *    (one card may be in `Content` while another is still `Loading`).
  *  - `RefreshAll` fans out to all 4 underlying streams.
  *  - Per-row retry only refreshes its own stream.
  *  - `RateSeriesCatalog` shapes the keys passed to the stream factory.
@@ -61,12 +61,11 @@ class InterestRatesViewModelTest {
         val factory = FakeRateStreamFactory()
         val vm = InterestRatesViewModel(factory)
 
-        val state = vm.stateFlow.first()
-
-        assertEquals(ScreenState.Loading, state.fedFunds)
-        assertEquals(ScreenState.Loading, state.prime)
-        assertEquals(ScreenState.Loading, state.mortgage30Y)
-        assertEquals(ScreenState.Loading, state.treasury10Y)
+        // Four independent streams, each still at the series' own Loading.
+        assertEquals(ScreenState.Loading, vm.fedFunds.state.first())
+        assertEquals(ScreenState.Loading, vm.prime.state.first())
+        assertEquals(ScreenState.Loading, vm.mortgage30Y.state.first())
+        assertEquals(ScreenState.Loading, vm.treasury10Y.state.first())
     }
 
     @Test
@@ -92,13 +91,12 @@ class InterestRatesViewModelTest {
         factory.emit(seriesId = "DFF", state = ScreenState.Content(series))
         dispatcher.scheduler.advanceUntilIdle()
 
-        val state = vm.stateFlow.first { it.fedFunds is ScreenState.Content }
-        val content = state.fedFunds as? ScreenState.Content<InterestRateSeries>
+        val content = vm.fedFunds.state.first { it is ScreenState.Content } as? ScreenState.Content<InterestRateSeries>
         assertNotNull(content, "fedFunds should now be Content")
         assertSame(series, content.data)
-        assertEquals(ScreenState.Loading, state.prime)
-        assertEquals(ScreenState.Loading, state.mortgage30Y)
-        assertEquals(ScreenState.Loading, state.treasury10Y)
+        assertEquals(ScreenState.Loading, vm.prime.state.first())
+        assertEquals(ScreenState.Loading, vm.mortgage30Y.state.first())
+        assertEquals(ScreenState.Loading, vm.treasury10Y.state.first())
     }
 
     @Test
@@ -117,15 +115,11 @@ class InterestRatesViewModelTest {
         )
         dispatcher.scheduler.advanceUntilIdle()
 
-        val state = vm.stateFlow.first { current ->
-            current.fedFunds is ScreenState.Content && current.prime is ScreenState.Error
-        }
-
-        assertTrue(state.fedFunds is ScreenState.Content)
-        assertTrue(state.prime is ScreenState.Error)
+        assertTrue(vm.fedFunds.state.first() is ScreenState.Content)
+        assertTrue(vm.prime.state.first() is ScreenState.Error)
         // Untouched rows still Loading — independence holds.
-        assertEquals(ScreenState.Loading, state.mortgage30Y)
-        assertEquals(ScreenState.Loading, state.treasury10Y)
+        assertEquals(ScreenState.Loading, vm.mortgage30Y.state.first())
+        assertEquals(ScreenState.Loading, vm.treasury10Y.state.first())
     }
 
     @Test

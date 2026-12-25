@@ -21,7 +21,7 @@
 # `from`/`to` edge is a contract with every installed device, and renumbering strands them.
 
 # Effective Room schema version. Owned outright by this fork — the template does not contribute to it.
-version: 13
+version: 14
 
 # Units already folded into this fork's INITIAL schema. A fresh fork is created with the framework
 # tables in their current shape, so it needs no migration for them — it records them here instead.
@@ -43,4 +43,6 @@ migrations:
   - { from: 10, to: 11, unit: demo-cloud-todos }
   - { from: 11, to: 12, unit: framework-write-conflicts }
   - { from: 12, to: 13, unit: drafts-attempt-count }
+  # F1 Money Toolkit — Accounts & net worth: additive CREATE TABLE for money_accounts + money_balance_snapshots.
+  - { from: 13, to: 14, unit: demo-money-accounts }
   # demo:end

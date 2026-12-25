@@ -460,7 +460,7 @@ data class DatabaseHealth(
 ```
 What a maintenance pass over the local database found — the raw-SQL showcase (KMPPT-128): every number here comes from a `PRAGMA`, which no DAO can declare.
 
-<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:111</code></summary>
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:110</code></summary>
 
 ```kotlin
 
@@ -502,7 +502,7 @@ sealed interface FineractSignIn
 ```
 What signing in to the Fineract sandbox produced.
 
-<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:252</code></summary>
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:251</code></summary>
 
 ```kotlin
             )
@@ -545,7 +545,7 @@ data class ServerOption(val id: String, val baseUrl: String, val active: Boolean
 ```
 One backend the main access point can be pointed at (the runtime-network-config showcase).
 
-<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:209</code></summary>
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:208</code></summary>
 
 ```kotlin
 

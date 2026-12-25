@@ -36,10 +36,10 @@ optional (`SettingsBody#onLicensesClick`). The whole flow, including the committ
 `UserEditableSettings` is deliberately narrower than `UserData`, so a settings screen cannot write a
 session or lock field it has no business touching.
 
-<!-- api-docs:begin module=feature/settings sha=799abbd4fe4cada3707ff4961df4823462152ad3 -->
+<!-- api-docs:begin module=feature/settings sha=e844e3287253c008bea874fdcf990deeab673637 -->
 ## API reference
 
-_Generated from `feature/settings` at tree `799abbd4fe4c` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/settings` at tree `e844e3287253` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published
@@ -120,7 +120,7 @@ class DeveloperToolsViewModel(
 ```
 Settings → Developer tools (debug builds only): the two `core-base` proofs that have no product surface — database maintenance over raw SQL (`PRAGMA`s a DAO cannot declare) and a Fineract sandbox sign-in that drives the runtime `Authorization` header pipeline end to end.
 
-<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:76</code></summary>
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:75</code></summary>
 
 ```kotlin
 internal fun DeveloperToolsScreen(
@@ -139,7 +139,7 @@ data class DeveloperToolsUiState(
 ```
 What the Developer tools screen shows.
 
-<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:85</code></summary>
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:84</code></summary>
 
 ```kotlin
 @Composable
@@ -158,7 +158,7 @@ sealed interface DeveloperToolsAction
 ```
 Everything the Developer tools screen can ask for.
 
-<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:87</code></summary>
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:86</code></summary>
 
 ```kotlin
     state: DeveloperToolsUiState,

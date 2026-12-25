@@ -606,7 +606,7 @@ KptButton(onClick = viewModel::onSubmit, enabled = uiState.canInteract) {
 
 </details>
 
-<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:133</code></summary>
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:132</code></summary>
 
 ```kotlin
                     modifier = Modifier.testTag(TestTags.DeveloperTools.DB_CHECK),
@@ -625,7 +625,7 @@ fun KptOutlinedButton(
 ```
 Outlined variant of `KptButton`.
 
-<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:128</code></summary>
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:127</code></summary>
 
 ```kotlin
             }
@@ -644,7 +644,7 @@ fun KptTextButton(
 ```
 Text (flat) variant of `KptButton`.
 
-<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:230</code></summary>
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:229</code></summary>
 
 ```kotlin
             )
@@ -1698,7 +1698,7 @@ enum class WindowWidth(
 ```
 The three window widths every screen is designed for — the Material window size classes. Read it with `currentWindowWidth`. Most screens never need it: `adaptiveContentWidth` keeps a form or a detail readable at any width on its own.
 
-<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/AppLockScreen.kt:111</code></summary>
+<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/AppLockScreen.kt:121</code></summary>
 
 ```kotlin
 @Composable

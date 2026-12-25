@@ -73,10 +73,10 @@ none of them ever sees the key.
   the session; idling past `sessionTimeoutMinutes` locks the vault (the key is zeroed in memory), and
   root navigation shows the lock screen (`cmp-navigation/applock`).
 
-<!-- api-docs:begin module=core-base/security sha=a6d24a6a0a317a15a7ea5a5a783c4616dd81a5b0 -->
+<!-- api-docs:begin module=core-base/security sha=8e9d9f3a712bb2fa8673b3194f12482f22b166a7 -->
 ## API reference
 
-_Generated from `core-base/security` at tree `a6d24a6a0a31` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/security` at tree `8e9d9f3a712b` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is

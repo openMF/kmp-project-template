@@ -14,10 +14,10 @@
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core-base/crypto sha=2b0cf29ece59a177c5147ce072a33ab18778c963 -->
+<!-- api-docs:begin module=core-base/crypto sha=452b9989e498e911b98fd9b0e1134dda24f21f35 -->
 ## API reference
 
-_Generated from `core-base/crypto` at tree `2b0cf29ece59` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/crypto` at tree `452b9989e498` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is

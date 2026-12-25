@@ -16,10 +16,10 @@
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core/ui sha=0bfaeead2d0886cc83588783bee30da6bbbacd83 -->
+<!-- api-docs:begin module=core/ui sha=8cc642c1463e904ea9d3dbc63aaac30ec79fc76d -->
 ## API reference
 
-_Generated from `core/ui` at tree `0bfaeead2d08` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/ui` at tree `8cc642c1463e` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/ui/src/commonMain/kotlin/kpt/core/ui/bottombar/KptBottomBar.kt`
@@ -85,7 +85,7 @@ fun BrandBand(width: WindowWidth, modifier: Modifier = Modifier, download: Boole
 ```
 The indigo brand band at the top of sign-in and the app lock below the expanded size class (D2 + D3 frames, the same `aside`): bg primary-container, h-`240px` md:h-`280px`, px-4 md:px-6, the partner's brand at the start and the D1 field officer at the end. Runs to the top edge; its height sits below the status bar.
 
-<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/AppLockScreen.kt:136</code></summary>
+<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/AppLockScreen.kt:146</code></summary>
 
 ```kotlin
             Column(Modifier.fillMaxSize()) {
@@ -104,7 +104,7 @@ fun BrandPane(modifier: Modifier = Modifier, download: Boolean = false)
 ```
 The same brand at the expanded size class: a 40% (max 560dp, sized by the caller) indigo start pane, px-8 py-7 — brand, the field officer at 70%, three fact rows.
 
-<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/AppLockScreen.kt:120</code></summary>
+<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/AppLockScreen.kt:130</code></summary>
 
 ```kotlin
             // lg:flex-row — aside lg:w-[40%] lg:max-w-[560px], main flex-1.

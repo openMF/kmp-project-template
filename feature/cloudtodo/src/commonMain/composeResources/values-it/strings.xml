@@ -36,4 +36,10 @@
     <string name="screens_cloudtodo_conflicts_empty_text">Nessun conflitto da risolvere.</string>
     <string name="screens_cloudtodo_conflict_accept_server_text">Mantieni versione del server</string>
     <string name="screens_cloudtodo_conflict_retry_local_text">Riprova la mia versione</string>
+    <string name="screens_cloudtodo_delete_text">Elimina (prima in locale)</string>
+    <string name="screens_cloudtodo_outcome_deleted_synced_title">Eliminato · sincronizzato</string>
+    <string name="screens_cloudtodo_outcome_deleted_synced_body">Sparito subito da ogni lettura locale; il server ha confermato la cancellazione. jsonplaceholder non conserva nulla, quindi ricaricare riporta la riga demo.</string>
+    <string name="screens_cloudtodo_outcome_deleted_queued_title">Eliminato · in coda</string>
+    <string name="screens_cloudtodo_outcome_deleted_queued_body">Sparito subito da ogni lettura locale; la cancellazione di rete è annotata e riprovata al ritorno della connessione.</string>
+    <string name="screens_cloudtodo_outcome_reload_text">Ricarica dal server</string>
 </resources>

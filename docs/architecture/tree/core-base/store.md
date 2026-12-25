@@ -575,7 +575,7 @@ class RoomBookkeeper<Key : Any>(
 ```
 Room-backed `Bookkeeper` that persists sync-failure tracking across process restarts. Use this with `org.mobilenativefoundation.store.store5.MutableStore` to enable reliable offline-first writes that retry on connectivity restore.
 
-<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/cloudtodo/CloudTodoDataProviders.kt:34</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/cloudtodo/CloudTodoDataProviders.kt:45</code></summary>
 
 ```kotlin
 @DataProvider
@@ -583,7 +583,7 @@ fun provideCloudTodoBookkeeper(dao: BookkeeperDao): Bookkeeper<CloudTodoKey> =
     RoomBookkeeper(dao = dao, keySerializer = { "$CLOUD_TODO_KEY_PREFIX${it.id}" })
 
 /**
- * Eager: drains the cloud-todo write backlog on the offline -> online edge.
+ * A SECOND bookkeeper, for pending DELETE tombstones, under its own prefix and qualifier.
  *
 ```
 
@@ -699,16 +699,16 @@ interface MutationGateway
 ```
 The single WRITE door for every mutation in the app.
 
-<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/cloudtodo/impl/CloudTodoRepositoryImpl.kt:44</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/cloudtodo/impl/CloudTodoRepositoryImpl.kt:52</code></summary>
 
 ```kotlin
     @FromStore(AppStoreIds.CloudTodo) private val readStore: Store<CloudTodoKey, CloudTodo>,
     @FromStore(AppStoreIds.CloudTodoMutable) private val writeStore: MutableStore<CloudTodoKey, CloudTodo>,
     private val gateway: MutationGateway,
+    private val deleteSync: DeleteSync<CloudTodoKey>,
 ) : CloudTodoRepository {
 
     override fun todoStream(id: Int, scope: CoroutineScope): ScreenDataStream<CloudTodo> =
-        readStore.asScreenStream(
 ```
 
 </details>
@@ -723,13 +723,15 @@ sealed interface MutationPolicy
 ```
 How a mutation reaches the network relative to the local write. Two policies only — "optimistic" already means queue-and-retry; there is no separate queue-only mode.
 
-<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/cloudtodo/impl/CloudTodoRepositoryImpl.kt:75</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/cloudtodo/impl/CloudTodoRepositoryImpl.kt:84</code></summary>
 
 ```kotlin
             key = CloudTodoKey(todo.id),
             value = todo.copy(completed = true),
             policy = MutationPolicy.OnlineRequired,
         )
+
+    override suspend fun delete(todo: CloudTodo): Boolean = deleteSync.delete(CloudTodoKey(todo.id))
 }
 ```
 
@@ -740,7 +742,7 @@ sealed interface MutationResult<out T>
 ```
 The exhaustive outcome of a mutation. The caller (ViewModel) must handle every arm, so an offline write or a conflict can never be silently swallowed.
 
-<details><summary>Used in the template — <code>feature/cloudtodo/src/commonMain/kotlin/kpt/feature/cloudtodo/ui/CloudTodoViewModel.kt:88</code></summary>
+<details><summary>Used in the template — <code>feature/cloudtodo/src/commonMain/kotlin/kpt/feature/cloudtodo/ui/CloudTodoViewModel.kt:107</code></summary>
 
 ```kotlin
  * result arm must not compile until it has somewhere to render.
@@ -759,7 +761,7 @@ enum class BlockReason
 ```
 Why an `MutationPolicy.OnlineRequired` mutation was `MutationResult.Blocked`.
 
-<details><summary>Used in the template — <code>feature/cloudtodo/src/commonMain/kotlin/kpt/feature/cloudtodo/ui/CloudTodoScreen.kt:245</code></summary>
+<details><summary>Used in the template — <code>feature/cloudtodo/src/commonMain/kotlin/kpt/feature/cloudtodo/ui/CloudTodoScreen.kt:276</code></summary>
 
 ```kotlin
     MutationOutcome.AppliedQueued -> stringResource(Res.string.screens_cloudtodo_outcome_applied_queued_body)
@@ -899,16 +901,16 @@ class DeleteSync<K : Any>(
 ```
 The network-DELETE-with-sync primitive Store5 lacks (its `Updater` is write-only).
 
-<details><summary>Used in the template — <code>core-base/store/src/commonMain/kotlin/kpt/core/base/store/mutation/DefaultMutationGateway.kt:81</code></summary>
+<details><summary>Used in the template — <code>feature/cloudtodo/src/commonTest/kotlin/kpt/feature/cloudtodo/ui/CloudTodoViewModelTest.kt:167</code></summary>
 
 ```kotlin
-                // DeleteSync primitive (behaviour unit-tested in DeleteSyncTest); clearing the row is the
-                // only op that can throw here.
-                val deleteSync = DeleteSync(
-                    clearLocal = { store.clear(it) },
-                    deleteEndpoint = deleteEndpoint,
-                    bookkeeper = bookkeeper,
-                    isOnline = isOnline,
+        dispatcher.scheduler.advanceUntilIdle()
+
+        assertEquals(listOf(todo), repo.deleted, "the delete must reach the repository's DeleteSync")
+        assertEquals(MutationOutcome.DeletedSynced, viewModel.lastOutcome.value)
+    }
+
+    @Test
 ```
 
 </details>
@@ -1975,16 +1977,16 @@ object IdempotencyKey
 ```
 Idempotency-key generator for client-side de-duplication of retried submissions. The contract: a caller generates one key per logical user intent (e.g.
 
-<details><summary>Used in the template — <code>core-base/store/src/commonMain/kotlin/kpt/core/base/store/submit/BatchSubmitHandler.kt:59</code></summary>
+<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/cloudtodo/impl/CloudTodoIdempotency.kt:33</code></summary>
 
 ```kotlin
-    suspend fun submitBatch(
-        payloads: List<P>,
-        idempotencyKey: String = IdempotencyKey.generate(),
-        submitBlock: suspend (index: Int, payload: P, key: String) -> Unit,
-    ): BatchResult = when (mode) {
-        BatchSubmitMode.AllOrNothing -> submitAllOrNothing(payloads, idempotencyKey, submitBlock)
-        BatchSubmitMode.Independent -> submitIndependent(payloads, idempotencyKey, submitBlock)
+    /** The key for [key]'s current intent: the one still in flight, or a fresh one. */
+    suspend fun keyFor(key: CloudTodoKey): String = mutex.withLock {
+        inFlight.getOrPut(key) { IdempotencyKey.generate() }
+    }
+
+    /** The write landed: the next write for [key] is a new intent. */
+    suspend fun clear(key: CloudTodoKey) {
 ```
 
 </details>
@@ -2133,15 +2135,16 @@ sealed interface RetryOnNetworkStatus
 ```
 Policy controlling when `OfflineSubmitSyncer` retries pending outbox entries. Default (`OnlineOnly`) preserves the pre-2026-05-27 behavior — retry only when fully online. Forks whose API is reachable behind a captive portal (e.g.
 
-<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/cloudtodo/impl/CloudTodoSyncOrchestrator.kt:62</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/cloudtodo/CloudTodoDataProviders.kt:77</code></summary>
 
 ```kotlin
-    private val loadLocal: suspend (CloudTodoKey) -> CloudTodo?,
-    private val writeBlock: suspend (CloudTodo) -> Unit,
-    private val retryOnStatus: RetryOnNetworkStatus = RetryOnNetworkStatus.OnlineOnly,
-    private val retryPolicy: RetryPolicy = RetryPolicy(),
-    private val onReplayError: (Throwable) -> Unit = {},
-) {
+    deleteEndpoint = { key -> api.deleteTodo(key.id) },
+    bookkeeper = deleteBookkeeper,
+    isOnline = { RetryOnNetworkStatus.OnlineOnly.shouldRetry(networkMonitor.networkStatus.first()) },
+    now = { Clock.System.now().toEpochMilliseconds() },
+)
+
+/**
 ```
 
 </details>
@@ -2153,16 +2156,15 @@ data class RetryPolicy(
 ```
 Exponential-backoff-with-jitter retry policy for outbox-style retries. Pure data — no scheduler, no side effects. Consumers compute the next delay via `delayFor` and apply it themselves (e.g. `delay(policy.delayFor(attempt))`).
 
-<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/cloudtodo/impl/CloudTodoSyncOrchestrator.kt:63</code></summary>
+<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/cloudtodo/impl/CloudTodoSyncOrchestrator.kt:67</code></summary>
 
 ```kotlin
     private val writeBlock: suspend (CloudTodo) -> Unit,
     private val retryOnStatus: RetryOnNetworkStatus = RetryOnNetworkStatus.OnlineOnly,
     private val retryPolicy: RetryPolicy = RetryPolicy(),
     private val onReplayError: (Throwable) -> Unit = {},
+    private val retryDelete: (suspend (CloudTodoKey) -> Boolean)? = null,
 ) {
-
-    /**
 ```
 
 </details>

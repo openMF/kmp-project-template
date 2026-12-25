@@ -14,6 +14,7 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.test.runTest
 import kpt.core.base.store.mutation.BlockReason
 import kpt.core.base.store.mutation.MutationResult
+import kpt.core.base.store.mutation.delete.DeleteSync
 import kpt.core.data.cloudtodo.impl.CloudTodoRepositoryImpl
 import kpt.core.data.infra.testMutationGateway
 import kpt.core.database.cloudtodo.CloudTodoDao
@@ -29,6 +30,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
+import kotlin.test.assertNotEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -37,18 +39,33 @@ import kotlin.test.assertTrue
  * routes a mutation through the [kpt.core.base.store.mutation.MutationGateway] (`OnlineRequired`) rather
  * than a plain `MutableStore.write`. Exercises the REAL gateway seam via [testMutationGateway] (no fake
  * gateway), so the OnlineRequired contract is asserted end-to-end at the repository boundary.
+ *
+ * Also locks the two write-side showcases that live here: the idempotency key is the SAME across a
+ * failed write and its retry and changes once the write lands; the local-first delete clears the row
+ * before the network is consulted and tombstones the DELETE when offline.
  */
 class CloudTodoRepositoryTest {
 
     private val api = FakeJsonPlaceholderApi()
     private val dao = FakeCloudTodoDao()
     private val bookkeeper = FakeBookkeeper<CloudTodoKey>()
+    private val deleteBookkeeper = FakeBookkeeper<CloudTodoKey>()
 
-    private fun repo(online: Boolean) = CloudTodoRepositoryImpl(
-        readStore = provideCloudTodoReadStore(api, dao),
-        writeStore = provideCloudTodoStore(api, dao, bookkeeper),
-        gateway = testMutationGateway(isOnline = online),
-    )
+    private fun repo(online: Boolean): CloudTodoRepositoryImpl {
+        val readStore = provideCloudTodoReadStore(api, dao)
+        return CloudTodoRepositoryImpl(
+            readStore = readStore,
+            writeStore = provideCloudTodoStore(api, dao, bookkeeper),
+            gateway = testMutationGateway(isOnline = online),
+            deleteSync = DeleteSync(
+                clearLocal = { key -> readStore.clear(key) },
+                deleteEndpoint = { key -> api.deleteTodo(key.id) },
+                bookkeeper = deleteBookkeeper,
+                isOnline = { online },
+                now = { 1L },
+            ),
+        )
+    }
 
     @Test
     fun completeOnline_whenOffline_isBlocked_andWritesNothing() = runTest {
@@ -70,6 +87,48 @@ class CloudTodoRepositoryTest {
         assertTrue(api.updateCalled, "OnlineRequired online must reach the network")
         assertEquals(true, dao.getById(2)?.completed, "the write-through persists the completed row")
     }
+
+    // ─── idempotent-submit ───────────────────────────────────────────────────
+
+    @Test
+    fun idempotencyKey_isReusedAcrossAFailedWriteAndItsRetry_thenRotatesOnceLanded() = runTest {
+        val r = repo(online = true)
+        val todo = CloudTodo(id = 3, title = "call bank", completed = false)
+
+        api.failNextUpdate = true
+        r.toggleCompleted(todo) // the PUT throws → the Bookkeeper records it, the key stays in flight
+        r.toggleCompleted(todo) // the replay (here: a second attempt) carries the SAME header
+        assertEquals(2, api.idempotencyKeys.size)
+        assertEquals(api.idempotencyKeys[0], api.idempotencyKeys[1], "a retried intent keeps its key")
+
+        r.toggleCompleted(todo) // a new intent after the write landed
+        assertEquals(3, api.idempotencyKeys.size)
+        assertNotEquals(api.idempotencyKeys[1], api.idempotencyKeys[2], "a landed write ends the intent")
+    }
+
+    // ─── delete-sync ─────────────────────────────────────────────────────────
+
+    @Test
+    fun delete_whenOnline_clearsTheRowAndLandsTheNetworkDelete() = runTest {
+        dao.upsert(CloudTodoEntity(id = 4, title = "old", completed = false))
+        val landed = repo(online = true).delete(CloudTodo(id = 4, title = "old", completed = false))
+
+        assertTrue(landed)
+        assertNull(dao.getById(4), "the row is gone from the source of truth")
+        assertEquals(listOf(4), api.deleted, "the network DELETE was issued")
+        assertNull(deleteBookkeeper.getLastFailedSync(CloudTodoKey(4)), "nothing left to retry")
+    }
+
+    @Test
+    fun delete_whenOffline_clearsTheRowAndTombstonesTheNetworkDelete() = runTest {
+        dao.upsert(CloudTodoEntity(id = 5, title = "old", completed = false))
+        val landed = repo(online = false).delete(CloudTodo(id = 5, title = "old", completed = false))
+
+        assertFalse(landed)
+        assertNull(dao.getById(5), "local-first: the row is gone even offline")
+        assertTrue(api.deleted.isEmpty(), "offline, the network is not touched")
+        assertEquals(1L, deleteBookkeeper.getLastFailedSync(CloudTodoKey(5)), "the DELETE is tombstoned for the drain")
+    }
 }
 
 private class FakeCloudTodoDao : CloudTodoDao {
@@ -89,11 +148,22 @@ private class FakeCloudTodoDao : CloudTodoDao {
 
 private class FakeJsonPlaceholderApi : JsonPlaceholderApi {
     var updateCalled = false
+    var failNextUpdate = false
+    val idempotencyKeys = mutableListOf<String>()
+    val deleted = mutableListOf<Int>()
     override suspend fun getTodo(id: Int): CloudTodoDto =
         CloudTodoDto(id = id, title = "todo-$id", completed = false)
-    override suspend fun updateTodo(id: Int, todo: CloudTodoDto): CloudTodoDto {
+    override suspend fun updateTodo(id: Int, todo: CloudTodoDto, idempotencyKey: String): CloudTodoDto {
         updateCalled = true
+        idempotencyKeys += idempotencyKey
+        if (failNextUpdate) {
+            failNextUpdate = false
+            error("network down")
+        }
         return todo // the server echoes the write back
+    }
+    override suspend fun deleteTodo(id: Int) {
+        deleted += id
     }
 }
 

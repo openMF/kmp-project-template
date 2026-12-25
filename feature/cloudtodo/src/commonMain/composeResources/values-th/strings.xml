@@ -36,4 +36,10 @@
     <string name="screens_cloudtodo_conflicts_empty_text">ไม่มีข้อขัดแย้งที่ยังไม่ได้แก้ไข</string>
     <string name="screens_cloudtodo_conflict_accept_server_text">เก็บเวอร์ชันของเซิร์ฟเวอร์</string>
     <string name="screens_cloudtodo_conflict_retry_local_text">ลองเวอร์ชันของฉันอีกครั้ง</string>
+    <string name="screens_cloudtodo_delete_text">ลบ (ในเครื่องก่อน)</string>
+    <string name="screens_cloudtodo_outcome_deleted_synced_title">ลบแล้ว · ซิงค์แล้ว</string>
+    <string name="screens_cloudtodo_outcome_deleted_synced_body">หายไปจากการอ่านในเครื่องทุกจุดทันที เซิร์ฟเวอร์ยืนยันการลบแล้ว jsonplaceholder ไม่บันทึกถาวร การโหลดใหม่จะนำแถวสาธิตกลับมา</string>
+    <string name="screens_cloudtodo_outcome_deleted_queued_title">ลบแล้ว · รอคิว</string>
+    <string name="screens_cloudtodo_outcome_deleted_queued_body">หายไปจากการอ่านในเครื่องทุกจุดทันที การลบบนเครือข่ายถูกบันทึกไว้และจะลองใหม่เมื่อการเชื่อมต่อกลับมา</string>
+    <string name="screens_cloudtodo_outcome_reload_text">โหลดใหม่จากเซิร์ฟเวอร์</string>
 </resources>

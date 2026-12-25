@@ -36,4 +36,10 @@
     <string name="screens_cloudtodo_conflicts_empty_text">Tidak ada konflik yang belum diselesaikan.</string>
     <string name="screens_cloudtodo_conflict_accept_server_text">Pertahankan versi server</string>
     <string name="screens_cloudtodo_conflict_retry_local_text">Coba lagi versi saya</string>
+    <string name="screens_cloudtodo_delete_text">Hapus (lokal dulu)</string>
+    <string name="screens_cloudtodo_outcome_deleted_synced_title">Dihapus · tersinkron</string>
+    <string name="screens_cloudtodo_outcome_deleted_synced_body">Langsung hilang dari semua pembacaan lokal; server mengonfirmasi penghapusan. jsonplaceholder tidak pernah menyimpan, jadi memuat ulang mengembalikan baris demo.</string>
+    <string name="screens_cloudtodo_outcome_deleted_queued_title">Dihapus · antre</string>
+    <string name="screens_cloudtodo_outcome_deleted_queued_body">Langsung hilang dari semua pembacaan lokal; penghapusan jaringan ditandai dan dicoba lagi saat koneksi kembali.</string>
+    <string name="screens_cloudtodo_outcome_reload_text">Muat ulang dari server</string>
 </resources>

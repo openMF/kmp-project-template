@@ -36,4 +36,10 @@
     <string name="screens_cloudtodo_conflicts_empty_text">Çözülmemiş çakışma yok.</string>
     <string name="screens_cloudtodo_conflict_accept_server_text">Sunucu sürümünü koru</string>
     <string name="screens_cloudtodo_conflict_retry_local_text">Kendi sürümümü yeniden dene</string>
+    <string name="screens_cloudtodo_delete_text">Sil (önce yerel)</string>
+    <string name="screens_cloudtodo_outcome_deleted_synced_title">Silindi · eşitlendi</string>
+    <string name="screens_cloudtodo_outcome_deleted_synced_body">Her yerel okumadan anında kalktı; sunucu silmeyi onayladı. jsonplaceholder hiçbir şeyi kalıcı tutmaz, bu yüzden yeniden yükleme demo satırını geri getirir.</string>
+    <string name="screens_cloudtodo_outcome_deleted_queued_title">Silindi · kuyrukta</string>
+    <string name="screens_cloudtodo_outcome_deleted_queued_body">Her yerel okumadan anında kalktı; ağ silme işlemi not edildi ve bağlantı dönünce yeniden denenecek.</string>
+    <string name="screens_cloudtodo_outcome_reload_text">Sunucudan yeniden yükle</string>
 </resources>

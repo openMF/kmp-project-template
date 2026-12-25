@@ -47,10 +47,10 @@ can never disagree with the list rendered beside it.
 `ScreenContent(stream = …)`; nothing is re-wrapped in a `StateFlow` (`vm-stream-idiom.sh` VS-1..3).
 Walkthrough: [`core/store-implementation.md`](store-implementation.md) · contract: [`core/data/CONSUMPTION.md`](../../../../core/data/CONSUMPTION.md).
 
-<!-- api-docs:begin module=core/data sha=e8aba1f2c0642dd1be1748353244ef5898866c4b -->
+<!-- api-docs:begin module=core/data sha=19bfb0a678e4508846e97e19c19ec80eb6243fa6 -->
 ## API reference
 
-_Generated from `core/data` at tree `e8aba1f2c064` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/data` at tree `19bfb0a678e4` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/data/src/commonMain/kotlin/kpt/core/data/alerts/AlertsDataProviders.kt`
@@ -295,6 +295,16 @@ fun provideCloudTodoBookkeeper(dao: BookkeeperDao): Bookkeeper<CloudTodoKey> =
 MUTABLE (offline-write) archetype wiring. The bookkeeper records failed writes for retry-on-reconnect and is injected into the core/store MutableStore via Koin.
 
 ```kotlin
+fun provideCloudTodoDeleteBookkeeper(dao: BookkeeperDao): Bookkeeper<CloudTodoKey> =
+```
+A SECOND bookkeeper, for pending DELETE tombstones, under its own prefix and qualifier.
+
+```kotlin
+fun provideCloudTodoDeleteSync(
+```
+The local-first delete (the `delete-sync` showcase): clears the row THROUGH the read store (its source-of-truth `delete`, so every reader over `cloud_todos` drops it at once — never a DAO call from the data layer), then syncs `DELETE /todos/{id}`; offline or on failure the key is tombstoned in the delete bookkeeper and replayed by `provideCloudTodoSyncOrchestrator` on reconnect. Built once and shared by the repository (which calls `delete`) and the orchestrator (which calls `retry`), so both act on the same tombstones.
+
+```kotlin
 fun provideCloudTodoSyncOrchestrator(
 ```
 Eager: drains the cloud-todo write backlog on the offline -> online edge.
@@ -306,7 +316,7 @@ interface CloudTodoRepository
 ```
 Read + offline-write surface over the cloud-todo `org.mobilenativefoundation.store.store5.MutableStore`.
 
-<details><summary>Used in the template — <code>feature/cloudtodo/src/commonMain/kotlin/kpt/feature/cloudtodo/ui/CloudTodoViewModel.kt:37</code></summary>
+<details><summary>Used in the template — <code>feature/cloudtodo/src/commonMain/kotlin/kpt/feature/cloudtodo/ui/CloudTodoViewModel.kt:40</code></summary>
 
 ```kotlin
  */
@@ -323,6 +333,7 @@ class CloudTodoViewModel(
 - `fun todoStream(id: Int, scope: CoroutineScope): ScreenDataStream<CloudTodo>` — Offline-first stream for one todo.
 - `suspend fun toggleCompleted(todo: CloudTodo)` — Flips `completed` and writes back through the MutableStore (Updater → server; Bookkeeper on failure).
 - `suspend fun completeOnline(todo: CloudTodo): kpt.core.base.store.mutation.MutationResult<CloudTodo>` — Mark `todo` complete with the `OnlineRequired` policy — the network PUT is awaited first and the server record ingested; when offline the mutation is `kpt.core.base.store.mutation.MutationResult.Blocked` and nothing is written locally (unlike the optimistic `toggleCompleted`). The demo reference for network-first mutations that must not show an unconfirmed local state (payments, approvals).
+- `suspend fun delete(todo: CloudTodo): Boolean` — Local-first delete through `kpt.core.base.store.mutation.delete.DeleteSync`: the row is cleared from the Store (so every read over `cloud_todos` drops it at once), then the network `DELETE` is synced.
 
 ### `core/data/src/commonMain/kotlin/kpt/core/data/cloudtodo/impl/CloudTodoRepositoryImpl.kt`
 
@@ -331,16 +342,16 @@ class CloudTodoRepositoryImpl(
 ```
 The MUTABLE (offline-write) Store5 archetype, wired end to end: reads stream from Room, a toggle writes through the Updater, and a write that fails offline is left to the Bookkeeper to retry.
 
-<details><summary>Used in the template — <code>core/data/src/commonTest/kotlin/kpt/core/data/cloudtodo/CloudTodoRepositoryTest.kt:47</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonTest/kotlin/kpt/core/data/cloudtodo/CloudTodoRepositoryTest.kt:54</code></summary>
 
 ```kotlin
-    private val bookkeeper = FakeBookkeeper<CloudTodoKey>()
+    private val deleteBookkeeper = FakeBookkeeper<CloudTodoKey>()
 
-    private fun repo(online: Boolean) = CloudTodoRepositoryImpl(
-        readStore = provideCloudTodoReadStore(api, dao),
-        writeStore = provideCloudTodoStore(api, dao, bookkeeper),
-        gateway = testMutationGateway(isOnline = online),
-    )
+    private fun repo(online: Boolean): CloudTodoRepositoryImpl {
+        val readStore = provideCloudTodoReadStore(api, dao)
+        return CloudTodoRepositoryImpl(
+            readStore = readStore,
+            writeStore = provideCloudTodoStore(api, dao, bookkeeper),
 ```
 
 </details>
@@ -811,5 +822,5 @@ class AddToWatchlistViewModel(
 
 ---
 
-_31 type(s), 73 function(s)/property(ies); 99 carry KDoc at source; 2 authored example(s); 26 live call site(s)._
+_31 type(s), 76 function(s)/property(ies); 102 carry KDoc at source; 2 authored example(s); 26 live call site(s)._
 <!-- api-docs:end -->

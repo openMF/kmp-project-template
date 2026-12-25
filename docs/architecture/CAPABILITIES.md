@@ -60,8 +60,8 @@ A feature module depends on `core/data`, `core/store`, `core/model`, `core/domai
 | `conflict-inbox` | keep sync conflicts and let the user resolve them | `core-base/store` · `ConflictInbox` | showcased — `ConflictInboxViewModel` |
 | `batch-submit` | N payloads as one action — all-or-nothing or independent | `core-base/store` · `BatchSubmitHandler` | showcased — `BillRemindersListViewModel` (mark N bills paid, Independent mode) |
 | `form-draft-resume` | leave a form half-filled, come back to it | `core-base/store` · `FormDraftRepository` | showcased — `EditLoanViewModel` (add mode: "Save & exit" keeps a resume-only draft via `FormDraftSlot`; Resume / Discard; cleared on save) |
-| `idempotent-submit` | retry a create without duplicating it | `core-base/store` · `IdempotencyKey` | api-only → KMPPT-138 |
-| `delete-sync` | delete now, propagate when online, reconcile | `core-base/store` · `DeleteSync` | api-only → KMPPT-138 |
+| `idempotent-submit` | retry a create without duplicating it | `core-base/store` · `IdempotencyKey` | showcased — `CloudTodoStore` + `CloudTodoIdempotency` (every PUT carries one `Idempotency-Key` per intent, reused on the Bookkeeper replay, rotated once landed) |
+| `delete-sync` | delete now, propagate when online, reconcile | `core-base/store` · `DeleteSync` | showcased — `CloudTodoRepositoryImpl.delete` over a `DeleteSync` built in `CloudTodoDataProviders` (own delete-tombstone bookkeeper; `CloudTodoSyncOrchestrator` replays `retry` on reconnect; Deleted · synced / queued outcomes in `CloudTodoScreen`) |
 | `push-store` | realtime channel → store (insert / merge / delete) | `core-base/store` · `PushStoreAdapter` | api-only → KMPPT-136 |
 | `owner-scoped-store` | partition cached records by the signed-in owner | `core-base/store` · `OwnerScopedStore` | api-only → KMPPT-138 |
 | `freshness-bands` | fresh / aging / stale, rolled up to the worst | `core-base/store` · `FreshnessBand` | showcased — `RateHistoryScreen` |

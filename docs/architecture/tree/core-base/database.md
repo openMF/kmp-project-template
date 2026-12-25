@@ -148,7 +148,7 @@ interface BookkeeperDao
 ```
 DAO for `BookkeeperEntity`. Provides persistent sync-failure tracking for `org.mobilenativefoundation.store.store5.Bookkeeper` implementations.
 
-<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/cloudtodo/CloudTodoDataProviders.kt:33</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/cloudtodo/CloudTodoDataProviders.kt:44</code></summary>
 
 ```kotlin
  */
@@ -157,7 +157,7 @@ fun provideCloudTodoBookkeeper(dao: BookkeeperDao): Bookkeeper<CloudTodoKey> =
     RoomBookkeeper(dao = dao, keySerializer = { "$CLOUD_TODO_KEY_PREFIX${it.id}" })
 
 /**
- * Eager: drains the cloud-todo write backlog on the offline -> online edge.
+ * A SECOND bookkeeper, for pending DELETE tombstones, under its own prefix and qualifier.
 ```
 
 </details>

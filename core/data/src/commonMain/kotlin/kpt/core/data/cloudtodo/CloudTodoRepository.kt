@@ -37,4 +37,14 @@ interface CloudTodoRepository {
      * network-first mutations that must not show an unconfirmed local state (payments, approvals).
      */
     suspend fun completeOnline(todo: CloudTodo): kpt.core.base.store.mutation.MutationResult<CloudTodo>
+
+    /**
+     * Local-first delete through [kpt.core.base.store.mutation.delete.DeleteSync]: the row is cleared
+     * from the Store (so every read over `cloud_todos` drops it at once), then the network `DELETE` is
+     * synced. Offline or on failure the key is tombstoned and retried by the sync orchestrator on
+     * reconnect.
+     *
+     * @return true when the network DELETE landed, false when it was tombstoned for retry.
+     */
+    suspend fun delete(todo: CloudTodo): Boolean
 }

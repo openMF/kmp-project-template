@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
@@ -33,6 +34,7 @@ import kpt.core.model.cloudtodo.CloudTodo
 import kpt.core.ui.scaffold.KptScaffold
 import kpt.feature.cloudtodo.generated.resources.Res
 import kpt.feature.cloudtodo.generated.resources.screens_cloudtodo_complete_online_text
+import kpt.feature.cloudtodo.generated.resources.screens_cloudtodo_delete_text
 import kpt.feature.cloudtodo.generated.resources.screens_cloudtodo_detail_intro
 import kpt.feature.cloudtodo.generated.resources.screens_cloudtodo_detail_title
 import kpt.feature.cloudtodo.generated.resources.screens_cloudtodo_outcome_applied_local_body
@@ -47,10 +49,15 @@ import kpt.feature.cloudtodo.generated.resources.screens_cloudtodo_outcome_block
 import kpt.feature.cloudtodo.generated.resources.screens_cloudtodo_outcome_blocked_unauthenticated
 import kpt.feature.cloudtodo.generated.resources.screens_cloudtodo_outcome_conflicted_body
 import kpt.feature.cloudtodo.generated.resources.screens_cloudtodo_outcome_conflicted_title
+import kpt.feature.cloudtodo.generated.resources.screens_cloudtodo_outcome_deleted_queued_body
+import kpt.feature.cloudtodo.generated.resources.screens_cloudtodo_outcome_deleted_queued_title
+import kpt.feature.cloudtodo.generated.resources.screens_cloudtodo_outcome_deleted_synced_body
+import kpt.feature.cloudtodo.generated.resources.screens_cloudtodo_outcome_deleted_synced_title
 import kpt.feature.cloudtodo.generated.resources.screens_cloudtodo_outcome_dismiss_text
 import kpt.feature.cloudtodo.generated.resources.screens_cloudtodo_outcome_failed_kept
 import kpt.feature.cloudtodo.generated.resources.screens_cloudtodo_outcome_failed_rolled_back
 import kpt.feature.cloudtodo.generated.resources.screens_cloudtodo_outcome_failed_title
+import kpt.feature.cloudtodo.generated.resources.screens_cloudtodo_outcome_reload_text
 import kpt.feature.cloudtodo.generated.resources.screens_cloudtodo_outcome_resolve_text
 import kpt.feature.cloudtodo.generated.resources.screens_cloudtodo_status_completed
 import kpt.feature.cloudtodo.generated.resources.screens_cloudtodo_status_not_completed
@@ -117,6 +124,7 @@ fun CloudTodoScreen(
                     todo = todo,
                     onToggleOptimistic = viewModel::onToggleOptimistic,
                     onCompleteOnline = viewModel::onCompleteOnline,
+                    onDeleteLocalFirst = viewModel::onDeleteLocalFirst,
                 )
             }
 
@@ -125,6 +133,7 @@ fun CloudTodoScreen(
                     outcome = it,
                     onDismiss = viewModel::onDismissOutcome,
                     onResolveConflict = onResolveConflict,
+                    onReload = viewModel::onReload,
                 )
             }
         }
@@ -136,6 +145,7 @@ internal fun TodoActions(
     todo: CloudTodo,
     onToggleOptimistic: (CloudTodo) -> Unit,
     onCompleteOnline: (CloudTodo) -> Unit,
+    onDeleteLocalFirst: (CloudTodo) -> Unit,
 ) {
     val sp = MaterialTheme.spacing
     Column(verticalArrangement = Arrangement.spacedBy(sp.md)) {
@@ -172,6 +182,14 @@ internal fun TodoActions(
             ) {
                 Text(stringResource(Res.string.screens_cloudtodo_complete_online_text))
             }
+            // DeleteSync — local row cleared NOW, network DELETE synced or tombstoned for the reconnect drain.
+            OutlinedButton(
+                onClick = { onDeleteLocalFirst(todo) },
+                modifier = Modifier.testTag(TestTags.CloudTodo.DELETE_LOCAL_FIRST),
+                colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
+            ) {
+                Text(stringResource(Res.string.screens_cloudtodo_delete_text))
+            }
         }
     }
 }
@@ -181,6 +199,7 @@ internal fun OutcomeCard(
     outcome: MutationOutcome,
     onDismiss: () -> Unit,
     onResolveConflict: () -> Unit,
+    onReload: () -> Unit,
 ) {
     val sp = MaterialTheme.spacing
     Card(
@@ -201,6 +220,14 @@ internal fun OutcomeCard(
                         modifier = Modifier.testTag(TestTags.CloudTodo.OUTCOME_RESOLVE),
                     ) {
                         Text(stringResource(Res.string.screens_cloudtodo_outcome_resolve_text))
+                    }
+                }
+                if (outcome is MutationOutcome.DeletedSynced || outcome is MutationOutcome.DeletedQueued) {
+                    Button(
+                        onClick = onReload,
+                        modifier = Modifier.testTag(TestTags.CloudTodo.OUTCOME_RELOAD),
+                    ) {
+                        Text(stringResource(Res.string.screens_cloudtodo_outcome_reload_text))
                     }
                 }
                 OutlinedButton(
@@ -224,6 +251,8 @@ private fun MutationOutcome.containerColor() = when (this) {
     is MutationOutcome.Blocked -> MaterialTheme.colorScheme.tertiaryContainer
     is MutationOutcome.Conflicted -> MaterialTheme.colorScheme.tertiaryContainer
     is MutationOutcome.Failed -> MaterialTheme.colorScheme.errorContainer
+    MutationOutcome.DeletedSynced -> MaterialTheme.colorScheme.secondaryContainer
+    MutationOutcome.DeletedQueued -> MaterialTheme.colorScheme.tertiaryContainer
 }
 
 @Composable
@@ -234,6 +263,8 @@ private fun MutationOutcome.title(): String = when (this) {
     is MutationOutcome.Blocked -> stringResource(Res.string.screens_cloudtodo_outcome_blocked_title)
     is MutationOutcome.Conflicted -> stringResource(Res.string.screens_cloudtodo_outcome_conflicted_title)
     is MutationOutcome.Failed -> stringResource(Res.string.screens_cloudtodo_outcome_failed_title)
+    MutationOutcome.DeletedSynced -> stringResource(Res.string.screens_cloudtodo_outcome_deleted_synced_title)
+    MutationOutcome.DeletedQueued -> stringResource(Res.string.screens_cloudtodo_outcome_deleted_queued_title)
 }
 
 @Composable
@@ -252,4 +283,6 @@ private fun MutationOutcome.body(): String = when (this) {
     } else {
         stringResource(Res.string.screens_cloudtodo_outcome_failed_kept, message)
     }
+    MutationOutcome.DeletedSynced -> stringResource(Res.string.screens_cloudtodo_outcome_deleted_synced_body)
+    MutationOutcome.DeletedQueued -> stringResource(Res.string.screens_cloudtodo_outcome_deleted_queued_body)
 }

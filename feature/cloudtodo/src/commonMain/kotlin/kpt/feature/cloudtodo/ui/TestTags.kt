@@ -36,6 +36,12 @@ object TestTags {
         /** The network-required complete control. */
         const val COMPLETE_ONLINE: String = "cloudtodo_complete_online"
 
+        /** The local-first delete (DeleteSync): row gone at once, network DELETE synced or tombstoned. */
+        const val DELETE_LOCAL_FIRST: String = "cloudtodo_delete_local_first"
+
+        /** "Reload from server" on a deleted outcome — refreshes the read stream (jsonplaceholder never persists). */
+        const val OUTCOME_RELOAD: String = "cloudtodo_outcome_reload"
+
         /**
          * The outcome banner, present only after a mutation resolves. Its absence is what a test asserts to prove a
          * write is still in flight.

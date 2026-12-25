@@ -36,4 +36,10 @@
     <string name="screens_cloudtodo_conflicts_empty_text">Geen onopgeloste conflicten.</string>
     <string name="screens_cloudtodo_conflict_accept_server_text">Serverversie behouden</string>
     <string name="screens_cloudtodo_conflict_retry_local_text">Mijn versie opnieuw proberen</string>
+    <string name="screens_cloudtodo_delete_text">Verwijderen (lokaal eerst)</string>
+    <string name="screens_cloudtodo_outcome_deleted_synced_title">Verwijderd · gesynchroniseerd</string>
+    <string name="screens_cloudtodo_outcome_deleted_synced_body">Direct uit elke lokale weergave verdwenen; de server bevestigde het verwijderen. jsonplaceholder bewaart niets, dus herladen brengt de demorij terug.</string>
+    <string name="screens_cloudtodo_outcome_deleted_queued_title">Verwijderd · in wachtrij</string>
+    <string name="screens_cloudtodo_outcome_deleted_queued_body">Direct uit elke lokale weergave verdwenen; het netwerkverwijderen is genoteerd en wordt opnieuw geprobeerd zodra er weer verbinding is.</string>
+    <string name="screens_cloudtodo_outcome_reload_text">Opnieuw laden van server</string>
 </resources>

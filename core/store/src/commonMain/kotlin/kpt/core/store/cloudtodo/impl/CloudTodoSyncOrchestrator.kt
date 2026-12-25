@@ -51,6 +51,10 @@ import org.mobilenativefoundation.store.store5.Bookkeeper
  *   as a plain lambda rather than a `CrashReporter` parameter so `core/store` (the Store5
  *   keystone) does not take a dependency on `core-base/observability`; the DI site in
  *   `core/data` passes the real reporter in.
+ * @param retryDelete Re-issues a tombstoned network DELETE (`DeleteSync.retry`) for a key under
+ *   [CLOUD_TODO_DELETE_KEY_PREFIX]; returns true when it landed. Null when the feature has no
+ *   delete path. Deletes live under their own prefix because a deleted row has no payload for the
+ *   write replay to rebuild — the two kinds of tombstone must never be confused.
  */
 class CloudTodoSyncOrchestrator(
     private val scope: CoroutineScope,
@@ -62,6 +66,7 @@ class CloudTodoSyncOrchestrator(
     private val retryOnStatus: RetryOnNetworkStatus = RetryOnNetworkStatus.OnlineOnly,
     private val retryPolicy: RetryPolicy = RetryPolicy(),
     private val onReplayError: (Throwable) -> Unit = {},
+    private val retryDelete: (suspend (CloudTodoKey) -> Boolean)? = null,
 ) {
 
     /**
@@ -87,14 +92,19 @@ class CloudTodoSyncOrchestrator(
      * payload. A key that fails again keeps its bookkeeper entry and is picked up by the
      * next online edge, so the backlog drains across reconnects instead of spinning here.
      *
-     * @return the number of keys successfully replayed.
+     * @return the number of keys successfully replayed (writes and deletes together).
      */
     suspend fun retryPending(): Int {
         // Resolve the replayable keys FIRST. A key that belongs to another store, or whose failure
         // a concurrent successful write already cleared, never enters the replay loop — so that
         // loop has exactly one job and one exit instead of four interleaved jumps.
         val replayable = mutableListOf<CloudTodoKey>()
+        val pendingDeletes = mutableListOf<CloudTodoKey>()
         for (raw in bookkeeperDao.pendingKeys()) {
+            raw.toCloudTodoDeleteKeyOrNull()?.let {
+                pendingDeletes += it
+                return@let
+            }
             val key = raw.toCloudTodoKeyOrNull() ?: continue // another store's key — not ours
             // Re-check through the Bookkeeper itself: pendingKeys() is a snapshot, and a
             // concurrent successful write may have cleared this key since we read it.
@@ -108,6 +118,13 @@ class CloudTodoSyncOrchestrator(
         replayable.take(retryPolicy.maxAttempts).forEachIndexed { index, key ->
             delay(retryPolicy.delayFor(index))
             if (replayOne(key)) replayed++
+        }
+        // Deletes replay through DeleteSync, which owns their tombstones (cleared only on success).
+        val retry = retryDelete
+        if (retry != null) {
+            pendingDeletes.take(retryPolicy.maxAttempts).forEach { key ->
+                if (runCatching { retry(key) }.onFailure(onReplayError).getOrDefault(false)) replayed++
+            }
         }
         return replayed
     }
@@ -147,5 +164,21 @@ fun String.toCloudTodoKeyOrNull(): CloudTodoKey? =
         ?.toIntOrNull()
         ?.let(::CloudTodoKey)
 
+/**
+ * Parse a DELETE-tombstone bookkeeper key back into a [CloudTodoKey], or `null` for any other row.
+ * Must stay in step with the `keySerializer` in `provideCloudTodoDeleteBookkeeper` (core/data).
+ */
+fun String.toCloudTodoDeleteKeyOrNull(): CloudTodoKey? =
+    removePrefix(CLOUD_TODO_DELETE_KEY_PREFIX)
+        .takeIf { it != this }
+        ?.toIntOrNull()
+        ?.let(::CloudTodoKey)
+
 /** Namespace for this store's Bookkeeper rows, so a failed-write scan can tell them from another store's. */
 const val CLOUD_TODO_KEY_PREFIX = "cloudTodo:"
+
+/**
+ * Namespace for pending network-DELETE tombstones — distinct from writes, which rebuild a payload
+ * that a deleted row no longer has.
+ */
+const val CLOUD_TODO_DELETE_KEY_PREFIX = "cloudTodoDelete:"

@@ -255,9 +255,9 @@ capabilities:
     entry: core-base/store/src/commonMain/kotlin/kpt/core/base/store/submit/IdempotencyKey.kt
     symbol: IdempotencyKey
     docs: core/store/CONSUMPTION.md
-    status: api-only
-    reason: "no demo sends an idempotency key yet — cloud sync of Money Toolkit records is the home"
-    planned_in: KMPPT-138
+    status: showcased
+    showcases:
+      - core/store/src/commonMain/kotlin/kpt/core/store/cloudtodo/impl/CloudTodoIdempotency.kt
 
   - id: delete-sync
     need: "Delete locally now, propagate the delete when online, reconcile if the server disagrees"
@@ -265,9 +265,11 @@ capabilities:
     entry: core-base/store/src/commonMain/kotlin/kpt/core/base/store/mutation/delete/DeleteSync.kt
     symbol: DeleteSync
     docs: core/store/CONSUMPTION.md
-    status: api-only
-    reason: "the demos delete through plain SubmitHandler against local tables; a remote-backed delete lands with cloud sync"
-    planned_in: KMPPT-138
+    status: showcased
+    showcases:
+      - core/data/src/commonMain/kotlin/kpt/core/data/cloudtodo/CloudTodoDataProviders.kt
+      - core/data/src/commonMain/kotlin/kpt/core/data/cloudtodo/impl/CloudTodoRepositoryImpl.kt
+      - feature/cloudtodo/src/commonMain/kotlin/kpt/feature/cloudtodo/ui/CloudTodoViewModel.kt
 
   - id: push-store
     need: "Feed a realtime channel (WebSocket / SSE / FCM data) into a store — insert, update by merge strategy, delete"

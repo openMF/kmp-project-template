@@ -307,7 +307,7 @@ data class CloudTodo(
 ```
 A cloud-synced todo — the toolkit's MUTABLE (offline-write) Store5 archetype showcase.
 
-<details><summary>Used in the template — <code>feature/cloudtodo/src/commonMain/kotlin/kpt/feature/cloudtodo/ui/CloudTodoScreen.kt:92</code></summary>
+<details><summary>Used in the template — <code>feature/cloudtodo/src/commonMain/kotlin/kpt/feature/cloudtodo/ui/CloudTodoScreen.kt:99</code></summary>
 
 ```kotlin
         onNavigationIconClick = onBackClick,

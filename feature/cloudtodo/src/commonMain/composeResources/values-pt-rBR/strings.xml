@@ -36,4 +36,10 @@
     <string name="screens_cloudtodo_conflicts_empty_text">Nenhum conflito pendente.</string>
     <string name="screens_cloudtodo_conflict_accept_server_text">Manter versão do servidor</string>
     <string name="screens_cloudtodo_conflict_retry_local_text">Tentar minha versão</string>
+    <string name="screens_cloudtodo_delete_text">Excluir (local primeiro)</string>
+    <string name="screens_cloudtodo_outcome_deleted_synced_title">Excluído · sincronizado</string>
+    <string name="screens_cloudtodo_outcome_deleted_synced_body">Sumiu de toda leitura local na hora; o servidor confirmou a exclusão. O jsonplaceholder nunca persiste, então recarregar traz a linha de demonstração de volta.</string>
+    <string name="screens_cloudtodo_outcome_deleted_queued_title">Excluído · na fila</string>
+    <string name="screens_cloudtodo_outcome_deleted_queued_body">Sumiu de toda leitura local na hora; a exclusão na rede ficou marcada e será repetida quando a conexão voltar.</string>
+    <string name="screens_cloudtodo_outcome_reload_text">Recarregar do servidor</string>
 </resources>

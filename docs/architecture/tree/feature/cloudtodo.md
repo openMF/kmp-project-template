@@ -23,10 +23,10 @@ a write that fails offline is recorded by the RoomBookkeeper and retried on reco
 prove that path works, which is why it is deliberately trivial in every other respect — one boolean on
 one entity. A richer demo would hide the mechanism it is meant to demonstrate.
 
-<!-- api-docs:begin module=feature/cloudtodo sha=a4357dfb0e591102f3b66f05952b80cbbed7c0c6 -->
+<!-- api-docs:begin module=feature/cloudtodo sha=e477262a8c62ab722d9267de49e18ba85c79a2d8 -->
 ## API reference
 
-_Generated from `feature/cloudtodo` at tree `a4357dfb0e59` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/cloudtodo` at tree `e477262a8c62` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published
@@ -84,7 +84,7 @@ fun CloudTodoScreen(
 ```kotlin
 class CloudTodoViewModel(
 ```
-MUTABLE-archetype write-path ViewModel — the reference implementation for driving `kpt.core.base.store.mutation.MutationGateway` from a screen.
+MUTABLE-archetype write-path ViewModel — the reference implementation for driving `kpt.core.base.store.mutation.MutationGateway` from a screen, and the home of the `delete-sync` + `idempotent-submit` showcases.
 
 <details><summary>Used in the template — <code>feature/cloudtodo/src/commonMain/kotlin/kpt/feature/cloudtodo/di/CloudTodoModule.kt:25</code></summary>
 
@@ -102,7 +102,7 @@ sealed interface MutationOutcome
 ```
 Renderable outcome of the last write.
 
-<details><summary>Used in the template — <code>feature/cloudtodo/src/commonMain/kotlin/kpt/feature/cloudtodo/ui/CloudTodoScreen.kt:181</code></summary>
+<details><summary>Used in the template — <code>feature/cloudtodo/src/commonMain/kotlin/kpt/feature/cloudtodo/ui/CloudTodoScreen.kt:199</code></summary>
 
 ```kotlin
 @Composable
@@ -110,8 +110,8 @@ internal fun OutcomeCard(
     outcome: MutationOutcome,
     onDismiss: () -> Unit,
     onResolveConflict: () -> Unit,
+    onReload: () -> Unit,
 ) {
-    val sp = MaterialTheme.spacing
 ```
 
 </details>
@@ -146,11 +146,13 @@ Append-only test-tag registry for the cloud-todo feature. Consumed by Compose UI
 - `const val SUMMARY: String = "cloudtodo_summary"` — The todo summary block.
 - `const val TOGGLE_OPTIMISTIC: String = "cloudtodo_toggle_optimistic"` — The optimistic-toggle control — the one that writes locally first and syncs after, so it succeeds offline.
 - `const val COMPLETE_ONLINE: String = "cloudtodo_complete_online"` — The network-required complete control.
+- `const val DELETE_LOCAL_FIRST: String = "cloudtodo_delete_local_first"` — The local-first delete (DeleteSync): row gone at once, network DELETE synced or tombstoned.
+- `const val OUTCOME_RELOAD: String = "cloudtodo_outcome_reload"` — "Reload from server" on a deleted outcome — refreshes the read stream (jsonplaceholder never persists).
 - `const val OUTCOME: String = "cloudtodo_outcome"` — The outcome banner, present only after a mutation resolves. Its absence is what a test asserts to prove a write is still in flight.
 - `const val OUTCOME_DISMISS: String = "cloudtodo_outcome_dismiss"` — The banner's dismiss control.
 - `const val OUTCOME_RESOLVE: String = "cloudtodo_outcome_resolve"` — Its resolve-conflict control.
 
 ---
 
-_5 type(s), 11 function(s)/property(ies); 16 carry KDoc at source; 0 authored example(s); 4 live call site(s)._
+_5 type(s), 13 function(s)/property(ies); 18 carry KDoc at source; 0 authored example(s); 4 live call site(s)._
 <!-- api-docs:end -->

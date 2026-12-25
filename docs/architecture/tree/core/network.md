@@ -28,10 +28,10 @@ _Authored prose below this marker is preserved by the scaffolder._
 point is enough to put its host on the web relay allowlist. How the relay works and when to choose
 `direct`: [`core-base/network`](../core-base/network.md#web-cors--relay-by-default-direct-as-an-opt-in).
 
-<!-- api-docs:begin module=core/network sha=1c3ef50c473f3892d8434c3c8aa7941c3f165c64 -->
+<!-- api-docs:begin module=core/network sha=e3dbc5c55e9030b07d8dae26343dcd362146bbd5 -->
 ## API reference
 
-_Generated from `core/network` at tree `1c3ef50c473f` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/network` at tree `e3dbc5c55e90` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/network/src/commonMain/kotlin/kpt/core/network/coingecko/api/CoinGeckoApi.kt`
@@ -502,24 +502,25 @@ Single observation row from FRED. `value` arrives as a string because FRED uses 
 ```kotlin
 interface JsonPlaceholderApi
 ```
-jsonplaceholder `/todos` — a free WRITABLE demo REST API (POST/PUT accepted, echoed back).
+jsonplaceholder `/todos` — a free WRITABLE demo REST API (POST/PUT/DELETE accepted, echoed back).
 
-<details><summary>Used in the template — <code>core/data/src/commonTest/kotlin/kpt/core/data/cloudtodo/CloudTodoRepositoryTest.kt:90</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/cloudtodo/CloudTodoDataProviders.kt:70</code></summary>
 
 ```kotlin
-}
-
-private class FakeJsonPlaceholderApi : JsonPlaceholderApi {
-    var updateCalled = false
-    override suspend fun getTodo(id: Int): CloudTodoDto =
-        CloudTodoDto(id = id, title = "todo-$id", completed = false)
-    override suspend fun updateTodo(id: Int, todo: CloudTodoDto): CloudTodoDto {
+fun provideCloudTodoDeleteSync(
+    @FromStore(AppStoreIds.CloudTodo) readStore: Store<CloudTodoKey, CloudTodo>,
+    api: JsonPlaceholderApi,
+    @FromQualifier(CLOUD_TODO_DELETE_BOOKKEEPER) deleteBookkeeper: Bookkeeper<CloudTodoKey>,
+    networkMonitor: NetworkMonitor,
+): DeleteSync<CloudTodoKey> = DeleteSync(
+    clearLocal = { key -> readStore.clear(key) },
 ```
 
 </details>
 
 - `suspend fun getTodo(@Path("id") id: Int): CloudTodoDto` — One todo by id.
-- `suspend fun updateTodo(@Path("id") id: Int, @Body todo: CloudTodoDto): CloudTodoDto` — Write-back (`PUT /todos/{id}`) — jsonplaceholder echoes the body as if persisted.
+- `suspend fun updateTodo(` — Write-back (`PUT /todos/{id}`) — jsonplaceholder echoes the body as if persisted.
+- `suspend fun deleteTodo(@Path("id") id: Int)` — Remote delete (`DELETE /todos/{id}`) — jsonplaceholder answers 200 and forgets; it never persists.
 
 ### `core/network/src/commonMain/kotlin/kpt/core/network/jsonplaceholder/dto/CloudTodoDto.kt`
 
@@ -528,16 +529,16 @@ data class CloudTodoDto(
 ```
 Wire shape for jsonplaceholder `/todos`.
 
-<details><summary>Used in the template — <code>core/data/src/commonTest/kotlin/kpt/core/data/cloudtodo/CloudTodoRepositoryTest.kt:92</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonTest/kotlin/kpt/core/data/cloudtodo/CloudTodoRepositoryTest.kt:154</code></summary>
 
 ```kotlin
-private class FakeJsonPlaceholderApi : JsonPlaceholderApi {
-    var updateCalled = false
+    val idempotencyKeys = mutableListOf<String>()
+    val deleted = mutableListOf<Int>()
     override suspend fun getTodo(id: Int): CloudTodoDto =
         CloudTodoDto(id = id, title = "todo-$id", completed = false)
-    override suspend fun updateTodo(id: Int, todo: CloudTodoDto): CloudTodoDto {
+    override suspend fun updateTodo(id: Int, todo: CloudTodoDto, idempotencyKey: String): CloudTodoDto {
         updateCalled = true
-        return todo // the server echoes the write back
+        idempotencyKeys += idempotencyKey
 ```
 
 </details>
@@ -684,5 +685,5 @@ Custom serializer that destructures the World Bank's `[metadata, observations[]]
 
 ---
 
-_32 type(s), 37 function(s)/property(ies); 58 carry KDoc at source; 3 authored example(s); 25 live call site(s)._
+_32 type(s), 38 function(s)/property(ies); 59 carry KDoc at source; 3 authored example(s); 25 live call site(s)._
 <!-- api-docs:end -->

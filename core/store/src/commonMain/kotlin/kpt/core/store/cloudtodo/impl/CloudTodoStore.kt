@@ -68,6 +68,10 @@ fun provideCloudTodoReadStore(
  * resolved value back. Its default [ConflictStrategy.ClientWins] keeps the user's offline toggle
  * authoritative (offline-first); the resolver also reports whether the two sides genuinely
  * diverged, which is what a `MutationResult.Conflicted` outcome is derived from.
+ *
+ * Idempotent submit: every `PUT` carries an `Idempotency-Key` from [CloudTodoIdempotency] — the same
+ * key for the same intent until the server answers, so the Bookkeeper's replay of a write that failed
+ * offline is recognisable as the SAME write, not a second one.
  */
 @StoreProvider(id = "cloudTodoMutable", logout = false)
 fun provideCloudTodoStore(
@@ -76,6 +80,7 @@ fun provideCloudTodoStore(
     bookkeeper: Bookkeeper<CloudTodoKey>,
 ): MutableStore<CloudTodoKey, CloudTodo> {
     val conflictResolver = CloudTodoConflictResolver()
+    val idempotency = CloudTodoIdempotency()
 
     val converter = Converter.Builder<CloudTodoDto, CloudTodoEntity, CloudTodo>()
         // fetch -> SoT: network DTO mapped through domain to the Room entity.
@@ -86,7 +91,10 @@ fun provideCloudTodoStore(
 
     val updater = Updater.by<CloudTodoKey, CloudTodo, CloudTodoDto>(
         post = { key: CloudTodoKey, value: CloudTodo ->
-            val serverEcho = api.updateTodo(key.id, CloudTodoDto.fromDomain(value)).toDomain()
+            // Same key until this intent lands — a throw here keeps it for the Bookkeeper's replay.
+            val idempotencyKey = idempotency.keyFor(key)
+            val serverEcho = api.updateTodo(key.id, CloudTodoDto.fromDomain(value), idempotencyKey).toDomain()
+            idempotency.clear(key)
             val resolution = conflictResolver.resolve(server = serverEcho, client = value)
             UpdaterResult.Success.Typed(CloudTodoDto.fromDomain(resolution.value))
         },

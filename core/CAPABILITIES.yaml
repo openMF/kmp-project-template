@@ -775,9 +775,9 @@ capabilities:
     entry: core-base/sync/src/commonMain/kotlin/kpt/core/base/sync/infra/Notifier.kt
     symbol: Notifier
     docs: core-base/sync/README.md
-    status: api-only
-    reason: "the façade exists; the bills reminder still schedules through WorkScheduler directly — the subscriptions reminder worker is the home"
-    planned_in: KMPPT-135
+    status: showcased
+    showcases:
+      - feature/bills/src/commonMain/kotlin/kpt/feature/bills/notification/BillNotificationGateway.kt
 
   - id: local-notifications
     need: "Post a local notification, now or on a schedule"

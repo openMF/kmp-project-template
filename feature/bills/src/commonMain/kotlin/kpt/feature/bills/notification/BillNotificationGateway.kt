@@ -9,23 +9,14 @@
  */
 package kpt.feature.bills.notification
 
-import kpt.core.base.sync.NotificationContent
 import kpt.core.base.sync.WorkScheduler
+import kpt.core.base.sync.infra.Notifier
 import kotlin.time.Clock
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.ExperimentalTime
 
-/**
- * Feature-local boundary over bill-reminder scheduling.
- *
- * The ViewModel layer depends on this small `interface` (mockable in tests) while production wiring
- * routes to [BillNotificationGatewayImpl], which schedules through the cross-platform `sync`
- * [WorkScheduler] (worker-kmp for delivery + KMPNotifier for the actual notification) — so there is
- * NO per-platform `expect/actual` scheduler and NO WorkManager/UNUserNotificationCenter plumbing in
- * this module. Keeping the seam in `feature/bills` (banking-domain-specific) keeps the framework lean.
- */
+/** Schedules, replaces and cancels the one-shot notification that reminds the user a bill is due. */
 interface BillNotificationGateway {
-
     /** Schedule (or replace) a notification for the given bill. */
     suspend fun schedule(bill: BillReminderSchedule)
 
@@ -37,14 +28,14 @@ interface BillNotificationGateway {
 }
 
 /**
- * Production gateway — maps [BillReminderSchedule] onto the `sync` [WorkScheduler]:
- *  - **schedule** enqueues a unique-named notification (REPLACE on re-schedule) tagged both with a
- *    per-bill tag and the shared [TAG_BILL_REMINDER], with `initialDelay = triggerAt - now`.
- *  - **cancel** cancels the per-bill tag; **cancelAll** cancels the shared tag.
- *
- * Wired in [kpt.feature.bills.di.BillsModule].
+ * Maps bill reminders onto the cross-platform `sync` infra. Per-bill scheduling and cancellation go through
+ * the [Notifier] façade — the notifier capability showcase (KMPPT-128): `scheduleAfter` claims the bill's
+ * replaceable slot by [uniqueName][BillNotificationGatewayImpl.Companion.uniqueName], and `cancel` drops it
+ * by that same name. [cancelAll] is the one operation the façade cannot express — it clears a WHOLE tag at
+ * once, with no id in hand — so it stays on the lower-level [WorkScheduler] by [TAG_BILL_REMINDER].
  */
 class BillNotificationGatewayImpl(
+    private val notifier: Notifier,
     private val workScheduler: WorkScheduler,
 ) : BillNotificationGateway {
 
@@ -53,19 +44,17 @@ class BillNotificationGatewayImpl(
         val delayMs = bill.triggerAtMs - Clock.System.now().toEpochMilliseconds()
         // Past instant — silently drop; callers re-compute the next occurrence.
         if (delayMs <= 0L) return
-        workScheduler.scheduleNotification(
-            content = NotificationContent(
-                title = bill.title,
-                body = bill.body,
-                channelId = CHANNEL_ID,
-            ),
+        notifier.scheduleAfter(
+            title = bill.title,
+            body = bill.body,
             delay = delayMs.milliseconds,
             uniqueName = uniqueName(bill.billId),
+            channelId = CHANNEL_ID,
             tags = listOf(TAG_BILL_REMINDER, tagFor(bill.billId)),
         )
     }
 
-    override suspend fun cancel(billId: String) = workScheduler.cancelWorkByTag(tagFor(billId))
+    override suspend fun cancel(billId: String) = notifier.cancel(uniqueName(billId))
 
     override suspend fun cancelAll() = workScheduler.cancelWorkByTag(TAG_BILL_REMINDER)
 
@@ -80,7 +69,7 @@ class BillNotificationGatewayImpl(
         /** Per-bill unique-work name — re-scheduling the same id REPLACEs the prior request. */
         fun uniqueName(billId: String): String = "bill_reminder_$billId"
 
-        /** Per-bill cancel tag — [cancel] targets just this bill's pending request. */
+        /** Per-bill cancel tag — carried so [cancelAll]'s tag sweep still reaches this bill's request. */
         fun tagFor(billId: String): String = "bill_reminder_$billId"
     }
 }

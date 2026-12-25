@@ -41,16 +41,16 @@ public enum class WorkMode
 ```
 Whether work runs as foreground (user-visible — notification + expedited quota request) or background (silent). On platforms other than Android the distinction collapses to a single execution mode — see `WorkScheduler` KDoc.
 
-<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/LoanReminderUseCase.kt:63</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonTest/kotlin/kpt/feature/bills/notification/BillNotificationGatewayTest.kt:79</code></summary>
 
 ```kotlin
-            ),
-            delay = delayFromNow,
-            mode = WorkMode.Foreground,
-        )
-    }
-
-    /**
+            content: NotificationContent,
+            delay: Duration,
+            mode: WorkMode,
+            uniqueName: String?,
+            tags: List<String>,
+        ): WorkHandle = fail("the gateway schedules through the Notifier, not the scheduler")
+        override fun observeWork(handle: WorkHandle): Flow<WorkStatus> = emptyFlow()
 ```
 
 </details>
@@ -60,16 +60,16 @@ public data class WorkHandle(
 ```
 Reified result handle of a `WorkScheduler` call. Returned by all enqueue + schedule methods. The `uniqueName` is populated for unique-named enqueues (e.g. data sync); null for one-off notification scheduling.
 
-<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/LoanReminderUseCase.kt:53</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonTest/kotlin/kpt/feature/bills/notification/BillNotificationGatewayTest.kt:47</code></summary>
 
 ```kotlin
-     *   past; otherwise the [WorkHandle] for the scheduled notification.
-     */
-    public suspend fun scheduleDueDateReminder(loan: Loan): WorkHandle? {
-        val dueInstant = loan.nextDueDate.atStartOfDayIn(timeZone)
-        val delayFromNow = dueInstant - now() - 1.days
-        if (delayFromNow.isNegative()) return null
-        return scheduler.scheduleNotification(
+            uniqueName: String?,
+            tags: List<String>,
+        ): WorkHandle = fail("bill reminders never post immediately")
+        override suspend fun scheduleAfter(
+            title: String,
+            body: String,
+            delay: Duration,
 ```
 
 </details>
@@ -79,16 +79,16 @@ public enum class WorkStatus
 ```
 Observable lifecycle state of an enqueued `WorkRequest`. Mirrors `WorkInfo.State` in worker-kmp; collapsed to the user-meaningful slice the `WorkScheduler.observeWork` caller cares about.
 
-<details><summary>Used in the template — <code>feature/loans/src/commonTest/kotlin/kpt/feature/loans/LoanReminderUseCaseTest.kt:65</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonTest/kotlin/kpt/feature/bills/notification/BillNotificationGatewayTest.kt:83</code></summary>
 
 ```kotlin
+            tags: List<String>,
+        ): WorkHandle = fail("the gateway schedules through the Notifier, not the scheduler")
+        override fun observeWork(handle: WorkHandle): Flow<WorkStatus> = emptyFlow()
+        override suspend fun cancelWork(handle: WorkHandle) = fail("the gateway cancels by name or tag")
+        override suspend fun cancelWorkByTag(tag: String) {
+            cancelledTags += tag
         }
-
-        override fun observeWork(handle: WorkHandle): Flow<WorkStatus> = flowOf(WorkStatus.Pending)
-        override suspend fun cancelWork(handle: WorkHandle) = Unit
-        override suspend fun cancelWorkByTag(tag: String) = Unit
-
-        override suspend fun enqueueUniqueData(
 ```
 
 </details>
@@ -98,16 +98,16 @@ public data class NotificationContent(
 ```
 Content for a one-off notification scheduled via `WorkScheduler.scheduleNotification`.
 
-<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/notification/BillNotificationGateway.kt:57</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonTest/kotlin/kpt/feature/bills/notification/BillNotificationGatewayTest.kt:77</code></summary>
 
 ```kotlin
-        if (delayMs <= 0L) return
-        workScheduler.scheduleNotification(
-            content = NotificationContent(
-                title = bill.title,
-                body = bill.body,
-                channelId = CHANNEL_ID,
-            ),
+        val cancelledTags = mutableListOf<String>()
+        override suspend fun scheduleNotification(
+            content: NotificationContent,
+            delay: Duration,
+            mode: WorkMode,
+            uniqueName: String?,
+            tags: List<String>,
 ```
 
 </details>
@@ -136,7 +136,7 @@ public data class WorkConstraints(
 ```
 Preconditions a scheduled data-work unit must meet before the platform runs it.
 
-<details><summary>Used in the template — <code>feature/loans/src/commonTest/kotlin/kpt/feature/loans/LoanReminderUseCaseTest.kt:72</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonTest/kotlin/kpt/feature/bills/notification/BillNotificationGatewayTest.kt:91</code></summary>
 
 ```kotlin
             workerClassName: String,
@@ -145,7 +145,7 @@ Preconditions a scheduled data-work unit must meet before the platform runs it.
             input: Map<String, Any?>,
             policy: UniqueWorkPolicy,
             tags: List<String>,
-        ): WorkHandle = WorkHandle(id = fixedId, uniqueName = uniqueName)
+        ): WorkHandle = fail("not a data worker")
 ```
 
 </details>
@@ -155,16 +155,16 @@ public enum class UniqueWorkPolicy
 ```
 What to do when a one-shot UNIQUE data-work is enqueued while one under the same name is pending.
 
-<details><summary>Used in the template — <code>feature/loans/src/commonTest/kotlin/kpt/feature/loans/LoanReminderUseCaseTest.kt:74</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonTest/kotlin/kpt/feature/bills/notification/BillNotificationGatewayTest.kt:93</code></summary>
 
 ```kotlin
             constraints: WorkConstraints,
             input: Map<String, Any?>,
             policy: UniqueWorkPolicy,
             tags: List<String>,
-        ): WorkHandle = WorkHandle(id = fixedId, uniqueName = uniqueName)
-
+        ): WorkHandle = fail("not a data worker")
         override suspend fun schedulePeriodicData(
+            workerClassName: String,
 ```
 
 </details>
@@ -194,11 +194,11 @@ class LoanReminderUseCase(private val scheduler: WorkScheduler) {
 
 </details>
 
-<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/notification/BillNotificationGateway.kt:48</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/notification/BillNotificationGateway.kt:39</code></summary>
 
 ```kotlin
- */
 class BillNotificationGatewayImpl(
+    private val notifier: Notifier,
     private val workScheduler: WorkScheduler,
 ) : BillNotificationGateway {
 
@@ -410,16 +410,16 @@ public interface Notifier
 ```
 The single, discoverable local-notification surface — the notification-side façade that `SyncManager` and `DraftSyncManager` are for the sync/draft worker groups.
 
-<details><summary>Used in the template — <code>core-base/sync/src/commonMain/kotlin/kpt/core/base/sync/WorkerUtils.kt:112</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/notification/BillNotificationGateway.kt:38</code></summary>
 
 ```kotlin
-    val koin = KoinPlatform.getKoin()
-    koin.get<DispatcherManager>().appScope.launch {
-        koin.get<Notifier>().notifyNow(
-            title = title,
-            body = body,
-            channelId = channelId,
-            uniqueName = uniqueName,
+ */
+class BillNotificationGatewayImpl(
+    private val notifier: Notifier,
+    private val workScheduler: WorkScheduler,
+) : BillNotificationGateway {
+
+    @OptIn(ExperimentalTime::class)
 ```
 
 </details>

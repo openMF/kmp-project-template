@@ -1,9 +1,9 @@
 # `feature/bills/`
 
 > Part of [`feature/`](../feature.md)  
-> **Measured:** 43 tracked files — 21× `.kt`, 20× `.xml`, 1× `.md`, 1× `.kts`
+> **Measured:** 44 tracked files — 22× `.kt`, 20× `.xml`, 1× `.md`, 1× `.kts`
 
-**21 Kotlin files** — 2 screen(s), 2 ViewModel(s).
+**22 Kotlin files** — 2 screen(s), 2 ViewModel(s).
 
 Screens: `AddOrEditBillReminderScreen`, `BillRemindersListScreen`
 
@@ -29,10 +29,10 @@ seam, so the feature spans `core/data` and `core/platform` rather than staying i
 `dueDay` is a day-of-month clamped to the month's length at read time, so 31 is safe in February — the
 kind of detail a screen must not re-derive per render.
 
-<!-- api-docs:begin module=feature/bills sha=bbfdf80116c72fcaabfff7f6737a247373a3e7d9 -->
+<!-- api-docs:begin module=feature/bills sha=10e69be5969a0f587866def96d5bb7a63a030db0 -->
 ## API reference
 
-_Generated from `feature/bills` at tree `bbfdf80116c7` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/bills` at tree `10e69be5969a` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published
@@ -79,14 +79,14 @@ Wires the bills graph into a parent `NavGraphBuilder`. Mirrors `alertsGraph` —
 ```kotlin
 interface BillNotificationGateway
 ```
-Feature-local boundary over bill-reminder scheduling.
+Schedules, replaces and cancels the one-shot notification that reminds the user a bill is due.
 
 <details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/di/BillsModule.kt:35</code></summary>
 
 ```kotlin
     // BillNotificationGateway maps bill reminders onto the cross-platform `sync` WorkScheduler
     // (provided by SyncModule) — no per-platform scheduler module to include here anymore.
-    single<BillNotificationGateway> { BillNotificationGatewayImpl(get()) }
+    single<BillNotificationGateway> { BillNotificationGatewayImpl(notifier = get(), workScheduler = get()) }
 
     viewModel { BillRemindersListViewModel(repository = get(), scheduler = get()) }
     viewModel { (billId: String?) ->
@@ -102,14 +102,14 @@ Feature-local boundary over bill-reminder scheduling.
 ```kotlin
 class BillNotificationGatewayImpl(
 ```
-Production gateway — maps `BillReminderSchedule` onto the `sync` `WorkScheduler`: - **schedule** enqueues a unique-named notification (REPLACE on re-schedule) tagged both with a per-bill tag and the shared `TAG_BILL_REMINDER`, with `initialDelay = triggerAt - now`. - **cancel** cancels the per-bill tag; **cancelAll** cancels the shared tag. Wired in `kpt.feature.bills.di.BillsModule`.
+Maps bill reminders onto the cross-platform `sync` infra.
 
 <details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/di/BillsModule.kt:35</code></summary>
 
 ```kotlin
     // BillNotificationGateway maps bill reminders onto the cross-platform `sync` WorkScheduler
     // (provided by SyncModule) — no per-platform scheduler module to include here anymore.
-    single<BillNotificationGateway> { BillNotificationGatewayImpl(get()) }
+    single<BillNotificationGateway> { BillNotificationGatewayImpl(notifier = get(), workScheduler = get()) }
 
     viewModel { BillRemindersListViewModel(repository = get(), scheduler = get()) }
     viewModel { (billId: String?) ->
@@ -125,10 +125,10 @@ data class BillReminderSchedule(
 ```
 Feature-local payload describing a single bill-reminder notification.
 
-<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/notification/BillNotificationGateway.kt:30</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/notification/BillNotificationGateway.kt:21</code></summary>
 
 ```kotlin
-
+interface BillNotificationGateway {
     /** Schedule (or replace) a notification for the given bill. */
     suspend fun schedule(bill: BillReminderSchedule)
 
@@ -190,7 +190,7 @@ Read-side ViewModel for the Bill Reminders dashboard.
 <details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/di/BillsModule.kt:37</code></summary>
 
 ```kotlin
-    single<BillNotificationGateway> { BillNotificationGatewayImpl(get()) }
+    single<BillNotificationGateway> { BillNotificationGatewayImpl(notifier = get(), workScheduler = get()) }
 
     viewModel { BillRemindersListViewModel(repository = get(), scheduler = get()) }
     viewModel { (billId: String?) ->

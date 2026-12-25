@@ -130,7 +130,7 @@ A feature module depends on `core/data`, `core/store`, `core/model`, `core/domai
 | `background-work` | work that outlives the screen | `core-base/sync` · `WorkScheduler` | showcased — `BillNotificationGateway`, `LoanReminderUseCase` |
 | `local-notifications` | post a local notification | `core-base/sync` · `NotificationWorker` | showcased — `ForkWorkerDeclarations` |
 | `sync-manager` | sync now, is one running, drain drafts | `core-base/sync` · `SyncManager` | showcased — `LoansModule` |
-| `notifier` | notify now / after / periodically from common code | `core-base/sync` · `Notifier` | api-only → KMPPT-135 |
+| `notifier` | notify now / after / periodically from common code | `core-base/sync` · `Notifier` | `feature/bills` `BillNotificationGateway` schedules + cancels each reminder through the façade |
 | `data-sync-worker` | refresh every Syncable repository in the background | `core/sync` · `DataSyncWorker` | showcased — `KoinExt` |
 | `syncable-repository` | take part in the background sync | `core-base/data` · `Syncable` | showcased — `CurrencyRepository` |
 

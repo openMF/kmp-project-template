@@ -30,7 +30,7 @@ class PersonalLoansListScreenUiTest {
 
     @Test
     fun fabIsDisplayed() = runComposeUiTest {
-        val viewModel = PersonalLoansListViewModel(FakeLoanRepository())
+        val viewModel = PersonalLoansListViewModel(FakeLoanRepository(), recordingLoansTracker(), RecordingToast())
         setContent {
             KptTheme {
                 PersonalLoansListScreen(

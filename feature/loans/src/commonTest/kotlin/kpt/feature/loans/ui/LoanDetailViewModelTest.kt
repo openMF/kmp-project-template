@@ -42,7 +42,7 @@ class LoanDetailViewModelTest {
     @Test
     fun unknownLoanIdEmitsEmpty() = runTest {
         val repo = FakeLoanRepository()
-        val vm = LoanDetailViewModel(repository = repo, loanId = "missing")
+        val vm = LoanDetailViewModel(repository = repo, tracker = recordingLoansTracker(), loanId = "missing")
 
         vm.loan.state.test {
             var item = awaitItem()
@@ -57,7 +57,7 @@ class LoanDetailViewModelTest {
         val repo = FakeLoanRepository()
         val loan = sampleLoan(id = "L1", name = "Mortgage")
         repo.upsert(loan)
-        val vm = LoanDetailViewModel(repository = repo, loanId = "L1")
+        val vm = LoanDetailViewModel(repository = repo, tracker = recordingLoansTracker(), loanId = "L1")
 
         vm.loan.state.test {
             // Skip Loading.
@@ -89,7 +89,7 @@ class LoanDetailViewModelTest {
         val repo = FakeLoanRepository()
         val loan = sampleLoan(id = "L2", name = "Car Loan")
         repo.upsert(loan)
-        val vm = LoanDetailViewModel(repository = repo, loanId = "L2")
+        val vm = LoanDetailViewModel(repository = repo, tracker = recordingLoansTracker(), loanId = "L2")
 
         // The edit side is exposed beside it for MutationScreenContent(stream = loanOnce, submitState = …).
         assertNotNull(vm.editSubmit)

@@ -74,4 +74,5 @@
     <string name="screens_loans_row_monthly_emi_label">Rata mensile</string>
     <string name="screens_loans_row_progress_value">%1$d% pagato</string>
     <string name="screens_loans_row_next_due_value">Prossima: %1$s</string>
+    <string name="screens_loans_list_deleted_toast">Prestito eliminato</string>
 </resources>

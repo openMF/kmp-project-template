@@ -11,6 +11,7 @@
 > | | |
 > |---|---|
 > | [`ARCHITECTURE.md`](docs/architecture/ARCHITECTURE.md) | high-level design + generated TOC |
+> | [`CAPABILITIES.md`](docs/architecture/CAPABILITIES.md) | **look here first** — need → module → symbol → showcase for every capability the template already provides; backed by `core/CAPABILITIES.yaml` and verified by `capability-coverage.sh` |
 > | [`CONTRACT.yaml`](docs/architecture/CONTRACT.yaml) | machine-verified low-level contract — every module, annotation, processor, generated aggregate, seam |
 > | [`tree/`](docs/architecture/tree/) | one page per module and top-level area (generated API reference + authored `## Notes` / `## Significance`), named 1:1 with its training-corpus surface |
 > | [`cross-cutting/`](docs/architecture/cross-cutting/) | store architecture, source sets, flavors, customization surface, style guide, migration |

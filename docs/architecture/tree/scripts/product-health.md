@@ -1,7 +1,7 @@
 # `scripts/product-health/`
 
 > Part of [`scripts/`](../scripts.md)  
-> **Measured:** 512 tracked files — 186× `.kt`, 100× `.sh`, 76× `.md`, 55× `.yaml`, 12× `.gitkeep`
+> **Measured:** 516 tracked files — 186× `.kt`, 104× `.sh`, 76× `.md`, 55× `.yaml`, 12× `.gitkeep`
 
 ### Scripts
 
@@ -9,12 +9,14 @@
 |---|---|
 | `appid-consistency.sh` | gradle/fork.properties#app.id is the AUTHORED single source of truth |
 | `cache-key-call-sites.sh` | no production call site spells a cacheKey string literal. |
+| `capability-coverage.sh` | core/CAPABILITIES.yaml stays TRUE: every capability the template claims |
 | `compose-strings-apostrophe.sh` | no Android-style `\'` escape in Compose Multiplatform strings. |
 | `core-module-deps.sh` | every core/<mod> build file full-copies, and its fork deps live in a seam. |
 | `core-package-ownership.sh` | declared-package modules stay consistent with the contract. |
 | `demo-strip-coherence.sh` | the POST-`--clean` tree must be coherent, not just the template's. |
 | `deployment-template-owned.sh` | syncForkConfig never writes fork identity into deployment/. |
 | `deployment-whitelabel.sh` | the white-label boundary between the fork-owned deployment SoT |
+| `feature-layer-boundary.sh` | a feature module consumes capabilities, it never re-implements them. |
 | `fork-identity.sh` | DIRECTIONAL, placeholder-aware signing + org identity guard. |
 | `fork-props-manifest-parity.sh` | the TWO writers of gradle/fork.properties must agree on |
 | `fork-props-single-reader.sh` | gradle/fork.properties has ONE reader per language. |
@@ -35,10 +37,8 @@
 | `secrets-needs-generated.sh` | deployment/**/secrets-needs.yaml agree with secrets/LAYOUT.yaml. |
 | `secrets-no-clobber-tracked.sh` | `/secrets pull` (BuildSecrets#materialize!) must NEVER |
 | `security-boundary.sh` | all security stays in core-base; modules above only get and set (KMPPT-108). |
-| `self-test-canaries.sh` | runs every product-health canary (tests/*/run.sh) so the RED/GREEN |
-| `shell-portability.sh` | tracked shell scripts must run on the RUNNERS, not just on a Mac. |
 
-_…and 70 more._
+_…and 74 more._
 
 <!-- tree-scaffold:end -->
 ## Significance

@@ -12,6 +12,7 @@ package kpt.core.base.store.screen
 import app.cash.turbine.test
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
@@ -21,7 +22,6 @@ import kpt.core.base.store.freshness.worst
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
-import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.hours
 
 /**
@@ -204,6 +204,30 @@ class ScreenDataStreamOperatorsTest {
     }
 
     @Test
+    fun `onFirstContent fires once with the first payload, only when collected, and keeps the stream`() = runTest {
+        val seen = mutableListOf<String>()
+        val source = screenDataStreamForTesting(
+            state = flow {
+                emit(ScreenState.Loading)
+                emit(ScreenState.Content("v1"))
+                emit(ScreenState.Content("v2"))
+            },
+        )
+        val tapped = source.onFirstContent { seen += it }
+
+        // Declaring the stream collects nothing — no side-collector started the read.
+        assertEquals(emptyList(), seen)
+
+        tapped.state.test {
+            assertEquals(ScreenState.Loading, awaitItem())
+            assertEquals("v1", assertIs<ScreenState.Content<String>>(awaitItem()).data)
+            assertEquals("v2", assertIs<ScreenState.Content<String>>(awaitItem()).data)
+            awaitComplete()
+        }
+        assertEquals(listOf("v1"), seen, "exactly one callback, with the first Content")
+    }
+
+    @Test
     fun `asLocalScreenDataStream lifts a plain flow into a stream that starts Loading`() = runTest {
         val local = flowOf(listOf("bill")).asLocalScreenDataStream()
 
@@ -214,8 +238,10 @@ class ScreenDataStreamOperatorsTest {
             assertEquals(listOf("bill"), content.data)
             awaitComplete()
         }
-        // Local data has nothing to refetch — refresh is a no-op, not a crash.
+        // Local data has nothing to refetch — refresh is a no-op: the stream neither crashes nor
+        // changes, and re-collecting still yields the same Content.
         local.refresh()
-        assertTrue(true)
+        val again = local.state.first { it is ScreenState.Content }
+        assertEquals(listOf("bill"), assertIs<ScreenState.Content<List<String>>>(again).data)
     }
 }

@@ -5,6 +5,11 @@ modules, from remote/local source all the way to the Compose screen. Pick the **
 your data behaviour (the `store_archetype`), then follow that module chain — each stage links the
 module's own `CONSUMPTION.md`.
 
+> **Before you write anything:** [`docs/architecture/CAPABILITIES.md`](docs/architecture/CAPABILITIES.md)
+> lists every capability the template already provides — key-value prefs, secure storage, share,
+> toast, background work, analytics, tabs — with the demo that proves each one. A feature CONSUMES
+> these through `core/data` + `core/store`; `feature-layer-boundary.sh` fails one that re-implements them.
+
 > **Registering** the feature (its routes, DI, tab, home body, startup hooks) is a separate, one-file
 > step per surface — see the white-label extension seams in
 > [`cmp-navigation/.../registry/README.md`](cmp-navigation/src/commonMain/kotlin/cmp/navigation/registry/README.md).

@@ -18,4 +18,5 @@
     <string name="screens_rates_detail_source_label">Bron: %1$s</string>
     <string name="screens_rates_detail_observations_label">Waarnemingen</string>
     <string name="screens_rates_fred_key_missing">FRED API-sleutel niet geconfigureerd</string>
+    <string name="screens_rates_tab_label">Rentes</string>
 </resources>

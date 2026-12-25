@@ -18,13 +18,13 @@
 
 | Area | Files | Page |
 |---|---:|---|
-| `feature/` | 741 | [`feature/`](tree/feature.md) |
+| `feature/` | 743 | [`feature/`](tree/feature.md) |
 
 ## Core layers
 
 | Area | Files | Page |
 |---|---:|---|
-| `core/` | 478 | [`core/`](tree/core.md) |
+| `core/` | 479 | [`core/`](tree/core.md) |
 | `core-base/` | 600 | [`core-base/`](tree/core-base.md) |
 
 ## Codegen
@@ -56,7 +56,7 @@
 
 | Area | Files | Page |
 |---|---:|---|
-| `scripts/` | 574 | [`scripts/`](tree/scripts.md) |
+| `scripts/` | 578 | [`scripts/`](tree/scripts.md) |
 | `tests/` | 30 | [`tests/`](tree/tests.md) |
 
 ## Other
@@ -77,6 +77,6 @@ oversight. A directory missing from a map reads the same as one nobody looked at
 | `.swiftpm-locks/` | 33 | generated SwiftPM resolution locks |
 | `META-INF/` | 1 | one service-registration file |
 | `config/` | 1 | the detekt config — documented where detekt is configured |
-| `docs/` | 136 | this documentation tree |
+| `docs/` | 137 | this documentation tree |
 | `kotlin-js-store/` | 2 | generated yarn.lock for Kotlin/JS |
 | `spotless/` | 1 | the license-header template applied by Spotless |

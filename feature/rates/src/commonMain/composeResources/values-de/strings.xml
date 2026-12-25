@@ -18,4 +18,5 @@
     <string name="screens_rates_detail_source_label">Quelle: %1$s</string>
     <string name="screens_rates_detail_observations_label">Beobachtungen</string>
     <string name="screens_rates_fred_key_missing">FRED-API-Schlüssel nicht konfiguriert</string>
+    <string name="screens_rates_tab_label">Zinsen</string>
 </resources>

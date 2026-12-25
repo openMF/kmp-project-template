@@ -40,10 +40,10 @@ the same names remain for test code and the screen-wrapper internals — a ViewM
 [`cross-cutting/store-architecture.md`](../../cross-cutting/store-architecture.md) §3; the worked
 screens: [`core/store-implementation.md`](../core/store-implementation.md).
 
-<!-- api-docs:begin module=core-base/store sha=155857cad1b2e05d5b8ce63e58c4660b18b99c14 -->
+<!-- api-docs:begin module=core-base/store sha=f1c23e2ca447c7c165bc29e2d58f2244554c83fe -->
 ## API reference
 
-_Generated from `core-base/store` at tree `155857cad1b2` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/store` at tree `f1c23e2ca447` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is
@@ -1339,6 +1339,21 @@ fun <T> ScreenDataStream<T>.loadOnce(): ScreenDataStream<T> = derivedStream(
 Stop after the first `ScreenState.Content` — the edit-screen shape.
 
 ```kotlin
+fun <T> ScreenDataStream<T>.onFirstContent(action: (T) -> Unit): ScreenDataStream<T>
+```
+Run `action` once, with the payload of the FIRST `ScreenState.Content` this stream delivers to its collector — the "screen viewed with N items" analytics hook, or any one-shot reaction to data arriving.
+
+<details><summary>Example</summary>
+
+```kotlin
+val loans = repository.loansStream(viewModelScope)
+    .mapContent { loans, _ -> LoansListUiState(loans) }
+    .onFirstContent { tracker.trackListViewed(loanCount = it.loans.size) }
+```
+
+</details>
+
+```kotlin
 fun <T> Flow<T>.asLocalScreenDataStream(): ScreenDataStream<T> =
 ```
 Lift a plain `Flow<T>` (a Room query, a settings flow, an in-memory list — anything that is NOT a Store) into a `ScreenDataStream`: Loading first, then Content per emission, Error on throw.
@@ -2525,5 +2540,5 @@ Why a write did not land, for a FAILED draft. `reasonOf` extracts the server's o
 
 ---
 
-_78 type(s), 140 function(s)/property(ies); 203 carry KDoc at source; 24 authored example(s); 86 live call site(s)._
+_78 type(s), 141 function(s)/property(ies); 204 carry KDoc at source; 25 authored example(s); 86 live call site(s)._
 <!-- api-docs:end -->

@@ -55,7 +55,12 @@ class EditLoanViewModelTest {
     fun submitOnlineCommitsLoanAndReachesSubmittedState() = runTest {
         val repo = FakeLoanRepository()
         val outbox = InMemorySubmitOutbox<Loan>()
-        val vm = EditLoanViewModel(repository = repo, outbox = outbox, loanId = null)
+        val vm = EditLoanViewModel(
+            repository = repo,
+            outbox = outbox,
+            tracker = recordingLoansTracker(),
+            loanId = null,
+        )
 
         vm.onNameChange("New car loan")
         vm.onPrincipalChange(20_000.0)
@@ -78,7 +83,12 @@ class EditLoanViewModelTest {
     fun submitWithInvalidFormIsNoOp() = runTest {
         val repo = FakeLoanRepository()
         val outbox = InMemorySubmitOutbox<Loan>()
-        val vm = EditLoanViewModel(repository = repo, outbox = outbox, loanId = null)
+        val vm = EditLoanViewModel(
+            repository = repo,
+            outbox = outbox,
+            tracker = recordingLoansTracker(),
+            loanId = null,
+        )
 
         // Name blank, principal == 0 → !isValid.
         vm.onSubmit()
@@ -98,7 +108,17 @@ class EditLoanViewModelTest {
         repo.upsert(existing)
         val outbox = InMemorySubmitOutbox<Loan>()
 
-        val vm = EditLoanViewModel(repository = repo, outbox = outbox, loanId = "L1")
+        val vm = EditLoanViewModel(
+
+            repository = repo,
+
+            outbox = outbox,
+
+            tracker = recordingLoansTracker(),
+
+            loanId = "L1",
+
+        )
         dispatcher.scheduler.advanceUntilIdle()
 
         val form = vm.formState.value
@@ -125,9 +145,29 @@ class EditLoanViewModelTest {
         // offline auto-save path. We do this with a shadow repo for each VM.
         val offlineRepo = OfflineFailingRepository(repo)
 
-        val vm1 = EditLoanViewModel(repository = offlineRepo, outbox = outbox, loanId = "L1")
-        val vm2 = EditLoanViewModel(repository = offlineRepo, outbox = outbox, loanId = "L2")
-        val vm3 = EditLoanViewModel(repository = offlineRepo, outbox = outbox, loanId = "L3")
+        val vm1 = EditLoanViewModel(
+
+            repository = offlineRepo,
+
+            outbox = outbox,
+
+            tracker = recordingLoansTracker(),
+
+            loanId = "L1",
+
+        )
+        val vm2 = EditLoanViewModel(
+            repository = offlineRepo,
+            outbox = outbox,
+            tracker = recordingLoansTracker(),
+            loanId = "L2",
+        )
+        val vm3 = EditLoanViewModel(
+            repository = offlineRepo,
+            outbox = outbox,
+            tracker = recordingLoansTracker(),
+            loanId = "L3",
+        )
         dispatcher.scheduler.advanceUntilIdle()
 
         // User edits each loan's principalRemaining field, then submits.
@@ -179,8 +219,23 @@ class EditLoanViewModelTest {
         val outbox = InMemorySubmitOutbox<Loan>()
         val offlineRepo = OfflineFailingRepository(repo)
 
-        val addVm = EditLoanViewModel(repository = offlineRepo, outbox = outbox, loanId = null)
-        val editVm = EditLoanViewModel(repository = offlineRepo, outbox = outbox, loanId = "L1")
+        val addVm = EditLoanViewModel(
+
+            repository = offlineRepo,
+
+            outbox = outbox,
+
+            tracker = recordingLoansTracker(),
+
+            loanId = null,
+
+        )
+        val editVm = EditLoanViewModel(
+            repository = offlineRepo,
+            outbox = outbox,
+            tracker = recordingLoansTracker(),
+            loanId = "L1",
+        )
         dispatcher.scheduler.advanceUntilIdle()
 
         addVm.onNameChange("Brand new")
@@ -209,7 +264,17 @@ class EditLoanViewModelTest {
         val outbox = InMemorySubmitOutbox<Loan>()
         val offlineRepo = OfflineFailingRepository(repo)
 
-        val vm = EditLoanViewModel(repository = offlineRepo, outbox = outbox, loanId = "L1")
+        val vm = EditLoanViewModel(
+
+            repository = offlineRepo,
+
+            outbox = outbox,
+
+            tracker = recordingLoansTracker(),
+
+            loanId = "L1",
+
+        )
         dispatcher.scheduler.advanceUntilIdle()
 
         vm.onPrincipalRemainingChange(100.0)
@@ -232,7 +297,12 @@ class EditLoanViewModelTest {
     fun dismissResultClearsFormFields() = runTest {
         val repo = FakeLoanRepository()
         val outbox = InMemorySubmitOutbox<Loan>()
-        val vm = EditLoanViewModel(repository = repo, outbox = outbox, loanId = null)
+        val vm = EditLoanViewModel(
+            repository = repo,
+            outbox = outbox,
+            tracker = recordingLoansTracker(),
+            loanId = null,
+        )
 
         vm.onNameChange("Holiday Loan")
         vm.onPrincipalChange(2_000.0)
@@ -254,7 +324,12 @@ class EditLoanViewModelTest {
     fun submitComputesMonthlyPaymentFromFormInputs() = runTest {
         val repo = FakeLoanRepository()
         val outbox = InMemorySubmitOutbox<Loan>()
-        val vm = EditLoanViewModel(repository = repo, outbox = outbox, loanId = null)
+        val vm = EditLoanViewModel(
+            repository = repo,
+            outbox = outbox,
+            tracker = recordingLoansTracker(),
+            loanId = null,
+        )
 
         vm.onNameChange("EMI Test")
         vm.onPrincipalChange(10_000.0)
@@ -275,7 +350,12 @@ class EditLoanViewModelTest {
         val repo = FakeLoanRepository()
         repo.upsert(sampleLoan(id = "L1", name = "Should-Not-Hydrate"))
         val outbox = InMemorySubmitOutbox<Loan>()
-        val vm = EditLoanViewModel(repository = repo, outbox = outbox, loanId = null)
+        val vm = EditLoanViewModel(
+            repository = repo,
+            outbox = outbox,
+            tracker = recordingLoansTracker(),
+            loanId = null,
+        )
         dispatcher.scheduler.advanceUntilIdle()
 
         assertEquals("", vm.formState.value.name)

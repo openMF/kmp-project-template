@@ -1,7 +1,7 @@
 # `feature/`
 
 > **Kind:** Kotlin Multiplatform module group  
-> **Measured:** 741 tracked files — 364× `.xml`, 285× `.kt`, 50× `.png`, 19× `.kts`, 16× `.md`
+> **Measured:** 743 tracked files — 364× `.xml`, 287× `.kt`, 50× `.png`, 19× `.kts`, 16× `.md`
 
 ## Shape
 
@@ -9,11 +9,11 @@
 |---|---:|
 | `feature/settings/` | 81 |
 | `feature/calculators/` | 49 |
-| `feature/loans/` | 48 |
+| `feature/loans/` | 49 |
 | `feature/macro/` | 44 |
 | `feature/bills/` | 42 |
 | `feature/onboarding/` | 41 |
-| `feature/rates/` | 39 |
+| `feature/rates/` | 40 |
 | `feature/currency-rates/` | 37 |
 | `feature/applock/` | 36 |
 | `feature/crypto/` | 36 |
@@ -43,11 +43,11 @@
 | `feature:currency-rates` | 15 Kotlin files — [guide](feature/currency-rates.md) |
 | `feature:emi-calculator` | 9 Kotlin files — [guide](feature/emi-calculator.md) |
 | `feature:home` | 11 Kotlin files — [guide](feature/home.md) |
-| `feature:loans` | 26 Kotlin files — [guide](feature/loans.md) |
+| `feature:loans` | 27 Kotlin files — [guide](feature/loans.md) |
 | `feature:macro` | 22 Kotlin files — [guide](feature/macro.md) |
 | `feature:onboarding` | 9 Kotlin files — [guide](feature/onboarding.md) |
 | `feature:profile` | 10 Kotlin files — [guide](feature/profile.md) |
-| `feature:rates` | 17 Kotlin files — [guide](feature/rates.md) |
+| `feature:rates` | 18 Kotlin files — [guide](feature/rates.md) |
 | `feature:settings` | 34 Kotlin files — [guide](feature/settings.md) |
 | `feature:showcase` | 9 Kotlin files — [guide](feature/showcase.md) |
 | `feature:watchlist` | 9 Kotlin files — [guide](feature/watchlist.md) |
@@ -67,11 +67,11 @@
 | `feature/currency-rates/` | 37 | [currency-rates](feature/currency-rates.md) |
 | `feature/emi-calculator/` | 31 | [emi-calculator](feature/emi-calculator.md) |
 | `feature/home/` | 36 | [home](feature/home.md) |
-| `feature/loans/` | 48 | [loans](feature/loans.md) |
+| `feature/loans/` | 49 | [loans](feature/loans.md) |
 | `feature/macro/` | 44 | [macro](feature/macro.md) |
 | `feature/onboarding/` | 41 | [onboarding](feature/onboarding.md) |
 | `feature/profile/` | 35 | [profile](feature/profile.md) |
-| `feature/rates/` | 39 | [rates](feature/rates.md) |
+| `feature/rates/` | 40 | [rates](feature/rates.md) |
 | `feature/settings/` | 81 | [settings](feature/settings.md) |
 | `feature/showcase/` | 31 | [showcase](feature/showcase.md) |
 | `feature/watchlist/` | 31 | [watchlist](feature/watchlist.md) |

@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.transformWhile
 import kpt.core.base.store.freshness.FreshnessSignal
 import kpt.core.base.store.freshness.worst
@@ -98,6 +99,34 @@ fun <T> ScreenDataStream<T>.loadOnce(): ScreenDataStream<T> = derivedStream(
     },
     freshness = freshness,
 ) { listOf(this) }
+
+/**
+ * Run [action] once, with the payload of the FIRST [ScreenState.Content] this stream delivers to its
+ * collector — the "screen viewed with N items" analytics hook, or any one-shot reaction to data
+ * arriving. The stream is unchanged; nothing is collected until the screen collects, so a ViewModel
+ * never needs an `init { stream.state.onEach { … }.launchIn(scope) }` side-collector (which would start
+ * the read before any screen subscribed, and is a second subscriber the stream idiom forbids).
+ *
+ * ```kotlin
+ * val loans = repository.loansStream(viewModelScope)
+ *     .mapContent { loans, _ -> LoansListUiState(loans) }
+ *     .onFirstContent { tracker.trackListViewed(loanCount = it.loans.size) }
+ * ```
+ *
+ * Fires once per stream instance (once per ViewModel), not once per re-collection.
+ */
+fun <T> ScreenDataStream<T>.onFirstContent(action: (T) -> Unit): ScreenDataStream<T> {
+    var fired = false
+    return derivedStream(
+        state = state.onEach { current ->
+            if (!fired && current is ScreenState.Content) {
+                fired = true
+                action(current.data)
+            }
+        },
+        freshness = freshness,
+    ) { listOf(this) }
+}
 
 /**
  * Lift a plain `Flow<T>` (a Room query, a settings flow, an in-memory list — anything that is NOT a

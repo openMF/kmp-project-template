@@ -74,4 +74,5 @@
     <string name="screens_loans_row_monthly_emi_label">القسط الشهري</string>
     <string name="screens_loans_row_progress_value">تم سداد %1$d%</string>
     <string name="screens_loans_row_next_due_value">التالي: %1$s</string>
+    <string name="screens_loans_list_deleted_toast">تم حذف القرض</string>
 </resources>

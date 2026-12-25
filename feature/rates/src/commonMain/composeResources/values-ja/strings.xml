@@ -18,4 +18,5 @@
     <string name="screens_rates_detail_source_label">出典: %1$s</string>
     <string name="screens_rates_detail_observations_label">観測値</string>
     <string name="screens_rates_fred_key_missing">FRED API キーが設定されていません</string>
+    <string name="screens_rates_tab_label">金利</string>
 </resources>

@@ -1,9 +1,9 @@
 # `feature/rates/`
 
 > Part of [`feature/`](../feature.md)  
-> **Measured:** 39 tracked files — 20× `.xml`, 17× `.kt`, 1× `.md`, 1× `.kts`
+> **Measured:** 40 tracked files — 20× `.xml`, 18× `.kt`, 1× `.md`, 1× `.kts`
 
-**17 Kotlin files** — 2 screen(s), 2 ViewModel(s).
+**18 Kotlin files** — 2 screen(s), 2 ViewModel(s).
 
 Screens: `InterestRateDetailScreen`, `InterestRatesScreen`
 
@@ -29,10 +29,10 @@ The point is the **4-way fan-in**: one slow or failing series must not blank the
 series means extending `RateSeriesCatalog.kt`; no client change is needed, which is the seam a fork
 exercises when it points the feature at its own data.
 
-<!-- api-docs:begin module=feature/rates sha=efcda66adf0b8c27706f10b3742c8885281fa71d -->
+<!-- api-docs:begin module=feature/rates sha=f2496d6275a51a38835a6f36b9679ecee1b6049f -->
 ## API reference
 
-_Generated from `feature/rates` at tree `efcda66adf0b` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/rates` at tree `f2496d6275a5` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published
@@ -53,6 +53,20 @@ Koin module for the B7 Interest Rate Tracker.
 data object RatesGraphRoute
 ```
 Parent graph route for the B7 Interest Rate Tracker.
+
+<details><summary>Used in the template — <code>feature/rates/src/commonMain/kotlin/kpt/feature/rates/navigation/RatesTab.kt:44</code></summary>
+
+```kotlin
+        get() = Res.string.screens_rates_tab_label
+    override val graphRoute: String
+        get() = RatesGraphRoute.serializer().descriptor.serialName
+    override val startDestinationRoute: String
+        get() = RatesGraphRoute.serializer().descriptor.serialName
+    override val testTag: String
+        get() = "RatesTab"
+```
+
+</details>
 
 ```kotlin
 data object RatesListRoute
@@ -78,6 +92,13 @@ Navigates to one series' detail.
 fun NavGraphBuilder.ratesGraph(navController: NavController)
 ```
 Add the B7 Interest Rate Tracker nav graph to the host `NavGraphBuilder`. Host apps wire this from their root navigation by calling `ratesGraph(navController)`.
+
+### `feature/rates/src/commonMain/kotlin/kpt/feature/rates/navigation/RatesTab.kt`
+
+```kotlin
+object RatesTab : NavigationItem
+```
+The B7 Interest Rates tab — the template's showcase of `@FeatureTab`: a feature declares its own bottom-nav tab HERE and `:cmp-navigation:generateFeatureTabs` folds it into `ForkTabRegistry.extraTabs`; no file in the app shell is edited.
 
 ### `feature/rates/src/commonMain/kotlin/kpt/feature/rates/ui/InterestRateDetailViewModel.kt`
 
@@ -134,5 +155,5 @@ Append-only test-tag registry for the interest-rates feature. Consumed by: - Com
 
 ---
 
-_6 type(s), 7 function(s)/property(ies); 13 carry KDoc at source; 0 authored example(s); 2 live call site(s)._
+_7 type(s), 7 function(s)/property(ies); 14 carry KDoc at source; 0 authored example(s); 3 live call site(s)._
 <!-- api-docs:end -->

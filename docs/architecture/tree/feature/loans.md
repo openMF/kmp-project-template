@@ -1,9 +1,9 @@
 # `feature/loans/`
 
 > Part of [`feature/`](../feature.md)  
-> **Measured:** 48 tracked files — 26× `.kt`, 20× `.xml`, 1× `.md`, 1× `.kts`
+> **Measured:** 49 tracked files — 27× `.kt`, 20× `.xml`, 1× `.md`, 1× `.kts`
 
-**26 Kotlin files** — 3 screen(s), 3 ViewModel(s).
+**27 Kotlin files** — 3 screen(s), 3 ViewModel(s).
 
 Screens: `AddOrEditLoanScreen`, `LoanDetailScreen`, `PersonalLoansListScreen`
 
@@ -30,10 +30,10 @@ It is a *tracker*, not a ledger: `principalRemaining`, `monthsRemaining` and `to
 user-maintained, not derived from a payment history. That is a deliberate scope line — a "log a payment"
 feature would recompute them, and until it exists the fields must not pretend to be computed.
 
-<!-- api-docs:begin module=feature/loans sha=3da75d8d5bd17d4fba30a9e79f7306bcf3ac2ca4 -->
+<!-- api-docs:begin module=feature/loans sha=271ef74f65d9fcb891f7847ddd920c3a4c673a63 -->
 ## API reference
 
-_Generated from `feature/loans` at tree `3da75d8d5bd1` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/loans` at tree `271ef74f65d9` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published
@@ -48,7 +48,7 @@ public class LoanReminderUseCase(
 ```
 Cross-module proof-of-concept demonstrating consumer use of the sync layer.
 
-<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/di/LoansModule.kt:53</code></summary>
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/di/LoansModule.kt:59</code></summary>
 
 ```kotlin
 
@@ -126,7 +126,7 @@ class EditLoanViewModel(
 ```
 **The canonical multi-formKey `BaseMutationViewModel` (`MutationMode.Draft`) showcase.** Each instance is scoped to a single loan via `uniqueKey = loanId`.
 
-<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/di/LoansModule.kt:45</code></summary>
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/di/LoansModule.kt:50</code></summary>
 
 ```kotlin
     }
@@ -134,8 +134,8 @@ class EditLoanViewModel(
         EditLoanViewModel(
             repository = get(),
             outbox = get(qualifier = AppOutboxQualifiers.Loan),
+            tracker = get(),
             loanId = params.getOrNull(),
-        )
 ```
 
 </details>
@@ -173,12 +173,12 @@ class LoanDetailViewModel(
 ```
 ViewModel for `LoanDetailScreen` — the SINGLE-KEY DETAIL read shape, plus its two edit-side companions.
 
-<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/di/LoansModule.kt:42</code></summary>
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/di/LoansModule.kt:47</code></summary>
 
 ```kotlin
-    viewModel { PersonalLoansListViewModel(repository = get()) }
+    viewModel { PersonalLoansListViewModel(repository = get(), tracker = get(), toast = get()) }
     viewModel { params ->
-        LoanDetailViewModel(repository = get(), loanId = params.get())
+        LoanDetailViewModel(repository = get(), tracker = get(), loanId = params.get())
     }
     viewModel { params ->
         EditLoanViewModel(
@@ -220,14 +220,14 @@ class PersonalLoansListViewModel(
 ```
 Read-side ViewModel for `PersonalLoansListScreen` — the LOCAL-LIST read shape.
 
-<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/di/LoansModule.kt:40</code></summary>
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/di/LoansModule.kt:45</code></summary>
 
 ```kotlin
- */
-val LoansModule = module {
-    viewModel { PersonalLoansListViewModel(repository = get()) }
+    factory { LoansAnalyticsTracker(analyticsHelper = get()) }
+
+    viewModel { PersonalLoansListViewModel(repository = get(), tracker = get(), toast = get()) }
     viewModel { params ->
-        LoanDetailViewModel(repository = get(), loanId = params.get())
+        LoanDetailViewModel(repository = get(), tracker = get(), loanId = params.get())
     }
     viewModel { params ->
 ```

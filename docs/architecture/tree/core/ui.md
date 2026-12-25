@@ -16,10 +16,10 @@
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core/ui sha=91dc42b7c47584ace66aed3cb6ae75d0dbf2ae7b -->
+<!-- api-docs:begin module=core/ui sha=0bfaeead2d0886cc83588783bee30da6bbbacd83 -->
 ## API reference
 
-_Generated from `core/ui` at tree `91dc42b7c475` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/ui` at tree `0bfaeead2d08` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/ui/src/commonMain/kotlin/kpt/core/ui/bottombar/KptBottomBar.kt`
@@ -64,7 +64,7 @@ fun ColumnScope.KptNavigationRailItem(
 ```
 One item in `KptNavigationRail`.
 
-<details><summary>Used in the template — <code>core/ui/src/commonMain/kotlin/kpt/core/ui/bottombar/KptNavigationRail.kt:69</code></summary>
+<details><summary>Used in the template — <code>core/ui/src/commonMain/kotlin/kpt/core/ui/bottombar/KptNavigationRail.kt:71</code></summary>
 
 ```kotlin
         ) {
@@ -205,6 +205,20 @@ public annotation class FeatureTab
 ```
 Marks a `NavigationItem` object as a bottom-navigation tab contributed by a feature.
 
+<details><summary>Used in the template — <code>feature/rates/src/commonMain/kotlin/kpt/feature/rates/navigation/RatesTab.kt:33</code></summary>
+
+```kotlin
+ * Routes are the type-safe objects' serial names — exactly what `navigate(route: String)` resolves.
+ */
+@FeatureTab
+object RatesTab : NavigationItem {
+    override val selectedIcon: ImageVector
+        get() = AppIcons.Finance
+    override val icon: ImageVector
+```
+
+</details>
+
 ### `core/ui/src/commonMain/kotlin/kpt/core/ui/navigation/NavigationItem.kt`
 
 ```kotlin
@@ -212,16 +226,16 @@ interface NavigationItem
 ```
 Represents a user-interactable item to navigate a user via the bottom app bar or navigation rail.
 
-<details><summary>Used in the template — <code>core/ui/src/commonMain/kotlin/kpt/core/ui/bottombar/KptBottomBar.kt:30</code></summary>
+<details><summary>Used in the template — <code>feature/rates/src/commonMain/kotlin/kpt/feature/rates/navigation/RatesTab.kt:34</code></summary>
 
 ```kotlin
-@Composable
-fun KptBottomBar(
-    navigationItems: List<NavigationItem>,
-    selectedItem: NavigationItem?,
-    onClick: (NavigationItem) -> Unit,
-    modifier: Modifier = Modifier,
-    /** Show each tab's name under its icon. See `KptNavigationBarItem.labelRes`. */
+ */
+@FeatureTab
+object RatesTab : NavigationItem {
+    override val selectedIcon: ImageVector
+        get() = AppIcons.Finance
+    override val icon: ImageVector
+        get() = AppIcons.FinanceBoarder
 ```
 
 </details>
@@ -426,5 +440,5 @@ Converts the given `PasswordStrength` to an `Int`.
 
 ---
 
-_11 type(s), 43 function(s)/property(ies); 44 carry KDoc at source; 2 authored example(s); 11 live call site(s)._
+_11 type(s), 43 function(s)/property(ies); 44 carry KDoc at source; 2 authored example(s); 12 live call site(s)._
 <!-- api-docs:end -->

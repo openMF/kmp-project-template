@@ -1,0 +1,688 @@
+# CAPABILITIES.yaml — the "look here first" registry: every capability the template already
+# provides, where it lives, and the demo that proves it end to end.
+#
+# WHY THIS EXISTS
+# A generator (or a person) asked for "remember a key-value flag" must find `core/datastore`
+# BEFORE writing a `Settings()` into a feature module; asked for "share this", find `ShareManager`
+# before writing an expect/actual. The module guides describe each module on its own; nothing
+# answered the question from the NEED side, so the answer was re-derived — and sometimes re-built —
+# on every feature. This file is the need → module → symbol → showcase map, and the health check
+# `scripts/product-health/checks/capability-coverage.sh` keeps it true:
+#
+#   CAP-1 every entry file exists and declares its symbol
+#   CAP-2 every showcase exists and references the symbol (a sample that calls nothing teaches nothing)
+#   CAP-3 `status: showcased` rows carry >= 1 showcase; `api-only` / `seam` rows carry a reason
+#   CAP-4 every core/* and core-base/* module with commonMain source is claimed by >= 1 row
+#   CAP-5 every id is listed in docs/architecture/CAPABILITIES.md (the human-readable twin)
+#
+# STATUS
+#   showcased  a demo feature exercises it top to bottom — read that showcase first
+#   api-only   provided, tested, but no demo calls it; the reason says why that is acceptable
+#   seam       a fork-owned extension point the template deliberately ships empty
+#
+# Rows are flat on purpose (2/4/6-space indents, one scalar per line) so the check can read this
+# file with awk on every platform. Add a row when you add a capability; the check fails when a
+# module ships with no row, or a showcase stops calling what it claims to show.
+
+capabilities:
+
+  # ── Reading data ────────────────────────────────────────────────────────────────────────────
+  - id: offline-first-read-stream
+    need: "Show data on a screen — list, detail, dashboard — with loading / empty / error / offline decided for you"
+    module: core-base/store
+    entry: core-base/store/src/commonMain/kotlin/kpt/core/base/store/screen/ScreenDataStream.kt
+    symbol: ScreenDataStream
+    docs: docs/architecture/tree/core/store-implementation.md
+    status: showcased
+    showcases:
+      - core/data/src/commonMain/kotlin/kpt/core/data/banking/LoanRepository.kt
+      - feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListViewModel.kt
+
+  - id: stream-operators
+    need: "Derive, combine, filter or switch read streams WITHOUT leaving ScreenDataStream (retry + freshness stay attached)"
+    module: core-base/store
+    entry: core-base/store/src/commonMain/kotlin/kpt/core/base/store/screen/ScreenDataStreamOperators.kt
+    symbol: combineScreenStreams
+    docs: docs/architecture/tree/core/store-implementation.md
+    status: showcased
+    showcases:
+      - feature/home/src/commonMain/kotlin/kpt/feature/home/demo/ui/HomeViewModel.kt
+
+  - id: dynamic-key-stream
+    need: "A read whose KEY changes at runtime (selected country, chosen currency) — switch streams, keep retry + freshness"
+    module: core-base/store
+    entry: core-base/store/src/commonMain/kotlin/kpt/core/base/store/screen/ScreenDataStreamOperators.kt
+    symbol: switchScreenStream
+    docs: docs/architecture/tree/core/store-implementation.md
+    status: showcased
+    showcases:
+      - feature/macro/src/commonMain/kotlin/kpt/feature/macro/ui/CountryMacroViewModel.kt
+
+  - id: store-archetypes
+    need: "Cache + fetch policy for a data source: network-with-cache, offline-only, memory-only, periodic, load-once, mutable…"
+    module: core-base/store
+    entry: core-base/store/src/commonMain/kotlin/kpt/core/base/store/infra/StoreFactory.kt
+    symbol: StoreFactory
+    docs: core/store/STORE_ARCHETYPES.yaml
+    status: showcased
+    showcases:
+      - core/store/src/commonMain/kotlin/kpt/core/store/crypto/impl/CoinMarketsStore.kt
+      - core/store/src/commonMain/kotlin/kpt/core/store/prefs/impl/UserDataStore.kt
+
+  - id: store-provider-codegen
+    need: "Register a store (qualifier, TTL, cache keys, Koin binding, logout purge) — all generated from one annotation"
+    module: core-base/store
+    entry: core-base/store/src/commonMain/kotlin/kpt/core/base/store/annotation/StoreProvider.kt
+    symbol: StoreProvider
+    docs: core/store/CONSUMPTION.md
+    status: showcased
+    showcases:
+      - core/store/src/commonMain/kotlin/kpt/core/store/prefs/impl/UserDataStore.kt
+
+  - id: fork-screen-state-visuals
+    need: "Brand the loading / empty / error / offline visuals once for every screen"
+    module: core/store
+    entry: core/store/src/commonMain/kotlin/kpt/core/store/config/ForkScreenStateDefaults.kt
+    symbol: ForkScreenStateDefaults
+    docs: core/store/README.md
+    status: showcased
+    showcases:
+      - core/store/src/commonMain/kotlin/kpt/core/store/config/KptScreenStateDefaults.kt
+
+  - id: paging-stream
+    need: "Infinite-scroll list from a paged API"
+    module: core-base/store
+    entry: core-base/store/src/commonMain/kotlin/kpt/core/base/store/paging/PagingScreenStream.kt
+    symbol: PagingScreenStream
+    docs: docs/architecture/tree/core/store-implementation.md
+    status: showcased
+    showcases:
+      - core/data/src/commonMain/kotlin/kpt/core/data/crypto/CryptoRepository.kt
+
+  # ── Writing data ────────────────────────────────────────────────────────────────────────────
+  - id: submit-handler
+    need: "A simple mutation with Submitting / Submitted / Failed state (toggle, add, delete)"
+    module: core-base/store
+    entry: core-base/store/src/commonMain/kotlin/kpt/core/base/store/submit/SubmitHandler.kt
+    symbol: SubmitHandler
+    docs: core/store/CONSUMPTION.md
+    status: showcased
+    showcases:
+      - feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/LoanDetailViewModel.kt
+
+  - id: draft-submit
+    need: "A form that survives process death and offline — drafts auto-saved, replayed when online"
+    module: core-base/store
+    entry: core-base/store/src/commonMain/kotlin/kpt/core/base/store/submit/DraftSubmitHandler.kt
+    symbol: DraftSubmitHandler
+    docs: core/store/CONSUMPTION.md
+    status: showcased
+    showcases:
+      - feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/EditLoanViewModel.kt
+
+  - id: offline-submit-replay
+    need: "Replay pending drafts when connectivity returns"
+    module: core-base/store
+    entry: core-base/store/src/commonMain/kotlin/kpt/core/base/store/submit/OfflineSubmitSyncer.kt
+    symbol: OfflineSubmitSyncer
+    docs: core/store/CONSUMPTION.md
+    status: showcased
+    showcases:
+      - feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/EditLoanViewModel.kt
+
+  - id: mutable-store-bookkeeping
+    need: "Write-through store with conflict bookkeeping (MUTABLE archetype)"
+    module: core-base/database
+    entry: core-base/database/src/commonMain/kotlin/kpt/core/base/database/infra/dao/BookkeeperDao.kt
+    symbol: Bookkeeper
+    docs: docs/architecture/cross-cutting/store-architecture.md
+    status: showcased
+    showcases:
+      - core/store/src/commonMain/kotlin/kpt/core/store/cloudtodo/impl/CloudTodoStore.kt
+
+  # ── Persistence ─────────────────────────────────────────────────────────────────────────────
+  - id: room-source-of-truth
+    need: "Persist entities locally (the SourceOfTruth behind every cached store)"
+    module: core/database
+    entry: core/database/src/commonMain/kotlin/kpt/core/database/banking/dao/LoanDao.kt
+    symbol: LoanDao
+    docs: core/database/CONSUMPTION.md
+    status: showcased
+    showcases:
+      - core/store/src/commonMain/kotlin/kpt/core/store/banking/impl/LoansStore.kt
+
+  - id: schema-migrations
+    need: "Evolve the database schema without losing user data"
+    module: core/database
+    entry: core/database/src/commonMain/kotlin/kpt/core/database/migrations/MigrationSpec8to10.kt
+    symbol: MigrationSpec8to10
+    docs: core/database/CONSUMPTION.md
+    status: showcased
+    showcases:
+      - app-profile/migration-ledger.yaml
+
+  - id: key-value-preferences
+    need: "Remember a small value — a flag, a choice, a token — across launches (NOT a table, NOT a store)"
+    module: core/datastore
+    entry: core/datastore/src/commonMain/kotlin/kpt/core/datastore/prefs/UserPreferencesRepository.kt
+    symbol: UserPreferencesRepository
+    docs: core/datastore/CONSUMPTION.md
+    status: showcased
+    showcases:
+      - core/data/src/commonMain/kotlin/kpt/core/data/user/impl/UserDataRepositoryImpl.kt
+
+  - id: fork-preferences
+    need: "Add YOUR app's preferences beside the framework's, through one injected type"
+    module: core/datastore
+    entry: core/datastore/src/commonMain/kotlin/kpt/core/datastore/prefs/ForkPreferencesRepository.kt
+    symbol: ForkPreferencesRepository
+    docs: core/datastore/CONSUMPTION.md
+    status: seam
+    reason: "fork-owned; the template ships it empty with the recipe in its KDoc — a demo preference here would be deleted by remove-demo and stranded on a fork's disk"
+
+  - id: device-scoped-state
+    need: "State that belongs to the DEVICE, not the user (app-lock attempts, review prompt timing)"
+    module: core/datastore
+    entry: core/datastore/src/commonMain/kotlin/kpt/core/datastore/applock/AppLockStore.kt
+    symbol: AppLockStore
+    docs: core/datastore/CONSUMPTION.md
+    status: showcased
+    showcases:
+      - core/data/src/commonMain/kotlin/kpt/core/data/applock/AppLockController.kt
+
+  - id: sync-state-persistence
+    need: "Remember when a background sync last ran"
+    module: core-base/datastore
+    entry: core-base/datastore/src/commonMain/kotlin/kpt/core/base/datastore/infra/SyncStatePersister.kt
+    symbol: SyncStatePersister
+    docs: core-base/datastore/CONSUMPTION.md
+    status: showcased
+    showcases:
+      - core/sync/src/commonMain/kotlin/kpt/core/sync/infra/DataSyncWorker.kt
+
+  # ── Network ─────────────────────────────────────────────────────────────────────────────────
+  - id: api-binding-codegen
+    need: "Call a REST endpoint — the Ktor client, base URL, headers and Koin binding are generated from one annotation"
+    module: core-base/network
+    entry: core-base/network/src/commonMain/kotlin/kpt/core/base/network/annotation/ApiBinding.kt
+    symbol: ApiBinding
+    docs: core/network/CONSUMPTION.md
+    status: showcased
+    showcases:
+      - core/network/src/commonMain/kotlin/kpt/core/network/worldbank/api/WorldBankApi.kt
+
+  - id: network-access-points
+    need: "Declare an endpoint (base URL, auth, key) ONCE in app-profile and read it typed"
+    module: core/network
+    entry: core/network/src/commonMain/kotlin/kpt/core/network/config/AppAccessPoints.kt
+    symbol: AppAccessPoints
+    docs: core/network/CONSUMPTION.md
+    status: showcased
+    showcases:
+      - core/network/src/commonMain/kotlin/kpt/core/network/di/NetworkModule.kt
+
+  - id: network-auth-header-showcase
+    need: "An API that needs a declared + runtime auth header"
+    module: core/network
+    entry: core/network/src/commonMain/kotlin/kpt/core/network/fineract/api/FineractApi.kt
+    symbol: FineractApi
+    docs: core/network/CONSUMPTION.md
+    status: api-only
+    reason: "exists to prove the header pipeline of @ApiBinding end to end at the network layer; no demo screen reads Fineract data"
+
+  - id: app-server-config
+    need: "Resolve the backend instance a signed-in user talks to"
+    module: core/network
+    entry: core/network/src/commonMain/kotlin/kpt/core/network/lwmswhoxvvoagzkqxiyd/appserverconfig/api/ServerInstanceApi.kt
+    symbol: ServerInstanceApi
+    docs: core/network/CONSUMPTION.md
+    status: api-only
+    reason: "template-owned lockdown surface (#310); the template has no login, so nothing resolves an instance yet — a fork with auth wires it from its sign-in flow"
+
+  - id: network-monitor
+    need: "Know whether the device is online and react to it"
+    module: core-base/data
+    entry: core-base/data/src/commonMain/kotlin/kpt/core/base/data/infra/NetworkMonitorContract.kt
+    symbol: NetworkMonitor
+    docs: core-base/data/CONSUMPTION.md
+    status: showcased
+    showcases:
+      - feature/currency-rates/src/commonMain/kotlin/kpt/feature/currencyrates/ui/CurrencyRatesViewModel.kt
+
+  # ── Domain ──────────────────────────────────────────────────────────────────────────────────
+  - id: domain-model
+    need: "The app's own shapes, free of wire / table concerns"
+    module: core/model
+    entry: core/model/src/commonMain/kotlin/kpt/core/model/banking/Loan.kt
+    symbol: Loan
+    docs: core/model/CONSUMPTION.md
+    status: showcased
+    showcases:
+      - core/data/src/commonMain/kotlin/kpt/core/data/banking/LoanRepository.kt
+
+  - id: pure-calculation
+    need: "A computation over inputs — EMI, affordability, schedule — with no I/O"
+    module: core/domain
+    entry: core/domain/src/commonMain/kotlin/kpt/core/domain/calc/EmiCalculator.kt
+    symbol: computeEmi
+    docs: core/domain/CONSUMPTION.md
+    status: showcased
+    showcases:
+      - feature/calculators/src/commonMain/kotlin/kpt/feature/calculators/wizard/LoanCalcWizardViewModel.kt
+
+  - id: repository-binding-codegen
+    need: "Compose a repository over store + DAO + API and have its Koin binding generated"
+    module: core-base/data
+    entry: core-base/data/src/commonMain/kotlin/kpt/core/base/data/annotation/RepositoryBinding.kt
+    symbol: RepositoryBinding
+    docs: core/data/CONSUMPTION.md
+    status: showcased
+    showcases:
+      - core/data/src/commonMain/kotlin/kpt/core/data/crypto/impl/CryptoRepositoryImpl.kt
+
+  - id: formatting
+    need: "Format money, dates and durations consistently (KMP-safe, locale-aware)"
+    module: core/common
+    entry: core/common/src/commonMain/kotlin/kpt/core/common/format/FormatNumber.kt
+    symbol: formatGrouped
+    docs: core/common/CONSUMPTION.md
+    status: showcased
+    showcases:
+      - feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt
+
+  - id: dispatchers
+    need: "Pick a coroutine dispatcher without naming Dispatchers.IO in common code"
+    module: core-base/common
+    entry: core-base/common/src/commonMain/kotlin/kpt/core/base/common/di/CommonModule.kt
+    symbol: DispatcherManager
+    docs: core-base/common/CONSUMPTION.md
+    status: showcased
+    showcases:
+      - core/data/src/commonMain/kotlin/kpt/core/data/user/impl/UserLogoutManagerImpl.kt
+
+  # ── Security ────────────────────────────────────────────────────────────────────────────────
+  - id: secure-vault
+    need: "Store a secret on device (token, passcode hash) in platform-secure storage"
+    module: core-base/security
+    entry: core-base/security/src/commonMain/kotlin/kpt/core/base/security/SecureVault.kt
+    symbol: SecureVault
+    docs: core-base/security/CONSUMPTION.md
+    status: showcased
+    showcases:
+      - core/datastore/src/commonMain/kotlin/kpt/core/datastore/applock/AppLockStore.kt
+      - core/datastore/src/commonMain/kotlin/kpt/core/datastore/prefs/UserPreferencesRepositoryImpl.kt
+
+  - id: biometrics
+    need: "Unlock with Face ID / fingerprint"
+    module: core-base/security
+    entry: core-base/security/src/commonMain/kotlin/kpt/core/base/security/BiometricAuthenticator.kt
+    symbol: BiometricAuthenticator
+    docs: core-base/security/CONSUMPTION.md
+    status: showcased
+    showcases:
+      - cmp-navigation/src/commonMain/kotlin/cmp/navigation/applock/AppLockWiringModule.kt
+
+  - id: app-lock-gate
+    need: "Lock the app behind a passcode / biometric when it comes back to the foreground"
+    module: core/data
+    entry: core/data/src/commonMain/kotlin/kpt/core/data/applock/AppLockGate.kt
+    symbol: AppLockGate
+    docs: core/data/CONSUMPTION.md
+    status: showcased
+    showcases:
+      - feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/AppLockViewModel.kt
+      - cmp-navigation/src/commonMain/kotlin/cmp/navigation/applock/AppLockGateImpl.kt
+
+  - id: session
+    need: "Track the signed-in session and its expiry"
+    module: core-base/security
+    entry: core-base/security/src/commonMain/kotlin/kpt/core/base/security/SessionManager.kt
+    symbol: SessionManager
+    docs: core-base/security/CONSUMPTION.md
+    status: showcased
+    showcases:
+      - core/data/src/commonMain/kotlin/kpt/core/data/applock/AppLockGate.kt
+
+  - id: field-encryption
+    need: "Encrypt one sensitive column at rest"
+    module: core-base/crypto
+    entry: core-base/crypto/src/commonMain/kotlin/kpt/core/base/crypto/FieldEncryptor.kt
+    symbol: FieldEncryptor
+    docs: core-base/README.md
+    status: showcased
+    showcases:
+      - core/database/src/commonMain/kotlin/kpt/core/database/currency/converter/ChargeTypeConverters.kt
+
+  - id: logout-purge
+    need: "Wipe every cache and draft on sign-out"
+    module: core-base/store
+    entry: core-base/store/src/commonMain/kotlin/kpt/core/base/store/infra/StoreCacheManager.kt
+    symbol: StoreCacheManager
+    docs: core/store/CONSUMPTION.md
+    status: showcased
+    showcases:
+      - core/data/src/commonMain/kotlin/kpt/core/data/user/impl/UserLogoutManagerImpl.kt
+
+  # ── Background work ─────────────────────────────────────────────────────────────────────────
+  - id: background-work
+    need: "Schedule work that outlives the screen — a reminder, a periodic refresh"
+    module: core-base/sync
+    entry: core-base/sync/src/commonMain/kotlin/kpt/core/base/sync/WorkScheduler.kt
+    symbol: WorkScheduler
+    docs: core-base/sync/README.md
+    status: showcased
+    showcases:
+      - feature/bills/src/commonMain/kotlin/kpt/feature/bills/notification/BillNotificationGateway.kt
+      - feature/loans/src/commonMain/kotlin/kpt/feature/loans/LoanReminderUseCase.kt
+
+  - id: local-notifications
+    need: "Post a local notification, now or on a schedule"
+    module: core-base/sync
+    entry: core-base/sync/src/commonMain/kotlin/kpt/core/base/sync/infra/NotificationWorker.kt
+    symbol: NotificationWorker
+    docs: core-base/sync/README.md
+    status: showcased
+    showcases:
+      - cmp-shared/src/commonMain/kotlin/cmp/shared/ForkWorkerDeclarations.kt
+
+  - id: data-sync-worker
+    need: "Refresh every Syncable repository in the background"
+    module: core/sync
+    entry: core/sync/src/commonMain/kotlin/kpt/core/sync/infra/DataSyncWorker.kt
+    symbol: DataSyncWorker
+    docs: docs/architecture/tree/core/sync.md
+    status: showcased
+    showcases:
+      - cmp-shared/src/commonMain/kotlin/cmp/shared/utils/KoinExt.kt
+
+  - id: syncable-repository
+    need: "Let a repository take part in the background sync"
+    module: core-base/data
+    entry: core-base/data/src/commonMain/kotlin/kpt/core/base/data/infra/Synchronizer.kt
+    symbol: Syncable
+    docs: core-base/data/CONSUMPTION.md
+    status: showcased
+    showcases:
+      - core/data/src/commonMain/kotlin/kpt/core/data/currency/CurrencyRepository.kt
+
+  # ── Observability ───────────────────────────────────────────────────────────────────────────
+  - id: analytics-per-feature
+    need: "Record what users do in a feature — banded, no PII — through one tracker per feature"
+    module: core/firebase
+    entry: core/firebase/src/commonMain/kotlin/kpt/core/firebase/loans/LoansAnalyticsTracker.kt
+    symbol: LoansAnalyticsTracker
+    docs: core/firebase/CONSUMPTION.md
+    status: showcased
+    showcases:
+      - feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListViewModel.kt
+      - feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/EditLoanViewModel.kt
+
+  - id: analytics-cross-cutting
+    need: "Login / session / sync / performance events shared by every feature"
+    module: core/firebase
+    entry: core/firebase/src/commonMain/kotlin/kpt/core/firebase/config/analytics/KptAnalyticsTracker.kt
+    symbol: KptAnalyticsTracker
+    docs: core/firebase/CONSUMPTION.md
+    status: api-only
+    reason: "its events are raised by sign-in and sync flows; the template ships no login, so the shell has no call site until a fork adds one"
+
+  - id: firebase-bootstrap
+    need: "Firebase initialised once, per platform, from app-profile"
+    module: core-base/firebase
+    entry: core-base/firebase/src/commonMain/kotlin/kpt/core/base/firebase/di/FirebaseModule.kt
+    symbol: firebaseModule
+    docs: core-base/firebase/CONSUMPTION.md
+    status: showcased
+    showcases:
+      - cmp-navigation/src/commonMain/kotlin/cmp/navigation/di/KoinModules.kt
+
+  - id: crash-reporting
+    need: "Record a non-fatal with context keys"
+    module: core-base/observability
+    entry: core-base/observability/src/commonMain/kotlin/kpt/core/base/observability/CrashReporter.kt
+    symbol: CrashReporter
+    docs: core-base/observability/CONSUMPTION.md
+    status: showcased
+    showcases:
+      - core/store/src/commonMain/kotlin/kpt/core/store/cloudtodo/impl/CloudTodoSyncOrchestrator.kt
+
+  # ── Platform ────────────────────────────────────────────────────────────────────────────────
+  - id: share
+    need: "Share text, a URL, a file or an image to another app"
+    module: core-base/platform
+    entry: core-base/platform/src/commonMain/kotlin/kpt/core/base/platform/share/ShareManager.kt
+    symbol: ShareManager
+    docs: core-base/platform/CONSUMPTION.md
+    status: api-only
+    reason: "bound in platformModule and provided via LocalShareManager, but no demo screen shares yet — the loans detail screen is design-ledger-gated (RULE-UI-SOURCE-001: a preview mockup exists), so its share action lands through /kmp-implement against that preview, not a hand edit"
+
+  - id: open-url
+    need: "Open a web page, mail, phone, maps or SMS"
+    module: core-base/platform
+    entry: core-base/platform/src/commonMain/kotlin/kpt/core/base/platform/url/UrlLauncher.kt
+    symbol: UrlLauncher
+    docs: core-base/platform/CONSUMPTION.md
+    status: showcased
+    showcases:
+      - feature/settings/src/commonMain/kotlin/kpt/feature/settings/PrivacySheet.kt
+
+  - id: system-intents
+    need: "Open app settings, create a document, pick a file"
+    module: core-base/platform
+    entry: core-base/platform/src/commonMain/kotlin/kpt/core/base/platform/intent/IntentManager.kt
+    symbol: IntentManager
+    docs: core-base/platform/CONSUMPTION.md
+    status: api-only
+    reason: "the pickers are Activity-scoped on Android and need the fork's Activity (see LocalManagerProviders); openAppSettings has no demo trigger"
+
+  - id: app-review
+    need: "Ask for a store review at the right moment"
+    module: core-base/platform
+    entry: core-base/platform/src/commonMain/kotlin/kpt/core/base/platform/review/AppReviewManager.kt
+    symbol: AppReviewManager
+    docs: core-base/platform/CONSUMPTION.md
+    status: showcased
+    showcases:
+      - cmp-navigation/src/commonMain/kotlin/cmp/navigation/AppViewModel.kt
+
+  - id: in-app-update
+    need: "Prompt for / apply an app update"
+    module: core-base/platform
+    entry: core-base/platform/src/commonMain/kotlin/kpt/core/base/platform/update/AppUpdateManager.kt
+    symbol: AppUpdateManager
+    docs: core-base/platform/CONSUMPTION.md
+    status: showcased
+    showcases:
+      - cmp-navigation/src/commonMain/kotlin/cmp/navigation/AppViewModel.kt
+
+  - id: fork-platform-config
+    need: "Tune a platform capability (review cadence…) per fork"
+    module: core/platform
+    entry: core/platform/src/commonMain/kotlin/kpt/core/platform/config/AppReviewConfig.kt
+    symbol: AppReviewConfig
+    docs: core/platform/CONSUMPTION.md
+    status: showcased
+    showcases:
+      - cmp-navigation/src/commonMain/kotlin/cmp/navigation/AppViewModel.kt
+
+  - id: platform-context
+    need: "The expect/actual app context every manager is built from"
+    module: core-base/platform
+    entry: core-base/platform/src/commonMain/kotlin/kpt/core/base/platform/context/AppContext.kt
+    symbol: AppContext
+    docs: core-base/platform/CONSUMPTION.md
+    status: showcased
+    showcases:
+      - core-base/platform/src/commonMain/kotlin/kpt/core/base/platform/LocalManagerProviders.kt
+
+  # ── UI ──────────────────────────────────────────────────────────────────────────────────────
+  - id: screen-content
+    need: "Render a read stream: content slot + framework-owned Loading / Empty / Error / NoNetwork + retry"
+    module: core-base/ui
+    entry: core-base/ui/src/commonMain/kotlin/kpt/core/base/ui/screen/ScreenContent.kt
+    symbol: ScreenContent
+    docs: core/store/README.md
+    status: showcased
+    showcases:
+      - feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/LoanDetailScreen.kt
+
+  - id: mutation-screen
+    need: "Render a read stream AND a submit state in one wrapper (edit forms)"
+    module: core-base/ui
+    entry: core-base/ui/src/commonMain/kotlin/kpt/core/base/ui/submit/MutationScreenContent.kt
+    symbol: MutationScreenContent
+    docs: core/store/README.md
+    status: showcased
+    showcases:
+      - feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/AddOrEditLoanScreen.kt
+
+  - id: paging-screen
+    need: "Render an infinite-scroll list with load-more, footer error + retry"
+    module: core-base/ui
+    entry: core-base/ui/src/commonMain/kotlin/kpt/core/base/ui/paging/PagingScreenContent.kt
+    symbol: PagingScreenContent
+    docs: core/store/README.md
+    status: showcased
+    showcases:
+      - feature/crypto/src/commonMain/kotlin/kpt/feature/crypto/ui/CoinMarketsScreen.kt
+
+  - id: dashboard-cards
+    need: "N independent cards, each with its own state, one progress rollup"
+    module: core-base/ui
+    entry: core-base/ui/src/commonMain/kotlin/kpt/core/base/ui/dashboard/IndependentCardLayout.kt
+    symbol: IndependentCardLayout
+    docs: docs/architecture/patterns/independent-cards.md
+    status: showcased
+    showcases:
+      - feature/macro/src/commonMain/kotlin/kpt/feature/macro/ui/CountryMacroScreen.kt
+
+  - id: freshness-indicator
+    need: "Show how stale cached data is, with a refresh affordance"
+    module: core-base/ui
+    entry: core-base/ui/src/commonMain/kotlin/kpt/core/base/ui/freshness/FreshnessIndicator.kt
+    symbol: FreshnessIndicator
+    docs: docs/architecture/tree/core/store-implementation.md
+    status: showcased
+    showcases:
+      - feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt
+
+  - id: app-scaffold
+    need: "A screen frame with top bar, pull-to-refresh and toast host wired"
+    module: core/ui
+    entry: core/ui/src/commonMain/kotlin/kpt/core/ui/scaffold/KptForkScaffold.kt
+    symbol: KptScaffold
+    docs: core/ui/CONSUMPTION.md
+    status: showcased
+    showcases:
+      - feature/settings/src/commonMain/kotlin/kpt/feature/settings/SyncAndDraftsScreen.kt
+
+  - id: toast
+    need: "Raise a transient message from a ViewModel and have the shell render it"
+    module: core-base/designsystem
+    entry: core-base/designsystem/src/commonMain/kotlin/kpt/core/base/designsystem/component/KptToastHost.kt
+    symbol: ToastDispatcher
+    docs: core-base/designsystem/CONSUMPTION.md
+    status: showcased
+    showcases:
+      - feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListViewModel.kt
+      - cmp-navigation/src/commonMain/kotlin/cmp/navigation/ui/KptForkRootScaffold.kt
+
+  - id: design-primitives
+    need: "Cards, hero blocks, chips — the framework-shared components under the brand theme"
+    module: core-base/designsystem
+    entry: core-base/designsystem/src/commonMain/kotlin/kpt/core/base/designsystem/component/AppCard.kt
+    symbol: AppCard
+    docs: core-base/designsystem/CONSUMPTION.md
+    status: showcased
+    showcases:
+      - feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/LoanDetailScreen.kt
+
+  - id: brand-theme
+    need: "Brand colours, typography, spacing — applied once, consumed as tokens"
+    module: core/designsystem
+    entry: core/designsystem/src/commonMain/kotlin/kpt/core/designsystem/theme/KptTheme.kt
+    symbol: KptTheme
+    docs: core/designsystem/CONSUMPTION.md
+    status: showcased
+    showcases:
+      - cmp-navigation/src/commonMain/kotlin/cmp/navigation/ComposeApp.kt
+
+  - id: localized-strings
+    need: "Every user-visible string in composeResources, shipped in all 20 locales"
+    module: feature
+    entry: feature/loans/src/commonMain/composeResources/values/strings.xml
+    symbol: screens_loans_detail_title
+    docs: docs/architecture/cross-cutting/style-guide.md
+    status: showcased
+    showcases:
+      - feature/loans/src/commonMain/composeResources/values-de/strings.xml
+
+  # ── App shell ───────────────────────────────────────────────────────────────────────────────
+  - id: feature-destination
+    need: "Put a feature's screens on the signed-in graph — annotate, never edit the shell"
+    module: core-base/ui
+    entry: core-base/ui/src/commonMain/kotlin/kpt/core/base/ui/nav/FeatureDestination.kt
+    symbol: FeatureDestination
+    docs: cmp-navigation/src/commonMain/kotlin/cmp/navigation/registry/README.md
+    status: showcased
+    showcases:
+      - feature/rates/src/commonMain/kotlin/kpt/feature/rates/navigation/RatesNavigation.kt
+
+  - id: feature-tab
+    need: "Give a feature a bottom-nav tab — annotate, never edit the shell"
+    module: core/ui
+    entry: core/ui/src/commonMain/kotlin/kpt/core/ui/navigation/FeatureTab.kt
+    symbol: FeatureTab
+    docs: cmp-navigation/src/commonMain/kotlin/cmp/navigation/registry/README.md
+    status: showcased
+    showcases:
+      - feature/rates/src/commonMain/kotlin/kpt/feature/rates/navigation/RatesTab.kt
+
+  - id: tabs-seam
+    need: "Decide WHICH tabs the app has — including none (a single-screen app hides the bar)"
+    module: cmp-navigation
+    entry: cmp-navigation/src/commonMain/kotlin/cmp/navigation/registry/ForkTabRegistry.kt
+    symbol: ForkTabRegistry
+    docs: cmp-navigation/src/commonMain/kotlin/cmp/navigation/registry/README.md
+    status: showcased
+    showcases:
+      - cmp-navigation/src/commonMain/kotlin/cmp/navigation/authenticatednavbar/AuthenticatedNavbarNavigationScreen.kt
+
+  - id: features-seam
+    need: "Wire cross-feature links (one feature opening another) — the one place features meet"
+    module: cmp-navigation
+    entry: cmp-navigation/src/commonMain/kotlin/cmp/navigation/registry/ForkFeatureRegistry.kt
+    symbol: ForkFeatureRegistry
+    docs: cmp-navigation/src/commonMain/kotlin/cmp/navigation/registry/README.md
+    status: showcased
+    showcases:
+      - cmp-navigation/src/commonMain/kotlin/cmp/navigation/authenticated/AuthenticatedNavigation.kt
+
+  - id: app-root-seam
+    need: "Force a theme mode, wrap the app in an SDK, replace the root, add a sign-in screen"
+    module: cmp-navigation
+    entry: cmp-navigation/src/commonMain/kotlin/cmp/navigation/registry/ForkAppShell.kt
+    symbol: ForkAppShell
+    docs: cmp-navigation/src/commonMain/kotlin/cmp/navigation/registry/README.md
+    status: showcased
+    showcases:
+      - cmp-navigation/src/commonMain/kotlin/cmp/navigation/ComposeApp.kt
+
+  - id: startup-hooks
+    need: "Run something once at app start"
+    module: cmp-navigation
+    entry: cmp-navigation/src/commonMain/kotlin/cmp/navigation/registry/ForkInitializers.kt
+    symbol: ForkInitializers
+    docs: cmp-navigation/src/commonMain/kotlin/cmp/navigation/registry/README.md
+    status: showcased
+    showcases:
+      - cmp-shared/src/commonMain/kotlin/cmp/shared/utils/KoinExt.kt
+
+  - id: deep-links
+    need: "Open a screen from a URL / widget / notification tap"
+    module: cmp-navigation
+    entry: cmp-navigation/src/commonMain/kotlin/cmp/navigation/registry/ForkDeepLinkRegistry.kt
+    symbol: ForkDeepLinkRegistry
+    docs: cmp-navigation/src/commonMain/kotlin/cmp/navigation/registry/README.md
+    status: seam
+    reason: "the capture + dispatch path is wired (RootNavScreen observes DeepLinkHandler); the template ships no links because it has no widgets or notification taps — the mapping is one lambda in the fork"

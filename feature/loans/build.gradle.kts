@@ -22,6 +22,12 @@ kotlin {
             implementation(projects.core.store)
             // Cross-module sync API surface for LoanReminderUseCase.
             implementation(projects.core.sync)
+            // Per-feature analytics tracker (LoansAnalyticsTracker) — the demo of core/firebase's
+            // "one tracker per feature, banded values" pattern. CAPABILITIES.yaml#analytics-per-feature.
+            implementation(projects.core.firebase)
+            // ToastDispatcher — raised from PersonalLoansListViewModel on delete, rendered by the
+            // shell's KptToastHost. CAPABILITIES.yaml#toast.
+            implementation(libs.cmp.toast)
 
             implementation(libs.jb.compose.ui)
             implementation(libs.jb.compose.material3)

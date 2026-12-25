@@ -33,6 +33,7 @@ class LoanDetailScreenUiTest {
     fun scaffoldIsDisplayed() = runComposeUiTest {
         val vm = LoanDetailViewModel(
             repository = FakeLoanRepository(),
+            tracker = recordingLoansTracker(),
             loanId = "test-loan-id",
         )
         setContent {

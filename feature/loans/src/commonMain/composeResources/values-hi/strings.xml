@@ -74,4 +74,5 @@
     <string name="screens_loans_row_monthly_emi_label">मासिक ईएमआई</string>
     <string name="screens_loans_row_progress_value">%1$d% चुकाया</string>
     <string name="screens_loans_row_next_due_value">अगला: %1$s</string>
+    <string name="screens_loans_list_deleted_toast">ऋण हटाया गया</string>
 </resources>

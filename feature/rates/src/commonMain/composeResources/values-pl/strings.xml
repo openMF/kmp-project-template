@@ -18,4 +18,5 @@
     <string name="screens_rates_detail_source_label">Źródło: %1$s</string>
     <string name="screens_rates_detail_observations_label">Obserwacje</string>
     <string name="screens_rates_fred_key_missing">Klucz API FRED nie jest skonfigurowany</string>
+    <string name="screens_rates_tab_label">Stopy</string>
 </resources>

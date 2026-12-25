@@ -74,4 +74,5 @@
     <string name="screens_loans_row_monthly_emi_label">月々の返済額</string>
     <string name="screens_loans_row_progress_value">%1$d% 返済済み</string>
     <string name="screens_loans_row_next_due_value">次回: %1$s</string>
+    <string name="screens_loans_list_deleted_toast">ローンを削除しました</string>
 </resources>

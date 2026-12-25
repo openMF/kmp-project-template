@@ -62,7 +62,15 @@ object ForkTabRegistry {
     val extraInlineTabDestinations: NavGraphBuilder.(innerNav: NavHostController, outerNav: NavController) -> Unit =
         { _, _ -> }
 
-    /** The full ordered tab list the navbar renders: backbone shell tabs + [extraTabs]. */
+    /**
+     * The full ordered tab list the navbar renders: backbone shell tabs + [extraTabs].
+     *
+     * THIS list is the app's tab design. An app with no bottom bar sets it to `listOf(HomeTab)` (or
+     * any single tab): the shell hides the navigation surface whenever fewer than two tabs exist,
+     * so a single-screen app renders no bar rather than a one-item one. The inner NavHost still
+     * starts at Home, whose body is the fork's (`ForkBackboneRegistry.homeBody`). Codegen writes
+     * this list from `app-shell.yaml#bottom_navigation` — `enabled: false` yields the single tab.
+     */
     val tabs: List<NavigationItem> = buildList {
         add(AuthenticatedNavBarTabItem.HomeTab)
         add(AuthenticatedNavBarTabItem.ProfileTab)

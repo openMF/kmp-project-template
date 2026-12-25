@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Mifos Initiative
+ * Copyright 2025 Mifos Initiative
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -10,13 +10,17 @@
 package kpt.feature.loans.ui
 
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.launch
 import kpt.core.base.store.screen.ScreenDataStream
+import kpt.core.base.store.screen.ScreenState
 import kpt.core.base.store.screen.loadOnce
+import kpt.core.base.store.screen.onFirstContent
 import kpt.core.base.store.submit.SubmitHandler
 import kpt.core.base.store.submit.submitHandler
 import kpt.core.base.ui.viewmodel.BaseViewModel
 import kpt.core.data.banking.LoanRepository
+import kpt.core.firebase.loans.LoansAnalyticsTracker
 import kpt.core.model.banking.Loan
 
 /**
@@ -38,17 +42,24 @@ import kpt.core.model.banking.Loan
  * `MutationScreenContent(stream = loanOnce, submitState = editSubmit.state)`, which renders
  * Loading / Content / Error on the read side and Idle / Submitting / Submitted / Failed on the
  * write side from one wrapper. [submitEdit] is the screen-facing API to trigger a save.
+ *
+ * Analytics: `detail viewed` is tapped onto [loan] with `onFirstContent` (the loan's kind only — never
+ * its id or figures, see [LoansAnalyticsTracker]); `deleted` fires from [handleAction].
  */
 class LoanDetailViewModel(
     private val repository: LoanRepository,
+    private val tracker: LoansAnalyticsTracker,
     private val loanId: String,
 ) : BaseViewModel<Unit, Nothing, LoanDetailAction>(Unit) {
 
     /**
      * Continuous reactive stream — emits every time the loan row changes in Room. The screen's
      * read-only detail view renders it via `ScreenContent(stream = loan)`; retry is the stream's.
+     * `detail viewed` is tapped onto it with [onFirstContent] — it fires when the screen's own
+     * collector first sees Content, never from an `init` side-collector.
      */
     val loan: ScreenDataStream<Loan> = repository.loanDetailStream(loanId, viewModelScope)
+        .onFirstContent { tracker.trackDetailViewed(kind = it.kind.name) }
 
     /**
      * **Archetype: load-once** — [loan] terminated on its first Content. Loading and Empty keep
@@ -87,7 +98,11 @@ class LoanDetailViewModel(
     override fun handleAction(action: LoanDetailAction) {
         when (action) {
             LoanDetailAction.Delete -> viewModelScope.launch {
+                // The kind for the event comes THROUGH the store (first settled value of the stream
+                // we already expose), never a raw DAO read beside it — same read path as the screen.
+                val settled = loan.state.firstOrNull { it !is ScreenState.Loading }
                 repository.delete(loanId)
+                (settled as? ScreenState.Content<Loan>)?.data?.kind?.name?.let { tracker.trackDeleted(kind = it) }
             }
         }
     }

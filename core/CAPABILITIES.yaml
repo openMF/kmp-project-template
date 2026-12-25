@@ -598,7 +598,7 @@ capabilities:
     symbol: Parcelize
     docs: core-base/common/CONSUMPTION.md
     status: api-only
-    reason: "no demo saves instance state yet; the loan-comparison wizard is the home"
+    reason: "no demo has a rememberSaveable-shaped parcelable state. The loan wizard's resume-across-process-death is already met by the stronger DraftSubmitHandler (survives a full process kill, not just savedInstanceState), and every calculator is VM-backed (BaseViewModel takes no SavedStateHandle). A faithful @Parcelize showcase needs either a SavedStateHandle on BaseViewModel (template-owned, upstream) or a genuinely ephemeral parcelable UI state no screen has yet — forcing one would duplicate DraftSubmitHandler. Kept as a provided primitive forks use directly; not retired (unlike base64) because @Parcelize is a standard KMP need."
     planned_in: KMPPT-134
 
   # ── Security ────────────────────────────────────────────────────────────────────────────────

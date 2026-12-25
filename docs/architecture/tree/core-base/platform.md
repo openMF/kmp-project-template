@@ -42,6 +42,20 @@ val LocalIntentManager: ProvidableCompositionLocal<IntentManager> =
 ```
 Launches platform intents — view, pick, open settings. Provided by `LocalManagerProvider`.
 
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/PrivacySheet.kt:86</code></summary>
+
+```kotlin
+    val settingsState by viewModel.settings.state.collectAsStateWithLifecycle(ScreenState.Loading)
+    val urlLauncher = LocalUrlLauncher.current
+    val intentManager = LocalIntentManager.current
+    val scope = rememberCoroutineScope()
+    PrivacySheet(
+        settingsState = settingsState,
+        integrity = viewModel.deviceIntegrity,
+```
+
+</details>
+
 ```kotlin
 val LocalUrlLauncher: ProvidableCompositionLocal<UrlLauncher> =
 ```
@@ -470,5 +484,5 @@ The one `UrlLauncher`, for every target. `cmp-open-url` carries the per-target `
 
 ---
 
-_15 type(s), 31 function(s)/property(ies); 46 carry KDoc at source; 0 authored example(s); 18 live call site(s)._
+_15 type(s), 31 function(s)/property(ies); 46 carry KDoc at source; 0 authored example(s); 19 live call site(s)._
 <!-- api-docs:end -->

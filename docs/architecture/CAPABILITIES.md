@@ -149,7 +149,7 @@ A feature module depends on `core/data`, `core/store`, `core/model`, `core/domai
 |---|---|---|---|
 | `share` | share text / URL / file / image | `core-base/platform` · `ShareManager` | api-only (demo share action pending — loans detail is design-ledger-gated) |
 | `open-url` | open web / mail / phone / maps | `core-base/platform` · `UrlLauncher` | showcased — `PrivacySheet` |
-| `system-intents` | app settings, create document, pick file | `core-base/platform` · `IntentManager` | api-only |
+| `system-intents` | app settings, create document, pick file | `core-base/platform` · `IntentManager` | Settings → Privacy "Open system settings" (`openAppSettings`); pickers await a fork Activity |
 | `app-review` | ask for a store review | `core-base/platform` · `AppReviewManager` | showcased — `AppViewModel` |
 | `in-app-update` | prompt for / apply an update | `core-base/platform` · `AppUpdateManager` | showcased — `AppViewModel` |
 | `fork-platform-config` | tune a platform capability per fork | `core/platform` · `AppReviewConfig` | showcased — `AppViewModel` |

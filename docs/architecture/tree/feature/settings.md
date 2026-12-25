@@ -36,10 +36,10 @@ optional (`SettingsBody#onLicensesClick`). The whole flow, including the committ
 `UserEditableSettings` is deliberately narrower than `UserData`, so a settings screen cannot write a
 session or lock field it has no business touching.
 
-<!-- api-docs:begin module=feature/settings sha=42a1120e5ab9b8617d0fe4ef9aa0741387910a65 -->
+<!-- api-docs:begin module=feature/settings sha=a524ed9ff90186ed7030fd74d3a167ad511ed72b -->
 ## API reference
 
-_Generated from `feature/settings` at tree `42a1120e5ab9` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/settings` at tree `a524ed9ff901` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published
@@ -549,11 +549,11 @@ Append-only test-tag registry for the settings feature. Consumed by Compose UI t
 - `const val ANALYTICS_SWITCH: String = "privacy_analytics_switch"` — The usage-analytics consent switch row.
 - `const val CRASH_REPORTS_SWITCH: String = "privacy_crash_reports_switch"` — The crash-reporting consent switch row.
 - `const val INTEGRITY_NOTICE: String = "privacy_integrity_notice"` — The device-security notice (rooted device, attached debugger) — only when something was found.
+- `const val SYSTEM_SETTINGS: String = "privacy_system_settings"` — Opens the OS app settings (system-intents showcase).
 - `const val POLICY_LINK: String = "privacy_policy_link"` — The link that opens the privacy policy in the in-app browser.
 - `const val SCREEN: String = "notification_screen"` — Root scaffold — always rendered regardless of content state.
 - `const val SCREEN: String = "developer_tools_screen"` — Root scaffold.
 - `const val DB_INTEGRITY: String = "developer_tools_db_integrity"` — The integrity row of the database card.
-- `const val DB_CHECK: String = "developer_tools_db_check"` — Re-read the database pragmas.
   _…more members; read the file._
 
 ### `feature/settings/src/commonMain/kotlin/kpt/feature/settings/demo/SettingsBody.kt`

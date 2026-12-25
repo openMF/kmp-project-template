@@ -51,6 +51,9 @@ object TestTags {
         /** The device-security notice (rooted device, attached debugger) — only when something was found. */
         const val INTEGRITY_NOTICE: String = "privacy_integrity_notice"
 
+        /** Opens the OS app settings (system-intents showcase). */
+        const val SYSTEM_SETTINGS: String = "privacy_system_settings"
+
         /** The link that opens the privacy policy in the in-app browser. */
         const val POLICY_LINK: String = "privacy_policy_link"
     }

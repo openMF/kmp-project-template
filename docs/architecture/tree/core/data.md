@@ -874,16 +874,16 @@ data class DeviceIntegritySnapshot(
 ```
 What the platform's tamper detection found, read once per screen: the integrity facts a feature may show the user.
 
-<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/PrivacySheet.kt:106</code></summary>
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/PrivacySheet.kt:114</code></summary>
 
 ```kotlin
     onChangeCrashReportingConsent: (granted: Boolean) -> Unit,
     modifier: Modifier = Modifier,
     integrity: DeviceIntegritySnapshot = DeviceIntegritySnapshot.Clean,
     onOpenPrivacyPolicy: (() -> Unit)? = null,
+    onOpenSystemSettings: (() -> Unit)? = null,
 ) {
     val sp = MaterialTheme.spacing
-    ModalBottomSheet(
 ```
 
 </details>

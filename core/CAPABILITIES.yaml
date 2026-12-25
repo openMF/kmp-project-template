@@ -886,9 +886,10 @@ capabilities:
     entry: core-base/platform/src/commonMain/kotlin/kpt/core/base/platform/intent/IntentManager.kt
     symbol: IntentManager
     docs: core-base/platform/CONSUMPTION.md
-    status: api-only
-    reason: "the pickers are Activity-scoped on Android and need the fork's Activity (see LocalManagerProviders); openAppSettings has no demo trigger"
-    planned_in: KMPPT-139
+    status: showcased
+    showcases:
+      - feature/settings/src/commonMain/kotlin/kpt/feature/settings/PrivacySheet.kt
+    reason: "openAppSettings is shown; the Activity-scoped pickers (createDocument/openDocument) still await a fork Activity"
     also_covers:
       - core-base/platform/src/commonMain/kotlin/kpt/core/base/platform/intent/IntentManagerImpl.kt
 

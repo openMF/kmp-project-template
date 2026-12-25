@@ -29,11 +29,14 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.launch
+import kpt.core.base.platform.LocalIntentManager
 import kpt.core.base.platform.LocalUrlLauncher
 import kpt.core.base.store.screen.ScreenState
 import kpt.core.base.ui.screen.ScreenContent
@@ -53,6 +56,7 @@ import kpt.feature.settings.generated.resources.feature_settings_privacy_device_
 import kpt.feature.settings.generated.resources.feature_settings_privacy_integrity_title
 import kpt.feature.settings.generated.resources.feature_settings_privacy_intro
 import kpt.feature.settings.generated.resources.feature_settings_privacy_policy
+import kpt.feature.settings.generated.resources.feature_settings_privacy_system_settings
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -79,6 +83,8 @@ fun PrivacySheet(onDismiss: () -> Unit, viewModel: SettingsViewModel = koinViewM
     // Collected here (not in the ViewModel) so the stateless overload below stays the preview/test seam.
     val settingsState by viewModel.settings.state.collectAsStateWithLifecycle(ScreenState.Loading)
     val urlLauncher = LocalUrlLauncher.current
+    val intentManager = LocalIntentManager.current
+    val scope = rememberCoroutineScope()
     PrivacySheet(
         settingsState = settingsState,
         integrity = viewModel.deviceIntegrity,
@@ -90,6 +96,8 @@ fun PrivacySheet(onDismiss: () -> Unit, viewModel: SettingsViewModel = koinViewM
         onOpenPrivacyPolicy = AppPrivacyConfig.PRIVACY_POLICY_URL.takeIf { it.isNotEmpty() }?.let { url ->
             { urlLauncher.launchInApp(url) }
         },
+        // The OS app settings — where permissions and notification access are withdrawn (system-intents).
+        onOpenSystemSettings = { scope.launch { intentManager.openAppSettings() } },
     )
 }
 
@@ -105,6 +113,7 @@ fun PrivacySheet(
     modifier: Modifier = Modifier,
     integrity: DeviceIntegritySnapshot = DeviceIntegritySnapshot.Clean,
     onOpenPrivacyPolicy: (() -> Unit)? = null,
+    onOpenSystemSettings: (() -> Unit)? = null,
 ) {
     val sp = MaterialTheme.spacing
     ModalBottomSheet(
@@ -165,6 +174,15 @@ fun PrivacySheet(
                     Icon(imageVector = AppIcons.OutlinedInfo, contentDescription = null)
                     Text(
                         text = stringResource(Res.string.feature_settings_privacy_policy),
+                        modifier = Modifier.padding(start = sp.sm),
+                    )
+                }
+            }
+            onOpenSystemSettings?.let { open ->
+                TextButton(onClick = open, modifier = Modifier.testTag(TestTags.Privacy.SYSTEM_SETTINGS)) {
+                    Icon(imageVector = AppIcons.Settings, contentDescription = null)
+                    Text(
+                        text = stringResource(Res.string.feature_settings_privacy_system_settings),
                         modifier = Modifier.padding(start = sp.sm),
                     )
                 }

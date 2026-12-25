@@ -12,11 +12,13 @@ package kpt.feature.settings
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
 import kpt.core.base.store.screen.ScreenState
 import kpt.core.data.security.DeviceIntegritySnapshot
 import kpt.core.designsystem.theme.KptTheme
 import kotlin.test.Test
+import kotlin.test.assertTrue
 
 /**
  * Tamper-detection showcase: the Privacy sheet shows the device-security notice only when the detector found
@@ -57,5 +59,24 @@ class PrivacySheetUiTest {
         }
         onNodeWithTag(TestTags.Privacy.SHEET).assertIsDisplayed()
         onNodeWithTag(TestTags.Privacy.INTEGRITY_NOTICE).assertDoesNotExist()
+    }
+
+    @Test
+    fun theSystemSettingsButtonFiresWhenWired() = runComposeUiTest {
+        var opened = false
+        setContent {
+            KptTheme {
+                PrivacySheet(
+                    settingsState = ScreenState.Loading,
+                    onDismiss = {},
+                    onRetry = {},
+                    onChangeAnalyticsConsent = {},
+                    onChangeCrashReportingConsent = {},
+                    onOpenSystemSettings = { opened = true },
+                )
+            }
+        }
+        onNodeWithTag(TestTags.Privacy.SYSTEM_SETTINGS).performClick()
+        assertTrue(opened)
     }
 }

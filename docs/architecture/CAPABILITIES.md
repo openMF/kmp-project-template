@@ -147,7 +147,7 @@ A feature module depends on `core/data`, `core/store`, `core/model`, `core/domai
 
 | id | need | module · entry | status |
 |---|---|---|---|
-| `share` | share text / URL / file / image | `core-base/platform` · `ShareManager` | api-only (demo share action pending — loans detail is design-ledger-gated) |
+| `share` | share text / URL / file / image | `core-base/platform` · `ShareManager` | `feature/loans` detail → Share icon hands the loan summary to the OS share sheet (`shareText`) |
 | `open-url` | open web / mail / phone / maps | `core-base/platform` · `UrlLauncher` | showcased — `PrivacySheet` |
 | `system-intents` | app settings, create document, pick file | `core-base/platform` · `IntentManager` | Settings → Privacy "Open system settings" (`openAppSettings`); pickers await a fork Activity |
 | `app-review` | ask for a store review | `core-base/platform` · `AppReviewManager` | showcased — `AppViewModel` |

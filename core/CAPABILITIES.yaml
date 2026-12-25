@@ -860,9 +860,10 @@ capabilities:
     entry: core-base/platform/src/commonMain/kotlin/kpt/core/base/platform/share/ShareManager.kt
     symbol: ShareManager
     docs: core-base/platform/CONSUMPTION.md
-    status: api-only
-    reason: "bound in platformModule and provided via LocalShareManager, but no demo screen shares yet — the loans detail screen is design-ledger-gated (RULE-UI-SOURCE-001: a preview mockup exists), so its share action lands through /kmp-implement against that preview, not a hand edit"
-    planned_in: KMPPT-134
+    status: showcased
+    showcases:
+      - feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/LoanDetailScreen.kt
+      - feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListScreen.kt
     also_covers:
       - core-base/platform/src/commonMain/kotlin/kpt/core/base/platform/share/ShareManagerImpl.kt
       - core-base/platform/src/commonMain/kotlin/kpt/core/base/platform/model/MimeType.kt

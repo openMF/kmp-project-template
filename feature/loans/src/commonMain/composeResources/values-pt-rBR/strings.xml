@@ -42,6 +42,7 @@
     <string name="screens_loans_addedit_draft_untitled">Novo empréstimo</string>
     <string name="screens_loans_detail_title">Detalhes do empréstimo</string>
     <string name="screens_loans_detail_back_cd">Voltar</string>
+    <string name="screens_loans_detail_share_cd">Compartilhar este empréstimo</string>
     <string name="screens_loans_detail_delete_dialog_title">Excluir empréstimo?</string>
     <string name="screens_loans_detail_delete_dialog_message">Este empréstimo e seu histórico de acompanhamento serão removidos.</string>
     <string name="screens_loans_detail_delete_confirm">Excluir</string>

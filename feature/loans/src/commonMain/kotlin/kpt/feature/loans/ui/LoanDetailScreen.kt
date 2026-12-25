@@ -21,6 +21,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -37,12 +38,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import kotlinx.coroutines.launch
 import kpt.core.base.designsystem.component.AppCard
 import kpt.core.base.designsystem.component.HeroCard
+import kpt.core.base.platform.LocalShareManager
 import kpt.core.base.ui.screen.ScreenContent
 import kpt.core.base.ui.util.sharedElementModifier
 import kpt.core.designsystem.component.AmountDisplay
@@ -66,6 +70,7 @@ import kpt.feature.loans.generated.resources.screens_loans_detail_next_due_label
 import kpt.feature.loans.generated.resources.screens_loans_detail_original_principal_label
 import kpt.feature.loans.generated.resources.screens_loans_detail_principal_remaining_label
 import kpt.feature.loans.generated.resources.screens_loans_detail_schedule_button
+import kpt.feature.loans.generated.resources.screens_loans_detail_share_cd
 import kpt.feature.loans.generated.resources.screens_loans_detail_tenure_label
 import kpt.feature.loans.generated.resources.screens_loans_detail_tenure_progress_label
 import kpt.feature.loans.generated.resources.screens_loans_detail_tenure_progress_value
@@ -111,11 +116,15 @@ fun LoanDetailScreen(
                 .fillMaxSize()
                 .padding(padding),
         ) { loan, _ ->
+            val shareManager = LocalShareManager.current
+            val scope = rememberCoroutineScope()
+            val summary = loanShareSummary(loan)
             LoanDetailContent(
                 loan = loan,
                 onEditClick = { onEditClick(loan.id) },
                 onAmortizationClick = { onAmortizationClick(loan.id) },
                 onDeleteClick = { showDeleteDialog = true },
+                onShareClick = { scope.launch { shareManager.shareText(summary) } },
             )
         }
     }
@@ -147,6 +156,7 @@ internal fun LoanDetailContent(
     onEditClick: () -> Unit,
     onAmortizationClick: () -> Unit,
     onDeleteClick: () -> Unit,
+    onShareClick: (() -> Unit)? = null,
 ) {
     val sp = MaterialTheme.spacing
     Column(
@@ -159,7 +169,7 @@ internal fun LoanDetailContent(
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(sp.md),
+            horizontalArrangement = Arrangement.spacedBy(sp.sm),
         ) {
             Text(
                 text = loan.name,
@@ -171,6 +181,15 @@ internal fun LoanDetailContent(
                 text = loanKindLabel(loan.kind),
                 intent = StatusChipIntent.Info,
             )
+            // share showcase (KMPPT-128): hand the loan summary to another app via ShareManager.
+            onShareClick?.let { share ->
+                IconButton(onClick = share, modifier = Modifier.testTag(TestTags.LoanDetail.SHARE)) {
+                    Icon(
+                        imageVector = Icons.Filled.Share,
+                        contentDescription = stringResource(Res.string.screens_loans_detail_share_cd),
+                    )
+                }
+            }
         }
 
         HeroCard {
@@ -266,6 +285,29 @@ internal fun LoanDetailContent(
             }
         }
         Spacer(modifier = Modifier.height(sp.sm))
+    }
+}
+
+/**
+ * A plain-text summary of [loan] for the share sheet — the loan name then one `label: value` line per
+ * figure, reusing the same localized labels the detail shows. No new localized content, and it reads the
+ * same in whatever language the app is set to.
+ */
+@Composable
+internal fun loanShareSummary(loan: Loan): String {
+    val remainingLabel = stringResource(Res.string.screens_loans_detail_principal_remaining_label)
+    val principalLabel = stringResource(Res.string.screens_loans_detail_original_principal_label)
+    val monthlyLabel = stringResource(Res.string.screens_loans_detail_monthly_payment_label)
+    val nextDueLabel = stringResource(Res.string.screens_loans_detail_next_due_label)
+    val lines = listOf(
+        remainingLabel to formatMoney(loan.principalRemaining),
+        principalLabel to formatMoney(loan.principal),
+        monthlyLabel to formatMoney(loan.monthlyPayment),
+        nextDueLabel to loan.nextDueDate.toString(),
+    )
+    return buildString {
+        append(loan.name)
+        lines.forEach { (label, value) -> append('\n').append(label).append(": ").append(value) }
     }
 }
 

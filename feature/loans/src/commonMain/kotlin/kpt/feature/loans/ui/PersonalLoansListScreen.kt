@@ -42,6 +42,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -49,10 +50,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import com.mobilebytelabs.kmptoolkit.toast.ToastDispatcher
+import kotlinx.coroutines.launch
 import kpt.core.base.designsystem.component.HeroCard
 import kpt.core.base.designsystem.component.KptAnimationSpecs
 import kpt.core.base.designsystem.component.RevealAnimation
 import kpt.core.base.designsystem.layout.AdaptiveListDetailPaneScaffold
+import kpt.core.base.platform.LocalShareManager
 import kpt.core.base.ui.effects.EventsEffect
 import kpt.core.base.ui.screen.ScreenContent
 import kpt.core.designsystem.component.AmountDisplay
@@ -185,11 +188,15 @@ private fun LoanDetailPane(
             .fillMaxSize()
             .testTag(TestTags.LoansList.DETAIL_PANE),
     ) { loan, _ ->
+        val shareManager = LocalShareManager.current
+        val scope = rememberCoroutineScope()
+        val summary = loanShareSummary(loan)
         LoanDetailContent(
             loan = loan,
             onEditClick = { onEditClick(loan.id) },
             onAmortizationClick = { onAmortizationClick(loan.id) },
             onDeleteClick = { showDeleteDialog = true },
+            onShareClick = { scope.launch { shareManager.shareText(summary) } },
         )
     }
     if (showDeleteDialog) {

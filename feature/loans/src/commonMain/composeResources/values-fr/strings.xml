@@ -42,6 +42,7 @@
     <string name="screens_loans_addedit_draft_untitled">Nouveau prêt</string>
     <string name="screens_loans_detail_title">Détails du prêt</string>
     <string name="screens_loans_detail_back_cd">Retour</string>
+    <string name="screens_loans_detail_share_cd">Partager ce prêt</string>
     <string name="screens_loans_detail_delete_dialog_title">Supprimer le prêt ?</string>
     <string name="screens_loans_detail_delete_dialog_message">Ce prêt et son historique de suivi seront supprimés.</string>
     <string name="screens_loans_detail_delete_confirm">Supprimer</string>

@@ -42,6 +42,7 @@
     <string name="screens_loans_addedit_draft_untitled">Nowa pożyczka</string>
     <string name="screens_loans_detail_title">Szczegóły kredytu</string>
     <string name="screens_loans_detail_back_cd">Wstecz</string>
+    <string name="screens_loans_detail_share_cd">Udostępnij tę pożyczkę</string>
     <string name="screens_loans_detail_delete_dialog_title">Usunąć kredyt?</string>
     <string name="screens_loans_detail_delete_dialog_message">Ten kredyt i historia jego śledzenia zostaną usunięte.</string>
     <string name="screens_loans_detail_delete_confirm">Usuń</string>

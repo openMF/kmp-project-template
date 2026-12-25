@@ -30,10 +30,10 @@ It is a *tracker*, not a ledger: `principalRemaining`, `monthsRemaining` and `to
 user-maintained, not derived from a payment history. That is a deliberate scope line — a "log a payment"
 feature would recompute them, and until it exists the fields must not pretend to be computed.
 
-<!-- api-docs:begin module=feature/loans sha=327d0c5fa727d7d11b2f390d76e23f0c8e595034 -->
+<!-- api-docs:begin module=feature/loans sha=9e3d56c72d12c62dddfa49b2d7a2ad1d8a912203 -->
 ## API reference
 
-_Generated from `feature/loans` at tree `327d0c5fa727` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/loans` at tree `9e3d56c72d12` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published
@@ -253,7 +253,7 @@ data class LoansListUiState(
 ```
 Aggregated read-model for the loans list screen: the user-visible loans plus the consolidated totals tile rendered at the top of the screen.
 
-<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListScreen.kt:340</code></summary>
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListScreen.kt:347</code></summary>
 
 ```kotlin
 
@@ -277,7 +277,7 @@ sealed interface LoansListEvent
 ```
 One-shot events the screen reacts to (a toast, a navigation) — never state.
 
-<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListScreen.kt:234</code></summary>
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListScreen.kt:241</code></summary>
 
 ```kotlin
     EventsEffect(eventFlow = viewModel.eventFlow) { event ->
@@ -320,11 +320,12 @@ Append-only test-tag registry for the personal-loans feature. Consumed by: - Per
 - `const val DETAIL_PLACEHOLDER: String = "loans_list_detail_placeholder"` — The detail pane's "select a loan" placeholder — only composed when the pane is shown.
 - `const val DETAIL_PANE: String = "loans_list_detail_pane"` — The detail pane once a loan is selected beside the list.
 - `const val SCAFFOLD: String = "loan_detail_scaffold"` — Root `Scaffold` — always visible once the screen is composed.
+- `const val SHARE: String = "loan_detail_share"` — Share the loan summary to another app (share showcase).
 - `const val SCAFFOLD: String = "addedit_loan_scaffold"` — Root `Scaffold` — always visible once the screen is composed.
 - `const val SAVE_EXIT: String = "addedit_loan_save_exit"` — Top-bar "Save & exit" action (add mode) — keeps the unfinished form as a resume-only draft.
 - `const val SUBMIT: String = "addedit_loan_submit"` — The form's `SubmitButton` (Save Loan / Save changes) — enabled + progress derived from SubmitState.
 
 ---
 
-_14 type(s), 17 function(s)/property(ies); 31 carry KDoc at source; 0 authored example(s); 11 live call site(s)._
+_14 type(s), 18 function(s)/property(ies); 32 carry KDoc at source; 0 authored example(s); 11 live call site(s)._
 <!-- api-docs:end -->

@@ -42,6 +42,7 @@
     <string name="screens_loans_addedit_draft_untitled">Yeni kredi</string>
     <string name="screens_loans_detail_title">Kredi ayrıntıları</string>
     <string name="screens_loans_detail_back_cd">Geri</string>
+    <string name="screens_loans_detail_share_cd">Bu krediyi paylaş</string>
     <string name="screens_loans_detail_delete_dialog_title">Kredi silinsin mi?</string>
     <string name="screens_loans_detail_delete_dialog_message">Bu kredi ve takip geçmişi kaldırılacak.</string>
     <string name="screens_loans_detail_delete_confirm">Sil</string>

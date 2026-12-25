@@ -52,6 +52,7 @@
     <!-- ===== LoanDetailScreen ===== -->
     <string name="screens_loans_detail_title">Loan Details</string>
     <string name="screens_loans_detail_back_cd">Back</string>
+    <string name="screens_loans_detail_share_cd">Share this loan</string>
     <string name="screens_loans_detail_delete_dialog_title">Delete loan?</string>
     <string name="screens_loans_detail_delete_dialog_message">This loan and its tracking history will be removed.</string>
     <string name="screens_loans_detail_delete_confirm">Delete</string>

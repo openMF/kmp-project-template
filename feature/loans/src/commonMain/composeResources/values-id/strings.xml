@@ -42,6 +42,7 @@
     <string name="screens_loans_addedit_draft_untitled">Pinjaman baru</string>
     <string name="screens_loans_detail_title">Detail pinjaman</string>
     <string name="screens_loans_detail_back_cd">Kembali</string>
+    <string name="screens_loans_detail_share_cd">Bagikan pinjaman ini</string>
     <string name="screens_loans_detail_delete_dialog_title">Hapus pinjaman?</string>
     <string name="screens_loans_detail_delete_dialog_message">Pinjaman ini dan riwayat pelacakannya akan dihapus.</string>
     <string name="screens_loans_detail_delete_confirm">Hapus</string>

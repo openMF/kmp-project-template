@@ -42,6 +42,7 @@
     <string name="screens_loans_addedit_draft_untitled">新贷款</string>
     <string name="screens_loans_detail_title">贷款详情</string>
     <string name="screens_loans_detail_back_cd">返回</string>
+    <string name="screens_loans_detail_share_cd">分享此贷款</string>
     <string name="screens_loans_detail_delete_dialog_title">删除贷款？</string>
     <string name="screens_loans_detail_delete_dialog_message">将删除此贷款及其跟踪记录。</string>
     <string name="screens_loans_detail_delete_confirm">删除</string>

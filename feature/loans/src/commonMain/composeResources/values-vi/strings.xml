@@ -42,6 +42,7 @@
     <string name="screens_loans_addedit_draft_untitled">Khoản vay mới</string>
     <string name="screens_loans_detail_title">Chi tiết khoản vay</string>
     <string name="screens_loans_detail_back_cd">Quay lại</string>
+    <string name="screens_loans_detail_share_cd">Chia sẻ khoản vay này</string>
     <string name="screens_loans_detail_delete_dialog_title">Xóa khoản vay?</string>
     <string name="screens_loans_detail_delete_dialog_message">Khoản vay này và lịch sử theo dõi sẽ bị xóa.</string>
     <string name="screens_loans_detail_delete_confirm">Xóa</string>

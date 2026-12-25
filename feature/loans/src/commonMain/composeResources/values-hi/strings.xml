@@ -42,6 +42,7 @@
     <string name="screens_loans_addedit_draft_untitled">नया ऋण</string>
     <string name="screens_loans_detail_title">ऋण विवरण</string>
     <string name="screens_loans_detail_back_cd">वापस</string>
+    <string name="screens_loans_detail_share_cd">यह ऋण साझा करें</string>
     <string name="screens_loans_detail_delete_dialog_title">ऋण हटाएँ?</string>
     <string name="screens_loans_detail_delete_dialog_message">यह ऋण और इसका ट्रैकिंग इतिहास हटा दिया जाएगा।</string>
     <string name="screens_loans_detail_delete_confirm">हटाएँ</string>

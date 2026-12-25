@@ -12,9 +12,11 @@ package kpt.feature.loans.ui
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
 import kpt.core.designsystem.theme.KptTheme
 import kotlin.test.Test
+import kotlin.test.assertTrue
 
 /**
  * Compose Multiplatform UI test for [LoanDetailScreen].
@@ -48,5 +50,25 @@ class LoanDetailScreenUiTest {
             }
         }
         onNodeWithTag(TestTags.LoanDetail.SCAFFOLD).assertIsDisplayed()
+    }
+
+    // share showcase (KMPPT-128): the detail's share icon fires the callback that reaches ShareManager.
+    @Test
+    fun shareIconFiresWhenWired() = runComposeUiTest {
+        var shared = false
+        setContent {
+            KptTheme {
+                LoanDetailContent(
+                    loan = sampleLoan(id = "share-me"),
+                    onEditClick = {},
+                    onAmortizationClick = {},
+                    onDeleteClick = {},
+                    onShareClick = { shared = true },
+                )
+            }
+        }
+        onNodeWithTag(TestTags.LoanDetail.SHARE).assertIsDisplayed()
+        onNodeWithTag(TestTags.LoanDetail.SHARE).performClick()
+        assertTrue(shared)
     }
 }

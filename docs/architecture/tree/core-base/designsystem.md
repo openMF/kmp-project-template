@@ -479,7 +479,7 @@ fun RevealAnimation(
 ```
 A composable that reveals or hides content with a combination of fade and scale animations.
 
-<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListScreen.kt:146</code></summary>
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListScreen.kt:149</code></summary>
 
 ```kotlin
                 var revealed by remember(loanId) { mutableStateOf(false) }
@@ -544,7 +544,7 @@ val animatedScale by animateFloatAsState(
 
 </details>
 
-<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListScreen.kt:146</code></summary>
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListScreen.kt:149</code></summary>
 
 ```kotlin
                 var revealed by remember(loanId) { mutableStateOf(false) }
@@ -1587,7 +1587,7 @@ AdaptiveListDetailPaneScaffold(
 
 </details>
 
-<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListScreen.kt:121</code></summary>
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListScreen.kt:124</code></summary>
 
 ```kotlin
     var selectedLoanId by rememberSaveable { mutableStateOf<String?>(null) }

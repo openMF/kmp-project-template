@@ -68,6 +68,9 @@ object TestTags {
     object LoanDetail {
         /** Root [Scaffold] — always visible once the screen is composed. */
         const val SCAFFOLD: String = "loan_detail_scaffold"
+
+        /** Share the loan summary to another app (share showcase). */
+        const val SHARE: String = "loan_detail_share"
     }
 
     /** Tags for [AddOrEditLoanScreen]. */

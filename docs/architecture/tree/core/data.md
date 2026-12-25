@@ -218,7 +218,7 @@ interface BillReminderRepository
 ```
 User's bill reminders — purely local persistence, no remote sync. Backs the B4 Bill Reminders feature. Reads are reactive `Flow`s; writes are `suspend`.
 
-<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListViewModel.kt:39</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListViewModel.kt:50</code></summary>
 
 ```kotlin
  */
@@ -226,7 +226,7 @@ class BillRemindersListViewModel(
     private val repository: BillReminderRepository,
     private val scheduler: BillNotificationGateway,
     private val clock: Clock = Clock.System,
-) : BaseViewModel<Unit, Nothing, BillRemindersAction>(Unit) {
+) : BaseViewModel<BillRemindersListUiState, BillRemindersEvent, BillRemindersAction>(BillRemindersListUiState()) {
 ```
 
 </details>

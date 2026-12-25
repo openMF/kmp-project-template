@@ -42,4 +42,11 @@
     <string name="screens_bills_list_mark_paid_cd">Als bezahlt markieren</string>
     <string name="screens_bills_list_paid_button">Bezahlt</string>
     <string name="screens_bills_list_reminders_disabled">Erinnerungen deaktiviert</string>
+    <string name="screens_bills_list_select_cd">Rechnungen auswählen</string>
+    <string name="screens_bills_list_select_bill_cd">%1$s auswählen</string>
+    <string name="screens_bills_list_selected_count">%1$d ausgewählt</string>
+    <string name="screens_bills_list_cancel_selection">Abbrechen</string>
+    <string name="screens_bills_list_mark_selected_paid">Als bezahlt markieren</string>
+    <string name="screens_bills_list_batch_paid_all">%1$d Rechnungen als bezahlt markiert</string>
+    <string name="screens_bills_list_batch_paid_partial">%1$d von %2$d als bezahlt markiert</string>
 </resources>

@@ -58,7 +58,7 @@ A feature module depends on `core/data`, `core/store`, `core/model`, `core/domai
 | `offline-submit-replay` | replay pending drafts when online | `core-base/store` · `OfflineSubmitSyncer` | showcased — `EditLoanViewModel` |
 | `mutation-gateway` | may this write run now? (offline, blocked, confirm) with the reason | `core-base/store` · `MutationGateway` | showcased — `CloudTodoScreen` |
 | `conflict-inbox` | keep sync conflicts and let the user resolve them | `core-base/store` · `ConflictInbox` | showcased — `ConflictInboxViewModel` |
-| `batch-submit` | N payloads as one action — all-or-nothing or independent | `core-base/store` · `BatchSubmitHandler` | api-only → KMPPT-132 |
+| `batch-submit` | N payloads as one action — all-or-nothing or independent | `core-base/store` · `BatchSubmitHandler` | showcased — `BillRemindersListViewModel` (mark N bills paid, Independent mode) |
 | `form-draft-resume` | leave a form half-filled, come back to it | `core-base/store` · `FormDraftRepository` | api-only → KMPPT-133 |
 | `idempotent-submit` | retry a create without duplicating it | `core-base/store` · `IdempotencyKey` | api-only → KMPPT-138 |
 | `delete-sync` | delete now, propagate when online, reconcile | `core-base/store` · `DeleteSync` | api-only → KMPPT-138 |
@@ -179,7 +179,7 @@ A feature module depends on `core/data`, `core/store`, `core/model`, `core/domai
 | `draft-picker` | list pending drafts; open, retry or discard | `core-base/ui` · `DraftPickerList` | showcased — `SyncAndDraftsPreview` |
 | `base-viewmodel` | ViewModel base: one-shot events, background bus, lifecycle effects | `core-base/ui` · `BaseViewModel` | showcased — `LoanDetailViewModel` |
 | `connectivity-banner` | offline banner inside the affected screen | `core-base/ui` · `KptConnectivityBanner` | showcased — `RootNavScreen` |
-| `gestures` | long-press / double-tap / multi-tap modifiers | `core-base/ui` · `detectLongPressGesture` | api-only → KMPPT-136 |
+| `gestures` | long-press / double-tap / multi-tap modifiers | `core-base/ui` · `detectLongPressGesture` | showcased — `BillRemindersListScreen` (long-press a row enters selection) |
 | `app-info` | version, build, app name for About | `core-base/ui` · `AppInfo` | showcased — `SettingsScreen` |
 | `image-loading` | one Coil image loader, provided once | `core-base/ui` · `LocalImageLoaderProvider` | showcased — `SharedApp` |
 | `performance-signals` | first-draw + scroll-jank reporting | `core-base/ui` · `TrackScrollJank` | showcased — `JankStatsExtensions` (androidMain) |

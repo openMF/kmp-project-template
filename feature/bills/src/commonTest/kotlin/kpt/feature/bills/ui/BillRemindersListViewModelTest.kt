@@ -9,6 +9,7 @@
  */
 package kpt.feature.bills.ui
 
+import app.cash.turbine.test
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -16,6 +17,8 @@ import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import kpt.core.base.store.screen.ScreenState
+import kpt.core.data.banking.BillReminderRepository
+import kpt.core.model.banking.BillReminder
 import kpt.feature.bills.testing.FakeBillReminderRepository
 import kpt.feature.bills.testing.FakeBillReminderScheduler
 import kpt.feature.bills.testing.bill
@@ -127,5 +130,100 @@ class BillRemindersListViewModelTest {
         val after = repo.observeAll().first().single()
         assertTrue(after.updatedAtMs > 1L)
         assertTrue(scheduler.cancelledIds.contains("b1"))
+    }
+
+    @Test
+    fun selectionIsUiStateNotStreamState() = runTest {
+        val repo = FakeBillReminderRepository().apply {
+            upsert(bill(id = "a"))
+            upsert(bill(id = "b"))
+        }
+        val viewModel = BillRemindersListViewModel(repo, FakeBillReminderScheduler())
+
+        viewModel.onEnterSelection(preselect = "a")
+        viewModel.onToggleSelected("b")
+        viewModel.onToggleSelected("a")
+        dispatcher.scheduler.advanceUntilIdle()
+
+        val ui = viewModel.stateFlow.value
+        assertTrue(ui.selecting)
+        assertEquals(setOf("b"), ui.selectedIds)
+
+        viewModel.onExitSelection()
+        dispatcher.scheduler.advanceUntilIdle()
+        assertEquals(BillRemindersListUiState(), viewModel.stateFlow.value)
+    }
+
+    @Test
+    fun markSelectedPaidRunsOneIndependentBatchAndEmitsBatchPaid() = runTest {
+        val repo = FakeBillReminderRepository().apply {
+            upsert(bill(id = "a", updatedAtMs = 1L))
+            upsert(bill(id = "b", updatedAtMs = 1L))
+            upsert(bill(id = "c", updatedAtMs = 1L))
+        }
+        val scheduler = FakeBillReminderScheduler()
+        val viewModel = BillRemindersListViewModel(repo, scheduler)
+
+        viewModel.eventFlow.test {
+            viewModel.onEnterSelection()
+            viewModel.onToggleSelected("a")
+            viewModel.onToggleSelected("b")
+            viewModel.onMarkSelectedPaid()
+            dispatcher.scheduler.advanceUntilIdle()
+
+            assertEquals(BillRemindersEvent.BatchPaid(succeeded = 2, failed = 0), awaitItem())
+            expectNoEvents()
+            cancelAndIgnoreRemainingEvents()
+        }
+
+        val rows = repo.observeAll().first().associateBy { it.id }
+        assertTrue(rows.getValue("a").updatedAtMs > 1L)
+        assertTrue(rows.getValue("b").updatedAtMs > 1L)
+        assertEquals(1L, rows.getValue("c").updatedAtMs)
+        assertEquals(setOf("a", "b"), scheduler.cancelledIds.toSet())
+        assertEquals(BillRemindersListUiState(), viewModel.stateFlow.value)
+    }
+
+    @Test
+    fun markSelectedPaidIndependentModeContinuesPastAFailure() = runTest {
+        val inner = FakeBillReminderRepository().apply {
+            upsert(bill(id = "a", updatedAtMs = 1L))
+            upsert(bill(id = "b", updatedAtMs = 1L))
+            upsert(bill(id = "c", updatedAtMs = 1L))
+        }
+        val repo = FailingUpsertRepository(inner, failFor = setOf("b"))
+        val scheduler = FakeBillReminderScheduler()
+        val viewModel = BillRemindersListViewModel(repo, scheduler)
+
+        viewModel.eventFlow.test {
+            viewModel.onEnterSelection()
+            listOf("a", "b", "c").forEach(viewModel::onToggleSelected)
+            viewModel.onMarkSelectedPaid()
+            dispatcher.scheduler.advanceUntilIdle()
+
+            assertEquals(BillRemindersEvent.BatchPaid(succeeded = 2, failed = 1), awaitItem())
+            expectNoEvents()
+            cancelAndIgnoreRemainingEvents()
+        }
+
+        val rows = inner.observeAll().first().associateBy { it.id }
+        assertTrue(rows.getValue("a").updatedAtMs > 1L)
+        assertEquals(1L, rows.getValue("b").updatedAtMs)
+        assertTrue(rows.getValue("c").updatedAtMs > 1L)
+        assertFalse(viewModel.stateFlow.value.selecting)
+    }
+}
+
+/**
+ * Delegates to [inner] but throws on `upsert` for the ids in [failFor] — the per-item failure the
+ * Independent batch mode must survive.
+ */
+private class FailingUpsertRepository(
+    private val inner: FakeBillReminderRepository,
+    private val failFor: Set<String>,
+) : BillReminderRepository by inner {
+    override suspend fun upsert(bill: BillReminder) {
+        if (bill.id in failFor) error("disk full for ${bill.id}")
+        inner.upsert(bill)
     }
 }

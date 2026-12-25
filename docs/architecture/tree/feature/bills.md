@@ -1,9 +1,9 @@
 # `feature/bills/`
 
 > Part of [`feature/`](../feature.md)  
-> **Measured:** 42 tracked files — 20× `.xml`, 20× `.kt`, 1× `.md`, 1× `.kts`
+> **Measured:** 43 tracked files — 21× `.kt`, 20× `.xml`, 1× `.md`, 1× `.kts`
 
-**20 Kotlin files** — 2 screen(s), 2 ViewModel(s).
+**21 Kotlin files** — 2 screen(s), 2 ViewModel(s).
 
 Screens: `AddOrEditBillReminderScreen`, `BillRemindersListScreen`
 
@@ -29,10 +29,10 @@ seam, so the feature spans `core/data` and `core/platform` rather than staying i
 `dueDay` is a day-of-month clamped to the month's length at read time, so 31 is safe in February — the
 kind of detail a screen must not re-derive per render.
 
-<!-- api-docs:begin module=feature/bills sha=b289fa6078e01b2d51045773f77b408a84558a6c -->
+<!-- api-docs:begin module=feature/bills sha=c0e979237c99116279f4579a27f148d64536ccef -->
 ## API reference
 
-_Generated from `feature/bills` at tree `b289fa6078e0` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/bills` at tree `c0e979237c99` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published
@@ -164,7 +164,7 @@ Add-or-edit screen for a single bill reminder. - When `billId` is `null` the scr
 ```kotlin
 fun BillRemindersListScreen(
 ```
-The bill-reminder list, grouped by urgency.
+The bill-reminder list, grouped by urgency — and the `batch-submit` capability showcase.
 
 <details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/navigation/BillsNavigation.kt:55</code></summary>
 
@@ -206,7 +206,7 @@ data class BillRemindersUiState(
 ```
 Combined dashboard state — surfaced as the `data` slot of a single `ScreenState.Content`.
 
-<details><summary>Used in the template — <code>feature/bills/src/commonTest/kotlin/kpt/feature/bills/ui/BillRemindersListViewModelTest.kt:76</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonTest/kotlin/kpt/feature/bills/ui/BillRemindersListViewModelTest.kt:79</code></summary>
 
 ```kotlin
         dispatcher.scheduler.advanceUntilIdle()
@@ -216,6 +216,44 @@ Combined dashboard state — surfaced as the `data` slot of a single `ScreenStat
         // Sum is whatever the fake's "upcoming amount" returns; the fake aggregates ALL rows
         // for simplicity.
         assertEquals(150.0, content.data.totalUpcomingAmount)
+```
+
+</details>
+
+```kotlin
+data class BillRemindersListUiState(
+```
+The screen's own UI state — multi-select, kept apart from the data stream.
+
+<details><summary>Used in the template — <code>feature/bills/src/commonTest/kotlin/kpt/feature/bills/ui/BillRemindersListViewModelTest.kt:154</code></summary>
+
+```kotlin
+        viewModel.onExitSelection()
+        dispatcher.scheduler.advanceUntilIdle()
+        assertEquals(BillRemindersListUiState(), viewModel.stateFlow.value)
+    }
+
+    @Test
+    fun markSelectedPaidRunsOneIndependentBatchAndEmitsBatchPaid() = runTest {
+```
+
+</details>
+
+```kotlin
+sealed interface BillRemindersEvent
+```
+One-shot events the screen turns into user-visible feedback.
+
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:123</code></summary>
+
+```kotlin
+        viewModel.eventFlow.collect { event ->
+            when (event) {
+                is BillRemindersEvent.BatchPaid -> {
+                    val message = if (event.failed == 0) {
+                        getString(Res.string.screens_bills_list_batch_paid_all, event.succeeded)
+                    } else {
+                        getString(
 ```
 
 </details>
@@ -287,9 +325,14 @@ Append-only test-tag registry for the bills feature. Consumed by: - Compose UI t
 </details>
 
 - `const val FAB: String = "bills_list_fab"` — Extended FAB that opens the "New bill" screen.
+- `const val SELECT_MODE: String = "bills_list_select_mode"` — Top-bar action that enters multi-select mode.
+- `const val ROW_CHECKBOX: String = "bills_list_row_checkbox"` — Per-row checkbox while selecting — suffixed with the bill id (`bills_list_row_checkbox_<id>`).
+- `const val BATCH_BAR: String = "bills_list_batch_bar"` — The bottom action bar shown while selecting.
+- `const val CANCEL_SELECTION: String = "bills_list_cancel_selection"` — "Cancel" in the bottom action bar — leaves selection mode.
+- `const val MARK_SELECTED_PAID: String = "bills_list_mark_selected_paid"` — "Mark paid" in the bottom action bar — runs the batch.
 - `const val SAVE_BUTTON: String = "bills_addedit_save_button"` — Save / submit button at the bottom of the form.
 
 ---
 
-_12 type(s), 10 function(s)/property(ies); 22 carry KDoc at source; 0 authored example(s); 10 live call site(s)._
+_14 type(s), 15 function(s)/property(ies); 29 carry KDoc at source; 0 authored example(s); 12 live call site(s)._
 <!-- api-docs:end -->

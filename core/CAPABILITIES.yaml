@@ -229,9 +229,9 @@ capabilities:
     entry: core-base/store/src/commonMain/kotlin/kpt/core/base/store/submit/BatchSubmitHandler.kt
     symbol: BatchSubmitHandler
     docs: core/store/CONSUMPTION.md
-    status: api-only
-    reason: "no demo submits a batch yet — Money Toolkit transactions (bulk categorise / mark cleared) and bills (mark N paid) are the homes"
-    planned_in: KMPPT-132
+    status: showcased
+    showcases:
+      - feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListViewModel.kt
     also_covers:
       - core-base/store/src/commonMain/kotlin/kpt/core/base/store/submit/BatchSubmitMode.kt
 
@@ -1123,9 +1123,9 @@ capabilities:
     entry: core-base/ui/src/commonMain/kotlin/kpt/core/base/ui/GestureDetector.kt
     symbol: detectLongPressGesture
     docs: core-base/ui/CONSUMPTION.md
-    status: api-only
-    reason: "no demo uses a gesture beyond tap; watchlist long-press remove and calculator double-tap reset are the homes"
-    planned_in: KMPPT-136
+    status: showcased
+    showcases:
+      - feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt
 
   - id: app-info
     need: "Version, build and app name for an About footer"

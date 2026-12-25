@@ -1831,16 +1831,16 @@ class BatchSubmitHandler<P>(
 ```
 Orchestrator for submitting a list of payloads via a single per-payload `submitBlock`. Modes: - `BatchSubmitMode.AllOrNothing` — abort on first failure; remaining payloads are not attempted.
 
-<details><summary>Used in the template — <code>core-base/store/src/commonTest/kotlin/kpt/core/base/store/submit/BatchSubmitHandlerTest.kt:32</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListViewModel.kt:72</code></summary>
 
 ```kotlin
-    @Test
-    fun `AllOrNothing all payloads succeed produces full success result`() = runTest {
-        val handler = BatchSubmitHandler<Int>(BatchSubmitMode.AllOrNothing)
-        val attempted = mutableListOf<Int>()
 
-        val result = handler.submitBatch(listOf(1, 2, 3)) { _, payload, _ ->
-            attempted += payload
+    /** One handler for the whole screen — a batch is a sequence of independent per-bill writes. */
+    private val batchSubmit = BatchSubmitHandler<String>(mode = BatchSubmitMode.Independent)
+
+    override fun handleAction(action: BillRemindersAction) {
+        when (action) {
+            is BillRemindersAction.MarkPaid -> viewModelScope.launch { markPaid(action.billId) }
 ```
 
 </details>
@@ -1857,16 +1857,16 @@ sealed interface BatchSubmitMode
 ```
 Semantics for `BatchSubmitHandler.submitBatch` when one or more payloads fail. - `AllOrNothing` — fail-fast: the first failure aborts the remaining submissions and the resulting `BatchResult` records only the payloads attempted so far.
 
-<details><summary>Used in the template — <code>core-base/store/src/commonMain/kotlin/kpt/core/base/store/submit/BatchSubmitHandler.kt:40</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListViewModel.kt:72</code></summary>
 
 ```kotlin
- */
-class BatchSubmitHandler<P>(
-    private val mode: BatchSubmitMode = BatchSubmitMode.AllOrNothing,
-) {
 
-    /**
-     * Submit each payload in [payloads] via [submitBlock], applying the configured [mode].
+    /** One handler for the whole screen — a batch is a sequence of independent per-bill writes. */
+    private val batchSubmit = BatchSubmitHandler<String>(mode = BatchSubmitMode.Independent)
+
+    override fun handleAction(action: BillRemindersAction) {
+        when (action) {
+            is BillRemindersAction.MarkPaid -> viewModelScope.launch { markPaid(action.billId) }
 ```
 
 </details>

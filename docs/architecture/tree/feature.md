@@ -1,7 +1,7 @@
 # `feature/`
 
 > **Kind:** Kotlin Multiplatform module group  
-> **Measured:** 743 tracked files — 364× `.xml`, 287× `.kt`, 50× `.png`, 19× `.kts`, 16× `.md`
+> **Measured:** 744 tracked files — 364× `.xml`, 288× `.kt`, 50× `.png`, 19× `.kts`, 16× `.md`
 
 ## Shape
 
@@ -11,7 +11,7 @@
 | `feature/calculators/` | 49 |
 | `feature/loans/` | 49 |
 | `feature/macro/` | 44 |
-| `feature/bills/` | 42 |
+| `feature/bills/` | 43 |
 | `feature/onboarding/` | 41 |
 | `feature/rates/` | 40 |
 | `feature/currency-rates/` | 37 |
@@ -36,7 +36,7 @@
 | `feature:alerts` | 13 Kotlin files — [guide](feature/alerts.md) |
 | `feature:amortization` | 9 Kotlin files — [guide](feature/amortization.md) |
 | `feature:applock` | 17 Kotlin files — [guide](feature/applock.md) |
-| `feature:bills` | 20 Kotlin files — [guide](feature/bills.md) |
+| `feature:bills` | 21 Kotlin files — [guide](feature/bills.md) |
 | `feature:calculators` | 27 Kotlin files — [guide](feature/calculators.md) |
 | `feature:cloudtodo` | 9 Kotlin files — [guide](feature/cloudtodo.md) |
 | `feature:crypto` | 14 Kotlin files — [guide](feature/crypto.md) |
@@ -60,7 +60,7 @@
 | `feature/alerts/` | 35 | [alerts](feature/alerts.md) |
 | `feature/amortization/` | 31 | [amortization](feature/amortization.md) |
 | `feature/applock/` | 36 | [applock](feature/applock.md) |
-| `feature/bills/` | 42 | [bills](feature/bills.md) |
+| `feature/bills/` | 43 | [bills](feature/bills.md) |
 | `feature/calculators/` | 49 | [calculators](feature/calculators.md) |
 | `feature/cloudtodo/` | 30 | [cloudtodo](feature/cloudtodo.md) |
 | `feature/crypto/` | 36 | [crypto](feature/crypto.md) |

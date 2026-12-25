@@ -42,4 +42,11 @@
     <string name="screens_bills_list_mark_paid_cd">Отметить оплаченным</string>
     <string name="screens_bills_list_paid_button">Оплачено</string>
     <string name="screens_bills_list_reminders_disabled">Напоминания отключены</string>
+    <string name="screens_bills_list_select_cd">Выбрать счета</string>
+    <string name="screens_bills_list_select_bill_cd">Выбрать %1$s</string>
+    <string name="screens_bills_list_selected_count">Выбрано: %1$d</string>
+    <string name="screens_bills_list_cancel_selection">Отмена</string>
+    <string name="screens_bills_list_mark_selected_paid">Отметить оплаченными</string>
+    <string name="screens_bills_list_batch_paid_all">Счетов отмечено оплаченными: %1$d</string>
+    <string name="screens_bills_list_batch_paid_partial">Отмечено оплаченными %1$d из %2$d</string>
 </resources>

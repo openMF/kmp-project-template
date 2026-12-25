@@ -11,12 +11,19 @@ package kpt.feature.bills.ui
 
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
+import kotlinx.coroutines.runBlocking
 import kpt.core.designsystem.theme.KptTheme
 import kpt.feature.bills.testing.FakeBillReminderRepository
 import kpt.feature.bills.testing.FakeBillReminderScheduler
+import kpt.feature.bills.testing.RecordingToast
+import kpt.feature.bills.testing.bill
 import kotlin.test.Test
+import kotlin.test.assertEquals
 
 /**
  * Compose Multiplatform UI test for [BillRemindersListScreen] (RULE-KMP-COMPOSE-UITEST-001
@@ -47,9 +54,52 @@ class BillRemindersListScreenUiTest {
                     onAddBillClick = {},
                     onEditBillClick = {},
                     viewModel = viewModel,
+                    toast = RecordingToast(),
                 )
             }
         }
         onNodeWithTag(TestTags.BillsList.FAB).assertIsDisplayed()
+    }
+
+    @Test
+    fun selectingTwoBillsAndMarkingPaidShowsBatchBarAndClearsSelection() = runComposeUiTest {
+        val repo = FakeBillReminderRepository()
+        runBlocking {
+            repo.upsert(bill(id = "a", name = "Rent"))
+            repo.upsert(bill(id = "b", name = "Power"))
+            repo.upsert(bill(id = "c", name = "Water"))
+        }
+        val viewModel = BillRemindersListViewModel(
+            repository = repo,
+            scheduler = FakeBillReminderScheduler(),
+        )
+        val toast = RecordingToast()
+        setContent {
+            KptTheme {
+                BillRemindersListScreen(
+                    onBackClick = {},
+                    onAddBillClick = {},
+                    onEditBillClick = {},
+                    viewModel = viewModel,
+                    toast = toast,
+                )
+            }
+        }
+        onNodeWithTag(TestTags.BillsList.BATCH_BAR).assertDoesNotExist()
+
+        onNodeWithTag(TestTags.BillsList.SELECT_MODE).performClick()
+        onNodeWithTag(TestTags.BillsList.BATCH_BAR).assertIsDisplayed()
+        onNodeWithTag(TestTags.BillsList.FAB).assertDoesNotExist()
+        onNodeWithTag(TestTags.BillsList.MARK_SELECTED_PAID).assertIsNotEnabled()
+
+        onNodeWithTag("${TestTags.BillsList.ROW_CHECKBOX}_a").performClick()
+        onNodeWithTag("${TestTags.BillsList.ROW_CHECKBOX}_b").performClick()
+        onNodeWithTag(TestTags.BillsList.MARK_SELECTED_PAID).assertIsEnabled().performClick()
+        waitForIdle()
+
+        onNodeWithTag(TestTags.BillsList.BATCH_BAR).assertDoesNotExist()
+        onNodeWithTag(TestTags.BillsList.FAB).assertIsDisplayed()
+        waitUntil(timeoutMillis = 5_000) { toast.messages.isNotEmpty() }
+        assertEquals(listOf("2 bills marked paid"), toast.messages)
     }
 }

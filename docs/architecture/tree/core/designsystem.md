@@ -173,7 +173,7 @@ fun AmountDisplay(
 ```
 Big-and-bold currency presentation used at the top of dashboards and detail screens. Layout: optional label (small, dimmed) → large amount → optional supporting metadata row.
 
-<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:161</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:323</code></summary>
 
 ```kotlin
 internal fun UpcomingSummaryHero(totalAmount: Double, upcomingCount: Int) {
@@ -194,10 +194,10 @@ fun MoneyText(
 ```
 Currency text that picks its color from `MaterialTheme.finance` based on the amount's sign (or a forced `MoneyTone`). Use everywhere a monetary value is rendered so the app has a single visual grammar for money.
 
-<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:219</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:371</code></summary>
 
 ```kotlin
-                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                overflow = TextOverflow.Ellipsis,
             )
             MoneyText(
                 text = formatCurrency(bill.amount),
@@ -215,7 +215,7 @@ enum class MoneyTone
 ```
 Money tone — how a monetary amount should be colored regardless of the raw value's sign.
 
-<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:221</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:373</code></summary>
 
 ```kotlin
             MoneyText(
@@ -224,6 +224,7 @@ Money tone — how a monetary amount should be colored regardless of the raw val
                 style = MaterialTheme.typography.titleMedium,
             )
         }
+        Spacer(Modifier.height(sp.sm))
 ```
 
 </details>
@@ -298,12 +299,12 @@ fun StatusChip(text: String, intent: StatusChipIntent, modifier: Modifier = Modi
 ```
 Compact colored pill used to convey state at a glance — bill status, loan stage, rate direction, sync state. Stays one line; no icons (use `UrgencyDot` when you want a leading accent).
 
-<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:235</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:385</code></summary>
 
 ```kotlin
             horizontalArrangement = Arrangement.spacedBy(sp.sm),
         ) {
-            StatusChip(text = shortDueLabel(diff), intent = statusIntent)
+            StatusChip(text = shortDueLabel(diff), intent = statusIntentFor(diff))
             StatusChip(
                 text = bill.category.name.lowercase().replaceFirstChar { it.uppercase() },
                 intent = StatusChipIntent.Neutral,
@@ -319,16 +320,16 @@ enum class StatusChipIntent
 ```
 Semantic intent of a `StatusChip`. Maps to a (container, content) color pair derived from the active Material color scheme + finance palette.
 
-<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:189</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:388</code></summary>
 
 ```kotlin
-    }
-    val statusIntent = when {
-        diff < 0 -> StatusChipIntent.Danger
-        diff <= 1 -> StatusChipIntent.Warning
-        diff <= 7 -> StatusChipIntent.Info
-        else -> StatusChipIntent.Neutral
-    }
+            StatusChip(
+                text = bill.category.name.lowercase().replaceFirstChar { it.uppercase() },
+                intent = StatusChipIntent.Neutral,
+            )
+        }
+        if (!bill.enabled) {
+            Spacer(Modifier.height(sp.xs))
 ```
 
 </details>
@@ -340,7 +341,7 @@ enum class Urgency
 ```
 Due-date urgency tier — informs the color of a leading dot on a list row.
 
-<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:183</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:414</code></summary>
 
 ```kotlin
     val diff = bill.dueDay - today
@@ -361,7 +362,7 @@ fun UrgencyDot(urgency: Urgency, modifier: Modifier = Modifier, size: Dp = 10.dp
 ```
 Solid colored dot used as the leading accent on a list row (bill reminder, loan due, task). Pairs cheaply with any list-item layout to encode urgency at a glance without stealing focus from the row's text content.
 
-<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:211</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:438</code></summary>
 
 ```kotlin
             horizontalArrangement = Arrangement.spacedBy(sp.md),

@@ -1,9 +1,9 @@
 # `feature/loans/`
 
 > Part of [`feature/`](../feature.md)  
-> **Measured:** 49 tracked files — 27× `.kt`, 20× `.xml`, 1× `.md`, 1× `.kts`
+> **Measured:** 50 tracked files — 28× `.kt`, 20× `.xml`, 1× `.md`, 1× `.kts`
 
-**27 Kotlin files** — 3 screen(s), 3 ViewModel(s).
+**28 Kotlin files** — 3 screen(s), 3 ViewModel(s).
 
 Screens: `AddOrEditLoanScreen`, `LoanDetailScreen`, `PersonalLoansListScreen`
 
@@ -30,10 +30,10 @@ It is a *tracker*, not a ledger: `principalRemaining`, `monthsRemaining` and `to
 user-maintained, not derived from a payment history. That is a deliberate scope line — a "log a payment"
 feature would recompute them, and until it exists the fields must not pretend to be computed.
 
-<!-- api-docs:begin module=feature/loans sha=5c80b9f1df4d951377594a99acad2185ff0e5070 -->
+<!-- api-docs:begin module=feature/loans sha=fdb3feea5c43182e8676e8d37f7ff263915b5dae -->
 ## API reference
 
-_Generated from `feature/loans` at tree `5c80b9f1df4d` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/loans` at tree `fdb3feea5c43` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published
@@ -48,7 +48,7 @@ public class LoanReminderUseCase(
 ```
 Cross-module proof-of-concept demonstrating consumer use of the sync layer.
 
-<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/di/LoansModule.kt:59</code></summary>
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/di/LoansModule.kt:60</code></summary>
 
 ```kotlin
 
@@ -134,8 +134,8 @@ class EditLoanViewModel(
         EditLoanViewModel(
             repository = get(),
             outbox = get(qualifier = AppOutboxQualifiers.Loan),
+            drafts = get(),
             tracker = get(),
-            loanId = params.getOrNull(),
 ```
 
 </details>
@@ -144,6 +144,20 @@ class EditLoanViewModel(
 data class LoanFormState(
 ```
 Multi-field form state for the add/edit loan screen. Default values render a sensible "blank form" — kind defaults to PERSONAL, dates default to a stable epoch so the form is deterministic in tests.
+
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/AddOrEditLoanScreen.kt:268</code></summary>
+
+```kotlin
+/** The nine loan fields, in the order the form shows them — one place, so the screen stays readable. */
+@Composable
+internal fun LoanFormFields(form: LoanFormState, viewModel: EditLoanViewModel, enabled: Boolean) = Column(
+    verticalArrangement = Arrangement.spacedBy(12.dp),
+) {
+    OutlinedTextField(
+        value = form.name,
+```
+
+</details>
 
 ### `feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/LoanDetailScreen.kt`
 
@@ -304,8 +318,9 @@ Append-only test-tag registry for the personal-loans feature. Consumed by: - Per
 - `const val DELETE_CONFIRM: String = "loans_list_delete_confirm"` — Confirm button in the delete-loan alert dialog.
 - `const val SCAFFOLD: String = "loan_detail_scaffold"` — Root `Scaffold` — always visible once the screen is composed.
 - `const val SCAFFOLD: String = "addedit_loan_scaffold"` — Root `Scaffold` — always visible once the screen is composed.
+- `const val SAVE_EXIT: String = "addedit_loan_save_exit"` — Top-bar "Save & exit" action (add mode) — keeps the unfinished form as a resume-only draft.
 
 ---
 
-_14 type(s), 12 function(s)/property(ies); 26 carry KDoc at source; 0 authored example(s); 10 live call site(s)._
+_14 type(s), 13 function(s)/property(ies); 27 carry KDoc at source; 0 authored example(s); 11 live call site(s)._
 <!-- api-docs:end -->

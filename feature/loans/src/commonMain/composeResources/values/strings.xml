@@ -46,6 +46,8 @@
     <string name="screens_loans_addedit_draft_resume_resume">Resume editing</string>
     <string name="screens_loans_addedit_draft_resume_discard">Discard draft</string>
     <string name="screens_loans_addedit_draft_resume_start_fresh">Start fresh</string>
+    <string name="screens_loans_addedit_save_exit">Save &amp; exit</string>
+    <string name="screens_loans_addedit_draft_untitled">New loan</string>
 
     <!-- ===== LoanDetailScreen ===== -->
     <string name="screens_loans_detail_title">Loan Details</string>

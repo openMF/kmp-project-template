@@ -59,7 +59,7 @@ A feature module depends on `core/data`, `core/store`, `core/model`, `core/domai
 | `mutation-gateway` | may this write run now? (offline, blocked, confirm) with the reason | `core-base/store` · `MutationGateway` | showcased — `CloudTodoScreen` |
 | `conflict-inbox` | keep sync conflicts and let the user resolve them | `core-base/store` · `ConflictInbox` | showcased — `ConflictInboxViewModel` |
 | `batch-submit` | N payloads as one action — all-or-nothing or independent | `core-base/store` · `BatchSubmitHandler` | showcased — `BillRemindersListViewModel` (mark N bills paid, Independent mode) |
-| `form-draft-resume` | leave a form half-filled, come back to it | `core-base/store` · `FormDraftRepository` | api-only → KMPPT-133 |
+| `form-draft-resume` | leave a form half-filled, come back to it | `core-base/store` · `FormDraftRepository` | showcased — `EditLoanViewModel` (add mode: "Save & exit" keeps a resume-only draft via `FormDraftSlot`; Resume / Discard; cleared on save) |
 | `idempotent-submit` | retry a create without duplicating it | `core-base/store` · `IdempotencyKey` | api-only → KMPPT-138 |
 | `delete-sync` | delete now, propagate when online, reconcile | `core-base/store` · `DeleteSync` | api-only → KMPPT-138 |
 | `push-store` | realtime channel → store (insert / merge / delete) | `core-base/store` · `PushStoreAdapter` | api-only → KMPPT-136 |
@@ -175,7 +175,7 @@ A feature module depends on `core/data`, `core/store`, `core/model`, `core/domai
 | `screen-state-cta` | an empty / error state that offers a next step | `core-base/ui` · `ScreenStateCta` | api-only → KMPPT-136 |
 | `data-freshness-indicator` | "updated 2 m ago · stale" chip bound to a freshness band | `core-base/ui` · `DataFreshnessIndicator` | api-only → KMPPT-131 |
 | `submit-button` | the one SubmitState-driven submit button | `core-base/ui` · `SubmitButton` | api-only → KMPPT-132 |
-| `form-draft-banner` | resume / discard banner for a saved form draft | `core-base/ui` · `FormDraftBanner` | api-only → KMPPT-133 |
+| `form-draft-banner` | resume / discard banner for a saved form draft | `core-base/ui` · `FormDraftBanner` | showcased — `AddOrEditLoanScreen` (add mode, above the fields; PENDING drafts stay with `DraftResolutionPrompt`) |
 | `draft-picker` | list pending drafts; open, retry or discard | `core-base/ui` · `DraftPickerList` | showcased — `SyncAndDraftsPreview` |
 | `base-viewmodel` | ViewModel base: one-shot events, background bus, lifecycle effects | `core-base/ui` · `BaseViewModel` | showcased — `LoanDetailViewModel` |
 | `connectivity-banner` | offline banner inside the affected screen | `core-base/ui` · `KptConnectivityBanner` | showcased — `RootNavScreen` |

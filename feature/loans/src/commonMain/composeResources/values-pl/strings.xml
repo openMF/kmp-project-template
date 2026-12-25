@@ -38,6 +38,8 @@
     <string name="screens_loans_addedit_draft_resume_resume">Wznów edycję</string>
     <string name="screens_loans_addedit_draft_resume_discard">Odrzuć wersję roboczą</string>
     <string name="screens_loans_addedit_draft_resume_start_fresh">Zacznij od nowa</string>
+    <string name="screens_loans_addedit_save_exit">Zapisz i wyjdź</string>
+    <string name="screens_loans_addedit_draft_untitled">Nowa pożyczka</string>
     <string name="screens_loans_detail_title">Szczegóły kredytu</string>
     <string name="screens_loans_detail_back_cd">Wstecz</string>
     <string name="screens_loans_detail_delete_dialog_title">Usunąć kredyt?</string>

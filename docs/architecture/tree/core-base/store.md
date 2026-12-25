@@ -2408,16 +2408,16 @@ data class FormDraft(
 ```
 A form submission that did not reach the server, kept so it can be RESUMED in its form or REPLAYED by an `OfflineSubmitSyncer` — one row type for every form, in `framework_submit_drafts`.
 
-<details><summary>Used in the template — <code>core-base/store/src/commonMain/kotlin/kpt/core/base/store/submit/draft/FormDraftRepository.kt:44</code></summary>
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/EditLoanViewModel.kt:171</code></summary>
 
 ```kotlin
-     * taps Retry in Sync & Drafts.
-     */
-    suspend fun save(slot: String, draft: FormDraft, failure: String? = null)
-
-    /**
-     * Keep [draft] in its slot as a resume-only DRAFT — the user chose "Save & exit" on a form they
-     * had not finished. Unlike [save] with `failure = null` it is NOT queued for the syncer (there is
+        if (loanId != null) return
+        val form = _formState.value
+        val draft = FormDraft(
+            form = FORM_KEY,
+            title = form.name.trim().ifBlank { untitledTitle },
+            payload = FormDraftJson.encode(Loan.serializer(), formSnapshot()),
+            state = FormDraftJson.encode(LoanFormState.serializer(), form),
 ```
 
 </details>
@@ -2432,16 +2432,16 @@ object FormDraftJson
 ```
 The one JSON configuration drafts are written and read with.
 
-<details><summary>Used in the template — <code>core-base/store/src/commonMain/kotlin/kpt/core/base/store/submit/draft/FormDraftRepository.kt:112</code></summary>
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/EditLoanViewModel.kt:174</code></summary>
 
 ```kotlin
-                formKey = draft.form,
-                uniqueKey = slot,
-                payloadJson = FormDraftJson.encode(FormDraft.serializer(), draft),
-                status = status.name,
-                createdAtMs = now,
-                updatedAtMs = now,
-                errorMessage = failure,
+            form = FORM_KEY,
+            title = form.name.trim().ifBlank { untitledTitle },
+            payload = FormDraftJson.encode(Loan.serializer(), formSnapshot()),
+            state = FormDraftJson.encode(LoanFormState.serializer(), form),
+        )
+        formDrafts.saveResumeOnly(slot = formDraftSlot(ownerId = null), draft = draft)
+    }
 ```
 
 </details>
@@ -2458,16 +2458,16 @@ interface FormDraftRepository
 ```
 Drafts of a set of forms — one slot per form per owner (`formDraftSlot`). A draft is written when a submit does not land, and is either REPLAYED (offline ones, on reconnect) or RESUMED in its form.
 
-<details><summary>Used in the template — <code>core-base/store/src/commonMain/kotlin/kpt/core/base/store/submit/draft/FormDraftSlot.kt:33</code></summary>
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/EditLoanViewModel.kt:75</code></summary>
 
 ```kotlin
- */
-class FormDraftSlot<S, P>(
-    private val drafts: FormDraftRepository,
-    private val scope: CoroutineScope,
-    /** The form's key — also the outbox `formKey`. */
-    val form: String,
-    private val ownerId: Long?,
+    private val repository: LoanRepository,
+    outbox: SubmitOutbox<Loan>,
+    drafts: FormDraftRepository,
+    private val tracker: LoansAnalyticsTracker,
+    /**
+     * The loan being edited, or null when adding. Also the draft's unique key, so an edit draft never collides with
+     * the add slot.
 ```
 
 </details>
@@ -2483,16 +2483,16 @@ data class SavedFormDraft(
 ```
 A stored `FormDraft` with its outbox bookkeeping — what a form offers and Sync & Drafts lists.
 
-<details><summary>Used in the template — <code>core-base/store/src/commonMain/kotlin/kpt/core/base/store/submit/draft/FormDraftSlot.kt:48</code></summary>
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/EditLoanViewModel.kt:120</code></summary>
 
 ```kotlin
+     * by the three-case prompt. Null in edit mode and once resumed or discarded this visit.
+     */
+    val savedForm: StateFlow<SavedFormDraft?> = (draftSlot?.offered ?: flowOf(null))
+        .map { draft -> draft?.takeIf { it.status in RESUMABLE_STATUSES } }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
-    /** The draft to offer on this form, or null. */
-    val offered: StateFlow<SavedFormDraft?> =
-        combine(drafts.observe(form, slot), handled) { draft, done -> draft.takeUnless { done } }
-            .stateIn(scope, SharingStarted.Eagerly, null)
-
-    /** The offered draft's snapshot, and the banner goes. Null when there is nothing to resume. */
+    init {
 ```
 
 </details>
@@ -2502,16 +2502,12 @@ class RoomFormDraftRepository(
 ```
 Over the DAO rather than `RoomSubmitOutbox`: a form must see its FAILED draft too (the outbox's observers are PENDING-only), and a save must replace the slot whatever its status (the outbox upserts only a PENDING row, so saving over a FAILED one would leave two).
 
-<details><summary>Used in the template — <code>core-base/store/src/commonTest/kotlin/kpt/core/base/store/submit/draft/RoomFormDraftRepositoryTest.kt:27</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/draft/FormDraftDataProviders.kt:28</code></summary>
 
 ```kotlin
-
-    private val dao = FakeDraftDao()
-    private val drafts = RoomFormDraftRepository(dao, listOf("create.group"))
-    private val slot = formDraftSlot(null)
-
-    private fun draft(name: String) = FormDraft(
-        form = "create.group",
+@DataProvider
+fun provideFormDraftRepository(dao: DraftDao): FormDraftRepository =
+    RoomFormDraftRepository(dao = dao, forms = emptyList())
 ```
 
 </details>
@@ -2522,6 +2518,20 @@ Over the DAO rather than `RoomSubmitOutbox`: a form must see its FAILED draft to
 class FormDraftSlot<S, P>(
 ```
 One form's draft slot — what a ViewModel holds so drafts cost it a few lines. `S` is the form's own snapshot type (what `resume` gives back), `P` the payload its submit sends.
+
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/EditLoanViewModel.kt:102</code></summary>
+
+```kotlin
+     * per-loan drafts are the outbox's.
+     */
+    private val draftSlot: FormDraftSlot<LoanFormState, Loan>? = if (loanId == null) {
+        FormDraftSlot(
+            drafts = drafts,
+            scope = viewModelScope,
+            form = FORM_KEY,
+```
+
+</details>
 
 ```kotlin
 val MutationResult<*>.isOffline: Boolean
@@ -2540,5 +2550,5 @@ Why a write did not land, for a FAILED draft. `reasonOf` extracts the server's o
 
 ---
 
-_78 type(s), 141 function(s)/property(ies); 204 carry KDoc at source; 25 authored example(s); 86 live call site(s)._
+_78 type(s), 141 function(s)/property(ies); 204 carry KDoc at source; 25 authored example(s); 87 live call site(s)._
 <!-- api-docs:end -->

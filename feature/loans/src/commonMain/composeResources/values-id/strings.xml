@@ -38,6 +38,8 @@
     <string name="screens_loans_addedit_draft_resume_resume">Lanjutkan mengedit</string>
     <string name="screens_loans_addedit_draft_resume_discard">Buang draf</string>
     <string name="screens_loans_addedit_draft_resume_start_fresh">Mulai baru</string>
+    <string name="screens_loans_addedit_save_exit">Simpan &amp; keluar</string>
+    <string name="screens_loans_addedit_draft_untitled">Pinjaman baru</string>
     <string name="screens_loans_detail_title">Detail pinjaman</string>
     <string name="screens_loans_detail_back_cd">Kembali</string>
     <string name="screens_loans_detail_delete_dialog_title">Hapus pinjaman?</string>

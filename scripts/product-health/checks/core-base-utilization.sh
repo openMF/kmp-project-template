@@ -58,9 +58,13 @@ ROWS=$(awk '
 ' "$REG")
 GLOBS=$(awk '/^internal_surface:/ { on=1; next } /^[^ ]/ { on=0 } on && /^  - / { g=$2; gsub(/["'"'"']/, "", g); print g }' "$REG")
 # path<TAB>status<TAB>planned<TAB>id<TAB>symbol for every entry + also_covers path (the symbol belongs to the entry file)
-FILE_ROWS=$(printf '%s\n' "$ROWS" | awk -F'\t' '{ print $2 "\t" $3 "\t" $4 "\t" $1 "\t" $6; if ($5 != "") { n=split($5, a, ","); for (i=1;i<=n;i++) print a[i] "\t" $3 "\t" $4 "\t" $1 "\t-" } }')
+TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
+FILE_ROWS="$TMP/file-rows.tsv"
+printf '%s\n' "$ROWS" | awk -F'\t' '{ print $2 "\t" $3 "\t" $4 "\t" $1 "\t" $6; if ($5 != "") { n=split($5, a, ","); for (i=1;i<=n;i++) print a[i] "\t" $3 "\t" $4 "\t" $1 "\t-" } }' >"$FILE_ROWS"
 
-row_for() { printf '%s\n' "$FILE_ROWS" | awk -F'\t' -v p="$1" '$1 == p { print; exit }'; }
+# Reads the file directly: an awk that `exit`s on its first match closes a `printf |` pipe early,
+# and under `pipefail` that surfaces as "printf: write error: Broken pipe" on Linux.
+row_for() { awk -F'\t' -v p="$1" '$1 == p { print; exit }' "$FILE_ROWS"; }
 is_internal() {
   local g
   while IFS= read -r g; do
@@ -72,7 +76,6 @@ is_internal() {
 }
 
 # ── corpora: one file per consumer group; tests excluded ────────────────────────────────────────
-TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 collect() { # collect <out> <dir>...
   local out=$1; shift
   : > "$out"
@@ -112,11 +115,12 @@ TYPES=$(for m in "$ROOT"/core-base/*/; do
   done
 done)
 
-declare -A pub used_f used_o unused owned_seen
+# Per-module tallies as a "module<TAB>bucket" line file (bash 3.2 has no associative arrays);
+# `owned` files are a line set the same way. awk folds them for the report.
+TALLY="$TMP/tally.tsv"; OWNED="$TMP/owned.txt"; : >"$TALLY"; : >"$OWNED"
 gaps=0; owned=0
 while IFS=$'\t' read -r mod file kind name; do
   [ -z "$name" ] && continue
-  pub[$mod]=$(( ${pub[$mod]:-0} + 1 ))
   # A consumer that reaches a manager through its CompositionLocal (`LocalShareManager.current`)
   # never spells the interface name — count the `Local<Name>` form as consumption too.
   pat="\\b(${name}|Local${name})\\b"
@@ -131,18 +135,18 @@ while IFS=$'\t' read -r mod file kind name; do
       done
     fi
   fi
-  if [ "$in_feature" = 1 ]; then used_f[$mod]=$(( ${used_f[$mod]:-0} + 1 ))
-  elif [ "$in_other" = 1 ]; then used_o[$mod]=$(( ${used_o[$mod]:-0} + 1 ))
+  if [ "$in_feature" = 1 ]; then printf '%s\tfeature\n' "$mod" >>"$TALLY"
+  elif [ "$in_other" = 1 ]; then printf '%s\tother\n' "$mod" >>"$TALLY"
   else
-    unused[$mod]=$(( ${unused[$mod]:-0} + 1 ))
+    printf '%s\tunused\n' "$mod" >>"$TALLY"
     if [ "$MODE" != "--report" ]; then
       row=$(row_for "$file")
       status=$(printf '%s' "$row" | cut -f2); planned=$(printf '%s' "$row" | cut -f3); rid=$(printf '%s' "$row" | cut -f4); rsym=$(printf '%s' "$row" | cut -f5)
       if is_internal "$file"; then
         :  # framework plumbing — consumed by generated code or by the same module's public surface
       elif [ "$status" = "api-only" ] && [ -n "$planned" ]; then
-        if [ -z "${owned_seen[$file]:-}" ]; then
-          owned_seen[$file]=1; owned=$((owned + 1))
+        if ! grep -qxF -- "$file" "$OWNED"; then
+          printf '%s\n' "$file" >>"$OWNED"; owned=$((owned + 1))
           note "CBU-1 $file: $kind $name has no consumer — owned gap, $rid → $planned"
         fi
       elif [ "$status" = "seam" ]; then
@@ -160,17 +164,21 @@ done <<< "$TYPES"
 
 if [ "$MODE" = "--report" ]; then
   printf '  %-14s %7s %9s %14s %7s\n' module public feature core/cmp unused
-  tp=0; tf=0; to=0; tu=0
-  for mod in $(printf '%s\n' "${!pub[@]}" | sort); do
-    printf '  %-14s %7d %9d %14d %7d\n' "$mod" "${pub[$mod]}" "${used_f[$mod]:-0}" "${used_o[$mod]:-0}" "${unused[$mod]:-0}"
-    tp=$((tp + pub[$mod])); tf=$((tf + ${used_f[$mod]:-0})); to=$((to + ${used_o[$mod]:-0})); tu=$((tu + ${unused[$mod]:-0}))
-  done
-  printf '  %-14s %7d %9d %14d %7d\n' total "$tp" "$tf" "$to" "$tu"
+  sort "$TALLY" | awk -F'\t' '
+    { pub[$1]++; if ($2 == "feature") f[$1]++; else if ($2 == "other") o[$1]++; else u[$1]++ }
+    END {
+      n = 0; for (m in pub) mods[++n] = m
+      for (i = 1; i <= n; i++) for (j = i + 1; j <= n; j++) if (mods[j] < mods[i]) { t = mods[i]; mods[i] = mods[j]; mods[j] = t }
+      for (i = 1; i <= n; i++) { m = mods[i]
+        printf "  %-14s %7d %9d %14d %7d\n", m, pub[m], f[m]+0, o[m]+0, u[m]+0
+        tp += pub[m]; tf += f[m]; to += o[m]; tu += u[m] }
+      printf "  %-14s %7d %9d %14d %7d\n", "total", tp, tf, to, tu
+    }'
   exit 0
 fi
 
 [ "$fail" = 0 ] || exit 1
-total=0; for mod in "${!pub[@]}"; do total=$((total + pub[$mod])); done
+total=$(wc -l <"$TALLY" | tr -d ' ')
 echo "core-base utilization: $total public types measured; every unconsumed one is an owned gap ($owned) or declared plumbing"
 [ "$warn" = 0 ] || exit 2
 exit 0

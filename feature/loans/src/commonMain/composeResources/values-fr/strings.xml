@@ -38,6 +38,8 @@
     <string name="screens_loans_addedit_draft_resume_resume">Reprendre la modification</string>
     <string name="screens_loans_addedit_draft_resume_discard">Supprimer le brouillon</string>
     <string name="screens_loans_addedit_draft_resume_start_fresh">Recommencer</string>
+    <string name="screens_loans_addedit_save_exit">Enregistrer et quitter</string>
+    <string name="screens_loans_addedit_draft_untitled">Nouveau prêt</string>
     <string name="screens_loans_detail_title">Détails du prêt</string>
     <string name="screens_loans_detail_back_cd">Retour</string>
     <string name="screens_loans_detail_delete_dialog_title">Supprimer le prêt ?</string>

@@ -38,6 +38,8 @@
     <string name="screens_loans_addedit_draft_resume_resume">Düzenlemeye devam et</string>
     <string name="screens_loans_addedit_draft_resume_discard">Taslağı sil</string>
     <string name="screens_loans_addedit_draft_resume_start_fresh">Yeniden başla</string>
+    <string name="screens_loans_addedit_save_exit">Kaydet ve çık</string>
+    <string name="screens_loans_addedit_draft_untitled">Yeni kredi</string>
     <string name="screens_loans_detail_title">Kredi ayrıntıları</string>
     <string name="screens_loans_detail_back_cd">Geri</string>
     <string name="screens_loans_detail_delete_dialog_title">Kredi silinsin mi?</string>

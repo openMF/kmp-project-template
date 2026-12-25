@@ -1406,6 +1406,20 @@ fun FormDraftBanner(
 ```
 "You have a saved draft" with Resume / Discard — shown when a create form opens on a slot that holds one.
 
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/AddOrEditLoanScreen.kt:224</code></summary>
+
+```kotlin
+            ) {
+                savedForm?.let { draft ->
+                    FormDraftBanner(
+                        failureReason = draft.errorMessage,
+                        onResume = viewModel::onResumeSavedForm,
+                        onDiscard = viewModel::onDiscardSavedForm,
+                        resumeOnly = draft.errorMessage == null,
+```
+
+</details>
+
 ```kotlin
 fun FormDraftFailure(
 ```
@@ -1415,6 +1429,20 @@ Under a create that did not land: what went wrong, the server's own reason, and 
 object FormDraftTestTags
 ```
 Test tags for `FormDraftBanner` and `FormDraftFailure`.
+
+<details><summary>Used in the template — <code>feature/loans/src/commonTest/kotlin/kpt/feature/loans/ui/AddOrEditLoanScreenUiTest.kt:121</code></summary>
+
+```kotlin
+        }
+
+        onNodeWithTag(FormDraftTestTags.BANNER).assertIsDisplayed()
+        onNodeWithTag(TestTags.AddOrEditLoan.SAVE_EXIT).assertIsNotEnabled()
+
+        vm.onResumeSavedForm()
+        waitForIdle()
+```
+
+</details>
 
 - `const val SAVE = "form-draft:save"` — The "Save draft" button under a failed create.
 - `const val SAVED = "form-draft:saved"` — The "Draft saved" confirmation that replaces it.
@@ -2035,5 +2063,5 @@ How a `BaseMutationViewModel` handles its submit — the single knob that replac
 
 ---
 
-_27 type(s), 153 function(s)/property(ies); 175 carry KDoc at source; 32 authored example(s); 61 live call site(s)._
+_27 type(s), 153 function(s)/property(ies); 175 carry KDoc at source; 32 authored example(s); 63 live call site(s)._
 <!-- api-docs:end -->

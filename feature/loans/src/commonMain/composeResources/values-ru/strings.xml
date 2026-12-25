@@ -38,6 +38,8 @@
     <string name="screens_loans_addedit_draft_resume_resume">Продолжить редактирование</string>
     <string name="screens_loans_addedit_draft_resume_discard">Удалить черновик</string>
     <string name="screens_loans_addedit_draft_resume_start_fresh">Начать заново</string>
+    <string name="screens_loans_addedit_save_exit">Сохранить и выйти</string>
+    <string name="screens_loans_addedit_draft_untitled">Новый кредит</string>
     <string name="screens_loans_detail_title">Сведения о кредите</string>
     <string name="screens_loans_detail_back_cd">Назад</string>
     <string name="screens_loans_detail_delete_dialog_title">Удалить кредит?</string>

@@ -241,9 +241,10 @@ capabilities:
     entry: core-base/store/src/commonMain/kotlin/kpt/core/base/store/submit/draft/FormDraftRepository.kt
     symbol: FormDraftRepository
     docs: core/store/CONSUMPTION.md
-    status: api-only
-    reason: "distinct from DraftSubmitHandler (which queues a SUBMITTED payload offline): this persists an UNSUBMITTED form; no demo form resumes yet — the savings-goal form is the home"
-    planned_in: KMPPT-133
+    status: showcased
+    showcases:
+      - feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/EditLoanViewModel.kt
+      - core/data/src/commonMain/kotlin/kpt/core/data/draft/FormDraftDataProviders.kt
     also_covers:
       - core-base/store/src/commonMain/kotlin/kpt/core/base/store/submit/draft/FormDraft.kt
       - core-base/store/src/commonMain/kotlin/kpt/core/base/store/submit/draft/FormDraftSlot.kt
@@ -1036,9 +1037,9 @@ capabilities:
     entry: core-base/ui/src/commonMain/kotlin/kpt/core/base/ui/submit/FormDraftBanner.kt
     symbol: FormDraftBanner
     docs: core/store/README.md
-    status: api-only
-    reason: "the UI half of form-draft-resume; lands with the savings-goal form"
-    planned_in: KMPPT-133
+    status: showcased
+    showcases:
+      - feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/AddOrEditLoanScreen.kt
     also_covers:
       - core-base/ui/src/commonMain/kotlin/kpt/core/base/ui/submit/DraftResumeBanner.kt
 

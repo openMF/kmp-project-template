@@ -136,9 +136,13 @@ done
 # CAP-6 — every core-base commonMain FILE with a public top-level declaration is claimed by a row
 # (entry / also_covers) or by an internal_surface glob. A file is "public" when a column-0 line
 # declares a non-private, non-internal class / object / interface / fun / val / typealias.
-CLAIMED=$(printf '%s\n' "$ROWS" | awk -F'\t' '{ if ($3 != "-") print $3; if ($8 != "-") { n=split($8, a, ","); for (i=1;i<=n;i++) print a[i] } }' | sort -u)
+# A FILE, not a `printf | grep -q` pipe: grep exits on its first match, and under `pipefail` the
+# printf's broken pipe then fails the pipeline — a CLAIMED path read as unclaimed on Linux (CI,
+# 2026-12-25: DefaultValidator.kt flagged by CAP-6 while in a row's also_covers). macOS never raced.
+CLAIMED_FILE=$(mktemp); trap 'rm -f "$CLAIMED_FILE"' EXIT
+printf '%s\n' "$ROWS" | awk -F'\t' '{ if ($3 != "-") print $3; if ($8 != "-") { n=split($8, a, ","); for (i=1;i<=n;i++) print a[i] } }' | sort -u >"$CLAIMED_FILE"
 is_claimed() { # is_claimed <repo-relative path>
-  printf '%s\n' "$CLAIMED" | grep -qxF -- "$1" && return 0
+  grep -qxF -- "$1" "$CLAIMED_FILE" && return 0
   local g
   while IFS= read -r g; do
     [ -z "$g" ] && continue

@@ -1,15 +1,15 @@
 # `feature/`
 
 > **Kind:** Kotlin Multiplatform module group  
-> **Measured:** 744 tracked files — 364× `.xml`, 288× `.kt`, 50× `.png`, 19× `.kts`, 16× `.md`
+> **Measured:** 745 tracked files — 364× `.xml`, 289× `.kt`, 50× `.png`, 19× `.kts`, 16× `.md`
 
 ## Shape
 
 | Path | Files |
 |---|---:|
 | `feature/settings/` | 81 |
+| `feature/loans/` | 50 |
 | `feature/calculators/` | 49 |
-| `feature/loans/` | 49 |
 | `feature/macro/` | 44 |
 | `feature/bills/` | 43 |
 | `feature/onboarding/` | 41 |
@@ -43,7 +43,7 @@
 | `feature:currency-rates` | 15 Kotlin files — [guide](feature/currency-rates.md) |
 | `feature:emi-calculator` | 9 Kotlin files — [guide](feature/emi-calculator.md) |
 | `feature:home` | 11 Kotlin files — [guide](feature/home.md) |
-| `feature:loans` | 27 Kotlin files — [guide](feature/loans.md) |
+| `feature:loans` | 28 Kotlin files — [guide](feature/loans.md) |
 | `feature:macro` | 22 Kotlin files — [guide](feature/macro.md) |
 | `feature:onboarding` | 9 Kotlin files — [guide](feature/onboarding.md) |
 | `feature:profile` | 10 Kotlin files — [guide](feature/profile.md) |
@@ -67,7 +67,7 @@
 | `feature/currency-rates/` | 37 | [currency-rates](feature/currency-rates.md) |
 | `feature/emi-calculator/` | 31 | [emi-calculator](feature/emi-calculator.md) |
 | `feature/home/` | 36 | [home](feature/home.md) |
-| `feature/loans/` | 49 | [loans](feature/loans.md) |
+| `feature/loans/` | 50 | [loans](feature/loans.md) |
 | `feature/macro/` | 44 | [macro](feature/macro.md) |
 | `feature/onboarding/` | 41 | [onboarding](feature/onboarding.md) |
 | `feature/profile/` | 35 | [profile](feature/profile.md) |

@@ -11,8 +11,14 @@ package kpt.feature.loans.ui
 
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.v2.runComposeUiTest
+import kotlinx.coroutines.runBlocking
+import kpt.core.base.store.submit.draft.FormDraft
+import kpt.core.base.store.submit.draft.FormDraftJson
+import kpt.core.base.ui.submit.FormDraftTestTags
 import kpt.core.designsystem.theme.KptTheme
 import kotlin.test.Test
 
@@ -37,6 +43,7 @@ class AddOrEditLoanScreenUiTest {
         val vm = EditLoanViewModel(
             repository = FakeLoanRepository(),
             outbox = InMemorySubmitOutbox(),
+            drafts = InMemoryFormDraftRepository(),
             tracker = recordingLoansTracker(),
             loanId = null,
         )
@@ -63,6 +70,7 @@ class AddOrEditLoanScreenUiTest {
         val vm = EditLoanViewModel(
             repository = repo,
             outbox = InMemorySubmitOutbox(),
+            drafts = InMemoryFormDraftRepository(),
             tracker = recordingLoansTracker(),
             loanId = "loan-edit-id",
         )
@@ -77,5 +85,62 @@ class AddOrEditLoanScreenUiTest {
             }
         }
         onNodeWithTag(TestTags.AddOrEditLoan.SCAFFOLD).assertIsDisplayed()
+    }
+
+    /**
+     * Form-draft resume: a kept resume-only draft shows the banner in add mode; typing enables
+     * "Save & exit"; Discard hides the banner. Edit mode shows neither.
+     */
+    @Test
+    fun addModeOffersTheKeptDraftAndSaveExit() = runComposeUiTest {
+        val drafts = InMemoryFormDraftRepository()
+        runBlocking {
+            drafts.saveResumeOnly(
+                slot = EditLoanViewModel.NEW_LOAN_KEY,
+                draft = FormDraft(
+                    form = EditLoanViewModel.FORM_KEY,
+                    title = "Car loan",
+                    payload = "{}",
+                    state = FormDraftJson.encode(LoanFormState.serializer(), LoanFormState(name = "Car loan")),
+                ),
+            )
+        }
+        val vm = EditLoanViewModel(
+            repository = FakeLoanRepository(),
+            outbox = InMemorySubmitOutbox(),
+            drafts = drafts,
+            tracker = recordingLoansTracker(),
+            loanId = null,
+        )
+        setContent {
+            KptTheme {
+                AddOrEditLoanScreen(loanId = null, onBackClick = {}, onSaved = {}, viewModel = vm)
+            }
+        }
+
+        onNodeWithTag(FormDraftTestTags.BANNER).assertIsDisplayed()
+        onNodeWithTag(TestTags.AddOrEditLoan.SAVE_EXIT).assertIsNotEnabled()
+
+        vm.onResumeSavedForm()
+        waitForIdle()
+        onNodeWithTag(FormDraftTestTags.BANNER).assertDoesNotExist()
+        onNodeWithTag(TestTags.AddOrEditLoan.SAVE_EXIT).assertIsEnabled()
+    }
+
+    @Test
+    fun editModeHasNoSaveExitAction() = runComposeUiTest {
+        val vm = EditLoanViewModel(
+            repository = FakeLoanRepository(),
+            outbox = InMemorySubmitOutbox(),
+            drafts = InMemoryFormDraftRepository(),
+            tracker = recordingLoansTracker(),
+            loanId = "loan-edit-id",
+        )
+        setContent {
+            KptTheme {
+                AddOrEditLoanScreen(loanId = "loan-edit-id", onBackClick = {}, onSaved = {}, viewModel = vm)
+            }
+        }
+        onNodeWithTag(TestTags.AddOrEditLoan.SAVE_EXIT).assertDoesNotExist()
     }
 }

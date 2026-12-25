@@ -38,6 +38,8 @@
     <string name="screens_loans_addedit_draft_resume_resume">แก้ไขต่อ</string>
     <string name="screens_loans_addedit_draft_resume_discard">ทิ้งฉบับร่าง</string>
     <string name="screens_loans_addedit_draft_resume_start_fresh">เริ่มใหม่</string>
+    <string name="screens_loans_addedit_save_exit">บันทึกและออก</string>
+    <string name="screens_loans_addedit_draft_untitled">สินเชื่อใหม่</string>
     <string name="screens_loans_detail_title">รายละเอียดสินเชื่อ</string>
     <string name="screens_loans_detail_back_cd">ย้อนกลับ</string>
     <string name="screens_loans_detail_delete_dialog_title">ลบสินเชื่อไหม</string>

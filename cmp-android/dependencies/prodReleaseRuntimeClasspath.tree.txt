@@ -3191,7 +3191,8 @@
 |    |    |    +--- org.jetbrains.compose.foundation:foundation:1.13.0 (*)
 |    |    |    +--- org.jetbrains.compose.material:material-icons-extended:1.7.3 (*)
 |    |    |    +--- org.jetbrains.compose.components:components-resources:1.13.0 (*)
-|    |    |    \--- org.jetbrains.kotlinx:kotlinx-datetime:0.8.0 (*)
+|    |    |    +--- org.jetbrains.kotlinx:kotlinx-datetime:0.8.0 (*)
+|    |    |    \--- io.github.mobilebytelabs:cmp-toast:3.5.44 (*)
 |    |    +--- project ':feature:loans'
 |    |    |    +--- io.insert-koin:koin-bom:4.2.2 (*)
 |    |    |    +--- io.insert-koin:koin-android:4.2.2 (*)

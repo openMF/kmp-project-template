@@ -50,6 +50,7 @@ val LoansModule = module {
         EditLoanViewModel(
             repository = get(),
             outbox = get(qualifier = AppOutboxQualifiers.Loan),
+            drafts = get(),
             tracker = get(),
             loanId = params.getOrNull(),
         )

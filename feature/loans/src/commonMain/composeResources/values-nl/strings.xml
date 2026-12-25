@@ -38,6 +38,8 @@
     <string name="screens_loans_addedit_draft_resume_resume">Bewerken hervatten</string>
     <string name="screens_loans_addedit_draft_resume_discard">Concept verwijderen</string>
     <string name="screens_loans_addedit_draft_resume_start_fresh">Opnieuw beginnen</string>
+    <string name="screens_loans_addedit_save_exit">Opslaan en afsluiten</string>
+    <string name="screens_loans_addedit_draft_untitled">Nieuwe lening</string>
     <string name="screens_loans_detail_title">Leninggegevens</string>
     <string name="screens_loans_detail_back_cd">Terug</string>
     <string name="screens_loans_detail_delete_dialog_title">Lening verwijderen?</string>

@@ -38,6 +38,8 @@
     <string name="screens_loans_addedit_draft_resume_resume">Tiếp tục chỉnh sửa</string>
     <string name="screens_loans_addedit_draft_resume_discard">Bỏ bản nháp</string>
     <string name="screens_loans_addedit_draft_resume_start_fresh">Bắt đầu lại</string>
+    <string name="screens_loans_addedit_save_exit">Lưu và thoát</string>
+    <string name="screens_loans_addedit_draft_untitled">Khoản vay mới</string>
     <string name="screens_loans_detail_title">Chi tiết khoản vay</string>
     <string name="screens_loans_detail_back_cd">Quay lại</string>
     <string name="screens_loans_detail_delete_dialog_title">Xóa khoản vay?</string>

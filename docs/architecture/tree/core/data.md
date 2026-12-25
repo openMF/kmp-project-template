@@ -2,7 +2,7 @@
 
 > **Layer:** core — fork-owned; a codegen target
 > **Corpus surface:** `CORE_DATA.md`
-> **Measured:** 64 Kotlin files, 21 test files
+> **Measured:** 65 Kotlin files, 21 test files
 
 ## Codegen contracts owned here
 
@@ -47,10 +47,10 @@ can never disagree with the list rendered beside it.
 `ScreenContent(stream = …)`; nothing is re-wrapped in a `StateFlow` (`vm-stream-idiom.sh` VS-1..3).
 Walkthrough: [`core/store-implementation.md`](store-implementation.md) · contract: [`core/data/CONSUMPTION.md`](../../../../core/data/CONSUMPTION.md).
 
-<!-- api-docs:begin module=core/data sha=cf1e5b3d3499b4d10802fca1711c7497d576f672 -->
+<!-- api-docs:begin module=core/data sha=e8aba1f2c0642dd1be1748353244ef5898866c4b -->
 ## API reference
 
-_Generated from `core/data` at tree `cf1e5b3d3499` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/data` at tree `e8aba1f2c064` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/data/src/commonMain/kotlin/kpt/core/data/alerts/AlertsDataProviders.kt`
@@ -478,6 +478,13 @@ expect val platformModule: Module
 ```
 Per-target repository bindings supplied by each `actual` — the pieces that cannot be expressed in common code.
 
+### `core/data/src/commonMain/kotlin/kpt/core/data/draft/FormDraftDataProviders.kt`
+
+```kotlin
+fun provideFormDraftRepository(dao: DraftDao): FormDraftRepository =
+```
+The one `FormDraftRepository` every form's `FormDraftSlot` is built over — resume-only ("Save & exit") and server-refused drafts, kept in the same `framework_submit_drafts` table the offline outboxes use, so Sync & Drafts lists them unchanged. `forms` is empty on purpose: `observeAll()` is the per-form lister a dedicated drafts screen would use, and the template's Sync & Drafts screen reads `DraftInventory` instead. A fork that wants a "My drafts" surface passes its form keys here.
+
 ### `core/data/src/commonMain/kotlin/kpt/core/data/economic/EconomicRatesRepository.kt`
 
 ```kotlin
@@ -804,5 +811,5 @@ class AddToWatchlistViewModel(
 
 ---
 
-_31 type(s), 72 function(s)/property(ies); 98 carry KDoc at source; 2 authored example(s); 26 live call site(s)._
+_31 type(s), 73 function(s)/property(ies); 99 carry KDoc at source; 2 authored example(s); 26 live call site(s)._
 <!-- api-docs:end -->

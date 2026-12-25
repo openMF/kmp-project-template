@@ -38,6 +38,8 @@
     <string name="screens_loans_addedit_draft_resume_resume">Retomar edição</string>
     <string name="screens_loans_addedit_draft_resume_discard">Descartar rascunho</string>
     <string name="screens_loans_addedit_draft_resume_start_fresh">Começar do zero</string>
+    <string name="screens_loans_addedit_save_exit">Salvar e sair</string>
+    <string name="screens_loans_addedit_draft_untitled">Novo empréstimo</string>
     <string name="screens_loans_detail_title">Detalhes do empréstimo</string>
     <string name="screens_loans_detail_back_cd">Voltar</string>
     <string name="screens_loans_detail_delete_dialog_title">Excluir empréstimo?</string>

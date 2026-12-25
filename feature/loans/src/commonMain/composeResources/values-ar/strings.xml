@@ -38,6 +38,8 @@
     <string name="screens_loans_addedit_draft_resume_resume">متابعة التحرير</string>
     <string name="screens_loans_addedit_draft_resume_discard">تجاهل المسودة</string>
     <string name="screens_loans_addedit_draft_resume_start_fresh">ابدأ من جديد</string>
+    <string name="screens_loans_addedit_save_exit">حفظ والخروج</string>
+    <string name="screens_loans_addedit_draft_untitled">قرض جديد</string>
     <string name="screens_loans_detail_title">تفاصيل القرض</string>
     <string name="screens_loans_detail_back_cd">رجوع</string>
     <string name="screens_loans_detail_delete_dialog_title">حذف القرض؟</string>

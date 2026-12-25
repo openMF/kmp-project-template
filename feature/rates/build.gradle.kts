@@ -19,6 +19,8 @@ kotlin {
             implementation(projects.core.designsystem)
             implementation(projects.core.model)
             implementation(projects.core.store)
+            // NavigationItem + @FeatureTab for RatesTab (CAPABILITIES.yaml#feature-tab).
+            implementation(projects.core.ui)
 
             implementation(libs.jb.compose.ui)
             implementation(libs.jb.compose.material3)

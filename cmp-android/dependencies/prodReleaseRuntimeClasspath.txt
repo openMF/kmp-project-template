@@ -126,11 +126,6 @@ androidx.core:core:1.19.0
 androidx.cursoradapter:cursoradapter:1.0.0
 androidx.customview:customview-poolingcontainer:1.0.0
 androidx.customview:customview:1.1.0
-androidx.databinding:databinding-adapters:9.4.0
-androidx.databinding:databinding-common:9.4.0
-androidx.databinding:databinding-ktx:9.4.0
-androidx.databinding:databinding-runtime:9.4.0
-androidx.databinding:viewbinding:9.4.0
 androidx.datastore:datastore-android:1.1.7
 androidx.datastore:datastore-core-android:1.1.7
 androidx.datastore:datastore-core-okio-jvm:1.1.7
@@ -401,8 +396,6 @@ io.github.mobilebytelabs:cmp-app-intents-compose:3.5.44
 io.github.mobilebytelabs:cmp-app-intents:3.5.44
 io.github.mobilebytelabs:cmp-app-review-android:3.5.44
 io.github.mobilebytelabs:cmp-app-review:3.5.44
-io.github.mobilebytelabs:cmp-bubble-android:3.5.44
-io.github.mobilebytelabs:cmp-bubble:3.5.44
 io.github.mobilebytelabs:cmp-deep-link-android:3.5.44
 io.github.mobilebytelabs:cmp-deep-link:3.5.44
 io.github.mobilebytelabs:cmp-firebase-android:3.5.44
@@ -479,8 +472,6 @@ io.insert-koin:koin-core-viewmodel:4.2.2
 io.insert-koin:koin-core:4.2.2
 io.ktor:ktor-client-auth-jvm:3.5.2
 io.ktor:ktor-client-auth:3.5.2
-io.ktor:ktor-client-cio-jvm:3.2.1
-io.ktor:ktor-client-cio:3.2.1
 io.ktor:ktor-client-content-negotiation-jvm:3.5.2
 io.ktor:ktor-client-content-negotiation:3.5.2
 io.ktor:ktor-client-core-jvm:3.5.2
@@ -502,8 +493,6 @@ io.ktor:ktor-http:3.5.2
 io.ktor:ktor-io-jvm:3.5.2
 io.ktor:ktor-io:3.5.2
 io.ktor:ktor-network-jvm:3.5.2
-io.ktor:ktor-network-tls-jvm:3.2.1
-io.ktor:ktor-network-tls:3.2.1
 io.ktor:ktor-network:3.5.2
 io.ktor:ktor-serialization-jvm:3.5.2
 io.ktor:ktor-serialization-kotlinx-json-jvm:3.5.2

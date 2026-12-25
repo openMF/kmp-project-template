@@ -128,10 +128,9 @@ class CoinDetailViewModelTest {
             detailFreshness = MutableStateFlow(stale),
         )
         val vm = CoinDetailViewModel(coinId = "bitcoin", repository = repo)
-        backgroundScope.launch { vm.freshness.collect { } }
-        drain()
 
-        assertEquals(FreshnessBand.Stale, vm.freshness.value.band)
+        // The screen collects `detail.freshness` directly — the stream's own signal, not a copy.
+        assertEquals(FreshnessBand.Stale, vm.detail.freshness.first().band)
     }
 }
 

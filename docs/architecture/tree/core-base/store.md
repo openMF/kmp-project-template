@@ -2,7 +2,7 @@
 
 > **Layer:** core-base — framework-shared; generators CONSUME, never write
 > **Corpus surface:** `CORE_BASE_STORE.md`
-> **Measured:** 120 Kotlin files, 53 test files
+> **Measured:** 122 Kotlin files, 54 test files
 
 **Defines annotations:** `@CacheKey`, `@ExperimentalScreenDataStreamTestingApi`, `@FromQualifier`, `@StoreProvider`
 
@@ -18,10 +18,32 @@
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core-base/store sha=3c0180c8fad693c58a70d982d9bf7a712ed2307d -->
+**What this module is for.** The offline-first read/write engine every feature CALLS and none
+re-implements: `StoreFactory` (the archetype factories over Store5), `asScreenStream` /
+`asPagingScreenStream` / `asLoadOnceStream` (a `Store` → ONE `ScreenDataStream` object: cold `state`,
+`freshness`, `refresh()` / `retry()`), `DecisionEngine` (the single place `StoreData + NetworkStatus`
+becomes `ScreenState`), `FetchPolicy` + the SWR band gate, `SubmitHandler` / `DraftSubmitHandler` /
+`MutationGateway` / `SubmitOutbox` for writes, `OwnerScopedStore` for per-owner records. Because it is
+framework-shared and read-only to generators, its documentation must be exact — a generator that
+misreads `asScreenStream` emits a screen that compiles and mishandles offline.
+
+**The read idiom it defines (and why the stream is one object).** `ScreenDataStream` carries state,
+freshness and refresh together so a screen wrapper (`ScreenContent(stream = …)`, `PagingScreenContent`,
+`MutationScreenContent`, `IndependentCardLayout(streams = …)`) can own Loading / Empty / Error /
+NoNetwork / Content AND the retry affordance from one handle. Derivation stays inside the type:
+`ScreenDataStream.mapContent` / `combineContent` / `emptyIfContent` / `mapError` / `loadOnce()`,
+`combineScreenStreams(a, b, …)` (Content only when all are; worst freshness; refresh fans out),
+`Flow<K>.switchScreenStream { … }` (dynamic key; refresh targets the live inner stream),
+`Flow<T>.asLocalScreenDataStream()` (a non-store local source). The `Flow<ScreenState<T>>` operators of
+the same names remain for test code and the screen-wrapper internals — a ViewModel that uses them with
+`stateIn` is re-wrapping, which `vm-stream-idiom.sh` fails. Read path end to end:
+[`cross-cutting/store-architecture.md`](../../cross-cutting/store-architecture.md) §3; the worked
+screens: [`core/store-implementation.md`](../core/store-implementation.md).
+
+<!-- api-docs:begin module=core-base/store sha=45a6f96716e6028d54b0a5d9bd2e0757cf13d251 -->
 ## API reference
 
-_Generated from `core-base/store` at tree `3c0180c8fad6` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/store` at tree `45a6f96716e6` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is
@@ -102,16 +124,16 @@ data class CombinedState<R, W>(
 ```
 Snapshot pairing the read-side `ScreenState` with the write-side `SubmitState` — the single value a screen needs to render every read-write cycle (form preload, submission progress, post-submit outcome, offline outbox indicator).
 
-<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/LoanDetailViewModel.kt:126</code></summary>
+<details><summary>Used in the template — <code>core-base/store/src/commonMain/kotlin/kpt/core/base/store/combine/ScreenWithMutationStream.kt:65</code></summary>
 
 ```kotlin
-     * factory over repeating this.
+     * on each subscription.
      */
-    val combinedState: StateFlow<CombinedState<Loan, Loan>> = combine(
-        loadOnceScreenState,
-        editSubmitHandler.state,
-    ) { read, mutation ->
-        CombinedState(read = read, mutation = mutation)
+    val state: StateFlow<CombinedState<R, W>>
+
+    /**
+     * Trigger a network refresh of the read pipeline. No-op if read-policy is
+     * [kpt.core.base.store.screen.FetchPolicy.CACHE_ONLY]. Mirrors
 ```
 
 </details>
@@ -289,19 +311,24 @@ data class FreshnessSignal(
 ```
 Pure-staleness signal carried by `kpt.core.base.store.screen.ScreenDataStream.freshness` alongside `state`. Decouples cache age from network connectivity.
 
-<details><summary>Used in the template — <code>feature/crypto/src/commonMain/kotlin/kpt/feature/crypto/ui/CoinDetailViewModel.kt:54</code></summary>
+<details><summary>Used in the template — <code>feature/crypto/src/commonMain/kotlin/kpt/feature/crypto/ui/CoinDetailScreen.kt:83</code></summary>
 
 ```kotlin
-     * the global `ConnectivityBanner`.
-     */
-    val freshness: StateFlow<FreshnessSignal> = detail.freshness
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), FreshnessSignal.initial())
+) {
+    // The header indicator sits outside the content slot, so it collects the stream's freshness itself.
+    val freshness by viewModel.detail.freshness.collectAsStateWithLifecycle(FreshnessSignal.initial())
 
-    fun onRetry() {
-        trySendAction(CoinDetailAction.Retry)
+    Scaffold(
+        modifier = modifier.testTag(TestTags.DETAIL_SCREEN),
+        topBar = {
 ```
 
 </details>
+
+```kotlin
+fun Iterable<FreshnessSignal>.worst(): FreshnessSignal =
+```
+The worst (most stale) signal of several — what a surface fed by more than one stream shows, so the indicator surfaces the weakest source rather than whichever happened to emit last.
 
 ### `core-base/store/src/commonMain/kotlin/kpt/core/base/store/infra/ConflictStrategy.kt`
 
@@ -1274,6 +1301,114 @@ fun <Key : Any, Output : Any> Store<Key, Output>.asScreenStream(
 ```
 Overload accepting a Flow<Key> for dynamic keys (e.g., selected client from DataStore). Re-streams from Store when key changes. Resets lastContent on key change.
 
+### `core-base/store/src/commonMain/kotlin/kpt/core/base/store/screen/ScreenDataStreamOperators.kt`
+
+```kotlin
+fun <T, R> ScreenDataStream<T>.mapContent(
+```
+Transform the Content payload, keeping Loading / Empty / Error / NoNetwork — and keeping the stream.
+
+<details><summary>Example</summary>
+
+```kotlin
+val loans: ScreenDataStream<LoansListUiState> = repository.loansStream(viewModelScope)
+    .mapContent { loans, _ -> LoansListUiState(loans, totalEmi = loans.sumOf { it.monthlyPayment }) }
+// screen: ScreenContent(stream = viewModel.loans) { ui, _ -> … }
+```
+
+</details>
+
+```kotlin
+fun <T, S, R> ScreenDataStream<T>.combineContent(
+```
+Fold a sibling (non-store) flow into the Content payload — a search query, a local toggle, a derived total. The sibling never decides Loading/Error; only this stream's state does.
+
+```kotlin
+fun <T> ScreenDataStream<T>.emptyIfContent(
+```
+Demote a Content whose payload is "nothing to show" (an empty list after a filter) to `ScreenState.Empty`.
+
+```kotlin
+fun <T> ScreenDataStream<T>.mapError(
+```
+Re-shape the error carried by `ScreenState.Error` (domain mapping) without touching any other state.
+
+```kotlin
+fun <T> ScreenDataStream<T>.loadOnce(): ScreenDataStream<T> = derivedStream(
+```
+Stop after the first `ScreenState.Content` — the edit-screen shape.
+
+```kotlin
+fun <T> ScreenDataStream<T>.onFirstContent(action: (T) -> Unit): ScreenDataStream<T>
+```
+Run `action` once, with the payload of the FIRST `ScreenState.Content` this stream delivers to its collector — the "screen viewed with N items" analytics hook, or any one-shot reaction to data arriving.
+
+<details><summary>Example</summary>
+
+```kotlin
+val loans = repository.loansStream(viewModelScope)
+    .mapContent { loans, _ -> LoansListUiState(loans) }
+    .onFirstContent { tracker.trackListViewed(loanCount = it.loans.size) }
+```
+
+</details>
+
+```kotlin
+fun <T> Flow<T>.asLocalScreenDataStream(): ScreenDataStream<T> =
+```
+Lift a plain `Flow<T>` (a Room query, a settings flow, an in-memory list — anything that is NOT a Store) into a `ScreenDataStream`: Loading first, then Content per emission, Error on throw.
+
+```kotlin
+fun <T> Flow<ScreenState<T>>.asScreenDataStream(): ScreenDataStream<T> =
+```
+Wrap an already-decided `Flow<ScreenState<T>>` as a stream with no-op refresh. See `asLocalScreenDataStream`.
+
+<details><summary>Used in the template — <code>feature/add-to-watchlist/src/commonTest/kotlin/kpt/feature/addtowatchlist/ui/AddToWatchlistViewModelTest.kt:108</code></summary>
+
+```kotlin
+    val removeCalls = mutableListOf<String>()
+
+    override fun contains(coinId: String): Flow<Boolean> = tracked.map { coinId in it }
+
+    override suspend fun add(coinId: String) {
+        addCalls += coinId
+        tracked.update { it + coinId }
+```
+
+</details>
+
+```kotlin
+fun <A, B, R> combineScreenStreams(
+```
+Combine two streams into one: Content only when BOTH are Content (any Loading → Loading, any Error → Error — see `combineScreenStates`); freshness is the worst band of the inputs; refresh and retry fan out to both.
+
+```kotlin
+fun <A, B, C, R> combineScreenStreams(
+```
+Three-way `combineScreenStreams`.
+
+```kotlin
+fun <A, B, C, D, R> combineScreenStreams(
+```
+Four-way `combineScreenStreams`.
+
+```kotlin
+fun <K, T> Flow<K>.switchScreenStream(
+```
+The dynamic-key shape: every distinct key opens the stream `build` returns, replacing the previous one (`flatMapLatest`).
+
+<details><summary>Example</summary>
+
+```kotlin
+val emi: ScreenDataStream<EmiResult> = stateFlow
+    .map { EmiParams(it.principal, it.ratePercent, it.tenureMonths) }
+    .switchScreenStream { params ->
+        params.takeIf { it.isComputable }?.let { repository.emiStream(it, viewModelScope) }
+    }
+```
+
+</details>
+
 ### `core-base/store/src/commonMain/kotlin/kpt/core/base/store/screen/ScreenState.kt`
 
 ```kotlin
@@ -1409,9 +1544,7 @@ Wraps any value in a `ScreenState.Content` with `DataFreshness.FRESH`. Use for u
 <details><summary>Example</summary>
 
 ```kotlin
-val screenState = stateFlow
-    .map { it.asLocalScreenState() }
-    .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ScreenState.Loading)
+val drafts: ScreenDataStream<List<Draft>> = draftInventory.observe().asLocalScreenDataStream()
 ```
 
 </details>
@@ -2407,5 +2540,5 @@ Why a write did not land, for a FAILED draft. `reasonOf` extracts the server's o
 
 ---
 
-_78 type(s), 128 function(s)/property(ies); 191 carry KDoc at source; 22 authored example(s); 85 live call site(s)._
+_78 type(s), 141 function(s)/property(ies); 204 carry KDoc at source; 25 authored example(s); 86 live call site(s)._
 <!-- api-docs:end -->

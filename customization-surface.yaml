@@ -1003,8 +1003,9 @@ rules:
   # The structural-migration record forks consult. Declared owner: template in its own header but
   # was in no SYNC list, so no fork ever received it (2026-10-31 ownership audit).
   - { glob: "template-migrations.yaml",      owner: template }
-  # The template's OWN backend (its Supabase project). A fork has its own server, so this is
-  # fork-owned territory everywhere — and is not a sync root.
+  # A fork's OWN backend (its Supabase project: migrations, functions, config). The template ships
+  # no backend and no `supabase/` directory — a backend is server infrastructure, not template
+  # source — so this is fork-owned territory everywhere and is not a sync root.
   - { glob: "supabase/**",                   owner: fork }
 
   # ── default: any path not matched above — TEMPLATE-FIRST ──

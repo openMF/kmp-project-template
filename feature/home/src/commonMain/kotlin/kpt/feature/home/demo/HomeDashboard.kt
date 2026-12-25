@@ -161,9 +161,14 @@ fun HomeDashboard(
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = retainedKoinViewModel(),
 ) {
-    val state by viewModel.stateFlow.collectAsStateWithLifecycle()
-    val exchangeFreshness by viewModel.exchangeFreshness.collectAsStateWithLifecycle()
-    val ratesFreshness by viewModel.ratesFreshness.collectAsStateWithLifecycle()
+    // Four independent streams, collected here for four independent cards. The ViewModel exposes
+    // the streams; it never copies their states into a dashboard object — so no card can lag.
+    val loans by viewModel.loans.state.collectAsStateWithLifecycle(ScreenState.Loading)
+    val bills by viewModel.bills.state.collectAsStateWithLifecycle(ScreenState.Loading)
+    val rates by viewModel.rates.state.collectAsStateWithLifecycle(ScreenState.Loading)
+    val exchangeRate by viewModel.exchangeRate.state.collectAsStateWithLifecycle(ScreenState.Loading)
+    val exchangeFreshness by viewModel.exchangeRate.freshness.collectAsStateWithLifecycle(FreshnessSignal.initial())
+    val ratesFreshness by viewModel.rates.freshness.collectAsStateWithLifecycle(FreshnessSignal.initial())
     val sp = MaterialTheme.spacing
 
     // `rememberScrollState()` internally uses `rememberSaveable` with
@@ -190,36 +195,36 @@ fun HomeDashboard(
         // there is nothing to surface — the per-card independence + retry below is untouched.
         DashboardProgressBar(
             state = listOf(
-                state.loans,
-                state.bills,
-                state.rates,
-                state.exchangeRate,
+                loans,
+                bills,
+                rates,
+                exchangeRate,
             ).toDashboardProgressState(),
         )
 
         // ── Hero: at-a-glance financial snapshot ─────────────────────────
-        HeroSnapshot(state.loans)
+        HeroSnapshot(loans)
 
         // ── Loans carousel — scroll through every active loan ────────────
-        LoansCarousel(state.loans, onLoanClick = onNavigateToLoans)
+        LoansCarousel(loans, onLoanClick = onNavigateToLoans)
 
         // ── Quick stats grid (Bills + Rates) ─────────────────────────────
         SectionHeader(title = stringResource(Res.string.screens_home_section_this_week))
 
         BillsQuickCard(
-            state = state.bills,
+            state = bills,
             onSeeAll = onNavigateToBills,
         )
 
         RatesQuickCard(
-            state = state.rates,
+            state = rates,
             freshness = ratesFreshness,
             onRetry = { viewModel.trySendAction(HomeAction.RetryRates) },
             onSeeAll = onNavigateToRates,
         )
 
         ExchangeRateCard(
-            state = state.exchangeRate,
+            state = exchangeRate,
             freshness = exchangeFreshness,
             onRetry = { viewModel.trySendAction(HomeAction.RetryExchangeRate) },
             onSeeAll = onNavigateToExchangeRates,

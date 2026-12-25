@@ -32,6 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kpt.core.base.store.freshness.FreshnessBand
+import kpt.core.base.store.screen.ScreenState
 import kpt.core.base.ui.dashboard.DashboardProgressBar
 import kpt.core.base.ui.dashboard.IndependentCardLayout
 import kpt.core.base.ui.dashboard.toDashboardProgressState
@@ -84,7 +85,18 @@ fun CountryMacroScreen(
     modifier: Modifier = Modifier,
     viewModel: CountryMacroViewModel = koinViewModel { parametersOf(countryCode) },
 ) {
-    val uiState by viewModel.stateFlow.collectAsStateWithLifecycle()
+    // Three independent streams, collected here; the ViewModel exposes them and never copies their
+    // states — the stateless body below gets the assembled model as its preview/test seam.
+    val local by viewModel.stateFlow.collectAsStateWithLifecycle()
+    val gdp by viewModel.gdp.state.collectAsStateWithLifecycle(ScreenState.Loading)
+    val inflation by viewModel.inflation.state.collectAsStateWithLifecycle(ScreenState.Loading)
+    val unemployment by viewModel.unemployment.state.collectAsStateWithLifecycle(ScreenState.Loading)
+    val uiState = MacroUiState(
+        countryCode = local.countryCode,
+        gdp = gdp,
+        inflation = inflation,
+        unemployment = unemployment,
+    )
 
     CountryMacroScreenContent(
         uiState = uiState,

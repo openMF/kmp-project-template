@@ -104,42 +104,35 @@ class HomeDashboardViewModelTest {
      * **Nav-scoped VM regression (Phase 3 / AC-13 of 03-vm-scoping.md).**
      *
      * `HomeScreen` migrated to `retainedKoinViewModel()` — the same VM instance now
-     * survives across bottom-nav tab switches instead of being re-created. This test
-     * proves the 4-way `combineScreenStates` fan-in continues to emit correctly after
-     * a subscriber-count dip that lasts past the WhileSubscribed(5_000) stopTimeout
-     * used by [HomeViewModel.exchangeFreshness] and [HomeViewModel.ratesFreshness] —
-     * i.e. after the tab goes away for >5 s and then the user comes back.
-     *
-     * Note: `stateFlow` itself is a plain `MutableStateFlow.asStateFlow()` in
-     * [BaseViewModel] (no `stateIn(WhileSubscribed(...))`) so the state value is
-     * retained regardless of subscribers. The regression signal here is that
-     * re-collecting after the timeout still returns a well-formed
-     * [HomeUiState] identical to the last emission — i.e. the VM instance was
-     * NOT cleared by the nav-scope machinery and the freshness stops-and-restarts
-     * did not corrupt the aggregate state.
+     * survives across bottom-nav tab switches instead of being re-created. The dashboard
+     * collects the ViewModel's streams directly (there is no retained state object), so the
+     * regression signal is that the SAME stream instance is re-collectable after the tab has
+     * been away long enough for every collector to have stopped, and yields the same decision.
      */
     @Test
-    fun `combined state re-emits cache-first after subscriber dip — nav-scoped VM regression`() = runTest {
+    fun `streams re-emit after a subscriber dip — nav-scoped VM regression`() = runTest {
         val vm = buildViewModel()
         dispatcher.scheduler.advanceUntilIdle()
 
-        // First collect — fan-in should have completed initial emission.
-        val first = vm.stateFlow.first()
+        // First collect — the stream decides its initial state.
+        val firstExchange = vm.exchangeRate.state.first()
+        val firstRates = vm.rates.state.first()
 
-        // Simulate tab-switch: no active subscribers of `exchangeFreshness` /
-        // `ratesFreshness`; drive the scheduler past the 5 s WhileSubscribed
-        // stopTimeout (STATE_TIMEOUT_MS in HomeViewModel).
+        // Simulate tab-switch: no active collectors; drive the scheduler well past any
+        // WhileSubscribed-style stop timeout a screen wrapper might use.
         dispatcher.scheduler.advanceTimeBy(6_000L)
         dispatcher.scheduler.advanceUntilIdle()
 
-        // Second collect (simulates tab return + re-subscribe).
-        val second = vm.stateFlow.first()
-
+        // Second collect (simulates tab return + re-subscribe) — same instance, same decision.
         assertEquals(
-            first,
-            second,
-            "HomeUiState must be identical across a subscriber-count dip — a change here " +
-                "signals that nav-scoped VM caching lost or mutated the retained state.",
+            firstExchange,
+            vm.exchangeRate.state.first(),
+            "the exchange-rate stream must re-emit the same decision after a subscriber-count dip",
+        )
+        assertEquals(
+            firstRates,
+            vm.rates.state.first(),
+            "the combined rates stream must re-emit the same decision after a subscriber-count dip",
         )
     }
 

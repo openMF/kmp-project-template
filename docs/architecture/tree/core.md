@@ -1,7 +1,7 @@
 # `core/`
 
 > **Kind:** Kotlin Multiplatform module group  
-> **Measured:** 478 tracked files — 324× `.kt`, 40× `.md`, 30× `.xml`, 26× `.kts`, 14× `.yaml`
+> **Measured:** 479 tracked files — 324× `.kt`, 40× `.md`, 30× `.xml`, 26× `.kts`, 15× `.yaml`
 
 ## Shape
 
@@ -20,6 +20,7 @@
 | `core/common/` | 12 |
 | `core/platform/` | 8 |
 | `core/sync/` | 5 |
+| (files at the root) | 1 |
 
 ## Modules
 
@@ -104,5 +105,5 @@ remember.
 
 ### Per-module detail
 
-Each module has its own guide with a generated API reference:
-[`docs/architecture/modules/core/`](../modules/core/).
+Each module has its own page with a generated API reference and authored notes:
+[`docs/architecture/tree/core/`](core/).

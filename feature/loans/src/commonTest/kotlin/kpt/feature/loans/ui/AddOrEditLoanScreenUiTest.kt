@@ -37,6 +37,7 @@ class AddOrEditLoanScreenUiTest {
         val vm = EditLoanViewModel(
             repository = FakeLoanRepository(),
             outbox = InMemorySubmitOutbox(),
+            tracker = recordingLoansTracker(),
             loanId = null,
         )
         setContent {
@@ -62,6 +63,7 @@ class AddOrEditLoanScreenUiTest {
         val vm = EditLoanViewModel(
             repository = repo,
             outbox = InMemorySubmitOutbox(),
+            tracker = recordingLoansTracker(),
             loanId = "loan-edit-id",
         )
         setContent {

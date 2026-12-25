@@ -15,6 +15,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
@@ -44,13 +45,14 @@ import kotlin.test.assertTrue
  * Locks the multi-source-combine semantics of [CountryMacroViewModel]:
  *
  * 1. Three independent indicator streams (GDP / Inflation / Unemployment) are
- *    surfaced as **independent** [ScreenState] cells in [MacroUiState] — one
- *    failing must NOT take the other two down with it.
+ *    EXPOSED as three independent [ScreenDataStream]s — one failing must NOT
+ *    take the other two down with it.
  * 2. [MacroAction.ChangeCountry] propagates the new country code into the
- *    state AND re-keys every indicator stream so the new country's data is
- *    what subsequent emissions carry.
- * 3. The aggregate UI state correctly reports overall freshness — STALE if
- *    any of the three indicators is STALE; FRESH only when all three are.
+ *    local state AND re-keys every indicator stream (switchScreenStream) so
+ *    the new country's data is what subsequent emissions carry.
+ * 3. The screen model the stateful screen assembles ([MacroUiState]) reports
+ *    overall freshness — STALE if any of the three indicators is STALE; FRESH
+ *    only when all three are.
  *
  * Retry actions ([MacroAction.RetryGdp] etc.) delegate to
  * [ScreenDataStream.refresh] which is part of the framework's already-tested
@@ -77,24 +79,28 @@ class CountryMacroViewModelTest {
     }
 
     @Test
-    fun initialStateExposesProvidedCountryCodeAndAllStreamsLoading() = runTest {
+    fun initialStateExposesProvidedCountryCodeAndOpensAllThreeStreamsForIt() = runTest {
         val vm = CountryMacroViewModel(
             initialCountryCode = "IN",
             repository = fakeRepository,
         )
-        vm.stateFlow.test {
-            val initial = awaitItem()
-            assertEquals("IN", initial.countryCode)
-            assertIs<ScreenState.Loading>(initial.gdp)
-            assertIs<ScreenState.Loading>(initial.inflation)
-            assertIs<ScreenState.Loading>(initial.unemployment)
-        }
+        assertEquals("IN", vm.stateFlow.value.countryCode)
+
+        // The streams are cold: collecting each one opens the repository stream for the CURRENT country.
+        vm.cards.forEach { card -> card.state.test { cancelAndIgnoreRemainingEvents() } }
+        assertEquals(
+            setOf(
+                MacroIndicatorKey("IN", IndicatorKind.GDP),
+                MacroIndicatorKey("IN", IndicatorKind.INFLATION_CPI),
+                MacroIndicatorKey("IN", IndicatorKind.UNEMPLOYMENT),
+            ),
+            fakeRepository.loggedKeys(),
+        )
     }
 
     @Test
     fun eachStreamUpdatesIndependentlyOfTheOthers() = runTest {
         val vm = CountryMacroViewModel("US", fakeRepository)
-        yield() // let VM subscribe its 3 streams
 
         // GDP arrives first
         fakeRepository.emit("US", IndicatorKind.GDP, contentState(IndicatorKind.GDP))
@@ -104,13 +110,13 @@ class CountryMacroViewModelTest {
             IndicatorKind.INFLATION_CPI,
             ScreenState.Error(RuntimeException("CPI down")),
         )
-        // Unemployment stays Loading
+        // Unemployment has not answered
 
-        vm.stateFlow.test {
-            val finalState = expectMostRecentItem()
-            assertIs<ScreenState.Content<MacroIndicator>>(finalState.gdp)
-            assertIs<ScreenState.Error>(finalState.inflation)
-            assertIs<ScreenState.Loading>(finalState.unemployment)
+        assertIs<ScreenState.Content<MacroIndicator>>(vm.gdp.state.first())
+        assertIs<ScreenState.Error>(vm.inflation.state.first())
+        vm.unemployment.state.test {
+            expectNoEvents()
+            cancelAndIgnoreRemainingEvents()
         }
     }
 
@@ -130,18 +136,17 @@ class CountryMacroViewModelTest {
     @Test
     fun changeCountryUpdatesStateCodeAndRequestsAllThreeKeysForNewCountry() = runTest {
         val vm = CountryMacroViewModel("US", fakeRepository)
-        yield()
-        // The 3 streams have subscribed and seen their initial US keys. Drain
-        // the log so the assertion below isolates the ChangeCountry effect.
+        // Open the 3 streams on their initial US keys, then drain the log so the assertion below
+        // isolates the ChangeCountry effect.
+        vm.cards.forEach { card -> card.state.test { cancelAndIgnoreRemainingEvents() } }
         fakeRepository.resetKeyLog()
 
         vm.trySendAction(MacroAction.ChangeCountry("IN"))
         yield()
 
-        vm.stateFlow.test {
-            val state = expectMostRecentItem()
-            assertEquals("IN", state.countryCode)
-        }
+        assertEquals("IN", vm.stateFlow.value.countryCode)
+        // Re-collecting re-keys: switchScreenStream opens the IN stream for each card.
+        vm.cards.forEach { card -> card.state.test { cancelAndIgnoreRemainingEvents() } }
         val keysAfterChange = fakeRepository.loggedKeys()
         val expected = setOf(
             MacroIndicatorKey("IN", IndicatorKind.GDP),
@@ -180,20 +185,17 @@ class CountryMacroViewModelTest {
         yield()
 
         // After re-key, only IN content should surface. US emissions on the
-        // old streams must NOT reach the VM's state (it has switched bus).
+        // old streams must NOT reach the screen (the switch has moved bus).
         fakeRepository.emit(
             "IN",
             IndicatorKind.GDP,
             contentState(IndicatorKind.GDP, countryCode = "IN"),
         )
 
-        vm.stateFlow.test {
-            val state = expectMostRecentItem()
-            assertEquals("IN", state.countryCode)
-            val gdp = state.gdp
-            assertIs<ScreenState.Content<MacroIndicator>>(gdp)
-            assertEquals("IN", gdp.data.countryCode)
-        }
+        assertEquals("IN", vm.stateFlow.value.countryCode)
+        val gdp = vm.gdp.state.first { it is ScreenState.Content }
+        assertIs<ScreenState.Content<MacroIndicator>>(gdp)
+        assertEquals("IN", gdp.data.countryCode)
     }
 
     @Test
@@ -216,10 +218,7 @@ class CountryMacroViewModelTest {
             contentState(IndicatorKind.UNEMPLOYMENT, band = FreshnessBand.Fresh),
         )
 
-        vm.stateFlow.test {
-            val state = expectMostRecentItem()
-            assertEquals(FreshnessBand.Stale, state.overallBand)
-        }
+        assertEquals(FreshnessBand.Stale, vm.screenModel().overallBand)
     }
 
     @Test
@@ -242,11 +241,16 @@ class CountryMacroViewModelTest {
             contentState(IndicatorKind.UNEMPLOYMENT, band = FreshnessBand.Fresh),
         )
 
-        vm.stateFlow.test {
-            val state = expectMostRecentItem()
-            assertEquals(FreshnessBand.Fresh, state.overallBand)
-        }
+        assertEquals(FreshnessBand.Fresh, vm.screenModel().overallBand)
     }
+
+    /** What the stateful screen assembles for its stateless body: the selection plus the three stream states. */
+    private suspend fun CountryMacroViewModel.screenModel(): MacroUiState = MacroUiState(
+        countryCode = stateFlow.value.countryCode,
+        gdp = gdp.state.first(),
+        inflation = inflation.state.first(),
+        unemployment = unemployment.state.first(),
+    )
 
     private fun contentState(
         kind: IndicatorKind,

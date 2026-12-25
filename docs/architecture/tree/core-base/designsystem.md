@@ -477,7 +477,7 @@ fun HeroCard(
 ```
 Hero card — the dashboard's first impression.
 
-<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:163</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:160</code></summary>
 
 ```kotlin
 @Composable

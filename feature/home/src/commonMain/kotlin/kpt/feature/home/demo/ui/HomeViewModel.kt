@@ -10,18 +10,10 @@
 package kpt.feature.home.demo.ui
 
 import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.launchIn
-import kotlinx.coroutines.flow.onEach
-import kotlinx.coroutines.flow.stateIn
-import kpt.core.base.store.freshness.FreshnessBand
-import kpt.core.base.store.freshness.FreshnessSignal
 import kpt.core.base.store.screen.FetchPolicy
-import kpt.core.base.store.screen.ScreenState
-import kpt.core.base.store.screen.asLocalScreenStream
-import kpt.core.base.store.screen.combineScreenStates
+import kpt.core.base.store.screen.ScreenDataStream
+import kpt.core.base.store.screen.asLocalScreenDataStream
+import kpt.core.base.store.screen.combineScreenStreams
 import kpt.core.base.store.screen.emptyIfContent
 import kpt.core.base.store.screen.mapContent
 import kpt.core.base.ui.viewmodel.BaseViewModel
@@ -34,29 +26,29 @@ import kpt.core.model.currency.ExchangeRates
 import kpt.core.store.economic.impl.InterestRateSeriesKey
 
 /**
- * **Home dashboard ViewModel.**
+ * **Home dashboard ViewModel — the DASHBOARD FAN-OUT read shape.**
  *
- * Composes four independent reactive sources into a single UI state with
- * per-widget loading/empty/error/content slots. Each widget's state evolves
- * independently — one card can be Loading while another shows Content; pull-
- * to-refresh fans out to the network-backed streams concurrently.
+ * Four independent cards, four independent streams, each EXPOSED as-is: one card can be Loading
+ * while another shows Content, and the dashboard collects each stream's state for its card and its
+ * freshness for the card's indicator. Nothing is copied into a `HomeUiState` — there is none;
+ * `S = Unit` — so no card's state can lag the stream that produced it.
  *
  * Sources split by character:
- *  - [exchangeRateStream] and the two FRED rate streams ([fedFundsStream],
- *    [mortgageStream]) are network-backed `ScreenDataStream`s with their own
- *    Loading/Error/Content + freshness state. The rate streams feed a single
- *    [RatesQuickView] slot via [combine].
- *  - [LoanRepository.observeAll] and [BillReminderRepository.observeUpcoming]
- *    are purely local reactive `Flow`s — mapped here into `ScreenState.Empty` /
- *    `ScreenState.Content(freshness = FRESH)` (same projection used elsewhere
- *    in the toolkit for local-only sources).
+ *  - [exchangeRate] and the two FRED rate streams behind [rates] are network-backed
+ *    `ScreenDataStream`s with their own Loading/Error/Content + freshness. The two rate streams are
+ *    folded into ONE stream with [combineScreenStreams] (Content only when both are; freshness is
+ *    the worse of the two; `retry()` fans out to both).
+ *  - [loans] derives the summary from the loans Store's stream with [mapContent].
+ *  - [bills] is a purely local reactive `Flow` (a filtered DAO projection, not the bills Store's
+ *    full-list read) lifted with [asLocalScreenDataStream] — Loading first, Content per emission,
+ *    `Empty` when nothing is due.
  */
 class HomeViewModel(
-    private val loanRepository: LoanRepository,
-    private val billReminderRepository: BillReminderRepository,
-    private val economicRatesRepository: EconomicRatesRepository,
-    private val currencyRepository: CurrencyRepository,
-) : BaseViewModel<HomeUiState, Nothing, HomeAction>(HomeUiState()) {
+    loanRepository: LoanRepository,
+    billReminderRepository: BillReminderRepository,
+    economicRatesRepository: EconomicRatesRepository,
+    currencyRepository: CurrencyRepository,
+) : BaseViewModel<Unit, Nothing, HomeAction>(Unit) {
 
     /**
      * **Archetype showcase: PERIODIC(300_000L)**
@@ -67,129 +59,56 @@ class HomeViewModel(
      * fires a background refresh every 5 minutes automatically, through the same
      * debounce + lastContent preservation pipeline as a user-tap refresh.
      */
-    private val exchangeRateStream = currencyRepository.exchangeRatesStream(
+    val exchangeRate: ScreenDataStream<ExchangeRates> = currencyRepository.exchangeRatesStream(
         baseCurrency = "USD",
         scope = viewModelScope,
         fetchPolicy = FetchPolicy.PERIODIC(intervalMillis = EXCHANGE_RATE_REFRESH_INTERVAL_MS),
     )
 
-    private val fedFundsStream = economicRatesRepository.interestRateSeriesStream(
-        key = FedFundsKey,
-        scope = viewModelScope,
-    )
-
-    private val mortgageStream = economicRatesRepository.interestRateSeriesStream(
-        key = Mortgage30YKey,
-        scope = viewModelScope,
-    )
-
     /**
-     * Per-card freshness for the Exchange Rate widget — drives the [FreshnessIndicator]
-     * info icon next to the card title. Pure time-based staleness; network connectivity
-     * is rendered separately by the global `ConnectivityBanner`.
+     * Rates quick view: Fed Funds + 30Y Mortgage as ONE stream. `combineScreenStreams` applies the
+     * canonical priority (NoNetwork > Loading > Unauthenticated > Error > Empty > Content), carries
+     * the worse of the two freshness bands, and fans `retry()` / `refresh()` out to both series.
      */
-    val exchangeFreshness: StateFlow<FreshnessSignal> = exchangeRateStream.freshness
-        .stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(stopTimeoutMillis = STATE_TIMEOUT_MS),
-            initialValue = FreshnessSignal.initial(),
-        )
-
-    /**
-     * Per-card freshness for the Rates Quick widget — combines the worse of the two
-     * underlying FRED series (Fed Funds + 30Y Mortgage) so the indicator surfaces the
-     * weakest signal across the two streams.
-     */
-    val ratesFreshness: StateFlow<FreshnessSignal> = combine(
-        fedFundsStream.freshness,
-        mortgageStream.freshness,
+    val rates: ScreenDataStream<RatesQuickView> = combineScreenStreams(
+        economicRatesRepository.interestRateSeriesStream(key = FedFundsKey, scope = viewModelScope),
+        economicRatesRepository.interestRateSeriesStream(key = Mortgage30YKey, scope = viewModelScope),
     ) { fed, mortgage ->
-        if (mortgage.band.severity() > fed.band.severity()) mortgage else fed
-    }.stateIn(
-        scope = viewModelScope,
-        started = SharingStarted.WhileSubscribed(stopTimeoutMillis = STATE_TIMEOUT_MS),
-        initialValue = FreshnessSignal.initial(),
-    )
+        RatesQuickView(
+            fedFundsPercent = fed.current,
+            mortgage30YPercent = mortgage.current,
+        )
+    }
 
-    init {
-        // Exchange Rate widget: direct ScreenState<ExchangeRates>.
-        exchangeRateStream.state
-            .onEach { state ->
-                updateState { copy(exchangeRate = state) }
-            }
-            .launchIn(viewModelScope)
-
-        // Rates quick view: zip Fed Funds + 30Y Mortgage into a single widget
-        // state via `combineScreenStates` — the framework helper applies the
-        // canonical priority: NoNetwork > Loading > Unauthenticated > Error >
-        // Empty > Content. The resulting Content's freshness is the worst of
-        // the two source freshnesses.
-        combineScreenStates(
-            a = fedFundsStream.state,
-            b = mortgageStream.state,
-        ) { fed, mortgage ->
-            RatesQuickView(
-                fedFundsPercent = fed.current,
-                mortgage30YPercent = mortgage.current,
+    /** Loans summary card: the loans Store's stream (empty portfolio → Empty) projected with [mapContent]. */
+    val loans: ScreenDataStream<LoansSummary> = loanRepository.loansStream(viewModelScope)
+        .mapContent { loans, _ ->
+            LoansSummary(
+                count = loans.size,
+                totalMonthlyEmi = loans.sumOf { it.monthlyPayment },
+                totalOutstanding = loans.sumOf { it.principalRemaining },
+                loans = loans,
             )
         }
-            .onEach { state -> updateState { copy(rates = state) } }
-            .launchIn(viewModelScope)
 
-        // Loans summary widget: consume the repository's ScreenDataStream (empty portfolio → Empty
-        // via the Store) and project the list into a LoansSummary via mapContent.
-        loanRepository.loansStream(viewModelScope).state
-            .mapContent { loans, _ ->
-                LoansSummary(
-                    count = loans.size,
-                    totalMonthlyEmi = loans.sumOf { it.monthlyPayment },
-                    totalOutstanding = loans.sumOf { it.principalRemaining },
-                    loans = loans,
-                )
-            }
-            .onEach { state -> updateState { copy(loans = state) } }
-            .launchIn(viewModelScope)
-
-        // Upcoming bills (next 7 days) — a FILTERED local projection (a distinct DAO query, not the
-        // bills Store's full-list read), so it lifts via asLocalScreenStream + emptyIfContent.
-        billReminderRepository.observeUpcoming(maxDays = UPCOMING_BILLS_WINDOW_DAYS)
-            .asLocalScreenStream()
-            .emptyIfContent { it.isEmpty() }
-            .onEach { state -> updateState { copy(bills = state) } }
-            .launchIn(viewModelScope)
-    }
+    /** Upcoming bills (next 7 days) — a local filtered projection; nothing to refetch, so refresh is a no-op. */
+    val bills: ScreenDataStream<List<BillReminder>> = billReminderRepository
+        .observeUpcoming(maxDays = UPCOMING_BILLS_WINDOW_DAYS)
+        .asLocalScreenDataStream()
+        .emptyIfContent { it.isEmpty() }
 
     override fun handleAction(action: HomeAction) = when (action) {
         HomeAction.RefreshAll -> {
-            exchangeRateStream.refresh()
-            fedFundsStream.refresh()
-            mortgageStream.refresh()
+            exchangeRate.refresh()
+            rates.refresh()
             // Loans + Bills are local reactive Flows — nothing to refresh.
         }
-        HomeAction.RetryExchangeRate -> exchangeRateStream.retry()
-        HomeAction.RetryRates -> {
-            fedFundsStream.retry()
-            mortgageStream.retry()
-        }
-    }
-
-    /**
-     * Returns a "worse-of-two" ordering on [FreshnessBand] — used by the rates-quick
-     * combiner to surface the weaker of two source signals. Order: Initial < Fresh <
-     * Stale < VeryStale (higher = worse).
-     */
-    private fun FreshnessBand.severity(): Int = when (this) {
-        FreshnessBand.Initial -> 0
-        FreshnessBand.Fresh -> 1
-        FreshnessBand.Stale -> 2
-        FreshnessBand.VeryStale -> 3
+        HomeAction.RetryExchangeRate -> exchangeRate.retry()
+        HomeAction.RetryRates -> rates.retry()
     }
 
     /** Stream tuning shared by every card on the dashboard. */
     companion object {
-        /** WhileSubscribed timeout for the per-card freshness StateFlows. */
-        private const val STATE_TIMEOUT_MS: Long = 5_000L
-
         /** Lookahead window for the "Upcoming Bills" widget. */
         const val UPCOMING_BILLS_WINDOW_DAYS: Int = 7
 
@@ -220,23 +139,6 @@ class HomeViewModel(
         )
     }
 }
-
-/**
- * Aggregate state for the home dashboard.
- *
- * Each slot is an independent [ScreenState] so the screen can render per-card
- * Loading / Empty / Error / Content states.
- */
-data class HomeUiState(
-    /** Loans summary card. Its own state, so a slow card never blocks its siblings. */
-    val loans: ScreenState<LoansSummary> = ScreenState.Loading,
-    /** Upcoming bills card. */
-    val bills: ScreenState<List<BillReminder>> = ScreenState.Loading,
-    /** Interest-rates card. */
-    val rates: ScreenState<RatesQuickView> = ScreenState.Loading,
-    /** USD exchange-rate card. */
-    val exchangeRate: ScreenState<ExchangeRates> = ScreenState.Loading,
-)
 
 /**
  * Compact projection of the user's loan portfolio for the home dashboard.

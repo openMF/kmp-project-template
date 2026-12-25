@@ -62,7 +62,7 @@ class RateHistoryViewModelTest {
     fun initialScreenStateIsLoading() = runTest {
         val repo = FakeCurrencyRepository()
         val vm = RateHistoryViewModel(repo)
-        val screen = vm.screenState.first()
+        val screen = vm.history.state.first()
         assertEquals(ScreenState.Loading, screen)
     }
 
@@ -126,7 +126,7 @@ class RateHistoryViewModelTest {
         )
         dispatcher.scheduler.advanceUntilIdle()
 
-        val state = vm.screenState.first { it is ScreenState.Content }
+        val state = vm.history.state.first { it is ScreenState.Content }
         assertTrue(state is ScreenState.Content)
         assertEquals("INR", state.data.to)
     }

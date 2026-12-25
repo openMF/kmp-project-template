@@ -10,12 +10,12 @@
 package kpt.feature.macro.ui
 
 import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.flow.launchIn
-import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 import kpt.core.base.store.freshness.FreshnessBand
 import kpt.core.base.store.screen.ScreenDataStream
 import kpt.core.base.store.screen.ScreenState
+import kpt.core.base.store.screen.switchScreenStream
 import kpt.core.base.ui.viewmodel.BaseViewModel
 import kpt.core.data.economic.MacroIndicatorsRepository
 import kpt.core.model.economic.IndicatorKind
@@ -23,16 +23,15 @@ import kpt.core.model.economic.MacroIndicator
 import kpt.core.store.economic.impl.MacroIndicatorKey
 
 /**
- * Country Macro Snapshot ViewModel.
+ * Country Macro Snapshot ViewModel — the INDEPENDENT-CARDS shape over a DYNAMIC KEY.
  *
- * Multi-source-combine showcase: holds **three independent**
- * [ScreenDataStream]s (GDP, Inflation, Unemployment) and exposes their states
- * as three independent cells on [MacroUiState]. One failing indicator must
- * NOT take the other two down with it — each card retries independently.
- *
- * On [MacroAction.ChangeCountry], the three subscriptions are cancelled and
- * re-created keyed on the new country, so emissions from the previous
- * country's streams cannot bleed into the post-switch UI.
+ * Three independent [ScreenDataStream]s (GDP, Inflation, Unemployment), each EXPOSED as-is, so one
+ * failing indicator never takes the other two down and each card retries on its own. The only
+ * ViewModel state is the selected country ([MacroLocalState]); every stream is a
+ * [switchScreenStream] over it, so [MacroAction.ChangeCountry] re-keys all three at once — the
+ * previous country's inner streams are dropped and cannot bleed into the post-switch UI — and
+ * `retry()` always reaches the inner stream that is live now. The screen collects the three states
+ * and assembles [MacroUiState] for its stateless body; the ViewModel never copies a stream's state.
  *
  * @param initialCountryCode ISO 3166-1 alpha-2 — typically `"US"` from the
  *   navigation default; users override via the country picker.
@@ -41,64 +40,45 @@ import kpt.core.store.economic.impl.MacroIndicatorKey
 class CountryMacroViewModel(
     initialCountryCode: String,
     private val repository: MacroIndicatorsRepository,
-) : BaseViewModel<MacroUiState, Nothing, MacroAction>(
-    MacroUiState(countryCode = initialCountryCode),
+) : BaseViewModel<MacroLocalState, Nothing, MacroAction>(
+    MacroLocalState(countryCode = initialCountryCode),
 ) {
 
-    private val streams: MutableMap<IndicatorKind, ScreenDataStream<MacroIndicator>> =
-        mutableMapOf()
-    private val subscriptionJobs: MutableMap<IndicatorKind, Job> = mutableMapOf()
+    private val countryCode: Flow<String> = stateFlow.map { it.countryCode }
 
-    init {
-        subscribeAll(initialCountryCode)
-    }
-
-    private fun subscribeAll(countryCode: String) {
-        // Cancel any prior subscriptions so the new country's emissions take
-        // over cleanly and the UI never shows stale-country data.
-        subscriptionJobs.values.forEach { it.cancel() }
-        subscriptionJobs.clear()
-        streams.clear()
-
-        TRACKED_INDICATORS.forEach { kind ->
-            val key = MacroIndicatorKey(countryCode = countryCode, indicator = kind)
-            val stream = repository.macroIndicatorStream(key = key, scope = viewModelScope)
-            streams[kind] = stream
-            // Reset the per-cell state to Loading on re-subscription so the
-            // card visibly indicates "fetching for new country" instead of
-            // freezing the previous country's content.
-            updateState { withIndicator(kind, ScreenState.Loading) }
-            subscriptionJobs[kind] = stream.state
-                .onEach { state -> updateState { withIndicator(kind, state) } }
-                .launchIn(viewModelScope)
+    private fun indicator(kind: IndicatorKind): ScreenDataStream<MacroIndicator> =
+        countryCode.switchScreenStream { code ->
+            repository.macroIndicatorStream(
+                key = MacroIndicatorKey(countryCode = code, indicator = kind),
+                scope = viewModelScope,
+            )
         }
-    }
+
+    /** GDP card — its own stream, so one slow indicator does not hold the other two. */
+    val gdp: ScreenDataStream<MacroIndicator> = indicator(IndicatorKind.GDP)
+
+    /** CPI inflation card. */
+    val inflation: ScreenDataStream<MacroIndicator> = indicator(IndicatorKind.INFLATION_CPI)
+
+    /** Unemployment card. */
+    val unemployment: ScreenDataStream<MacroIndicator> = indicator(IndicatorKind.UNEMPLOYMENT)
+
+    /** The three cards in [TRACKED_INDICATORS] order — what RefreshAll fans out to. */
+    val cards: List<ScreenDataStream<MacroIndicator>> = listOf(gdp, inflation, unemployment)
 
     override fun handleAction(action: MacroAction) {
         when (action) {
-            MacroAction.RefreshAll -> streams.values.forEach { it.refresh() }
-            MacroAction.RetryGdp -> streams[IndicatorKind.GDP]?.retry()
-            MacroAction.RetryInflation -> streams[IndicatorKind.INFLATION_CPI]?.retry()
-            MacroAction.RetryUnemployment -> streams[IndicatorKind.UNEMPLOYMENT]?.retry()
+            MacroAction.RefreshAll -> cards.forEach { it.refresh() }
+            MacroAction.RetryGdp -> gdp.retry()
+            MacroAction.RetryInflation -> inflation.retry()
+            MacroAction.RetryUnemployment -> unemployment.retry()
             is MacroAction.ChangeCountry -> {
                 if (action.code == state.countryCode) return
+                // Re-keys every indicator stream through switchScreenStream — nothing to cancel by hand.
                 updateState { copy(countryCode = action.code) }
-                subscribeAll(action.code)
             }
         }
     }
-
-    /** Re-derive a [MacroUiState] with the named indicator's cell replaced. */
-    private fun MacroUiState.withIndicator(kind: IndicatorKind, state: ScreenState<MacroIndicator>): MacroUiState =
-        when (kind) {
-            IndicatorKind.GDP -> copy(gdp = state)
-            IndicatorKind.INFLATION_CPI -> copy(inflation = state)
-            IndicatorKind.UNEMPLOYMENT -> copy(unemployment = state)
-            // The toolkit's two extra IndicatorKinds (GDP_PER_CAPITA, GINI) are
-            // not surfaced on this screen; ignore so the compiler exhaustiveness
-            // check stays honest if the enum expands later.
-            IndicatorKind.GDP_PER_CAPITA, IndicatorKind.GINI -> this
-        }
 
     /** Which indicators the dashboard tracks. */
     companion object {
@@ -111,8 +91,16 @@ class CountryMacroViewModel(
     }
 }
 
+/** The ViewModel's own state: only the selection. The indicator data lives on the exposed streams. */
+data class MacroLocalState(
+    /** Which country the three cards describe. Changing it re-keys all three streams together. */
+    val countryCode: String,
+)
+
 /**
- * Aggregated UI state for the country-macro dashboard.
+ * The SCREEN's model for the country-macro dashboard — assembled by the stateful screen from the
+ * ViewModel's three streams (collected with `ScreenState.Loading` as the initial) plus the selected
+ * country, and handed to the stateless body / previews / UI tests.
  *
  * Each indicator is its own [ScreenState] so the screen can render three
  * cards in three independent states (e.g., GDP showing content while

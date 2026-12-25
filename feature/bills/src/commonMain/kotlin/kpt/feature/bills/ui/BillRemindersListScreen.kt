@@ -41,7 +41,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.todayIn
 import kpt.core.base.designsystem.component.AppCard
@@ -81,7 +80,6 @@ fun BillRemindersListScreen(
     modifier: Modifier = Modifier,
     viewModel: BillRemindersListViewModel = koinViewModel(),
 ) {
-    val screenState by viewModel.screenState.collectAsStateWithLifecycle()
     val sp = MaterialTheme.spacing
 
     Scaffold(
@@ -122,8 +120,7 @@ fun BillRemindersListScreen(
         containerColor = MaterialTheme.colorScheme.background,
     ) { padding ->
         ScreenContent(
-            state = screenState,
-            onRetry = viewModel::onRetry,
+            stream = viewModel.reminders,
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding),

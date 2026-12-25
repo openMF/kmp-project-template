@@ -146,7 +146,7 @@ data class AmortizationRow(
 ```
 A single monthly row in a reducing-balance amortization schedule. Every row satisfies: `payment` = `principal` + `interest` (within floating-point tolerance).
 
-<details><summary>Used in the template — <code>feature/amortization/src/commonMain/kotlin/kpt/feature/amortization/ui/AmortizationScheduleScreen.kt:100</code></summary>
+<details><summary>Used in the template — <code>feature/amortization/src/commonMain/kotlin/kpt/feature/amortization/ui/AmortizationScheduleScreen.kt:96</code></summary>
 
 ```kotlin
 
@@ -225,7 +225,7 @@ data class Loan(
 ```
 A personal loan tracked by the user — purely local, no remote sync.
 
-<details><summary>Used in the template — <code>feature/amortization/src/commonMain/kotlin/kpt/feature/amortization/ui/AmortizationScheduleViewModel.kt:81</code></summary>
+<details><summary>Used in the template — <code>feature/amortization/src/commonMain/kotlin/kpt/feature/amortization/ui/AmortizationScheduleViewModel.kt:67</code></summary>
 
 ```kotlin
  * Zero-interest edge case: all of each payment is principal, balance reduces linearly.
@@ -244,7 +244,7 @@ enum class LoanKind
 ```
 High-level loan category used for grouping, icons, and analytics.
 
-<details><summary>Used in the template — <code>feature/amortization/src/commonTest/kotlin/kpt/feature/amortization/ui/AmortizationScheduleViewModelTest.kt:175</code></summary>
+<details><summary>Used in the template — <code>feature/amortization/src/commonTest/kotlin/kpt/feature/amortization/ui/AmortizationScheduleViewModelTest.kt:169</code></summary>
 
 ```kotlin
     id = id,
@@ -286,16 +286,16 @@ data class AmortizationBreakdown(
 ```
 One amortization calculation: the per-installment `rows` and the `summary` totals.
 
-<details><summary>Used in the template — <code>feature/calculators/src/commonMain/kotlin/kpt/feature/calculators/amortizationcalc/AmortizationViewModel.kt:53</code></summary>
+<details><summary>Used in the template — <code>feature/calculators/src/commonMain/kotlin/kpt/feature/calculators/amortizationcalc/AmortizationViewModel.kt:58</code></summary>
 
 ```kotlin
-
-    /** The stream backing the CURRENT key — retained so [onRetry] re-runs the live one. */
-    private var currentStream: ScreenDataStream<AmortizationBreakdown>? = null
-
-    /**
-     * Schedule AND summary as ONE Store-backed `ScreenState`.
-     *
+     * first load.
+     */
+    val breakdown: ScreenDataStream<AmortizationBreakdown> = stateFlow
+        .map { AmortizationCalcParams(it.principal, it.ratePercent, it.tenureMonths) }
+        .switchScreenStream { params ->
+            // Incomplete inputs are Empty (a null build), not Error — the user hasn't finished typing.
+            if (params.isComputable) calcRepository.breakdownStream(params, viewModelScope) else null
 ```
 
 </details>
@@ -459,7 +459,7 @@ data class CoinDetail(
 ```
 A single coin's full detail, as shown on its own screen.
 
-<details><summary>Used in the template — <code>feature/crypto/src/commonMain/kotlin/kpt/feature/crypto/ui/CoinDetailViewModel.kt:44</code></summary>
+<details><summary>Used in the template — <code>feature/crypto/src/commonMain/kotlin/kpt/feature/crypto/ui/CoinDetailViewModel.kt:40</code></summary>
 
 ```kotlin
 
@@ -527,7 +527,7 @@ data class ExchangeRates(
 ```
 FX rates for one base currency on one day — the `rates` map is quote-code → rate.
 
-<details><summary>Used in the template — <code>feature/currency-rates/src/commonMain/kotlin/kpt/feature/currencyrates/ui/CurrencyRatesScreen.kt:183</code></summary>
+<details><summary>Used in the template — <code>feature/currency-rates/src/commonMain/kotlin/kpt/feature/currencyrates/ui/CurrencyRatesScreen.kt:182</code></summary>
 
 ```kotlin
     amount: String,
@@ -546,7 +546,7 @@ data class RateHistoryKey(
 ```
 Store key for a historical series: currency pair plus window length. The window is PART of the key, so widening it is a different key and a full re-fetch. That is the `read_windowed_series` contract — a widened window is not a page append.
 
-<details><summary>Used in the template — <code>feature/currency-rates/src/commonMain/kotlin/kpt/feature/currencyrates/ui/RateHistoryViewModel.kt:34</code></summary>
+<details><summary>Used in the template — <code>feature/currency-rates/src/commonMain/kotlin/kpt/feature/currencyrates/ui/RateHistoryViewModel.kt:32</code></summary>
 
 ```kotlin
 
@@ -554,8 +554,8 @@ Store key for a historical series: currency pair plus window length. The window 
         RateHistoryKey(from = "USD", to = local.targetCurrency, days = local.periodDays)
     }.distinctUntilChanged()
 
-    private val stream = currencyRepository.rateHistoryStream(
-        keyFlow = keyFlow,
+    /**
+     * The series for the current selection. Re-keys whenever the pair or window changes, so a
 ```
 
 </details>
@@ -623,7 +623,7 @@ class FredApiKeyMissingException : IllegalStateException(
 ```
 The build has no FRED developer key, so no interest-rate series can be fetched. A setup gap, not a failure: retrying cannot succeed, so screens render it as an explicit "not configured" notice rather than a generic error with a retry button.
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:565</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:570</code></summary>
 
 ```kotlin
             error = { error ->
@@ -662,7 +662,7 @@ data class RateObservation(
 ```
 Single observation in an interest-rate time series.
 
-<details><summary>Used in the template — <code>feature/home/src/commonTest/kotlin/kpt/feature/home/demo/ui/HomeViewModelTest.kt:372</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonTest/kotlin/kpt/feature/home/demo/ui/HomeViewModelTest.kt:368</code></summary>
 
 ```kotlin
         current = current,

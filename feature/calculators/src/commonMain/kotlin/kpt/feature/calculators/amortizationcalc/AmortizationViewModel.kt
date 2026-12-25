@@ -10,18 +10,13 @@
 package kpt.feature.calculators.amortizationcalc
 
 import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.flatMapLatest
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
-import kotlinx.coroutines.flow.stateIn
 import kpt.core.base.store.screen.ScreenDataStream
 import kpt.core.base.store.screen.ScreenState
+import kpt.core.base.store.screen.loadOnce
+import kpt.core.base.store.screen.switchScreenStream
 import kpt.core.base.ui.viewmodel.BaseViewModel
 import kpt.core.data.banking.LoanRepository
 import kpt.core.data.calc.AmortizationCalcRepository
@@ -49,50 +44,32 @@ class AmortizationViewModel(
     private val loanId: String? = null,
 ) : BaseViewModel<AmortizationState, Nothing, AmortizationAction>(AmortizationState()) {
 
-    /** The stream backing the CURRENT key — retained so [onRetry] re-runs the live one. */
-    private var currentStream: ScreenDataStream<AmortizationBreakdown>? = null
-
     /**
-     * Schedule AND summary as ONE Store-backed `ScreenState`.
+     * Schedule AND summary as ONE Store-backed stream — the DYNAMIC-KEY read shape, rendered by
+     * `ScreenContent(stream = breakdown)`.
      *
      * They were two independently-derived `StateFlow`s off the form state; both come from the
      * same inputs, so they are one Store value now — the screen can never show a schedule from
      * one parameter set beside a summary from another, and a 240-row schedule is no longer
-     * rebuilt from scratch on every keystroke that returns to a previous value.
+     * rebuilt from scratch on every keystroke that returns to a previous value. `retry()` reaches
+     * the stream for the CURRENT parameters, so the screen's state transitions the same way as on
+     * first load.
      */
-    @OptIn(ExperimentalCoroutinesApi::class)
-    val breakdownState: StateFlow<ScreenState<AmortizationBreakdown>> = stateFlow
+    val breakdown: ScreenDataStream<AmortizationBreakdown> = stateFlow
         .map { AmortizationCalcParams(it.principal, it.ratePercent, it.tenureMonths) }
-        .distinctUntilChanged()
-        .flatMapLatest { params ->
-            if (params.isComputable) {
-                calcRepository.breakdownStream(params, viewModelScope)
-                    .also { currentStream = it }
-                    .state
-            } else {
-                // Incomplete inputs are Empty, not Error — the user hasn't finished typing.
-                currentStream = null
-                flowOf(ScreenState.Empty)
-            }
+        .switchScreenStream { params ->
+            // Incomplete inputs are Empty (a null build), not Error — the user hasn't finished typing.
+            if (params.isComputable) calcRepository.breakdownStream(params, viewModelScope) else null
         }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ScreenState.Loading)
-
-    /**
-     * Retries the failed schedule computation, via the underlying stream so the screen's state transitions the same
-     * way as on first load.
-     */
-    fun onRetry() {
-        currentStream?.retry()
-    }
 
     init {
         if (loanId != null) {
-            // Read the source loan THROUGH the store-backed detail stream, not a raw
-            // `repository.observeById`. The store path already existed
-            // (`provideLoanDetailStore` → `loanDetailStream`) and was simply not used here.
-            // Only Content prefills; Loading/Empty/Error leave the user's own inputs
-            // untouched — same behaviour as the previous null-guarded observeById.
-            repository.loanDetailStream(loanId, viewModelScope).state
+            // Seed the form ONCE from the source loan, read THROUGH the store-backed detail stream
+            // (not a raw `repository.observeById`). `loadOnce()` stops after the first Content, so a
+            // later write to that loan never overwrites the what-if values the user has typed;
+            // Loading/Empty/Error leave the inputs untouched.
+            // stream-seed: one-shot form prefill — the form, not the store, owns these values afterwards
+            repository.loanDetailStream(loanId, viewModelScope).loadOnce().state
                 .onEach { screenState ->
                     (screenState as? ScreenState.Content<Loan>)?.data?.let {
                         updateState {

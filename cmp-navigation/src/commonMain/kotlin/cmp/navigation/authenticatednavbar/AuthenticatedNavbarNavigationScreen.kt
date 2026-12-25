@@ -141,7 +141,10 @@ internal fun AuthenticatedNavbarNavigationScreenContent(
                     }
                 }
             },
-            shouldShowNavigation = navigationItems.any {
+            // A bar needs somewhere to switch TO: with fewer than two tabs (a single-screen app, or a
+            // fork that set ForkTabRegistry.tabs = listOf(HomeTab)) there is no navigation surface
+            // at all — not a one-item bar. The design decides tabs; the shell draws exactly that.
+            shouldShowNavigation = navigationItems.size >= 2 && navigationItems.any {
                 navBackStackEntry.isCurrentRoute(route = it.startDestinationRoute)
             },
         ),

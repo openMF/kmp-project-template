@@ -32,7 +32,7 @@ import kotlin.test.assertTrue
  *  - Default state has non-zero principal/rate/tenure (so the result is Content at first
  *    composition rather than blank).
  *  - Each `Update*` action mutates only its own state slice.
- *  - `emiState` is `ScreenState.Empty` whenever any of the three inputs is non-positive —
+ *  - `emi` is `ScreenState.Empty` whenever any of the three inputs is non-positive —
  *    an in-progress form is Empty, never Error (the screen renders the Empty slot).
  *  - Standard EMI math: `P × r × (1+r)^n / ((1+r)^n − 1)` with monthly r.
  *
@@ -86,8 +86,8 @@ class EmiCalculatorViewModelTest {
         vm.trySendAction(EmiAction.UpdatePrincipal(0.0))
         dispatcher.scheduler.advanceUntilIdle()
 
-        // Skip the stateIn seed (Loading) and assert the first SETTLED state.
-        val state = vm.emiState.first { it != ScreenState.Loading }
+        // Skip any Loading and assert the first SETTLED state.
+        val state = vm.emi.state.first { it != ScreenState.Loading }
         assertEquals(ScreenState.Empty, state, "an incomplete form is Empty, not Error")
     }
 
@@ -97,8 +97,8 @@ class EmiCalculatorViewModelTest {
         vm.trySendAction(EmiAction.UpdateTenure(0))
         dispatcher.scheduler.advanceUntilIdle()
 
-        // Skip the stateIn seed (Loading) and assert the first SETTLED state.
-        val state = vm.emiState.first { it != ScreenState.Loading }
+        // Skip any Loading and assert the first SETTLED state.
+        val state = vm.emi.state.first { it != ScreenState.Loading }
         assertEquals(ScreenState.Empty, state, "an incomplete form is Empty, not Error")
     }
 
@@ -110,7 +110,7 @@ class EmiCalculatorViewModelTest {
         vm.trySendAction(EmiAction.UpdateTenure(10))
         dispatcher.scheduler.advanceUntilIdle()
 
-        val state = vm.emiState.first {
+        val state = vm.emi.state.first {
             val s = vm.stateFlow.value
             it is ScreenState.Content &&
                 s.principal == 100_000.0 && s.ratePercent == 12.0 && s.tenureMonths == 10

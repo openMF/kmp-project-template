@@ -74,4 +74,5 @@
     <string name="screens_loans_row_monthly_emi_label">Angsuran bulanan</string>
     <string name="screens_loans_row_progress_value">%1$d% lunas</string>
     <string name="screens_loans_row_next_due_value">Berikutnya: %1$s</string>
+    <string name="screens_loans_list_deleted_toast">Pinjaman dihapus</string>
 </resources>

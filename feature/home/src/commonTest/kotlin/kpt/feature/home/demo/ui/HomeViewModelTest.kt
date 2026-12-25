@@ -55,14 +55,14 @@ import kotlin.test.assertTrue
 /**
  * Locks the [HomeViewModel] contract:
  *
- *  - Initial state has 4 independent Loading slots.
+ *  - Four independent streams, each starting Loading — there is no dashboard state object.
  *  - Loans + Bills are pure-local: empty list → `ScreenState.Empty`; non-empty
- *    → `ScreenState.Content(freshness = FRESH)` with the right aggregates.
+ *    → `ScreenState.Content` with the right aggregates.
  *  - The Rates Quick widget composes the Fed Funds + 30Y Mortgage streams via
- *    the framework's `combineScreenStates` helper — Content appears only when
+ *    the framework's `combineScreenStreams` helper — Content appears only when
  *    BOTH source streams reach Content.
  *  - `RefreshAll` fans out to every network-backed stream; per-row retry
- *    refreshes only its own scope.
+ *    refreshes only its own scope (the combined stream forwards to both parents).
  */
 @OptIn(ExperimentalCoroutinesApi::class, ExperimentalScreenDataStreamTestingApi::class)
 class HomeViewModelTest {
@@ -80,15 +80,17 @@ class HomeViewModelTest {
     }
 
     @Test
-    fun initialStateHasAllFourSlotsInLoading() = runTest {
+    fun networkStreamsStartLoadingAndLocalStreamsSettleOnTheirOwn() = runTest {
         val vm = buildViewModel()
 
-        val state = vm.stateFlow.first()
-
-        assertEquals(ScreenState.Loading, state.loans)
-        assertEquals(ScreenState.Loading, state.bills)
-        assertEquals(ScreenState.Loading, state.rates)
-        assertEquals(ScreenState.Loading, state.exchangeRate)
+        // The network-backed cards decide Loading themselves until the store answers; there is no
+        // ViewModel-side "initial Loading" any more — the screen wrapper supplies it per collector.
+        assertEquals(ScreenState.Loading, vm.rates.state.first())
+        assertEquals(ScreenState.Loading, vm.exchangeRate.state.first())
+        // The local cards resolve as soon as their source emits — an empty portfolio is Empty, not a
+        // Loading that never ends.
+        assertEquals(ScreenState.Empty, vm.loans.state.first { it !is ScreenState.Loading })
+        assertEquals(ScreenState.Empty, vm.bills.state.first { it !is ScreenState.Loading })
     }
 
     @Test
@@ -97,8 +99,7 @@ class HomeViewModelTest {
         val vm = buildViewModel(loans = loans)
         dispatcher.scheduler.advanceUntilIdle()
 
-        val state = vm.stateFlow.first { it.loans !is ScreenState.Loading }
-        assertEquals(ScreenState.Empty, state.loans)
+        assertEquals(ScreenState.Empty, vm.loans.state.first { it !is ScreenState.Loading })
     }
 
     @Test
@@ -112,8 +113,7 @@ class HomeViewModelTest {
         val vm = buildViewModel(loans = loans)
         dispatcher.scheduler.advanceUntilIdle()
 
-        val state = vm.stateFlow.first { it.loans is ScreenState.Content }
-        val content = state.loans as? ScreenState.Content<LoansSummary>
+        val content = vm.loans.state.first { it is ScreenState.Content } as? ScreenState.Content<LoansSummary>
         assertNotNull(content, "loans should be Content")
         assertEquals(2, content.data.count)
         assertEquals(1_450.0, content.data.totalMonthlyEmi)
@@ -130,8 +130,7 @@ class HomeViewModelTest {
         val vm = buildViewModel(bills = bills)
         dispatcher.scheduler.advanceUntilIdle()
 
-        val state = vm.stateFlow.first { it.bills !is ScreenState.Loading }
-        assertEquals(ScreenState.Empty, state.bills)
+        assertEquals(ScreenState.Empty, vm.bills.state.first { it !is ScreenState.Loading })
     }
 
     @Test
@@ -146,8 +145,7 @@ class HomeViewModelTest {
         )
         dispatcher.scheduler.advanceUntilIdle()
 
-        val state = vm.stateFlow.first { it.bills is ScreenState.Content }
-        val content = state.bills as? ScreenState.Content<List<BillReminder>>
+        val content = vm.bills.state.first { it is ScreenState.Content } as? ScreenState.Content<List<BillReminder>>
         assertNotNull(content)
         assertEquals(listOf("b1", "b2"), content.data.map { it.id })
         assertEquals(
@@ -171,7 +169,7 @@ class HomeViewModelTest {
         // Only Fed reached Content — widget still Loading because Mortgage is still Loading.
         fed.value = ScreenState.Content(sampleSeries("DFF", current = 5.33))
         dispatcher.scheduler.advanceUntilIdle()
-        assertEquals(ScreenState.Loading, vm.stateFlow.first().rates)
+        assertEquals(ScreenState.Loading, vm.rates.state.first())
 
         // Both reached Content — widget transitions to Content with combined view.
         // ScreenState.Content's freshness arg was deleted by data-freshness-redesign;
@@ -181,8 +179,7 @@ class HomeViewModelTest {
         )
         dispatcher.scheduler.advanceUntilIdle()
 
-        val state = vm.stateFlow.first { it.rates is ScreenState.Content }
-        val content = state.rates as? ScreenState.Content<RatesQuickView>
+        val content = vm.rates.state.first { it is ScreenState.Content } as? ScreenState.Content<RatesQuickView>
         assertNotNull(content)
         assertEquals(5.33, content.data.fedFundsPercent)
         assertEquals(7.12, content.data.mortgage30YPercent)
@@ -304,17 +301,16 @@ class HomeViewModelTest {
         val vm = buildViewModel(loans = loans, rates = rates)
         dispatcher.scheduler.advanceUntilIdle()
 
-        val state = vm.stateFlow.first { it.loans is ScreenState.Content }
         // Loans Content reached…
-        assertTrue(state.loans is ScreenState.Content)
+        assertTrue(vm.loans.state.first { it !is ScreenState.Loading } is ScreenState.Content)
         // …while Rates is still Loading (both Fed + Mortgage streams stuck at Loading).
-        assertEquals(ScreenState.Loading, state.rates)
+        assertEquals(ScreenState.Loading, vm.rates.state.first())
         // Exchange Rate is still Loading because the FakeCurrencyRepository's
         // upstream defaults to Loading.
-        assertEquals(ScreenState.Loading, state.exchangeRate)
+        assertEquals(ScreenState.Loading, vm.exchangeRate.state.first())
         // Bills has already evolved to Empty because the local Flow emitted the
         // initial empty list — independent evolution holds.
-        assertEquals(ScreenState.Empty, state.bills)
+        assertEquals(ScreenState.Empty, vm.bills.state.first { it !is ScreenState.Loading })
     }
 
     // region Test helpers

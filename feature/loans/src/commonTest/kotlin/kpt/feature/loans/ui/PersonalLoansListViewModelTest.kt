@@ -43,12 +43,13 @@ class PersonalLoansListViewModelTest {
     @Test
     fun emptyRepositoryProducesEmptyScreenState() = runTest {
         val repo = FakeLoanRepository()
-        val vm = PersonalLoansListViewModel(repo)
+        val vm = PersonalLoansListViewModel(repo, recordingLoansTracker())
 
-        vm.screenState.test {
-            // Initial state is Loading; the first downstream emission produces Empty.
-            assertEquals(ScreenState.Loading, awaitItem())
-            assertEquals(ScreenState.Empty, awaitItem())
+        vm.loans.state.test {
+            // The stream starts Loading; the first settled emission for an empty portfolio is Empty.
+            var current = awaitItem()
+            while (current is ScreenState.Loading) current = awaitItem()
+            assertEquals(ScreenState.Empty, current)
             cancelAndIgnoreRemainingEvents()
         }
     }
@@ -81,9 +82,9 @@ class PersonalLoansListViewModelTest {
             ),
         )
 
-        val vm = PersonalLoansListViewModel(repo)
+        val vm = PersonalLoansListViewModel(repo, recordingLoansTracker())
 
-        vm.screenState.test {
+        vm.loans.state.test {
             // Skip the initial Loading; await the first Content.
             var current = awaitItem()
             while (current !is ScreenState.Content<LoansListUiState>) {
@@ -103,7 +104,7 @@ class PersonalLoansListViewModelTest {
         val repo = FakeLoanRepository()
         repo.upsert(sampleLoan(id = "keep"))
         repo.upsert(sampleLoan(id = "drop"))
-        val vm = PersonalLoansListViewModel(repo)
+        val vm = PersonalLoansListViewModel(repo, recordingLoansTracker())
 
         // Drive the action then advance.
         vm.onDeleteLoan("drop")
@@ -113,6 +114,41 @@ class PersonalLoansListViewModelTest {
         assertEquals("keep", repo.current.first().id)
     }
 
+    /**
+     * The two cross-cutting capabilities the list showcases — a per-feature analytics event and the
+     * delete-confirmation toast — are OBSERVABLE here, not just wired: the first Content raises one
+     * `loans_list_viewed` with the count, and a delete raises one `loan_deleted` event plus exactly one
+     * [LoansListEvent.LoanDeleted] (the screen's cue to show the localized toast — the ViewModel never
+     * resolves the string itself).
+     */
+    @Test
+    fun deleteRaisesOneEventAndOneDeletedAnalytic_firstContentRaisesListViewed() = runTest {
+        val repo = FakeLoanRepository()
+        repo.upsert(sampleLoan(id = "a"))
+        repo.upsert(sampleLoan(id = "b"))
+        val analytics = RecordingAnalytics()
+        val vm = PersonalLoansListViewModel(repo, recordingLoansTracker(analytics))
+
+        vm.loans.state.test {
+            var current = awaitItem()
+            while (current !is ScreenState.Content<LoansListUiState>) current = awaitItem()
+            cancelAndIgnoreRemainingEvents()
+        }
+        dispatcher.scheduler.advanceUntilIdle()
+        val listViewed = analytics.events.filter { it.type == "loans_list_viewed" }
+        assertEquals(1, listViewed.size, "one list-viewed event per ViewModel")
+        assertEquals("2", listViewed.single().extras.single { it.key == "loan_count" }.value)
+
+        vm.eventFlow.test {
+            vm.onDeleteLoan("a")
+            dispatcher.scheduler.advanceUntilIdle()
+            assertEquals(LoansListEvent.LoanDeleted, awaitItem())
+            expectNoEvents()
+            cancelAndIgnoreRemainingEvents()
+        }
+        assertEquals(1, analytics.events.count { it.type == "loan_deleted" })
+    }
+
     @Test
     fun observeAllSortsBySoonestDueFirst() = runTest {
         val repo = FakeLoanRepository()
@@ -120,9 +156,9 @@ class PersonalLoansListViewModelTest {
         repo.upsert(sampleLoan(id = "early", nextDueDate = LocalDate(2026, 1, 1)))
         repo.upsert(sampleLoan(id = "mid", nextDueDate = LocalDate(2026, 6, 1)))
 
-        val vm = PersonalLoansListViewModel(repo)
+        val vm = PersonalLoansListViewModel(repo, recordingLoansTracker())
 
-        vm.screenState.test {
+        vm.loans.state.test {
             var current = awaitItem()
             while (current !is ScreenState.Content<LoansListUiState>) {
                 current = awaitItem()
@@ -137,9 +173,9 @@ class PersonalLoansListViewModelTest {
     fun screenStateContainsFreshContentFreshness() = runTest {
         val repo = FakeLoanRepository()
         repo.upsert(sampleLoan(id = "L1"))
-        val vm = PersonalLoansListViewModel(repo)
+        val vm = PersonalLoansListViewModel(repo, recordingLoansTracker())
 
-        vm.screenState.test {
+        vm.loans.state.test {
             var current = awaitItem()
             while (current !is ScreenState.Content<LoansListUiState>) {
                 current = awaitItem()

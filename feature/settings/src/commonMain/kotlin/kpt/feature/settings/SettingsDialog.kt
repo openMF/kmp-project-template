@@ -59,11 +59,12 @@ import org.koin.compose.viewmodel.koinViewModel
 /** Settings dialog, resolving its own ViewModel. The entry point a screen calls. */
 @Composable
 fun SettingsDialog(onDismiss: () -> Unit, viewModel: SettingsViewModel = koinViewModel()) {
-    val settingsState by viewModel.settingsState.collectAsStateWithLifecycle()
+    // Collected here (not in the ViewModel) so the stateless overload below stays the preview/test seam.
+    val settingsState by viewModel.settings.state.collectAsStateWithLifecycle(ScreenState.Loading)
     SettingsDialog(
         onDismiss = onDismiss,
         settingsState = settingsState,
-        onRetry = viewModel::onRetry,
+        onRetry = viewModel.settings::retry,
         onChangeThemeBrand = viewModel::updateThemeBrand,
         onChangeDynamicColorPreference = viewModel::updateDynamicColorPreference,
         onChangeDarkThemeConfig = viewModel::updateDarkThemeConfig,

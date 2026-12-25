@@ -62,16 +62,24 @@ through five template layers (`AuthenticatedNavigation` → navbar graph → nav
 `homeBody`.
 
 ### `ForkTabRegistry` — bottom-nav tabs
-The navbar renders `ForkTabRegistry.tabs` generically. Home + Profile are the always-present backbone shell
-tabs; a fork appends its own via `extraTabs` — no edit to a sealed class + item list + click `when` +
-`NavHost`.
+The navbar renders `ForkTabRegistry.tabs` generically. Home + Profile are the default backbone tabs; a
+feature contributes its own by annotating a `NavigationItem` object with `@FeatureTab`
+(`feature/rates/.../RatesTab.kt` is the showcase) — `generateFeatureTabs` folds them into `extraTabs`,
+no edit to a sealed class + item list + click `when` + `NavHost`.
 
 ```kotlin
 object ForkTabRegistry {
-    val extraTabs: List<NavigationItem> = listOf(MyTab)
+    val extraTabs: List<NavigationItem> = GeneratedFeatureTabs           // every @FeatureTab
     val tabs: List<NavigationItem> = buildList { add(HomeTab); add(ProfileTab); addAll(extraTabs) }
 }
 ```
+
+**No bottom bar at all?** `tabs` is the design: set it to a single tab (`listOf(HomeTab)`) and the
+shell draws no navigation surface — with fewer than two tabs there is nothing to switch to, so it
+never renders a one-item bar. Codegen writes `tabs` from `app-shell.yaml#bottom_navigation`
+(`enabled: false` → the single tab). A tab with `inlineTab = false` pushes its graph full-screen
+(bar hidden) and needs no inner-NavHost registration; an inline tab also registers its top screen in
+`extraInlineTabDestinations`.
 
 ### `ForkInitializers` — startup hooks
 A fork's one-time startup work (analytics, crash reporting, remote-config, feature-flag warmup) without

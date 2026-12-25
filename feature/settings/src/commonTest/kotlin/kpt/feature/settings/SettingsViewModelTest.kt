@@ -169,7 +169,7 @@ class SettingsViewModelTest {
     fun projectsEachPreferenceOntoItsOwnField() = runTest(dispatcher) {
         val vm = SettingsViewModel(FakeUserDataRepository(seed), RecordingAnalytics())
 
-        val state = vm.settingsState.first { it !is ScreenState.Loading }
+        val state = vm.settings.state.first { it !is ScreenState.Loading }
         val settings = assertIs<ScreenState.Content<UserEditableSettings>>(state).data
 
         assertEquals(ThemeBrand.ANDROID, settings.brand)
@@ -191,7 +191,7 @@ class SettingsViewModelTest {
             RecordingAnalytics(),
         )
 
-        val state = vm.settingsState.first { it !is ScreenState.Loading }
+        val state = vm.settings.state.first { it !is ScreenState.Loading }
         assertEquals(boom, assertIs<ScreenState.Error>(state).error)
     }
 
@@ -207,10 +207,15 @@ class SettingsViewModelTest {
         // trigger has zero subscribers and a replay-0 tryEmit is silently dropped.
         runCurrent()
 
-        vm.onRetry()
-        dispatcher.scheduler.advanceUntilIdle()
+        vm.settings.retry()
+        // Drain BOTH the test job tree and the background collector: a resumed SharedFlow collector
+        // needs a runCurrent() after the emit before advanceUntilIdle() can deliver to it.
+        repeat(3) {
+            runCurrent()
+            dispatcher.scheduler.advanceUntilIdle()
+        }
 
-        assertTrue(seen.isNotEmpty(), "onRetry() must emit through the stream's refresh trigger")
+        assertTrue(seen.isNotEmpty(), "retry() on the exposed stream must emit through the source's refresh trigger")
     }
 
     @Test

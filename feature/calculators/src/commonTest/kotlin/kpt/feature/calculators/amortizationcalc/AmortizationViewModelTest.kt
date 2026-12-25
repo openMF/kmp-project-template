@@ -58,7 +58,7 @@ class AmortizationViewModelTest {
         vm.trySendAction(AmortizationAction.UpdateTenure(6))
         dispatcher.scheduler.advanceUntilIdle()
 
-        val breakdown = vm.breakdownState
+        val breakdown = vm.breakdown.state
             .filterIsInstance<ScreenState.Content<AmortizationBreakdown>>()
             .first { it.data.rows.size == 6 }
             .data
@@ -116,7 +116,7 @@ class AmortizationViewModelTest {
         vm.trySendAction(AmortizationAction.UpdateTenure(60))
         dispatcher.scheduler.advanceUntilIdle()
 
-        val summary = vm.breakdownState
+        val summary = vm.breakdown.state
             .filterIsInstance<ScreenState.Content<AmortizationBreakdown>>()
             .first { it.data.summary.emi > 0.0 && it.data.summary.totalPayment > 50_000.0 }
             .data.summary

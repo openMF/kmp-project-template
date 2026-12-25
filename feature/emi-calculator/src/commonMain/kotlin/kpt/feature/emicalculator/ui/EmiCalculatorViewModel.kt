@@ -10,16 +10,9 @@
 package kpt.feature.emicalculator.ui
 
 import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.flatMapLatest
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.stateIn
 import kpt.core.base.store.screen.ScreenDataStream
-import kpt.core.base.store.screen.ScreenState
+import kpt.core.base.store.screen.switchScreenStream
 import kpt.core.base.ui.viewmodel.BaseViewModel
 import kpt.core.data.emi.EmiCalculatorRepository
 import kpt.core.model.emi.EmiResult
@@ -29,40 +22,22 @@ import kpt.core.store.emi.impl.EmiParams
  * EMI calculator — the `calculator_pure` combo on the DYNAMIC-KEY read shape.
  *
  * The form inputs ARE the Store key, so each distinct parameter set is its own cache entry and
- * `flatMapLatest` re-streams on every change. The result reaches the screen as a `ScreenState`
- * like every other read surface, which is what lets the screen render through `ScreenContent`
- * instead of a bespoke nullable `StateFlow` with a hand-rolled `?.let` in the composable.
+ * [switchScreenStream] re-keys on every change. The result reaches the screen as a stream like every
+ * other read surface — `ScreenContent(stream = emi)` — instead of a bespoke nullable `StateFlow`
+ * with a hand-rolled `?.let` in the composable. The inputs live in `S` ([EmiState]); the result does not.
  */
 class EmiCalculatorViewModel(
     private val repository: EmiCalculatorRepository,
 ) : BaseViewModel<EmiState, Nothing, EmiAction>(EmiState()) {
 
-    /** The stream backing the CURRENT key — retained so [onRetry] re-runs the live one. */
-    private var currentStream: ScreenDataStream<EmiResult>? = null
-
-    /** The computed EMI as a screen state, derived from [stateFlow] so it cannot disagree with the inputs on screen. */
-    @OptIn(ExperimentalCoroutinesApi::class)
-    val emiState: StateFlow<ScreenState<EmiResult>> = stateFlow
+    /** The computed EMI, derived from [stateFlow] so it cannot disagree with the inputs on screen. */
+    val emi: ScreenDataStream<EmiResult> = stateFlow
         .map { EmiParams(it.principal, it.ratePercent, it.tenureMonths) }
-        .distinctUntilChanged()
-        .flatMapLatest { params ->
-            if (params.isComputable) {
-                repository.emiStream(params, viewModelScope)
-                    .also { currentStream = it }
-                    .state
-            } else {
-                // Incomplete inputs are Empty, not Error — the user simply hasn't finished
-                // typing. Emitting Error here would render a failure for a valid in-progress form.
-                currentStream = null
-                flowOf(ScreenState.Empty)
-            }
+        .switchScreenStream { params ->
+            // Incomplete inputs are Empty (a null build), not Error — the user simply hasn't finished
+            // typing. Emitting Error here would render a failure for a valid in-progress form.
+            if (params.isComputable) repository.emiStream(params, viewModelScope) else null
         }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), ScreenState.Loading)
-
-    /** Recomputes after a failure. */
-    fun onRetry() {
-        currentStream?.retry()
-    }
 
     override fun handleAction(action: EmiAction) = when (action) {
         is EmiAction.UpdatePrincipal -> updateState { copy(principal = action.value) }

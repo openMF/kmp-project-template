@@ -30,10 +30,10 @@ wizard survives process death, and resumes with a Continue / Discard prompt. The
 local state with no Store at all, which is the other thing this module demonstrates — that the
 framework does not force a Store where there is no data to fetch.
 
-<!-- api-docs:begin module=feature/calculators sha=921ee05d8a71e2ff82b788e771b7e2e527377cfa -->
+<!-- api-docs:begin module=feature/calculators sha=a2657cb889226dd0cd8a8ed39e629a98a4af498d -->
 ## API reference
 
-_Generated from `feature/calculators` at tree `921ee05d8a71` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/calculators` at tree `a2657cb88922` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published
@@ -182,7 +182,8 @@ VM for B3 Amortization Schedule. Two modes: - **Loan-backed** — when `loanId` 
     viewModel: AmortizationViewModel = koinViewModel { parametersOf(loanId) },
 ) {
     val state by viewModel.stateFlow.collectAsStateWithLifecycle()
-    val breakdownState by viewModel.breakdownState.collectAsStateWithLifecycle()
+
+    Scaffold(
 ```
 
 </details>
@@ -197,7 +198,7 @@ sealed class AmortizationAction
 ```
 One action per input.
 
-<details><summary>Used in the template — <code>feature/calculators/src/commonMain/kotlin/kpt/feature/calculators/amortizationcalc/AmortizationScreen.kt:116</code></summary>
+<details><summary>Used in the template — <code>feature/calculators/src/commonMain/kotlin/kpt/feature/calculators/amortizationcalc/AmortizationScreen.kt:115</code></summary>
 
 ```kotlin
                         onValueChange = {

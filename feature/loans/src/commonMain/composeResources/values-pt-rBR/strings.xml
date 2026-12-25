@@ -74,4 +74,5 @@
     <string name="screens_loans_row_monthly_emi_label">Parcela mensal</string>
     <string name="screens_loans_row_progress_value">%1$d% pago</string>
     <string name="screens_loans_row_next_due_value">Próximo: %1$s</string>
+    <string name="screens_loans_list_deleted_toast">Empréstimo excluído</string>
 </resources>

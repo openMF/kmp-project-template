@@ -18,4 +18,5 @@
     <string name="screens_rates_detail_source_label">Fuente: %1$s</string>
     <string name="screens_rates_detail_observations_label">Observaciones</string>
     <string name="screens_rates_fred_key_missing">Clave de API de FRED no configurada</string>
+    <string name="screens_rates_tab_label">Tasas</string>
 </resources>

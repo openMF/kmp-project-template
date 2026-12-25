@@ -41,8 +41,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.mobilebytelabs.kmptoolkit.toast.ToastDispatcher
 import kpt.core.base.designsystem.component.HeroCard
+import kpt.core.base.ui.effects.EventsEffect
 import kpt.core.base.ui.screen.ScreenContent
 import kpt.core.designsystem.component.AmountDisplay
 import kpt.core.designsystem.theme.spacing
@@ -55,11 +56,13 @@ import kpt.feature.loans.generated.resources.screens_loans_list_delete_cancel
 import kpt.feature.loans.generated.resources.screens_loans_list_delete_confirm
 import kpt.feature.loans.generated.resources.screens_loans_list_delete_dialog_message
 import kpt.feature.loans.generated.resources.screens_loans_list_delete_dialog_title
+import kpt.feature.loans.generated.resources.screens_loans_list_deleted_toast
 import kpt.feature.loans.generated.resources.screens_loans_list_monthly_emi_label
 import kpt.feature.loans.generated.resources.screens_loans_list_new_fab_text
 import kpt.feature.loans.generated.resources.screens_loans_list_title
 import kpt.feature.loans.generated.resources.screens_loans_list_total_outstanding_label
 import org.jetbrains.compose.resources.stringResource
+import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel as retainedKoinViewModel
 
 /** The loan list, with per-row swipe actions and a summary header. */
@@ -71,9 +74,21 @@ fun PersonalLoansListScreen(
     onLoanClick: (loanId: String) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: PersonalLoansListViewModel = retainedKoinViewModel(),
+    // The shell-rendered toast queue (cmp-toast, bound once in platformModule). A parameter rather
+    // than a hidden koinInject() inside the body so a UI test can hand in a recording fake.
+    toast: ToastDispatcher = koinInject(),
 ) {
-    val screenState by viewModel.screenState.collectAsStateWithLifecycle()
     var pendingDelete by remember { mutableStateOf<Loan?>(null) }
+
+    // Capability showcase: the ViewModel EMITS a one-shot event; the screen — where the locale
+    // lives — resolves the string and dispatches the toast. The ViewModel never calls getString
+    // (Compose resources need platform resources an Android host test does not have).
+    val deletedMessage = stringResource(Res.string.screens_loans_list_deleted_toast)
+    EventsEffect(eventFlow = viewModel.eventFlow) { event ->
+        when (event) {
+            LoansListEvent.LoanDeleted -> toast.showToast(message = deletedMessage)
+        }
+    }
 
     val sp = MaterialTheme.spacing
     Scaffold(
@@ -114,8 +129,7 @@ fun PersonalLoansListScreen(
         containerColor = MaterialTheme.colorScheme.background,
     ) { padding ->
         ScreenContent(
-            state = screenState,
-            onRetry = viewModel::onRetry,
+            stream = viewModel.loans,
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding),

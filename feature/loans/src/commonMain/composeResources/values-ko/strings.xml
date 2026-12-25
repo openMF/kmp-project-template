@@ -74,4 +74,5 @@
     <string name="screens_loans_row_monthly_emi_label">월 상환금</string>
     <string name="screens_loans_row_progress_value">%1$d% 상환</string>
     <string name="screens_loans_row_next_due_value">다음: %1$s</string>
+    <string name="screens_loans_list_deleted_toast">대출이 삭제되었습니다</string>
 </resources>

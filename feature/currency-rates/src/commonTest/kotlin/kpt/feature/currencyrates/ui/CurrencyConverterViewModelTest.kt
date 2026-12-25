@@ -35,7 +35,7 @@ import kotlin.test.assertEquals
 
 /**
  * Focused archetype showcase tests for the **CACHE_ONLY + NETWORK_ONLY** policy routing
- * in [CurrencyRatesViewModel.spotConversionRate].
+ * in [CurrencyRatesViewModel.spotRate].
  *
  * These are lean "policy routing" tests that verify the ViewModel wires the correct
  * [kpt.core.base.store.screen.FetchPolicy] based on network connectivity without
@@ -61,7 +61,7 @@ class CurrencyConverterViewModelTest {
     /**
      * **NETWORK_ONLY policy — online mode.**
      *
-     * When the device is online, [CurrencyRatesViewModel.spotConversionRate] selects
+     * When the device is online, [CurrencyRatesViewModel.spotRate] selects
      * [kpt.core.base.store.screen.FetchPolicy.NETWORK_ONLY] so the user always
      * sees a freshly-fetched spot rate rather than potentially stale cached data.
      *
@@ -75,7 +75,7 @@ class CurrencyConverterViewModelTest {
         val vm = buildViewModel(networkMonitor = networkMonitor)
         dispatcher.scheduler.advanceUntilIdle()
 
-        val state = vm.spotConversionRate.first()
+        val state = vm.spotRate.state.first()
         // Loading confirms the stream is running the NETWORK_ONLY path and waiting
         // for the first response from the store (test store is in-memory only).
         assertEquals(ScreenState.Loading, state)
@@ -84,7 +84,7 @@ class CurrencyConverterViewModelTest {
     /**
      * **CACHE_ONLY policy — offline mode.**
      *
-     * When the device is offline, [CurrencyRatesViewModel.spotConversionRate] selects
+     * When the device is offline, [CurrencyRatesViewModel.spotRate] selects
      * [kpt.core.base.store.screen.FetchPolicy.CACHE_ONLY] so no network call is
      * attempted. The user sees cached data if available, or Loading/Empty if the cache
      * is cold — but never an unnecessary network-error state.
@@ -99,7 +99,7 @@ class CurrencyConverterViewModelTest {
         val vm = buildViewModel(networkMonitor = networkMonitor)
         dispatcher.scheduler.advanceUntilIdle()
 
-        val state = vm.spotConversionRate.first()
+        val state = vm.spotRate.state.first()
         // Loading confirms the stream is running the CACHE_ONLY path.
         assertEquals(ScreenState.Loading, state)
     }

@@ -38,7 +38,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kpt.core.base.ui.screen.ScreenContent
 import kpt.core.model.banking.AmortizationRow
 import kpt.feature.amortization.generated.resources.Res
@@ -66,8 +65,6 @@ fun AmortizationScheduleScreen(
     modifier: Modifier = Modifier,
     viewModel: AmortizationScheduleViewModel = koinViewModel(key = loanId) { parametersOf(loanId) },
 ) {
-    val screenState by viewModel.screenState.collectAsStateWithLifecycle()
-
     Scaffold(
         modifier = modifier.testTag(TestTags.AmortizationSchedule.SCREEN),
         topBar = {
@@ -85,8 +82,7 @@ fun AmortizationScheduleScreen(
         },
     ) { padding ->
         ScreenContent(
-            state = screenState,
-            onRetry = viewModel::onRetry,
+            stream = viewModel.schedule,
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding),

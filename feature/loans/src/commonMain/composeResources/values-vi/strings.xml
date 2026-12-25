@@ -74,4 +74,5 @@
     <string name="screens_loans_row_monthly_emi_label">Trả góp hằng tháng</string>
     <string name="screens_loans_row_progress_value">Đã trả %1$d%</string>
     <string name="screens_loans_row_next_due_value">Kế tiếp: %1$s</string>
+    <string name="screens_loans_list_deleted_toast">Đã xóa khoản vay</string>
 </resources>

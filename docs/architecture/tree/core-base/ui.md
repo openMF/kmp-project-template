@@ -232,16 +232,16 @@ fun DashboardProgressBar(
 ```
 Top-of-dashboard **freshness** strip: shows *when* the data was last loaded — "Updated 5m ago" — NOT a "2 of 4 loaded" count.
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:191</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:196</code></summary>
 
 ```kotlin
         // It shows a subtle "Loading…" bar until the first card has data and hides once
         // there is nothing to surface — the per-card independence + retry below is untouched.
         DashboardProgressBar(
             state = listOf(
-                state.loans,
-                state.bills,
-                state.rates,
+                loans,
+                bills,
+                rates,
 ```
 
 </details>
@@ -253,16 +253,16 @@ data class DashboardProgressState(
 ```
 Aggregate progress snapshot for a multi-card dashboard.
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:197</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:202</code></summary>
 
 ```kotlin
-                state.rates,
-                state.exchangeRate,
+                rates,
+                exchangeRate,
             ).toDashboardProgressState(),
         )
 
         // ── Hero: at-a-glance financial snapshot ─────────────────────────
-        HeroSnapshot(state.loans)
+        HeroSnapshot(loans)
 ```
 
 </details>
@@ -274,7 +274,7 @@ fun <T> IndependentCardLayout(
 ```
 Renders a vertical stack of cards where each card carries its OWN `ScreenState` — so a slow card can still spin while a fast one shows content, and a single failed fetch only ruins one card instead of blanking the whole dashboard.
 
-<details><summary>Used in the template — <code>feature/macro/src/commonMain/kotlin/kpt/feature/macro/ui/CountryMacroScreen.kt:191</code></summary>
+<details><summary>Used in the template — <code>feature/macro/src/commonMain/kotlin/kpt/feature/macro/ui/CountryMacroScreen.kt:203</code></summary>
 
 ```kotlin
             )
@@ -303,7 +303,7 @@ IndependentCardLayout(
 
 </details>
 
-<details><summary>Used in the template — <code>feature/macro/src/commonMain/kotlin/kpt/feature/macro/ui/CountryMacroScreen.kt:191</code></summary>
+<details><summary>Used in the template — <code>feature/macro/src/commonMain/kotlin/kpt/feature/macro/ui/CountryMacroScreen.kt:203</code></summary>
 
 ```kotlin
             )
@@ -387,10 +387,38 @@ fun <E> EventsEffect(
 ```
 Convenience method for observing event flow from `BaseViewModel`. By default, events will only be consumed when the associated screen is resumed, to avoid bugs like duplicate navigation calls.
 
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListScreen.kt:87</code></summary>
+
+```kotlin
+    // (Compose resources need platform resources an Android host test does not have).
+    val deletedMessage = stringResource(Res.string.screens_loans_list_deleted_toast)
+    EventsEffect(eventFlow = viewModel.eventFlow) { event ->
+        when (event) {
+            LoansListEvent.LoanDeleted -> toast.showToast(message = deletedMessage)
+        }
+    }
+```
+
+</details>
+
 ```kotlin
 fun <E> EventsEffect(
 ```
 Convenience method for observing event flow from `BaseViewModel`. By default, events will only be consumed when the associated screen is resumed, to avoid bugs like duplicate navigation calls.
+
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListScreen.kt:87</code></summary>
+
+```kotlin
+    // (Compose resources need platform resources an Android host test does not have).
+    val deletedMessage = stringResource(Res.string.screens_loans_list_deleted_toast)
+    EventsEffect(eventFlow = viewModel.eventFlow) { event ->
+        when (event) {
+            LoansListEvent.LoanDeleted -> toast.showToast(message = deletedMessage)
+        }
+    }
+```
+
+</details>
 
 ### `core-base/ui/src/commonMain/kotlin/kpt/core/base/ui/effects/LifecycleEventEffect.kt`
 
@@ -437,7 +465,7 @@ fun FreshnessIndicator(
 ```
 Per-card freshness indicator: a small Material 3 info / clock / warning icon anchored to a `TooltipBox`.
 
-<details><summary>Used in the template — <code>feature/crypto/src/commonMain/kotlin/kpt/feature/crypto/ui/CoinDetailScreen.kt:90</code></summary>
+<details><summary>Used in the template — <code>feature/crypto/src/commonMain/kotlin/kpt/feature/crypto/ui/CoinDetailScreen.kt:92</code></summary>
 
 ```kotlin
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -986,7 +1014,7 @@ fun DefaultEmptyContent(
 ```
 The framework's empty rendering — for a successful read that returned nothing. Distinct from error on purpose: "no results" is a valid outcome, and showing a retry affordance for it invites the user to retry something that already worked.
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:566</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:571</code></summary>
 
 ```kotlin
                 // No FRED key is a setup gap, not a failure: a retry button here could never succeed.
@@ -1024,7 +1052,7 @@ fun DefaultErrorContent(
 ```
 The framework's error rendering, with the retry affordance wired to the screen's stream.
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:574</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:579</code></summary>
 
 ```kotlin
                     )
@@ -1223,7 +1251,7 @@ sealed interface ScreenStateVisual
 ```
 Visual element for empty/error/no-network states. Sealed: extend by adding a new variant here and a branch in `ScreenStateVisualRenderer`.
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:569</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:574</code></summary>
 
 ```kotlin
                         modifier = Modifier.testTag(TestTags.Home.RATES_FRED_KEY_MISSING),
@@ -1250,7 +1278,7 @@ CompositionLocalProvider(LocalScreenStateDefaults provides myDefaults) { App() }
 
 </details>
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:568</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:573</code></summary>
 
 ```kotlin
                     DefaultEmptyContent(
@@ -2007,5 +2035,5 @@ How a `BaseMutationViewModel` handles its submit — the single knob that replac
 
 ---
 
-_27 type(s), 153 function(s)/property(ies); 175 carry KDoc at source; 32 authored example(s); 59 live call site(s)._
+_27 type(s), 153 function(s)/property(ies); 175 carry KDoc at source; 32 authored example(s); 61 live call site(s)._
 <!-- api-docs:end -->

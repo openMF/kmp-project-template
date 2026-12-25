@@ -10,6 +10,7 @@
 package kpt.feature.loans.di
 
 import kpt.core.data.config.AppOutboxQualifiers
+import kpt.core.firebase.loans.LoansAnalyticsTracker
 import kpt.feature.loans.LoanReminderUseCase
 import kpt.feature.loans.ui.EditLoanViewModel
 import kpt.feature.loans.ui.LoanDetailViewModel
@@ -37,14 +38,19 @@ import org.koin.dsl.module
  * `core-base/sync`) to trigger the global `sync`-tagged data sync.
  */
 val LoansModule = module {
-    viewModel { PersonalLoansListViewModel(repository = get()) }
+    // One tracker per feature, built over the app's single injected AnalyticsHelper (no-op until a
+    // fork opts in). Banding lives in the tracker, so a ViewModel never decides what leaves the device.
+    factory { LoansAnalyticsTracker(analyticsHelper = get()) }
+
+    viewModel { PersonalLoansListViewModel(repository = get(), tracker = get()) }
     viewModel { params ->
-        LoanDetailViewModel(repository = get(), loanId = params.get())
+        LoanDetailViewModel(repository = get(), tracker = get(), loanId = params.get())
     }
     viewModel { params ->
         EditLoanViewModel(
             repository = get(),
             outbox = get(qualifier = AppOutboxQualifiers.Loan),
+            tracker = get(),
             loanId = params.getOrNull(),
         )
     }

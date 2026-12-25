@@ -36,10 +36,10 @@ optional (`SettingsBody#onLicensesClick`). The whole flow, including the committ
 `UserEditableSettings` is deliberately narrower than `UserData`, so a settings screen cannot write a
 session or lock field it has no business touching.
 
-<!-- api-docs:begin module=feature/settings sha=a0a8971005dfcff3316c5c4e35fd48591ddf3dd6 -->
+<!-- api-docs:begin module=feature/settings sha=b3278b8e2e467b3cf3c9a51ba48814c7c87bbf0d -->
 ## API reference
 
-_Generated from `feature/settings` at tree `a0a8971005df` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/settings` at tree `b3278b8e2e46` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published
@@ -347,10 +347,10 @@ Settings ViewModel — the toolkit's `local_only_prefs` demo, on the MVI `BaseVi
 /** Language picker, resolving its own ViewModel. The entry point a screen calls. */
 @Composable
 fun LanguageDialog(onDismiss: () -> Unit, viewModel: SettingsViewModel = koinViewModel()) {
-    val settingsState by viewModel.settingsState.collectAsStateWithLifecycle()
+    // Collected here (not in the ViewModel) so the stateless overload below stays the preview/test seam.
+    val settingsState by viewModel.settings.state.collectAsStateWithLifecycle(ScreenState.Loading)
     LanguageDialog(
         onDismiss = onDismiss,
-        settingsState = settingsState,
 ```
 
 </details>
@@ -365,7 +365,7 @@ data class UserEditableSettings(
 ```
 The subset of preferences this screen owns — deliberately narrower than `UserData`, so a settings screen cannot write a lock or session field.
 
-<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/LanguageDialog.kt:61</code></summary>
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/LanguageDialog.kt:62</code></summary>
 
 ```kotlin
 @Composable

@@ -22,6 +22,7 @@ import kpt.core.base.store.submit.SubmitOutbox
 import kpt.core.base.ui.viewmodel.BaseMutationViewModel
 import kpt.core.base.ui.viewmodel.MutationMode
 import kpt.core.data.banking.LoanRepository
+import kpt.core.firebase.loans.LoansAnalyticsTracker
 import kpt.core.model.banking.Loan
 import kpt.core.model.banking.LoanKind
 import kotlin.random.Random
@@ -51,6 +52,7 @@ import kotlin.time.Clock
 class EditLoanViewModel(
     private val repository: LoanRepository,
     outbox: SubmitOutbox<Loan>,
+    private val tracker: LoansAnalyticsTracker,
     /**
      * The loan being edited, or null when adding. Also the draft's unique key, so an edit draft never collides with
      * the add slot.
@@ -71,6 +73,9 @@ class EditLoanViewModel(
     val formState: StateFlow<LoanFormState> = _formState.asStateFlow()
 
     init {
+        // Form-opened is the pair of trackSaved: together they give the abandonment rate per step,
+        // which is the question a loan form actually raises. The tracker bands every figure.
+        tracker.trackFormOpened(editing = loanId != null)
         // `mutableScreenState` only gates "form ready" — Loading while an existing loan hydrates
         // (edit), then Content(snapshot); Content(snapshot) immediately for create. Without this the
         // screen would sit at ScreenState.Loading forever (MutationScreenContent renders the read
@@ -248,6 +253,13 @@ class EditLoanViewModel(
     /** Local commit. With the syncer wired, this also runs during offline-draft replay. */
     override suspend fun performSubmit(payload: Loan): Loan {
         repository.upsert(payload)
+        tracker.trackSaved(
+            created = loanId == null,
+            kind = payload.kind.name,
+            principal = payload.principal,
+            annualRatePercent = payload.annualRatePercent,
+            tenureMonths = payload.tenureMonths,
+        )
         return payload
     }
 

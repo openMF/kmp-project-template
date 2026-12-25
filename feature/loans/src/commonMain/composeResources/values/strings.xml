@@ -88,4 +88,5 @@
     <string name="screens_loans_row_monthly_emi_label">Monthly EMI</string>
     <string name="screens_loans_row_progress_value">%1$d% paid</string>
     <string name="screens_loans_row_next_due_value">Next: %1$s</string>
+    <string name="screens_loans_list_deleted_toast">Loan deleted</string>
 </resources>

@@ -10,12 +10,10 @@
 package kpt.feature.bills.ui
 
 import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.firstOrNull
-import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kpt.core.base.store.screen.ScreenDataStream
 import kpt.core.base.store.screen.ScreenState
 import kpt.core.base.store.screen.combineContent
 import kpt.core.base.ui.viewmodel.BaseViewModel
@@ -43,29 +41,21 @@ class BillRemindersListViewModel(
     private val clock: Clock = Clock.System,
 ) : BaseViewModel<Unit, Nothing, BillRemindersAction>(Unit) {
 
-    /**
-     * Composite [ScreenState] for the dashboard. `Empty` when zero bills exist; `Content`
-     * otherwise — the per-tile splits live inside [BillRemindersUiState].
-     */
-    private val stream = repository.billRemindersStream(viewModelScope)
-
     private val upcomingTiles = combine(
         repository.observeUpcoming(UPCOMING_WINDOW_DAYS),
         repository.observeTotalUpcomingAmount(TOTAL_WINDOW_DAYS),
     ) { upcoming, total -> upcoming to total }
 
     /**
-     * The reminders as a screen state, plus the summary totals the header shows. Grouped by urgency in the stream
-     * rather than in the composable, so the grouping is testable without composition.
+     * The reminders plus the header totals, as ONE stream. `Empty` when zero bills exist (the Store
+     * decides); `Content` otherwise, with the per-tile splits inside [BillRemindersUiState]. Grouped
+     * in the stream rather than in the composable, so the grouping is testable without composition.
+     * The screen hands it to `ScreenContent(stream = …)` — retry is the stream's own.
      */
-    val screenState: StateFlow<ScreenState<BillRemindersUiState>> = stream.state
+    val reminders: ScreenDataStream<BillRemindersUiState> = repository.billRemindersStream(viewModelScope)
         .combineContent(upcomingTiles) { all, (upcoming, total), _ ->
             BillRemindersUiState(all = all, upcoming = upcoming, totalUpcomingAmount = total)
         }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STATE_TIMEOUT_MS), ScreenState.Loading)
-
-    /** Re-run the read (no-op refresh for the offline-local store; wired for ScreenContent). */
-    fun onRetry() = stream.retry()
 
     override fun handleAction(action: BillRemindersAction) {
         when (action) {

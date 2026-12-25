@@ -37,7 +37,6 @@ Every top-level area of the repository — measured facts, plus authored signifi
 - [`legal/`](tree/legal.md)
 - [`scripts/`](tree/scripts.md)
 - [`secrets/`](tree/secrets.md)
-- [`supabase/`](tree/supabase.md)
 - [`tests/`](tree/tests.md)
 - [`tools/`](tree/tools.md)
 
@@ -105,6 +104,11 @@ Named recipes spanning two or more modules.
 - [`CONTRACT.yaml`](CONTRACT.yaml) — every module, annotation, processor, generated
   aggregate and seam. Verified equal to disk in both directions by
   `framework-verify-architecture-contract.sh`; write-gated by `architecture-contract-guard`.
+- [`CAPABILITIES.md`](CAPABILITIES.md) — **look here first**: every capability the template
+  provides, from the NEED side (need → module → entry symbol → the demo that proves it). Backed by
+  [`core/CAPABILITIES.yaml`](../../core/CAPABILITIES.yaml), verified by
+  `scripts/product-health/checks/capability-coverage.sh`; `feature-layer-boundary.sh` fails a
+  feature that re-implements one instead of consuming it.
 
 <!-- toc:end -->
 

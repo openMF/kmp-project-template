@@ -23,17 +23,21 @@
      (canonical: `provideMacroIndicatorStore`).
 2. **Author `provide<Name>Store(...)`** returning `Store<Key, DomainOut>`. The entity→domain map
    lives INSIDE the `SourceOfTruth.reader` (the read-path contract) — the store emits the DOMAIN model.
-3. **Annotate the provider** — `@StoreProvider(id = "yourStore")`. The qualifier, the Koin binding and
-   the logout purge are generated; there is nothing to register by hand.
-   Also register in the logout-clear list so sign-out purges it.
+3. **Annotate the provider** — `@StoreProvider(id = "yourStore", logout = …)` + `@CacheKey` on the
+   function. The qualifier, `AppStoreRegistry`/`AppCacheKeys`, the Koin binding AND the logout purge
+   are generated from it — there is nothing to register by hand, no list to append to.
 4. **`core/data` consumes the store**, not the feature — the repository turns it into a
-   `ScreenDataStream` via `store.asScreenStream(...)` (see core/data/CONSUMPTION.md).
+   `ScreenDataStream` via `store.asScreenStream(...)`; the ViewModel derives on that stream and
+   EXPOSES it; the screen renders it with `ScreenContent(stream = …)` (see core/data/CONSUMPTION.md).
 
 ## Notes
 
 - `StoreCacheManager` centralises TTL / invalidation; a store's TTL is `@StoreProvider(ttl = "5m")`.
 - `KptErrorMapper` + `KptScreenStateDefaults` map Store5 errors → the `ScreenState` a screen renders.
+- A store is the ONLY read path for its rows: a repository that also reads the same table through a
+  bare DAO `Flow` has two sources of truth that can disagree (the S5-2 split-read defect) —
+  `scripts/product-health/checks/vm-stream-idiom.sh` VS-4 warns on it.
 
 Canonical example: feature/crypto (createStore), feature/loans (createOfflineStore), the cloud-todo showcase (createMutableStore).
 
-Symbols: StoreProvider, CacheKey, StoreModule, provideCoinMarketsStore, provideExchangeRatesStore, provideLoansStore, provideCloudTodoStore, provideMacroIndicatorStore, StoreCacheManager, KptErrorMapper, KptScreenStateDefaults
+Symbols: StoreProvider, CacheKey, provideCoinMarketsStore, provideExchangeRatesStore, provideLoansStore, provideCloudTodoStore, provideMacroIndicatorStore, StoreCacheManager, KptErrorMapper, KptScreenStateDefaults

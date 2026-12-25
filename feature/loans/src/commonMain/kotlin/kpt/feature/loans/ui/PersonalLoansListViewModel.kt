@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Mifos Initiative
+ * Copyright 2025 Mifos Initiative
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -10,38 +10,51 @@
 package kpt.feature.loans.ui
 
 import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.launch
+import kpt.core.base.store.screen.ScreenDataStream
 import kpt.core.base.store.screen.ScreenState
 import kpt.core.base.store.screen.mapContent
+import kpt.core.base.store.screen.onFirstContent
 import kpt.core.base.ui.viewmodel.BaseViewModel
 import kpt.core.data.banking.LoanRepository
+import kpt.core.firebase.loans.LoansAnalyticsTracker
 import kpt.core.model.banking.Loan
 
 /**
- * Read-side ViewModel for [PersonalLoansListScreen].
+ * Read-side ViewModel for [PersonalLoansListScreen] — the LOCAL-LIST read shape.
  *
- * Consumes the repository's offline-local [LoanRepository.loansStream]
- * ([kpt.core.base.store.screen.ScreenDataStream]) `.state` and folds in the two dashboard totals
- * (`observeTotalMonthlyEmi` / `observeTotalPrincipalRemaining`) via [combineContent] to build the
- * [LoansListUiState]. The Store decides Loading/Empty/Content (empty portfolio → Empty); the VM
- * never hand-lifts a Flow into ScreenState.
+ * Derives the header totals from the repository's offline-local [LoanRepository.loansStream] with
+ * the stream-preserving [mapContent] and EXPOSES the stream: the screen hands [loans] to
+ * `ScreenContent(stream = …)`, which owns Loading / Empty / Error / NoNetwork and is already wired
+ * to `retry()`. `S = Unit` because the stream owns the state — nothing here is re-wrapped in a
+ * `StateFlow`, and there is no `onRetry` to keep in step with the stream.
+ *
+ * Two cross-cutting capabilities are exercised here:
+ * - **Analytics** — [LoansAnalyticsTracker.trackListViewed] once, when the screen's collector
+ *   reaches the first Content ([onFirstContent] on the exposed stream — never an `init` collector),
+ *   carrying the loan count (banding and PII decisions live in the tracker, not here).
+ * - **Toast** — a delete raises [LoansListEvent.LoanDeleted]; the SCREEN turns the event into a
+ *   localized toast through the injected `ToastDispatcher`. The ViewModel never resolves a string
+ *   resource: Compose `getString` needs platform resources that an Android host test does not have,
+ *   and the text belongs where the locale lives. The event is the testable seam.
  */
 class PersonalLoansListViewModel(
     private val repository: LoanRepository,
-) : BaseViewModel<Unit, Nothing, LoansListAction>(Unit) {
-
-    private val stream = repository.loansStream(viewModelScope)
+    private val tracker: LoansAnalyticsTracker,
+) : BaseViewModel<Unit, LoansListEvent, LoansListAction>(Unit) {
 
     // Portfolio totals are DERIVED from the store's own list — they were two extra
     // `loanDao.observeAll()` queries summing the SAME rows this stream already
     // carries, i.e. a second read path over identical data (the S5-2 split-read defect) and
     // three concurrent collectors on one table. Deriving here means one read, one source of
     // truth, and totals that can never disagree with the list rendered beside them.
-    /** The list as a screen state, from the paging stream. */
-    val screenState: StateFlow<ScreenState<LoansListUiState>> = stream.state
+    /**
+     * The loans plus the header totals, as ONE stream — the screen renders it directly. The
+     * `list viewed` analytics event is a TAP on the same stream ([onFirstContent]): it fires when the
+     * screen's collector reaches the first Content, so no `init` side-collector starts the read early.
+     */
+    val loans: ScreenDataStream<LoansListUiState> = repository.loansStream(viewModelScope)
         .mapContent { loans, _ ->
             LoansListUiState(
                 loans = loans,
@@ -49,15 +62,18 @@ class PersonalLoansListViewModel(
                 totalPrincipalRemaining = loans.sumOf { it.principalRemaining },
             )
         }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ScreenState.Loading)
-
-    /** Re-run the read (no-op refresh for the offline-local store; wired for ScreenContent). */
-    fun onRetry() = stream.retry()
+        .onFirstContent { tracker.trackListViewed(loanCount = it.loans.size) }
 
     override fun handleAction(action: LoansListAction) {
         when (action) {
             is LoansListAction.DeleteLoan -> viewModelScope.launch {
+                // The kind for the event is read THROUGH the store's detail stream (first settled
+                // value), never a raw DAO lookup beside it — one read path, same as the screens.
+                val settled = repository.loanDetailStream(action.id, viewModelScope).state
+                    .firstOrNull { it !is ScreenState.Loading }
                 repository.delete(action.id)
+                (settled as? ScreenState.Content<Loan>)?.data?.kind?.name?.let { tracker.trackDeleted(kind = it) }
+                sendEvent(LoansListEvent.LoanDeleted)
             }
         }
     }
@@ -89,4 +105,10 @@ sealed interface LoansListAction {
      * @property id which loan to delete.
      */
     data class DeleteLoan(val id: String) : LoansListAction
+}
+
+/** One-shot events the screen reacts to (a toast, a navigation) — never state. */
+sealed interface LoansListEvent {
+    /** A loan was deleted; the screen confirms it with a localized toast. */
+    data object LoanDeleted : LoansListEvent
 }

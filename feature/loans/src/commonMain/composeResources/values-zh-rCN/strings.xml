@@ -74,4 +74,5 @@
     <string name="screens_loans_row_monthly_emi_label">每月还款额</string>
     <string name="screens_loans_row_progress_value">已还 %1$d%</string>
     <string name="screens_loans_row_next_due_value">下次：%1$s</string>
+    <string name="screens_loans_list_deleted_toast">贷款已删除</string>
 </resources>

@@ -18,4 +18,5 @@
     <string name="screens_rates_detail_source_label">Sumber: %1$s</string>
     <string name="screens_rates_detail_observations_label">Observasi</string>
     <string name="screens_rates_fred_key_missing">Kunci API FRED belum dikonfigurasi</string>
+    <string name="screens_rates_tab_label">Suku bunga</string>
 </resources>

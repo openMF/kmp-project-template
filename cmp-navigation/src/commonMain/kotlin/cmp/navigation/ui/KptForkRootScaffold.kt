@@ -30,6 +30,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FabPosition
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
@@ -72,8 +73,11 @@ fun KptRootScaffold(
     floatingActionButtonPosition: FabPosition = FabPosition.End,
     navigationData: ScaffoldNavigationData? = null,
     pullToRefreshState: KptPullToRefreshState = rememberKptPullToRefreshState(),
-    containerColor: Color = Color.White,
-    contentColor: Color = Color.Black,
+    // Theme-resolved, never a literal: a hardcoded White/Black painted a light scaffold under every
+    // dark-mode screen and ignored the fork's brand scheme. Byte-identical UI means the shell's own
+    // chrome follows the same tokens the screens do.
+    containerColor: Color = MaterialTheme.colorScheme.background,
+    contentColor: Color = MaterialTheme.colorScheme.onBackground,
     contentWindowInsets: WindowInsets = ScaffoldDefaults
         .contentWindowInsets
         .only(WindowInsetsSides.Horizontal),

@@ -36,7 +36,6 @@
   - [legal/](/architecture/tree/legal.md)
   - [scripts/](/architecture/tree/scripts.md)
   - [secrets/](/architecture/tree/secrets.md)
-  - [supabase/](/architecture/tree/supabase.md)
   - [tests/](/architecture/tree/tests.md)
   - [tools/](/architecture/tree/tools.md)
 

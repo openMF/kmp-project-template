@@ -74,4 +74,5 @@
     <string name="screens_loans_row_monthly_emi_label">Monatliche Rate</string>
     <string name="screens_loans_row_progress_value">%1$d% getilgt</string>
     <string name="screens_loans_row_next_due_value">Nächste: %1$s</string>
+    <string name="screens_loans_list_deleted_toast">Kredit gelöscht</string>
 </resources>

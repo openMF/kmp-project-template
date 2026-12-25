@@ -40,6 +40,9 @@ interface BillReminderRepository {
      *
      * @param maxDays Lookahead horizon (inclusive). `0` returns reminders due today.
      */
+    // A second read path over the bills table (S5-2) — fold into billRemindersStream.mapContent once the
+    // dueDay window math moves to core/model. Until then the home widget + bills header lift it with
+    // raw-flow: due-window DAO filter, consumed via asLocalScreenDataStream / combineContent
     fun observeUpcoming(maxDays: Int): Flow<List<BillReminder>>
 
     /** Insert-or-replace. Idempotent. */
@@ -53,5 +56,6 @@ interface BillReminderRepository {
      * window semantics as [observeUpcoming]. Powers the dashboard
      * "Due in next X days" tile.
      */
+    // raw-flow: same due-window DAO query as observeUpcoming, summed; retire together with it (S5-2)
     fun observeTotalUpcomingAmount(maxDays: Int): Flow<Double>
 }

@@ -355,6 +355,20 @@ class LoansAnalyticsTracker(
 ```
 `loans` feature tracker — DEMO-SHOWCASE. It is the template's worked example of the per-feature layout: shipped and synced like template code, and deleted by `remove-demo.sh --clean` along with the `feature/loans` module it tracks.
 
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/di/LoansModule.kt:43</code></summary>
+
+```kotlin
+    // One tracker per feature, built over the app's single injected AnalyticsHelper (no-op until a
+    // fork opts in). Banding lives in the tracker, so a ViewModel never decides what leaves the device.
+    factory { LoansAnalyticsTracker(analyticsHelper = get()) }
+
+    viewModel { PersonalLoansListViewModel(repository = get(), tracker = get()) }
+    viewModel { params ->
+        LoanDetailViewModel(repository = get(), tracker = get(), loanId = params.get())
+```
+
+</details>
+
 ```kotlin
 fun rememberLoansAnalyticsTracker(): LoansAnalyticsTracker
 ```
@@ -412,5 +426,5 @@ object LoansCrashKeys
 
 ---
 
-_10 type(s), 105 function(s)/property(ies); 115 carry KDoc at source; 0 authored example(s); 8 live call site(s)._
+_10 type(s), 105 function(s)/property(ies); 115 carry KDoc at source; 0 authored example(s); 9 live call site(s)._
 <!-- api-docs:end -->

@@ -13,4 +13,8 @@
     <string name="screens_watchlist_back_cd">Quay lại</string>
     <string name="screens_watchlist_remove_cd">Xóa khỏi danh sách theo dõi</string>
     <string name="screens_watchlist_empty">Danh sách theo dõi của bạn trống</string>
+    <string name="screens_watchlist_remove_failed">Không thể xóa %1$s</string>
+    <string name="screens_watchlist_remove_retry">Thử lại</string>
+    <string name="screens_watchlist_remove_dismiss">Bỏ qua</string>
+    <string name="screens_watchlist_removing_cd">Đang xóa %1$s</string>
 </resources>

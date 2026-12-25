@@ -65,7 +65,7 @@ A feature module depends on `core/data`, `core/store`, `core/model`, `core/domai
 | `push-store` | realtime channel → store (insert / merge / delete) | `core-base/store` · `PushStoreAdapter` | api-only → KMPPT-136 |
 | `owner-scoped-store` | partition cached records by the signed-in owner | `core-base/store` · `OwnerScopedStore` | api-only → KMPPT-138 |
 | `freshness-bands` | fresh / aging / stale, rolled up to the worst | `core-base/store` · `FreshnessBand` | showcased — `RateHistoryScreen` |
-| `mutation-stream` | one stream carrying the list and its in-flight mutation | `core-base/store` · `ScreenWithMutationStream` | api-only → KMPPT-136 |
+| `mutation-stream` | one stream carrying the list and its in-flight mutation | `core-base/store` · `ScreenWithMutationStream` | showcased — `WatchlistViewModel` (`createScreenWithMutation(readStream = …)` over the local list; inline remove renders as a per-row progress star or a failure banner from the same `CombinedState`) |
 | `mutable-store-bookkeeping` | write-through store with conflict bookkeeping | `core-base/database` · `BookkeeperDao` | showcased — `CloudTodoStore` |
 
 ## Persistence

@@ -13,4 +13,8 @@
     <string name="screens_watchlist_back_cd">戻る</string>
     <string name="screens_watchlist_remove_cd">ウォッチリストから削除</string>
     <string name="screens_watchlist_empty">ウォッチリストは空です</string>
+    <string name="screens_watchlist_remove_failed">%1$s を削除できませんでした</string>
+    <string name="screens_watchlist_remove_retry">再試行</string>
+    <string name="screens_watchlist_remove_dismiss">閉じる</string>
+    <string name="screens_watchlist_removing_cd">%1$s を削除中</string>
 </resources>

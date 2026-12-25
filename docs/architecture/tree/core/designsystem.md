@@ -877,16 +877,16 @@ data class Elevation(
 ```
 Shared elevation tier scale — five named tiers matching Material 3 elevation guidance. Access from any Composable via `MaterialTheme.elevation`.
 
-<details><summary>Used in the template — <code>core/designsystem/src/androidMain/kotlin/kpt/core/designsystem/theme/FinanceTokenPreview.kt:58</code></summary>
+<details><summary>Used in the template — <code>feature/watchlist/src/commonMain/kotlin/kpt/feature/watchlist/ui/WatchlistScreen.kt:185</code></summary>
 
 ```kotlin
-}
-
-@Preview(name = "Elevation tiers", showBackground = true, widthDp = 360)
-@Composable
-private fun ElevationTiersPreview() {
-    KptTheme(darkTheme = false) {
-        Surface { ElevationSwatches() }
+        contentColor = MaterialTheme.colorScheme.onErrorContainer,
+        shape = MaterialTheme.shapes.medium,
+        tonalElevation = 1.dp,
+    ) {
+        Row(
+            modifier = Modifier.padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
 ```
 
 </details>

@@ -40,10 +40,10 @@ the same names remain for test code and the screen-wrapper internals — a ViewM
 [`cross-cutting/store-architecture.md`](../../cross-cutting/store-architecture.md) §3; the worked
 screens: [`core/store-implementation.md`](../core/store-implementation.md).
 
-<!-- api-docs:begin module=core-base/store sha=45a6f96716e6028d54b0a5d9bd2e0757cf13d251 -->
+<!-- api-docs:begin module=core-base/store sha=ae62483c2a71a088d10cbae893f42c7091986811 -->
 ## API reference
 
-_Generated from `core-base/store` at tree `45a6f96716e6` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/store` at tree `ae62483c2a71` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is
@@ -124,16 +124,16 @@ data class CombinedState<R, W>(
 ```
 Snapshot pairing the read-side `ScreenState` with the write-side `SubmitState` — the single value a screen needs to render every read-write cycle (form preload, submission progress, post-submit outcome, offline outbox indicator).
 
-<details><summary>Used in the template — <code>core-base/store/src/commonMain/kotlin/kpt/core/base/store/combine/ScreenWithMutationStream.kt:65</code></summary>
+<details><summary>Used in the template — <code>feature/watchlist/src/commonMain/kotlin/kpt/feature/watchlist/ui/WatchlistViewModel.kt:53</code></summary>
 
 ```kotlin
-     * on each subscription.
-     */
-    val state: StateFlow<CombinedState<R, W>>
+
+    /** The list AND its in-flight removal — the one value the screen renders. */
+    val combined: StateFlow<CombinedState<List<WatchlistItem>, String>> = stream.state
+
+    private val requested = MutableStateFlow<String?>(null)
 
     /**
-     * Trigger a network refresh of the read pipeline. No-op if read-policy is
-     * [kpt.core.base.store.screen.FetchPolicy.CACHE_ONLY]. Mirrors
 ```
 
 </details>
@@ -172,16 +172,16 @@ ScreenContent(state = combined.read) { data ->
 
 </details>
 
-<details><summary>Used in the template — <code>core-base/store/src/commonMain/kotlin/kpt/core/base/store/combine/internal/ScreenWithMutationStreamImpl.kt:58</code></summary>
+<details><summary>Used in the template — <code>feature/watchlist/src/commonMain/kotlin/kpt/feature/watchlist/ui/WatchlistViewModel.kt:41</code></summary>
 
 ```kotlin
-    scope: CoroutineScope,
-    private val onRefresh: () -> Unit,
-) : ScreenWithMutationStream<R, W> {
+) : BaseViewModel<Unit, Nothing, WatchlistAction>(Unit) {
 
-    override val state: StateFlow<CombinedState<R, W>> = combine(
-        readStream,
-        submitHandler.state,
+    private val stream: ScreenWithMutationStream<List<WatchlistItem>, String> =
+        StoreFactory.createScreenWithMutation(
+            readStream = repository.watchlistStream(viewModelScope),
+            submitHandler = viewModelScope.submitHandler(),
+            submitBlock = { coinId ->
 ```
 
 </details>
@@ -507,16 +507,16 @@ object StoreFactory
 ```
 Factory for creating `Store` and `MutableStore` instances with sensible defaults.
 
-<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/alerts/impl/AlertsStore.kt:43</code></summary>
+<details><summary>Used in the template — <code>feature/watchlist/src/commonMain/kotlin/kpt/feature/watchlist/ui/WatchlistViewModel.kt:42</code></summary>
 
 ```kotlin
-@StoreProvider(id = "alerts")
-@CacheKey(name = "LIST", key = "alerts")
-fun provideAlertsStore(dao: AlertDao): Store<Unit, List<PriceAlert>> = StoreFactory.createOfflineStore(
-    sourceOfTruth = SourceOfTruth.of(
-        // Emit the DOMAIN model — the entity→domain map lives in the SourceOfTruth (read-path contract).
-        reader = { _: Unit ->
-            dao.observeAll().map { rows -> rows.map(AlertEntity::toPriceAlert) }
+
+    private val stream: ScreenWithMutationStream<List<WatchlistItem>, String> =
+        StoreFactory.createScreenWithMutation(
+            readStream = repository.watchlistStream(viewModelScope),
+            submitHandler = viewModelScope.submitHandler(),
+            submitBlock = { coinId ->
+                repository.remove(coinId)
 ```
 
 </details>
@@ -530,6 +530,7 @@ fun provideAlertsStore(dao: AlertDao): Store<Unit, List<PriceAlert>> = StoreFact
 - `fun <Key : Any, Network : Any, Local : Any, Output : Any> createMutableStore(` — Creates a `MutableStore` that supports reads, writes, and offline sync. Uses a `Converter` to transform between network, local, and output types.
 - `fun <Key : Any, R : Any, W : Any> createScreenWithMutation(` — Creates a `ScreenWithMutationStream` — a fused read + write + sync seam for screens that both display data and submit mutations against the same domain object (edit forms, settings panels, in-place record updates).
 - `val readStream = store.asScreenStream(`
+- `fun <R : Any, W : Any> createScreenWithMutation(` — `createScreenWithMutation` over an ALREADY-BUILT read pipeline — the form a screen needs when its read side is not a Store5 store: an `OFFLINE_LOCAL_ONLY` repository stream (`repository.watchlistStream(scope)`), a `combineScreenStates` fan-in, or any `ScreenDataStream` a repository hands out. The write half and the fused `CombinedState` are identical to the Store overload; only the read source differs, and `ScreenWithMutationStream.refresh` forwards to `ScreenDataStream.refresh`. Showcase: `feature/watchlist` — the coin list and the in-flight removal travel in one `CombinedState<List<WatchlistItem>, String>`, so the screen has no second state holder.
 
 ### `core-base/store/src/commonMain/kotlin/kpt/core/base/store/infra/StoreRegistry.kt`
 
@@ -2550,5 +2551,5 @@ Why a write did not land, for a FAILED draft. `reasonOf` extracts the server's o
 
 ---
 
-_78 type(s), 141 function(s)/property(ies); 204 carry KDoc at source; 25 authored example(s); 87 live call site(s)._
+_78 type(s), 142 function(s)/property(ies); 205 carry KDoc at source; 25 authored example(s); 87 live call site(s)._
 <!-- api-docs:end -->

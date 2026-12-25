@@ -13,4 +13,8 @@
     <string name="screens_watchlist_back_cd">Zurück</string>
     <string name="screens_watchlist_remove_cd">Von Merkliste entfernen</string>
     <string name="screens_watchlist_empty">Deine Merkliste ist leer</string>
+    <string name="screens_watchlist_remove_failed">%1$s konnte nicht entfernt werden</string>
+    <string name="screens_watchlist_remove_retry">Erneut versuchen</string>
+    <string name="screens_watchlist_remove_dismiss">Schließen</string>
+    <string name="screens_watchlist_removing_cd">%1$s wird entfernt</string>
 </resources>

@@ -13,4 +13,8 @@
     <string name="screens_watchlist_back_cd">Назад</string>
     <string name="screens_watchlist_remove_cd">Видалити зі списку стеження</string>
     <string name="screens_watchlist_empty">Ваш список стеження порожній</string>
+    <string name="screens_watchlist_remove_failed">Не вдалося видалити %1$s</string>
+    <string name="screens_watchlist_remove_retry">Повторити</string>
+    <string name="screens_watchlist_remove_dismiss">Закрити</string>
+    <string name="screens_watchlist_removing_cd">Видалення %1$s</string>
 </resources>

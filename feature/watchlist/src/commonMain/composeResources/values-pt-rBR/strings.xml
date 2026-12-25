@@ -13,4 +13,8 @@
     <string name="screens_watchlist_back_cd">Voltar</string>
     <string name="screens_watchlist_remove_cd">Remover da lista de acompanhamento</string>
     <string name="screens_watchlist_empty">Sua lista de acompanhamento está vazia</string>
+    <string name="screens_watchlist_remove_failed">Não foi possível remover %1$s</string>
+    <string name="screens_watchlist_remove_retry">Tentar novamente</string>
+    <string name="screens_watchlist_remove_dismiss">Dispensar</string>
+    <string name="screens_watchlist_removing_cd">Removendo %1$s</string>
 </resources>

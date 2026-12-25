@@ -13,4 +13,8 @@
     <string name="screens_watchlist_back_cd">Retour</string>
     <string name="screens_watchlist_remove_cd">Retirer de la liste de suivi</string>
     <string name="screens_watchlist_empty">Votre liste de suivi est vide</string>
+    <string name="screens_watchlist_remove_failed">Impossible de retirer %1$s</string>
+    <string name="screens_watchlist_remove_retry">Réessayer</string>
+    <string name="screens_watchlist_remove_dismiss">Ignorer</string>
+    <string name="screens_watchlist_removing_cd">Retrait de %1$s</string>
 </resources>

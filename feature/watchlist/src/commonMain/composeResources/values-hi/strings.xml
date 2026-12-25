@@ -13,4 +13,8 @@
     <string name="screens_watchlist_back_cd">वापस</string>
     <string name="screens_watchlist_remove_cd">वॉचलिस्ट से हटाएँ</string>
     <string name="screens_watchlist_empty">आपकी वॉचलिस्ट खाली है</string>
+    <string name="screens_watchlist_remove_failed">%1$s हटाया नहीं जा सका</string>
+    <string name="screens_watchlist_remove_retry">फिर से कोशिश करें</string>
+    <string name="screens_watchlist_remove_dismiss">खारिज करें</string>
+    <string name="screens_watchlist_removing_cd">%1$s हटाया जा रहा है</string>
 </resources>

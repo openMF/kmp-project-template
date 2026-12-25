@@ -316,9 +316,9 @@ capabilities:
     entry: core-base/store/src/commonMain/kotlin/kpt/core/base/store/combine/ScreenWithMutationStream.kt
     symbol: ScreenWithMutationStream
     docs: core/store/CONSUMPTION.md
-    status: api-only
-    reason: "the watchlist add/remove is the home; today it holds the mutation beside the stream"
-    planned_in: KMPPT-136
+    status: showcased
+    showcases:
+      - feature/watchlist/src/commonMain/kotlin/kpt/feature/watchlist/ui/WatchlistViewModel.kt
 
   # ── Persistence ─────────────────────────────────────────────────────────────────────────────
   - id: database-schema-codegen

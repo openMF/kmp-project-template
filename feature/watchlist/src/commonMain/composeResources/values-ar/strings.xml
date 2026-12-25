@@ -13,4 +13,8 @@
     <string name="screens_watchlist_back_cd">رجوع</string>
     <string name="screens_watchlist_remove_cd">إزالة من قائمة المتابعة</string>
     <string name="screens_watchlist_empty">قائمة المتابعة فارغة</string>
+    <string name="screens_watchlist_remove_failed">تعذّر إزالة %1$s</string>
+    <string name="screens_watchlist_remove_retry">إعادة المحاولة</string>
+    <string name="screens_watchlist_remove_dismiss">تجاهل</string>
+    <string name="screens_watchlist_removing_cd">جارٍ إزالة %1$s</string>
 </resources>

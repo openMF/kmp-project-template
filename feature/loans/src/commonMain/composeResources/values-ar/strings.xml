@@ -62,6 +62,7 @@
     <string name="screens_loans_detail_schedule_button">الجدول</string>
     <string name="screens_loans_detail_delete_button">حذف</string>
     <string name="screens_loans_list_title">القروض الشخصية</string>
+    <string name="screens_loans_list_select_prompt">اختر قرضًا لعرض تفاصيله</string>
     <string name="screens_loans_list_back_cd">رجوع</string>
     <string name="screens_loans_list_new_fab_text">قرض جديد</string>
     <string name="screens_loans_list_delete_dialog_title">حذف القرض؟</string>

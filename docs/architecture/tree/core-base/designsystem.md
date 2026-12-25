@@ -1021,16 +1021,16 @@ interface Clickable
 ```
 Mixed into components that respond to a tap. `interactionSource` is exposed so a caller can hoist ripple/press state — a component that owns it privately cannot participate in a parent's interaction handling.
 
-<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/LoanRowCard.kt:60</code></summary>
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/LoanRowCard.kt:67</code></summary>
 
 ```kotlin
 
     AppCard(
         modifier = modifier.combinedClickable(onClick = onClick, onLongClick = onLongPress),
-        accentColor = loanKindAccent(loan.kind),
-    ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
+        containerColor = if (selected) {
+            MaterialTheme.colorScheme.secondaryContainer
+        } else {
+            MaterialTheme.colorScheme.surfaceContainerLowest
 ```
 
 </details>
@@ -1541,6 +1541,20 @@ AdaptiveListDetailPaneScaffold(
         }
     }
 )
+```
+
+</details>
+
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListScreen.kt:118</code></summary>
+
+```kotlin
+    var selectedLoanId by rememberSaveable { mutableStateOf<String?>(null) }
+
+    AdaptiveListDetailPaneScaffold(
+        modifier = modifier,
+        navigator = navigator,
+        testTag = TestTags.LoansList.PANES,
+        mainPaneContent = {
 ```
 
 </details>
@@ -2274,5 +2288,5 @@ inline fun <reified T : Any> NavGraphBuilder.composableWithSlideTransitions(
 
 ---
 
-_66 type(s), 185 function(s)/property(ies); 241 carry KDoc at source; 21 authored example(s); 68 live call site(s)._
+_66 type(s), 185 function(s)/property(ies); 241 carry KDoc at source; 21 authored example(s); 69 live call site(s)._
 <!-- api-docs:end -->

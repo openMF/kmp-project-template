@@ -62,6 +62,7 @@
     <string name="screens_loans_detail_schedule_button">Échéancier</string>
     <string name="screens_loans_detail_delete_button">Supprimer</string>
     <string name="screens_loans_list_title">Prêts personnels</string>
+    <string name="screens_loans_list_select_prompt">Sélectionnez un prêt pour voir ses détails</string>
     <string name="screens_loans_list_back_cd">Retour</string>
     <string name="screens_loans_list_new_fab_text">Nouveau prêt</string>
     <string name="screens_loans_list_delete_dialog_title">Supprimer le prêt ?</string>

@@ -62,6 +62,7 @@
     <string name="screens_loans_detail_schedule_button">Calendario</string>
     <string name="screens_loans_detail_delete_button">Eliminar</string>
     <string name="screens_loans_list_title">Préstamos personales</string>
+    <string name="screens_loans_list_select_prompt">Selecciona un préstamo para ver sus detalles</string>
     <string name="screens_loans_list_back_cd">Atrás</string>
     <string name="screens_loans_list_new_fab_text">Nuevo préstamo</string>
     <string name="screens_loans_list_delete_dialog_title">¿Eliminar préstamo?</string>

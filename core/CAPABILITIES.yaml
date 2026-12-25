@@ -1291,9 +1291,9 @@ capabilities:
     entry: core-base/designsystem/src/commonMain/kotlin/kpt/core/base/designsystem/layout/AdaptiveListDetailPaneScaffold.kt
     symbol: AdaptiveListDetailPaneScaffold
     docs: core-base/designsystem/CONSUMPTION.md
-    status: api-only
-    reason: "every demo is single-pane at every width; loans list + detail and the macro chart + picker are the homes"
-    planned_in: KMPPT-134
+    status: showcased
+    showcases:
+      - feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListScreen.kt
     also_covers:
       - core-base/designsystem/src/commonMain/kotlin/kpt/core/base/designsystem/layout/AdaptiveNavigableListDetailScaffold.kt
       - core-base/designsystem/src/commonMain/kotlin/kpt/core/base/designsystem/layout/AdaptiveNavigableSupportingPaneScaffold.kt

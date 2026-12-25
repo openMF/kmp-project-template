@@ -62,6 +62,7 @@
     <string name="screens_loans_detail_schedule_button">상환 일정</string>
     <string name="screens_loans_detail_delete_button">삭제</string>
     <string name="screens_loans_list_title">개인 대출</string>
+    <string name="screens_loans_list_select_prompt">대출을 선택하면 세부 정보가 표시됩니다</string>
     <string name="screens_loans_list_back_cd">뒤로</string>
     <string name="screens_loans_list_new_fab_text">새 대출</string>
     <string name="screens_loans_list_delete_dialog_title">대출을 삭제할까요?</string>

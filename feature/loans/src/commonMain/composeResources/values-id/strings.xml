@@ -62,6 +62,7 @@
     <string name="screens_loans_detail_schedule_button">Jadwal</string>
     <string name="screens_loans_detail_delete_button">Hapus</string>
     <string name="screens_loans_list_title">Pinjaman pribadi</string>
+    <string name="screens_loans_list_select_prompt">Pilih pinjaman untuk melihat detailnya</string>
     <string name="screens_loans_list_back_cd">Kembali</string>
     <string name="screens_loans_list_new_fab_text">Pinjaman baru</string>
     <string name="screens_loans_list_delete_dialog_title">Hapus pinjaman?</string>

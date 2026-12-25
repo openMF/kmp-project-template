@@ -62,6 +62,7 @@
     <string name="screens_loans_detail_schedule_button">अनुसूची</string>
     <string name="screens_loans_detail_delete_button">हटाएँ</string>
     <string name="screens_loans_list_title">व्यक्तिगत ऋण</string>
+    <string name="screens_loans_list_select_prompt">विवरण देखने के लिए एक ऋण चुनें</string>
     <string name="screens_loans_list_back_cd">वापस</string>
     <string name="screens_loans_list_new_fab_text">नया ऋण</string>
     <string name="screens_loans_list_delete_dialog_title">ऋण हटाएँ?</string>

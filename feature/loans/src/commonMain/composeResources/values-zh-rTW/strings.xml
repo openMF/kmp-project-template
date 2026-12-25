@@ -62,6 +62,7 @@
     <string name="screens_loans_detail_schedule_button">還款計畫</string>
     <string name="screens_loans_detail_delete_button">刪除</string>
     <string name="screens_loans_list_title">個人貸款</string>
+    <string name="screens_loans_list_select_prompt">選擇一筆貸款以查看詳情</string>
     <string name="screens_loans_list_back_cd">返回</string>
     <string name="screens_loans_list_new_fab_text">新增貸款</string>
     <string name="screens_loans_list_delete_dialog_title">刪除貸款？</string>

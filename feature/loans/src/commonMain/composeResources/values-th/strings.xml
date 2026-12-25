@@ -62,6 +62,7 @@
     <string name="screens_loans_detail_schedule_button">ตารางชำระ</string>
     <string name="screens_loans_detail_delete_button">ลบ</string>
     <string name="screens_loans_list_title">สินเชื่อส่วนบุคคล</string>
+    <string name="screens_loans_list_select_prompt">เลือกสินเชื่อเพื่อดูรายละเอียด</string>
     <string name="screens_loans_list_back_cd">ย้อนกลับ</string>
     <string name="screens_loans_list_new_fab_text">สินเชื่อใหม่</string>
     <string name="screens_loans_list_delete_dialog_title">ลบสินเชื่อไหม</string>

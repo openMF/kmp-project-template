@@ -30,10 +30,10 @@ It is a *tracker*, not a ledger: `principalRemaining`, `monthsRemaining` and `to
 user-maintained, not derived from a payment history. That is a deliberate scope line — a "log a payment"
 feature would recompute them, and until it exists the fields must not pretend to be computed.
 
-<!-- api-docs:begin module=feature/loans sha=04b78831e05799f81b92f5b962db5235fb0b6290 -->
+<!-- api-docs:begin module=feature/loans sha=44753ce6388993206419892425f26856cfaf867e -->
 ## API reference
 
-_Generated from `feature/loans` at tree `04b78831e057` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/loans` at tree `44753ce63889` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published
@@ -105,7 +105,7 @@ fun AddOrEditLoanScreen(
 ```
 Combined add/edit screen. `loanId == null` → add a brand-new loan. `loanId != null` → edit.
 
-<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/navigation/LoansNavigation.kt:90</code></summary>
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/navigation/LoansNavigation.kt:92</code></summary>
 
 ```kotlin
         composableWithPushTransitions<AddOrEditLoanRoute> { entry ->
@@ -166,7 +166,7 @@ fun LoanDetailScreen(
 ```
 One loan's detail — figures, next due-date and a link to its amortization schedule.
 
-<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/navigation/LoansNavigation.kt:79</code></summary>
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/navigation/LoansNavigation.kt:81</code></summary>
 
 ```kotlin
         composableWithPushTransitions<LoanDetailRoute> { entry ->
@@ -211,7 +211,7 @@ Action sealed-hierarchy for the loan-detail MVI loop.
 ```kotlin
 fun PersonalLoansListScreen(
 ```
-The loan list, with per-row swipe actions and a summary header.
+The loan list, with per-row swipe actions and a summary header. Adaptive-panes showcase: the list is the main pane of an `AdaptiveListDetailPaneScaffold`.
 
 <details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/navigation/LoansNavigation.kt:71</code></summary>
 
@@ -222,7 +222,7 @@ The loan list, with per-row swipe actions and a summary header.
                 onBackClick = { navController.popBackStackSafely() },
                 onAddLoanClick = { navController.navigate(AddOrEditLoanRoute()) },
                 onLoanClick = { loanId -> navController.navigate(LoanDetailRoute(loanId)) },
-            )
+                onEditLoanClick = { loanId -> navController.navigate(AddOrEditLoanRoute(loanId = loanId)) },
 ```
 
 </details>
@@ -253,7 +253,7 @@ data class LoansListUiState(
 ```
 Aggregated read-model for the loans list screen: the user-visible loans plus the consolidated totals tile rendered at the top of the screen.
 
-<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListScreen.kt:195</code></summary>
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListScreen.kt:331</code></summary>
 
 ```kotlin
 
@@ -277,7 +277,7 @@ sealed interface LoansListEvent
 ```
 One-shot events the screen reacts to (a toast, a navigation) — never state.
 
-<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListScreen.kt:89</code></summary>
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListScreen.kt:225</code></summary>
 
 ```kotlin
     EventsEffect(eventFlow = viewModel.eventFlow) { event ->
@@ -316,6 +316,9 @@ Append-only test-tag registry for the personal-loans feature. Consumed by: - Per
 - `const val ROW: String = "loans_list_row"` — Per-row tag prefix. Full tag = `"${ROW}_${loan.id}"` — allowing Maestro / Compose tests to pick a specific row without needing a synthetic label.
 - `const val FAB: String = "loans_list_fab"` — Extended FAB that opens the "New loan" screen.
 - `const val DELETE_CONFIRM: String = "loans_list_delete_confirm"` — Confirm button in the delete-loan alert dialog.
+- `const val PANES: String = "loans_list_panes"` — Root of the adaptive list-detail scaffold (list pane + detail pane on wide windows).
+- `const val DETAIL_PLACEHOLDER: String = "loans_list_detail_placeholder"` — The detail pane's "select a loan" placeholder — only composed when the pane is shown.
+- `const val DETAIL_PANE: String = "loans_list_detail_pane"` — The detail pane once a loan is selected beside the list.
 - `const val SCAFFOLD: String = "loan_detail_scaffold"` — Root `Scaffold` — always visible once the screen is composed.
 - `const val SCAFFOLD: String = "addedit_loan_scaffold"` — Root `Scaffold` — always visible once the screen is composed.
 - `const val SAVE_EXIT: String = "addedit_loan_save_exit"` — Top-bar "Save & exit" action (add mode) — keeps the unfinished form as a resume-only draft.
@@ -323,5 +326,5 @@ Append-only test-tag registry for the personal-loans feature. Consumed by: - Per
 
 ---
 
-_14 type(s), 14 function(s)/property(ies); 28 carry KDoc at source; 0 authored example(s); 11 live call site(s)._
+_14 type(s), 17 function(s)/property(ies); 31 carry KDoc at source; 0 authored example(s); 11 live call site(s)._
 <!-- api-docs:end -->

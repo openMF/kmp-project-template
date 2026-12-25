@@ -62,6 +62,7 @@
     <string name="screens_loans_detail_schedule_button">Harmonogram</string>
     <string name="screens_loans_detail_delete_button">Usuń</string>
     <string name="screens_loans_list_title">Kredyty osobiste</string>
+    <string name="screens_loans_list_select_prompt">Wybierz kredyt, aby zobaczyć szczegóły</string>
     <string name="screens_loans_list_back_cd">Wstecz</string>
     <string name="screens_loans_list_new_fab_text">Nowy kredyt</string>
     <string name="screens_loans_list_delete_dialog_title">Usunąć kredyt?</string>

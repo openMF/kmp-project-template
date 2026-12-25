@@ -62,6 +62,7 @@
     <string name="screens_loans_detail_schedule_button">Schema</string>
     <string name="screens_loans_detail_delete_button">Verwijderen</string>
     <string name="screens_loans_list_title">Persoonlijke leningen</string>
+    <string name="screens_loans_list_select_prompt">Selecteer een lening om de details te zien</string>
     <string name="screens_loans_list_back_cd">Terug</string>
     <string name="screens_loans_list_new_fab_text">Nieuwe lening</string>
     <string name="screens_loans_list_delete_dialog_title">Lening verwijderen?</string>

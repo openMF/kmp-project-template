@@ -62,6 +62,7 @@
     <string name="screens_loans_detail_schedule_button">Lịch trả</string>
     <string name="screens_loans_detail_delete_button">Xóa</string>
     <string name="screens_loans_list_title">Khoản vay cá nhân</string>
+    <string name="screens_loans_list_select_prompt">Chọn một khoản vay để xem chi tiết</string>
     <string name="screens_loans_list_back_cd">Quay lại</string>
     <string name="screens_loans_list_new_fab_text">Khoản vay mới</string>
     <string name="screens_loans_list_delete_dialog_title">Xóa khoản vay?</string>

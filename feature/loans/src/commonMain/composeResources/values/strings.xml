@@ -74,6 +74,7 @@
 
     <!-- ===== PersonalLoansListScreen ===== -->
     <string name="screens_loans_list_title">Personal Loans</string>
+    <string name="screens_loans_list_select_prompt">Select a loan to see its details</string>
     <string name="screens_loans_list_back_cd">Back</string>
     <string name="screens_loans_list_new_fab_text">New loan</string>
     <string name="screens_loans_list_delete_dialog_title">Delete loan?</string>

@@ -53,6 +53,15 @@ object TestTags {
 
         /** Confirm button in the delete-loan alert dialog. */
         const val DELETE_CONFIRM: String = "loans_list_delete_confirm"
+
+        /** Root of the adaptive list-detail scaffold (list pane + detail pane on wide windows). */
+        const val PANES: String = "loans_list_panes"
+
+        /** The detail pane's "select a loan" placeholder — only composed when the pane is shown. */
+        const val DETAIL_PLACEHOLDER: String = "loans_list_detail_placeholder"
+
+        /** The detail pane once a loan is selected beside the list. */
+        const val DETAIL_PANE: String = "loans_list_detail_pane"
     }
 
     /** Tags for [LoanDetailScreen]. */

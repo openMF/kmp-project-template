@@ -62,6 +62,7 @@
     <string name="screens_loans_detail_schedule_button">График</string>
     <string name="screens_loans_detail_delete_button">Удалить</string>
     <string name="screens_loans_list_title">Личные кредиты</string>
+    <string name="screens_loans_list_select_prompt">Выберите кредит, чтобы увидеть детали</string>
     <string name="screens_loans_list_back_cd">Назад</string>
     <string name="screens_loans_list_new_fab_text">Новый кредит</string>
     <string name="screens_loans_list_delete_dialog_title">Удалить кредит?</string>

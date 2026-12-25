@@ -62,6 +62,7 @@
     <string name="screens_loans_detail_schedule_button">Tilgungsplan</string>
     <string name="screens_loans_detail_delete_button">Löschen</string>
     <string name="screens_loans_list_title">Privatdarlehen</string>
+    <string name="screens_loans_list_select_prompt">Wähle ein Darlehen, um Details zu sehen</string>
     <string name="screens_loans_list_back_cd">Zurück</string>
     <string name="screens_loans_list_new_fab_text">Neues Darlehen</string>
     <string name="screens_loans_list_delete_dialog_title">Darlehen löschen?</string>

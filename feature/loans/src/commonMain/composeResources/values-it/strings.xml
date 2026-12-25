@@ -62,6 +62,7 @@
     <string name="screens_loans_detail_schedule_button">Piano</string>
     <string name="screens_loans_detail_delete_button">Elimina</string>
     <string name="screens_loans_list_title">Prestiti personali</string>
+    <string name="screens_loans_list_select_prompt">Seleziona un prestito per vederne i dettagli</string>
     <string name="screens_loans_list_back_cd">Indietro</string>
     <string name="screens_loans_list_new_fab_text">Nuovo prestito</string>
     <string name="screens_loans_list_delete_dialog_title">Eliminare il prestito?</string>

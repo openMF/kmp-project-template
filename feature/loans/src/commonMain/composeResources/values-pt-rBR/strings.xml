@@ -62,6 +62,7 @@
     <string name="screens_loans_detail_schedule_button">Cronograma</string>
     <string name="screens_loans_detail_delete_button">Excluir</string>
     <string name="screens_loans_list_title">Empréstimos pessoais</string>
+    <string name="screens_loans_list_select_prompt">Selecione um empréstimo para ver os detalhes</string>
     <string name="screens_loans_list_back_cd">Voltar</string>
     <string name="screens_loans_list_new_fab_text">Novo empréstimo</string>
     <string name="screens_loans_list_delete_dialog_title">Excluir empréstimo?</string>

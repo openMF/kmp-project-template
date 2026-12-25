@@ -45,10 +45,17 @@ import org.jetbrains.compose.resources.stringResource
  * Tappable row representing a single [Loan] in the list screen.
  *
  * Short-tap → navigate to detail (via [onClick]). Long-press → fire [onLongPress], which
- * the list screen wires to a delete-confirmation dialog.
+ * the list screen wires to a delete-confirmation dialog. [selected] tints the card when its
+ * loan is the one open in the detail pane beside the list (wide windows only).
  */
 @Composable
-internal fun LoanRowCard(loan: Loan, onClick: () -> Unit, onLongPress: () -> Unit, modifier: Modifier = Modifier) {
+internal fun LoanRowCard(
+    loan: Loan,
+    onClick: () -> Unit,
+    onLongPress: () -> Unit,
+    modifier: Modifier = Modifier,
+    selected: Boolean = false,
+) {
     val sp = MaterialTheme.spacing
     val progress = if (loan.principal > 0) {
         (1.0 - (loan.principalRemaining / loan.principal)).toFloat().coerceIn(0f, 1f)
@@ -58,6 +65,11 @@ internal fun LoanRowCard(loan: Loan, onClick: () -> Unit, onLongPress: () -> Uni
 
     AppCard(
         modifier = modifier.combinedClickable(onClick = onClick, onLongClick = onLongPress),
+        containerColor = if (selected) {
+            MaterialTheme.colorScheme.secondaryContainer
+        } else {
+            MaterialTheme.colorScheme.surfaceContainerLowest
+        },
         accentColor = loanKindAccent(loan.kind),
     ) {
         Row(

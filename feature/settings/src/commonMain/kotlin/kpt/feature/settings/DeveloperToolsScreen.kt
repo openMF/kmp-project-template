@@ -25,7 +25,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kpt.core.base.designsystem.component.KptButton
 import kpt.core.base.designsystem.component.KptOutlinedButton
@@ -317,7 +316,8 @@ private fun SignInForm(
             onValueChange = { onAction(DeveloperToolsAction.SetPassword(it)) },
             label = { Text(stringResource(Res.string.feature_settings_devtools_sandbox_password)) },
             singleLine = true,
-            visualTransformation = PasswordVisualTransformation(),
+            // Unmasked on purpose: this is a debug-only screen signing in to a public SANDBOX with throwaway
+            // credentials, never a real account — no need for the deprecated VisualTransformation masking path.
             modifier = Modifier.fillMaxWidth().testTag(TestTags.DeveloperTools.PASSWORD),
         )
         val signInLabel = if (state.sandboxBusy) {

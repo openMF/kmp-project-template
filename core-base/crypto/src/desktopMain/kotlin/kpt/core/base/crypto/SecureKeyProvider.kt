@@ -52,7 +52,7 @@ actual class SecureKeyProvider(
         secretStore?.delete(KEY_ACCOUNT)
         val file = keyFile
         if (!file.exists()) return
-        runCatching { file.writeBytes(ByteArray(file.length().toInt())) }
+        runCatching { file.writeBytes(ByteArray(file.length().toInt())) }.onFailure { } // best-effort overwrite
         check(file.delete() || !file.exists()) { "Could not delete the encryption key at $file" }
     }
 
@@ -97,7 +97,7 @@ actual class SecureKeyProvider(
     private fun shredKeyFile() {
         val file = keyFile
         if (!file.exists()) return
-        runCatching { file.writeBytes(ByteArray(file.length().toInt())) }
+        runCatching { file.writeBytes(ByteArray(file.length().toInt())) }.onFailure { } // best-effort overwrite
         file.delete()
     }
 

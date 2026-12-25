@@ -183,7 +183,7 @@ class OfflineSubmitSyncer<P, R>(
             if (backoffMs > 0L) delay(backoffMs)
             outbox.markRetrying(entry.id)
             try {
-                submitBlock(entry.payload)
+                submitBlock(entry.payload).let { } // the submitted record isn't needed here; mark it done
                 outbox.markSubmitted(entry.id)
             } catch (e: CancellationException) {
                 // Cancelled = the connection went (collectLatest) or the scope ended — not the

@@ -32,7 +32,7 @@ class SecureWiper(private val targets: List<WipeTarget>) {
 
     /** Destroys every target. Throws [WipeIncompleteException] if any target failed. */
     fun wipeSecureStorage() {
-        Logger.w("SecureWiper") { "Wiping ${targets.size} target(s)" }
+        Logger.w(tag = "SecureWiper") { "Wiping ${targets.size} target(s)" }
         val failed = targets.mapNotNull { target ->
             runCatching { target.wipe() }.exceptionOrNull()?.let { target.name to it }
         }

@@ -2,13 +2,13 @@
 
 > **Layer:** core-base — framework-shared; generators CONSUME, never write
 > **Corpus surface:** `CORE_BASE_UI.md`
-> **Measured:** 85 Kotlin files, 16 test files
+> **Measured:** 86 Kotlin files, 17 test files
 
 **Defines annotations:** `@FeatureDestination`
 
 ## Principal types
 
-`AppInfo`, `BackgroundEvent`, `BaseMutationViewModel`, `BaseViewModel`, `DashboardProgressState`, `DefaultLottieAnimations`, `DisplayState`, `DraftPickerItem`, `FeatureDestination`, `FormDraftTestTags`, `FreshnessTint`, `FreshnessVisual`, `KptFadeThrough`, `KptSharedAxis`  …and 18 more
+`AppInfo`, `BackgroundEvent`, `BaseMutationViewModel`, `BaseViewModel`, `DashboardProgressState`, `DefaultLottieAnimations`, `DisplayState`, `DraftPickerItem`, `FeatureDestination`, `FormDraftTestTags`, `FreshnessTint`, `FreshnessVisual`, `KptFadeThrough`, `KptSharedAxis`  …and 19 more
 
 <!-- scaffold:end -->
 
@@ -33,10 +33,10 @@ copied after it, where the platform lets the app check:
 `copyText` now only clears its own clip on Android (it used to erase a newer copy), and on the web it
 writes `navigator.clipboard` (it did nothing before).
 
-<!-- api-docs:begin module=core-base/ui sha=04261329a0320085d4a0c65956e9913803428e00 -->
+<!-- api-docs:begin module=core-base/ui sha=75a9a1af0bd0c71241ab550b70d2803ab1ef7f9e -->
 ## API reference
 
-_Generated from `core-base/ui` at tree `04261329a032` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/ui` at tree `75a9a1af0bd0` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is
@@ -1431,7 +1431,7 @@ object FormDraftTestTags
 ```
 Test tags for `FormDraftBanner` and `FormDraftFailure`.
 
-<details><summary>Used in the template — <code>feature/loans/src/commonTest/kotlin/kpt/feature/loans/ui/AddOrEditLoanScreenUiTest.kt:121</code></summary>
+<details><summary>Used in the template — <code>feature/loans/src/commonTest/kotlin/kpt/feature/loans/ui/AddOrEditLoanScreenUiTest.kt:143</code></summary>
 
 ```kotlin
         }
@@ -1615,14 +1615,28 @@ fun <T, R> MutationScreenContent(
 ```kotlin
 fun <R> SubmitButton(
 ```
-Submit button that auto-disables while a submission is in-flight. Wraps `KptButton` and derives `enabled` from `SubmitState` so callers never have to wire `enabled = !submitState.isSubmitting` manually.
+The one submit button: its enabled flag and its in-flight progress are driven by `SubmitState`, so a form never hand-wires `enabled = !submitState.isSubmitting` or drops a spinner into a `Button` content lambda. Wraps `KptButton`.
 
 <details><summary>Example</summary>
 
 ```kotlin
-SubmitButton(state = submitState, onClick = viewModel::onSubmit) {
+SubmitButton(state = submitState, enabled = form.isValid, onClick = viewModel::onSubmit) {
     Text("Save")
 }
+```
+
+</details>
+
+<details><summary>Used in the template — <code>feature/alerts/src/commonMain/kotlin/kpt/feature/alerts/ui/AlertCreateScreen.kt:189</code></summary>
+
+```kotlin
+                // Submit-button showcase: enabled + in-flight progress come from SubmitState; the
+                // form only contributes its own validity gate.
+                SubmitButton(
+                    state = submitState,
+                    enabled = form.canSubmit,
+                    onClick = onSubmit,
+                    modifier = Modifier.fillMaxWidth().testTag(TestTags.AlertCreate.SUBMIT),
 ```
 
 </details>
@@ -1630,7 +1644,42 @@ SubmitButton(state = submitState, onClick = viewModel::onSubmit) {
 ```kotlin
 fun SubmitButton(
 ```
-Boolean-driven overload for callers that already compute the enabled flag externally (e.g., `screenState.canInteract(submitState)`).
+Boolean-driven overload for callers that already compute the enabled flag externally (e.g., `screenState.canInteract(submitState)`). Carries no progress indicator, since it has no state to derive one from.
+
+<details><summary>Used in the template — <code>feature/alerts/src/commonMain/kotlin/kpt/feature/alerts/ui/AlertCreateScreen.kt:189</code></summary>
+
+```kotlin
+                // Submit-button showcase: enabled + in-flight progress come from SubmitState; the
+                // form only contributes its own validity gate.
+                SubmitButton(
+                    state = submitState,
+                    enabled = form.canSubmit,
+                    onClick = onSubmit,
+                    modifier = Modifier.fillMaxWidth().testTag(TestTags.AlertCreate.SUBMIT),
+```
+
+</details>
+
+```kotlin
+object SubmitButtonTestTags
+```
+Test tags the stateful `SubmitButton` applies, for Compose UI tests and Maestro flows.
+
+<details><summary>Used in the template — <code>feature/alerts/src/commonTest/kotlin/kpt/feature/alerts/ui/AlertCreateScreenUiTest.kt:73</code></summary>
+
+```kotlin
+        }
+        onNodeWithTag(TestTags.AlertCreate.SUBMIT).assertIsNotEnabled()
+        onNodeWithTag(SubmitButtonTestTags.PROGRESS, useUnmergedTree = true).assertExists()
+    }
+
+    @androidx.compose.runtime.Composable
+    private fun content(form: AlertFormState, submit: SubmitState<PriceAlert>) {
+```
+
+</details>
+
+- `const val PROGRESS: String = "submit_button_progress"` — The in-flight progress indicator shown while the state is `SubmitState.Submitting`.
 
 ### `core-base/ui/src/commonMain/kotlin/kpt/core/base/ui/submit/SubmitProgressOverlay.kt`
 
@@ -2064,5 +2113,5 @@ How a `BaseMutationViewModel` handles its submit — the single knob that replac
 
 ---
 
-_27 type(s), 153 function(s)/property(ies); 175 carry KDoc at source; 32 authored example(s); 63 live call site(s)._
+_28 type(s), 154 function(s)/property(ies); 177 carry KDoc at source; 32 authored example(s); 66 live call site(s)._
 <!-- api-docs:end -->

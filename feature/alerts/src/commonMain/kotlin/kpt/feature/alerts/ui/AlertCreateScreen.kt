@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -36,6 +35,7 @@ import kpt.core.base.store.screen.ScreenState
 import kpt.core.base.store.submit.SubmitState
 import kpt.core.base.ui.draft.DraftResolutionPrompt
 import kpt.core.base.ui.submit.MutationScreenContent
+import kpt.core.base.ui.submit.SubmitButton
 import kpt.core.model.alerts.AlertDirection
 import kpt.core.model.alerts.PriceAlert
 import kpt.feature.alerts.generated.resources.Res
@@ -184,9 +184,12 @@ internal fun AlertCreateScreenContent(
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth().testTag(TestTags.AlertCreate.TARGET_FIELD),
                 )
-                Button(
-                    onClick = onSubmit,
+                // Submit-button showcase: enabled + in-flight progress come from SubmitState; the
+                // form only contributes its own validity gate.
+                SubmitButton(
+                    state = submitState,
                     enabled = form.canSubmit,
+                    onClick = onSubmit,
                     modifier = Modifier.fillMaxWidth().testTag(TestTags.AlertCreate.SUBMIT),
                 ) {
                     Text(stringResource(Res.string.screens_alert_create_submit))

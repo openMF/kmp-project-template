@@ -68,5 +68,8 @@ object TestTags {
 
         /** Top-bar "Save & exit" action (add mode) — keeps the unfinished form as a resume-only draft. */
         const val SAVE_EXIT: String = "addedit_loan_save_exit"
+
+        /** The form's `SubmitButton` (Save Loan / Save changes) — enabled + progress derived from SubmitState. */
+        const val SUBMIT: String = "addedit_loan_submit"
     }
 }

@@ -1,7 +1,7 @@
 # `scripts/product-health/`
 
 > Part of [`scripts/`](../scripts.md)  
-> **Measured:** 520 tracked files — 186× `.kt`, 108× `.sh`, 76× `.md`, 55× `.yaml`, 12× `.gitkeep`
+> **Measured:** 522 tracked files — 186× `.kt`, 110× `.sh`, 76× `.md`, 55× `.yaml`, 12× `.gitkeep`
 
 ### Scripts
 
@@ -38,7 +38,7 @@
 | `secrets-alias-namespace.sh` | DIRECTIONAL guard on the vault-facing secrets files |
 | `secrets-needs-generated.sh` | deployment/**/secrets-needs.yaml agree with secrets/LAYOUT.yaml. |
 
-_…and 78 more._
+_…and 80 more._
 
 <!-- tree-scaffold:end -->
 ## Significance

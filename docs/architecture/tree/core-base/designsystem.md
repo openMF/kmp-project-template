@@ -439,7 +439,7 @@ fun AppCard(
 ```
 Material 3 elevated card for grouping related content (loan rows, form sections, dashboard tiles).
 
-<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/AddOrEditBillReminderScreen.kt:282</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/AddOrEditBillReminderScreen.kt:280</code></summary>
 
 ```kotlin
 ) {

@@ -30,10 +30,10 @@ It is a *tracker*, not a ledger: `principalRemaining`, `monthsRemaining` and `to
 user-maintained, not derived from a payment history. That is a deliberate scope line — a "log a payment"
 feature would recompute them, and until it exists the fields must not pretend to be computed.
 
-<!-- api-docs:begin module=feature/loans sha=fdb3feea5c43182e8676e8d37f7ff263915b5dae -->
+<!-- api-docs:begin module=feature/loans sha=7f5cdd4d268db1df939503a5e7429d4ba296f534 -->
 ## API reference
 
-_Generated from `feature/loans` at tree `fdb3feea5c43` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/loans` at tree `7f5cdd4d268d` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published
@@ -319,8 +319,9 @@ Append-only test-tag registry for the personal-loans feature. Consumed by: - Per
 - `const val SCAFFOLD: String = "loan_detail_scaffold"` — Root `Scaffold` — always visible once the screen is composed.
 - `const val SCAFFOLD: String = "addedit_loan_scaffold"` — Root `Scaffold` — always visible once the screen is composed.
 - `const val SAVE_EXIT: String = "addedit_loan_save_exit"` — Top-bar "Save & exit" action (add mode) — keeps the unfinished form as a resume-only draft.
+- `const val SUBMIT: String = "addedit_loan_submit"` — The form's `SubmitButton` (Save Loan / Save changes) — enabled + progress derived from SubmitState.
 
 ---
 
-_14 type(s), 13 function(s)/property(ies); 27 carry KDoc at source; 0 authored example(s); 11 live call site(s)._
+_14 type(s), 14 function(s)/property(ies); 28 carry KDoc at source; 0 authored example(s); 11 live call site(s)._
 <!-- api-docs:end -->

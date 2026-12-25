@@ -18,14 +18,14 @@
 
 | Area | Files | Page |
 |---|---:|---|
-| `feature/` | 746 | [`feature/`](tree/feature.md) |
+| `feature/` | 747 | [`feature/`](tree/feature.md) |
 
 ## Core layers
 
 | Area | Files | Page |
 |---|---:|---|
 | `core/` | 487 | [`core/`](tree/core.md) |
-| `core-base/` | 600 | [`core-base/`](tree/core-base.md) |
+| `core-base/` | 601 | [`core-base/`](tree/core-base.md) |
 
 ## Codegen
 
@@ -56,7 +56,7 @@
 
 | Area | Files | Page |
 |---|---:|---|
-| `scripts/` | 582 | [`scripts/`](tree/scripts.md) |
+| `scripts/` | 584 | [`scripts/`](tree/scripts.md) |
 | `tests/` | 30 | [`tests/`](tree/tests.md) |
 
 ## No page, and why

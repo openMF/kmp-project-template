@@ -1,7 +1,7 @@
 # `feature/`
 
 > **Kind:** Kotlin Multiplatform module group  
-> **Measured:** 746 tracked files — 364× `.xml`, 290× `.kt`, 50× `.png`, 19× `.kts`, 16× `.md`
+> **Measured:** 747 tracked files — 364× `.xml`, 291× `.kt`, 50× `.png`, 19× `.kts`, 16× `.md`
 
 ## Shape
 
@@ -15,11 +15,11 @@
 | `feature/onboarding/` | 41 |
 | `feature/rates/` | 40 |
 | `feature/currency-rates/` | 37 |
+| `feature/alerts/` | 36 |
 | `feature/applock/` | 36 |
 | `feature/crypto/` | 36 |
 | `feature/home/` | 36 |
 | `feature/profile/` | 36 |
-| `feature/alerts/` | 35 |
 | `feature/amortization/` | 31 |
 | `feature/emi-calculator/` | 31 |
 | `feature/showcase/` | 31 |
@@ -33,7 +33,7 @@
 | | |
 |---|---|
 | `feature:add-to-watchlist` | 5 Kotlin files — [guide](feature/add-to-watchlist.md) |
-| `feature:alerts` | 13 Kotlin files — [guide](feature/alerts.md) |
+| `feature:alerts` | 14 Kotlin files — [guide](feature/alerts.md) |
 | `feature:amortization` | 9 Kotlin files — [guide](feature/amortization.md) |
 | `feature:applock` | 17 Kotlin files — [guide](feature/applock.md) |
 | `feature:bills` | 21 Kotlin files — [guide](feature/bills.md) |
@@ -57,7 +57,7 @@
 | Unit | Files | Page |
 |---|---:|---|
 | `feature/add-to-watchlist/` | 27 | [add-to-watchlist](feature/add-to-watchlist.md) |
-| `feature/alerts/` | 35 | [alerts](feature/alerts.md) |
+| `feature/alerts/` | 36 | [alerts](feature/alerts.md) |
 | `feature/amortization/` | 31 | [amortization](feature/amortization.md) |
 | `feature/applock/` | 36 | [applock](feature/applock.md) |
 | `feature/bills/` | 43 | [bills](feature/bills.md) |

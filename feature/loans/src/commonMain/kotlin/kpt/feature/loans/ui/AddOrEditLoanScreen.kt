@@ -25,7 +25,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -55,6 +54,7 @@ import kpt.core.base.store.submit.SubmitState
 import kpt.core.base.ui.draft.DraftResolutionPrompt
 import kpt.core.base.ui.submit.FormDraftBanner
 import kpt.core.base.ui.submit.MutationScreenContent
+import kpt.core.base.ui.submit.SubmitButton
 import kpt.core.designsystem.component.AmountDisplay
 import kpt.core.model.banking.LoanKind
 import kpt.feature.loans.generated.resources.Res
@@ -240,14 +240,14 @@ fun AddOrEditLoanScreen(
                     totalInterest = form.previewTotalInterest,
                 )
 
-                Button(
+                // Submit-button showcase: enabled + in-flight progress come from SubmitState; the
+                // form only contributes its own validity gate.
+                SubmitButton(
+                    state = submit,
+                    enabled = form.isValid,
                     onClick = viewModel::onSubmit,
-                    modifier = Modifier.fillMaxWidth(),
-                    enabled = form.isValid && submit !is SubmitState.Submitting,
+                    modifier = Modifier.fillMaxWidth().testTag(TestTags.AddOrEditLoan.SUBMIT),
                 ) {
-                    if (submit is SubmitState.Submitting) {
-                        CircularProgressIndicator(modifier = Modifier.padding(end = 8.dp))
-                    }
                     Text(
                         stringResource(
                             if (loanId == null) {

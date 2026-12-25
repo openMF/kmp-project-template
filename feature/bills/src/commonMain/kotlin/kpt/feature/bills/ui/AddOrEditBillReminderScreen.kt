@@ -23,7 +23,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -46,6 +45,7 @@ import kpt.core.base.designsystem.component.AppCard
 import kpt.core.base.store.submit.SubmitState
 import kpt.core.base.ui.draft.DraftResolutionPrompt
 import kpt.core.base.ui.submit.MutationScreenContent
+import kpt.core.base.ui.submit.SubmitButton
 import kpt.core.designsystem.theme.spacing
 import kpt.core.model.banking.BillCategory
 import kpt.core.model.banking.Recurrence
@@ -195,16 +195,14 @@ fun AddOrEditBillReminderScreen(
                     onEnabledChange = viewModel::onEnabledChange,
                 )
 
-                Button(
+                // Submit-button showcase: enabled + in-flight progress come from SubmitState; the
+                // form only contributes its own validity gate.
+                SubmitButton(
+                    state = submit,
+                    enabled = form.name.isNotBlank() && form.amount > 0.0,
                     onClick = viewModel::onSubmit,
                     modifier = Modifier.fillMaxWidth().testTag(TestTags.AddOrEditBill.SAVE_BUTTON),
-                    enabled = submit !is SubmitState.Submitting &&
-                        form.name.isNotBlank() &&
-                        form.amount > 0.0,
                 ) {
-                    if (submit is SubmitState.Submitting) {
-                        CircularProgressIndicator(modifier = Modifier.padding(end = 8.dp))
-                    }
                     Text(stringResource(Res.string.screens_bills_addedit_save_button))
                 }
             }

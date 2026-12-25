@@ -204,7 +204,7 @@ enum class BillCategory
 ```
 Coarse spending category — drives icons and dashboard grouping.
 
-<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/AddOrEditBillReminderScreen.kt:357</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/AddOrEditBillReminderScreen.kt:355</code></summary>
 
 ```kotlin
 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)

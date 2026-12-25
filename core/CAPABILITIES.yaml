@@ -1029,9 +1029,11 @@ capabilities:
     entry: core-base/ui/src/commonMain/kotlin/kpt/core/base/ui/submit/SubmitButton.kt
     symbol: SubmitButton
     docs: core/store/README.md
-    status: api-only
-    reason: "every demo form hand-wires a Button to its SubmitState; the transactions quick-add replaces them all"
-    planned_in: KMPPT-132
+    status: showcased
+    showcases:
+      - feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/AddOrEditLoanScreen.kt
+      - feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/AddOrEditBillReminderScreen.kt
+      - feature/alerts/src/commonMain/kotlin/kpt/feature/alerts/ui/AlertCreateScreen.kt
     also_covers:
       - core-base/ui/src/commonMain/kotlin/kpt/core/base/ui/viewmodel/MutationAction.kt
 

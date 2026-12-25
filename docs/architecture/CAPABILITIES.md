@@ -174,7 +174,7 @@ A feature module depends on `core/data`, `core/store`, `core/model`, `core/domai
 | `refreshable-screen` | pull to refresh a read stream, banner while cached content stays | `core-base/ui` · `RefreshableScreenContent` | `feature/currency-rates` rates list |
 | `screen-state-cta` | an empty / error state that offers a next step | `core-base/ui` · `ScreenStateCta` | `feature/macro` per-card empty slot ("Pick another country") |
 | `data-freshness-indicator` | "updated 2 m ago · stale" chip bound to a freshness band | `core-base/ui` · `DataFreshnessIndicator` | api-only → KMPPT-131 |
-| `submit-button` | the one SubmitState-driven submit button | `core-base/ui` · `SubmitButton` | api-only → KMPPT-132 |
+| `submit-button` | the one SubmitState-driven submit button | `core-base/ui` · `SubmitButton` | `feature/loans` · `feature/bills` · `feature/alerts` form submits |
 | `form-draft-banner` | resume / discard banner for a saved form draft | `core-base/ui` · `FormDraftBanner` | showcased — `AddOrEditLoanScreen` (add mode, above the fields; PENDING drafts stay with `DraftResolutionPrompt`) |
 | `draft-picker` | list pending drafts; open, retry or discard | `core-base/ui` · `DraftPickerList` | showcased — `SyncAndDraftsPreview` |
 | `base-viewmodel` | ViewModel base: one-shot events, background bus, lifecycle effects | `core-base/ui` · `BaseViewModel` | showcased — `LoanDetailViewModel` |

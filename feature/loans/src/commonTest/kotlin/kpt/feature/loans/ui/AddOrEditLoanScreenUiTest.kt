@@ -61,6 +61,28 @@ class AddOrEditLoanScreenUiTest {
     }
 
     /**
+     * Submit-button showcase: the form's `SubmitButton` carries the validity gate — a blank add
+     * form is Idle (not Submitting), yet the button stays disabled until the form is valid.
+     */
+    @Test
+    fun submitButtonIsDisabledWhileTheFormIsInvalid() = runComposeUiTest {
+        val vm = EditLoanViewModel(
+            repository = FakeLoanRepository(),
+            outbox = InMemorySubmitOutbox(),
+            drafts = InMemoryFormDraftRepository(),
+            tracker = recordingLoansTracker(),
+            loanId = null,
+        )
+        setContent {
+            KptTheme {
+                AddOrEditLoanScreen(loanId = null, onBackClick = {}, onSaved = {}, viewModel = vm)
+            }
+        }
+        // The long form scrolls; the button sits below the fold, so assert existence + state.
+        onNodeWithTag(TestTags.AddOrEditLoan.SUBMIT).assertExists().assertIsNotEnabled()
+    }
+
+    /**
      * "Edit existing loan" path — [loanId] is non-null. The repo has no matching record so the
      * form stays at its defaults; the Scaffold is still composed and tagged correctly.
      */

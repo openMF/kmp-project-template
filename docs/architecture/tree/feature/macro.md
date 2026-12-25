@@ -29,10 +29,10 @@ Three cards, three independent states, and an aggregate freshness band so the To
 STALE badge without a caller folding the three by hand. The picker round-trips a country code through
 navigation rather than holding it in a shared singleton, which is what keeps the screen restorable.
 
-<!-- api-docs:begin module=feature/macro sha=442b59ee22bebbab65145e12110a0d9cb1660040 -->
+<!-- api-docs:begin module=feature/macro sha=419a35363326b971e202315a24ee6747d2886c39 -->
 ## API reference
 
-_Generated from `feature/macro` at tree `442b59ee22be` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/macro` at tree `419a35363326` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published

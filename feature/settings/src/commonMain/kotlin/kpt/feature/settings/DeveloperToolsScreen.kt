@@ -29,8 +29,10 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kpt.core.base.designsystem.component.KptButton
 import kpt.core.base.designsystem.component.KptOutlinedButton
+import kpt.core.base.designsystem.component.KptTextButton
 import kpt.core.data.devtools.DatabaseHealth
 import kpt.core.data.devtools.FineractSignIn
+import kpt.core.data.devtools.ServerOption
 import kpt.core.designsystem.theme.spacing
 import kpt.core.ui.scaffold.KptScaffold
 import kpt.feature.settings.generated.resources.Res
@@ -51,6 +53,11 @@ import kpt.feature.settings.generated.resources.feature_settings_devtools_sandbo
 import kpt.feature.settings.generated.resources.feature_settings_devtools_sandbox_sign_out
 import kpt.feature.settings.generated.resources.feature_settings_devtools_sandbox_signed_in
 import kpt.feature.settings.generated.resources.feature_settings_devtools_sandbox_username
+import kpt.feature.settings.generated.resources.feature_settings_devtools_server_active
+import kpt.feature.settings.generated.resources.feature_settings_devtools_server_intro
+import kpt.feature.settings.generated.resources.feature_settings_devtools_server_reset
+import kpt.feature.settings.generated.resources.feature_settings_devtools_server_section
+import kpt.feature.settings.generated.resources.feature_settings_devtools_server_use
 import kpt.feature.settings.generated.resources.feature_settings_devtools_title
 import kpt.feature.settings.generated.resources.feature_settings_devtools_working
 import org.jetbrains.compose.resources.stringResource
@@ -94,6 +101,7 @@ internal fun DeveloperToolsContent(
             verticalArrangement = Arrangement.spacedBy(sp.md),
         ) {
             DatabaseCard(health = state.health, busy = state.databaseBusy, onAction = onAction)
+            ServerCard(state = state, onAction = onAction)
             SandboxCard(state = state, onAction = onAction)
         }
     }
@@ -166,6 +174,63 @@ private fun HealthRow(label: String, value: String, modifier: Modifier = Modifie
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Text(text = value, style = MaterialTheme.typography.bodyMedium)
+    }
+}
+
+@Composable
+private fun ServerCard(state: DeveloperToolsUiState, onAction: (DeveloperToolsAction) -> Unit) {
+    if (state.servers.isEmpty()) return
+    val sp = MaterialTheme.spacing
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.padding(sp.md), verticalArrangement = Arrangement.spacedBy(sp.sm)) {
+            Text(
+                text = stringResource(Res.string.feature_settings_devtools_server_section),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Text(
+                text = stringResource(Res.string.feature_settings_devtools_server_intro),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            state.servers.forEach { server ->
+                ServerRow(server = server, onSelect = { onAction(DeveloperToolsAction.SelectServer(server.id)) })
+            }
+            if (state.serverChanged) {
+                KptOutlinedButton(
+                    onClick = { onAction(DeveloperToolsAction.ResetServer) },
+                    modifier = Modifier.testTag(TestTags.DeveloperTools.SERVER_RESET),
+                ) { Text(stringResource(Res.string.feature_settings_devtools_server_reset)) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ServerRow(server: ServerOption, onSelect: () -> Unit) {
+    val sp = MaterialTheme.spacing
+    Row(
+        modifier = Modifier.fillMaxWidth().testTag(TestTags.DeveloperTools.serverRow(server.id)),
+        horizontalArrangement = Arrangement.spacedBy(sp.sm),
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(text = server.id, style = MaterialTheme.typography.bodyLarge)
+            Text(
+                text = server.baseUrl,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        if (server.active) {
+            Text(
+                text = stringResource(Res.string.feature_settings_devtools_server_active),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        } else {
+            KptTextButton(onClick = onSelect) {
+                Text(stringResource(Res.string.feature_settings_devtools_server_use))
+            }
+        }
     }
 }
 

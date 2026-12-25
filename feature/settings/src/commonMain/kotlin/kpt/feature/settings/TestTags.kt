@@ -89,6 +89,12 @@ object TestTags {
 
         /** The sign-in outcome text (signed-in summary or the rejection). */
         const val SANDBOX_RESULT: String = "developer_tools_sandbox_result"
+
+        /** Reset the runtime server override back to the declared main. */
+        const val SERVER_RESET: String = "developer_tools_server_reset"
+
+        /** One server row, keyed by its config id. */
+        fun serverRow(id: String): String = "developer_tools_server_$id"
     }
 
     /** Tags for [SyncAndDraftsScreen]. */

@@ -1,9 +1,9 @@
 # `feature/settings/`
 
 > Part of [`feature/`](../feature.md)  
-> **Measured:** 85 tracked files — 38× `.kt`, 23× `.png`, 20× `.xml`, 1× `.gitignore`, 1× `.md`
+> **Measured:** 86 tracked files — 39× `.kt`, 23× `.png`, 20× `.xml`, 1× `.gitignore`, 1× `.md`
 
-**38 Kotlin files** — 5 screen(s), 4 ViewModel(s).
+**39 Kotlin files** — 5 screen(s), 4 ViewModel(s).
 
 Screens: `DeveloperToolsScreen`, `LicensesScreen`, `NotificationScreen`, `SettingsScreen`, `SyncAndDraftsScreen`
 
@@ -36,10 +36,10 @@ optional (`SettingsBody#onLicensesClick`). The whole flow, including the committ
 `UserEditableSettings` is deliberately narrower than `UserData`, so a settings screen cannot write a
 session or lock field it has no business touching.
 
-<!-- api-docs:begin module=feature/settings sha=f532bbcbb005a8c6709979b9ea621c4cc6368c7c -->
+<!-- api-docs:begin module=feature/settings sha=42a1120e5ab9b8617d0fe4ef9aa0741387910a65 -->
 ## API reference
 
-_Generated from `feature/settings` at tree `f532bbcbb005` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/settings` at tree `42a1120e5ab9` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published
@@ -120,7 +120,7 @@ class DeveloperToolsViewModel(
 ```
 Settings → Developer tools (debug builds only): the two `core-base` proofs that have no product surface — database maintenance over raw SQL (`PRAGMA`s a DAO cannot declare) and a Fineract sandbox sign-in that drives the runtime `Authorization` header pipeline end to end.
 
-<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:69</code></summary>
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:76</code></summary>
 
 ```kotlin
 internal fun DeveloperToolsScreen(
@@ -139,7 +139,7 @@ data class DeveloperToolsUiState(
 ```
 What the Developer tools screen shows.
 
-<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:78</code></summary>
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:85</code></summary>
 
 ```kotlin
 @Composable
@@ -158,7 +158,7 @@ sealed interface DeveloperToolsAction
 ```
 Everything the Developer tools screen can ask for.
 
-<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:80</code></summary>
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:87</code></summary>
 
 ```kotlin
     state: DeveloperToolsUiState,

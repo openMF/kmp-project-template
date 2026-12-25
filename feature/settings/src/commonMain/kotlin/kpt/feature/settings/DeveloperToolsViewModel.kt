@@ -16,6 +16,8 @@ import kpt.core.data.devtools.DatabaseHealth
 import kpt.core.data.devtools.DatabaseMaintenance
 import kpt.core.data.devtools.FineractSandbox
 import kpt.core.data.devtools.FineractSignIn
+import kpt.core.data.devtools.ServerOption
+import kpt.core.data.devtools.ServerSwitcher
 
 /**
  * Settings → Developer tools (debug builds only): the two `core-base` proofs that have no product
@@ -25,10 +27,12 @@ import kpt.core.data.devtools.FineractSignIn
 class DeveloperToolsViewModel(
     private val maintenance: DatabaseMaintenance,
     private val sandbox: FineractSandbox,
+    private val serverSwitcher: ServerSwitcher,
 ) : BaseViewModel<DeveloperToolsUiState, Nothing, DeveloperToolsAction>(DeveloperToolsUiState()) {
 
     init {
         trySendAction(DeveloperToolsAction.InspectDatabase)
+        updateState { copy(servers = serverSwitcher.servers()) }
     }
 
     override fun handleAction(action: DeveloperToolsAction) {
@@ -39,6 +43,14 @@ class DeveloperToolsViewModel(
             is DeveloperToolsAction.SetPassword -> updateState { copy(password = action.value) }
             DeveloperToolsAction.SignIn -> signIn()
             DeveloperToolsAction.SignOut -> signOut()
+            is DeveloperToolsAction.SelectServer -> {
+                serverSwitcher.select(action.id)
+                updateState { copy(servers = serverSwitcher.servers()) }
+            }
+            DeveloperToolsAction.ResetServer -> {
+                serverSwitcher.reset()
+                updateState { copy(servers = serverSwitcher.servers()) }
+            }
         }
     }
 
@@ -77,6 +89,7 @@ class DeveloperToolsViewModel(
  * @property password the sandbox password being typed, cleared after every sign-in attempt
  * @property sandbox the last sign-in outcome, null when signed out or not yet tried
  * @property sandboxBusy a sandbox call is in flight — the sign-in/out buttons are disabled
+ * @property servers the configs the main access point can switch between, the active one marked
  */
 data class DeveloperToolsUiState(
     val health: DatabaseHealth? = null,
@@ -85,12 +98,16 @@ data class DeveloperToolsUiState(
     val password: String = "",
     val sandbox: FineractSignIn? = null,
     val sandboxBusy: Boolean = false,
+    val servers: List<ServerOption> = emptyList(),
 ) {
     /** The sandbox accepted the last sign-in — the Sign out button replaces the form. */
     val signedIn: Boolean get() = sandbox is FineractSignIn.SignedIn
 
     /** Both credential fields are filled and nothing is in flight. */
     val canSignIn: Boolean get() = !sandboxBusy && username.isNotBlank() && password.isNotBlank()
+
+    /** True once a non-declared main is in effect — the Reset button appears. */
+    val serverChanged: Boolean get() = servers.any { it.active && it.id != servers.firstOrNull()?.id }
 }
 
 /** Everything the Developer tools screen can ask for. */
@@ -120,4 +137,14 @@ sealed interface DeveloperToolsAction {
 
     /** Clear the stored sandbox credential. */
     data object SignOut : DeveloperToolsAction
+
+    /**
+     * Point the main access point at the config [id].
+     *
+     * @property id the config to make main
+     */
+    data class SelectServer(val id: String) : DeveloperToolsAction
+
+    /** Clear every runtime network override — back to the app-profile declared main. */
+    data object ResetServer : DeveloperToolsAction
 }

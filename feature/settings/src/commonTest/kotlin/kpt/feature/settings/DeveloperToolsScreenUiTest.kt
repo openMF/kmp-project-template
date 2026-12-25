@@ -17,6 +17,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.v2.runComposeUiTest
 import kpt.core.data.devtools.DatabaseHealth
 import kpt.core.data.devtools.FineractSignIn
+import kpt.core.data.devtools.ServerOption
 import kpt.core.designsystem.theme.KptTheme
 import kotlin.test.Test
 
@@ -93,5 +94,25 @@ class DeveloperToolsScreenUiTest {
         onNodeWithTag(TestTags.DeveloperTools.SANDBOX_RESULT).assertIsDisplayed()
         onNodeWithTag(TestTags.DeveloperTools.SIGN_OUT).assertIsDisplayed()
         onNodeWithTag(TestTags.DeveloperTools.USERNAME).assertDoesNotExist()
+    }
+
+    @Test
+    fun theServerCardListsEachSwitchableServer() = runComposeUiTest {
+        setContent {
+            KptTheme {
+                DeveloperToolsContent(
+                    state = DeveloperToolsUiState(
+                        servers = listOf(
+                            ServerOption("main", "https://api.example.com/", active = true),
+                            ServerOption("staging", "https://staging.example.com/", active = false),
+                        ),
+                    ),
+                    onBackClick = {},
+                    onAction = {},
+                )
+            }
+        }
+        onNodeWithTag(TestTags.DeveloperTools.serverRow("main")).assertIsDisplayed()
+        onNodeWithTag(TestTags.DeveloperTools.serverRow("staging")).assertIsDisplayed()
     }
 }

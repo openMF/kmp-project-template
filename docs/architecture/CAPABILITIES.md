@@ -93,7 +93,7 @@ A feature module depends on `core/data`, `core/store`, `core/model`, `core/domai
 | `access-point-registry` | the typed registry behind app-profile's access points | `core-base/network` · `AccessPointRegistry` | showcased — `NetworkModule` |
 | `auth-token-bridge` | stored credential → Authorization header; react to 401 | `core-base/network` · `AuthTokenSource` | showcased — `AuthTokenBridge` |
 | `dynamic-base-url` | re-point an origin at runtime | `core-base/network` · `DynamicBaseUrlPlugin` | showcased — `NetworkModule` |
-| `runtime-network-config` | user / developer server picker, persisted overrides | `core-base/network` · `NetworkConfigRepository` | api-only → KMPPT-140 |
+| `runtime-network-config` | user / developer server picker, persisted overrides | `core-base/network` · `NetworkConfigRepository` | `core/data` `NetworkConfigServerSwitcher` → Settings → Developer tools server picker |
 | `network-monitor` | know whether the device is online | `core-base/data` · `NetworkMonitorContract` | showcased — `CurrencyRatesViewModel` |
 
 ## Domain

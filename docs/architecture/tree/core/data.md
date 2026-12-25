@@ -2,7 +2,7 @@
 
 > **Layer:** core — fork-owned; a codegen target
 > **Corpus surface:** `CORE_DATA.md`
-> **Measured:** 78 Kotlin files, 25 test files
+> **Measured:** 80 Kotlin files, 25 test files
 
 ## Codegen contracts owned here
 
@@ -17,7 +17,7 @@ Declared in [`../../CONTRACT.yaml`](../../CONTRACT.yaml); that file is the machi
 
 ## Principal types
 
-`AlertsRepository`, `AlertsRepositoryImpl`, `AmortizationCalcRepository`, `AmortizationCalcRepositoryImpl`, `AppLockController`, `AppLockGate`, `BillReminderRepository`, `BillReminderRepositoryImpl`, `BillReminderSubmitSyncer`, `BiometricHooks`, `BiometricOutcome`, `CloudTodoRepository`, `CloudTodoRepositoryImpl`, `CryptoRepository`  …and 36 more
+`AlertsRepository`, `AlertsRepositoryImpl`, `AmortizationCalcRepository`, `AmortizationCalcRepositoryImpl`, `AppLockController`, `AppLockGate`, `BillReminderRepository`, `BillReminderRepositoryImpl`, `BillReminderSubmitSyncer`, `BiometricHooks`, `BiometricOutcome`, `CloudTodoRepository`, `CloudTodoRepositoryImpl`, `CryptoRepository`  …and 39 more
 
 <!-- scaffold:end -->
 
@@ -47,10 +47,10 @@ can never disagree with the list rendered beside it.
 `ScreenContent(stream = …)`; nothing is re-wrapped in a `StateFlow` (`vm-stream-idiom.sh` VS-1..3).
 Walkthrough: [`core/store-implementation.md`](store-implementation.md) · contract: [`core/data/CONSUMPTION.md`](../../../../core/data/CONSUMPTION.md).
 
-<!-- api-docs:begin module=core/data sha=d39529e289e00694346238626b21378839d59dcb -->
+<!-- api-docs:begin module=core/data sha=e3f04fedbd4ce3128b9917c37332ec8d8d5edf80 -->
 ## API reference
 
-_Generated from `core/data` at tree `d39529e289e0` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/data` at tree `e3f04fedbd4c` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/data/src/commonMain/kotlin/kpt/core/data/alerts/AlertsDataProviders.kt`
@@ -460,7 +460,7 @@ data class DatabaseHealth(
 ```
 What a maintenance pass over the local database found — the raw-SQL showcase (KMPPT-128): every number here comes from a `PRAGMA`, which no DAO can declare.
 
-<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:103</code></summary>
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:111</code></summary>
 
 ```kotlin
 
@@ -479,16 +479,15 @@ interface DatabaseMaintenance
 ```
 Maintenance a DAO cannot express, run on the open Room connection from common code. The developer tools screen in Settings is its home; a fork's backup or diagnostics flow is the real consumer.
 
-<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsViewModel.kt:26</code></summary>
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsViewModel.kt:28</code></summary>
 
 ```kotlin
  */
 class DeveloperToolsViewModel(
     private val maintenance: DatabaseMaintenance,
     private val sandbox: FineractSandbox,
+    private val serverSwitcher: ServerSwitcher,
 ) : BaseViewModel<DeveloperToolsUiState, Nothing, DeveloperToolsAction>(DeveloperToolsUiState()) {
-
-    init {
 ```
 
 </details>
@@ -503,7 +502,7 @@ sealed interface FineractSignIn
 ```
 What signing in to the Fineract sandbox produced.
 
-<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:187</code></summary>
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:252</code></summary>
 
 ```kotlin
             )
@@ -522,12 +521,55 @@ interface FineractSandbox
 ```
 The auth-header showcase (KMPPT-128): sign in to the public Fineract sandbox, store the credential where the network layer's `AuthTokenSource` reads it, and prove the runtime `Authorization` header reached the server with the smallest authenticated call. The developer tools screen in Settings is its home.
 
-<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsViewModel.kt:27</code></summary>
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsViewModel.kt:29</code></summary>
 
 ```kotlin
 class DeveloperToolsViewModel(
     private val maintenance: DatabaseMaintenance,
     private val sandbox: FineractSandbox,
+    private val serverSwitcher: ServerSwitcher,
+) : BaseViewModel<DeveloperToolsUiState, Nothing, DeveloperToolsAction>(DeveloperToolsUiState()) {
+
+    init {
+```
+
+</details>
+
+- `suspend fun signIn(username: String, password: String): FineractSignIn` — Authenticates, stores the returned key as the app's auth token, then reads the offices.
+- `suspend fun signOut()` — Clears the stored token; the next authenticated call goes out without a header again.
+
+### `core/data/src/commonMain/kotlin/kpt/core/data/devtools/ServerSwitcher.kt`
+
+```kotlin
+data class ServerOption(val id: String, val baseUrl: String, val active: Boolean)
+```
+One backend the main access point can be pointed at (the runtime-network-config showcase).
+
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:209</code></summary>
+
+```kotlin
+
+@Composable
+private fun ServerRow(server: ServerOption, onSelect: () -> Unit) {
+    val sp = MaterialTheme.spacing
+    Row(
+        modifier = Modifier.fillMaxWidth().testTag(TestTags.DeveloperTools.serverRow(server.id)),
+        horizontalArrangement = Arrangement.spacedBy(sp.sm),
+```
+
+</details>
+
+```kotlin
+interface ServerSwitcher
+```
+The feature-facing port over `core-base/network`'s `NetworkConfigRepository`: list the servers the main access point can switch between, make one of them main, or clear the override. Settings → Developer tools is its home.
+
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsViewModel.kt:30</code></summary>
+
+```kotlin
+    private val maintenance: DatabaseMaintenance,
+    private val sandbox: FineractSandbox,
+    private val serverSwitcher: ServerSwitcher,
 ) : BaseViewModel<DeveloperToolsUiState, Nothing, DeveloperToolsAction>(DeveloperToolsUiState()) {
 
     init {
@@ -536,8 +578,17 @@ class DeveloperToolsViewModel(
 
 </details>
 
-- `suspend fun signIn(username: String, password: String): FineractSignIn` — Authenticates, stores the returned key as the app's auth token, then reads the offices.
-- `suspend fun signOut()` — Clears the stored token; the next authenticated call goes out without a header again.
+- `fun servers(): List<ServerOption>` — The configs the main slot can switch between (same kind as the declared main), the active one marked.
+- `fun select(id: String)` — Point the main access point at the config `id`; a later `servers` reflects it.
+- `fun reset()` — Clear every runtime network override — back to the app-profile declared main.
+- `val changed: Boolean` — Whether a non-declared main is in effect (the declared main is the first server listed).
+
+### `core/data/src/commonMain/kotlin/kpt/core/data/devtools/impl/NetworkConfigServerSwitcher.kt`
+
+```kotlin
+class NetworkConfigServerSwitcher(
+```
+`ServerSwitcher` over `core-base/network`'s `NetworkConfigRepository` — the runtime-network-config showcase.
 
 ### `core/data/src/commonMain/kotlin/kpt/core/data/devtools/impl/RoomDatabaseMaintenance.kt`
 
@@ -1028,5 +1079,5 @@ class AddToWatchlistViewModel(
 
 ---
 
-_42 type(s), 86 function(s)/property(ies); 123 carry KDoc at source; 2 authored example(s); 34 live call site(s)._
+_45 type(s), 90 function(s)/property(ies); 130 carry KDoc at source; 2 authored example(s); 36 live call site(s)._
 <!-- api-docs:end -->

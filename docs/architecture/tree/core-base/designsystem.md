@@ -606,7 +606,7 @@ KptButton(onClick = viewModel::onSubmit, enabled = uiState.canInteract) {
 
 </details>
 
-<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:125</code></summary>
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:133</code></summary>
 
 ```kotlin
                     modifier = Modifier.testTag(TestTags.DeveloperTools.DB_CHECK),
@@ -625,7 +625,7 @@ fun KptOutlinedButton(
 ```
 Outlined variant of `KptButton`.
 
-<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:120</code></summary>
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:128</code></summary>
 
 ```kotlin
             }
@@ -644,16 +644,16 @@ fun KptTextButton(
 ```
 Text (flat) variant of `KptButton`.
 
-<details><summary>Used in the template — <code>core-base/ui/src/commonMain/kotlin/kpt/core/base/ui/submit/DraftResumeBanner.kt:79</code></summary>
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:230</code></summary>
 
 ```kotlin
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                KptTextButton(onClick = onDiscard) {
-                    Text(stringResource(Res.string.draft_discard))
-                }
-                KptButton(onClick = onResume) {
-                    Text(stringResource(Res.string.draft_resume))
+        } else {
+            KptTextButton(onClick = onSelect) {
+                Text(stringResource(Res.string.feature_settings_devtools_server_use))
+            }
+        }
+    }
 ```
 
 </details>

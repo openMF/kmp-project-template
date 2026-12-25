@@ -487,9 +487,9 @@ capabilities:
     entry: core-base/network/src/commonMain/kotlin/kpt/core/base/network/NetworkConfig.kt
     symbol: NetworkConfigRepository
     docs: core-base/network/CONSUMPTION.md
-    status: api-only
-    reason: "the plugin is installed but no screen switches a base URL; Settings → Developer server picker is the home"
-    planned_in: KMPPT-140
+    status: showcased
+    showcases:
+      - core/data/src/commonMain/kotlin/kpt/core/data/devtools/impl/NetworkConfigServerSwitcher.kt
 
   - id: network-access-points
     need: "Declare an endpoint (base URL, auth, key) ONCE in app-profile and read it typed"

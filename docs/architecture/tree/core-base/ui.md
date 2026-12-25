@@ -886,16 +886,16 @@ RefreshableScreenContent(stream = viewModel.rates) { rates, _ -> RatesList(rates
 
 </details>
 
-<details><summary>Used in the template — <code>core-base/ui/src/commonTest/kotlin/kpt/core/base/ui/screen/RefreshableScreenContentUiTest.kt:45</code></summary>
+<details><summary>Used in the template — <code>feature/currency-rates/src/commonMain/kotlin/kpt/feature/currencyrates/ui/CurrencyRatesScreen.kt:126</code></summary>
 
 ```kotlin
-    fun aCallersEmptySlotIsRendered() = runComposeUiTest {
-        setContent {
+            // FreshnessSignal.isRefreshing while the cached rates stay on screen, so the
+            // toolbar FreshnessIndicator (tap → retry) and the gesture never double-render.
             RefreshableScreenContent(
-                state = ScreenState.Empty,
-                onRefresh = {},
-                empty = { Text("none yet", modifier = Modifier.testTag(CUSTOM)) },
-                content = content,
+                stream = viewModel.rates,
+                onRefresh = viewModel::onRefresh,
+                modifier = Modifier
+                    .fillMaxSize()
 ```
 
 </details>
@@ -913,16 +913,16 @@ RefreshableScreenContent(state = uiState, onRefresh = viewModel::onRefresh) { da
 
 </details>
 
-<details><summary>Used in the template — <code>core-base/ui/src/commonTest/kotlin/kpt/core/base/ui/screen/RefreshableScreenContentUiTest.kt:45</code></summary>
+<details><summary>Used in the template — <code>feature/currency-rates/src/commonMain/kotlin/kpt/feature/currencyrates/ui/CurrencyRatesScreen.kt:126</code></summary>
 
 ```kotlin
-    fun aCallersEmptySlotIsRendered() = runComposeUiTest {
-        setContent {
+            // FreshnessSignal.isRefreshing while the cached rates stay on screen, so the
+            // toolbar FreshnessIndicator (tap → retry) and the gesture never double-render.
             RefreshableScreenContent(
-                state = ScreenState.Empty,
-                onRefresh = {},
-                empty = { Text("none yet", modifier = Modifier.testTag(CUSTOM)) },
-                content = content,
+                stream = viewModel.rates,
+                onRefresh = viewModel::onRefresh,
+                modifier = Modifier
+                    .fillMaxSize()
 ```
 
 </details>

@@ -982,9 +982,9 @@ capabilities:
     entry: core-base/ui/src/commonMain/kotlin/kpt/core/base/ui/screen/RefreshableScreenContent.kt
     symbol: RefreshableScreenContent
     docs: core/store/README.md
-    status: api-only
-    reason: "every demo refreshes from a toolbar action; currency rates under Markets gets the pull gesture"
-    planned_in: KMPPT-136
+    status: showcased
+    showcases:
+      - feature/currency-rates/src/commonMain/kotlin/kpt/feature/currencyrates/ui/CurrencyRatesScreen.kt
 
   - id: screen-state-cta
     need: "An empty / error state that offers a next step (pick a country, add your first loan)"

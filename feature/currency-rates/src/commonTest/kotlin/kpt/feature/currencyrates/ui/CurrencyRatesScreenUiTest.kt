@@ -12,18 +12,26 @@ package kpt.feature.currencyrates.ui
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.test.v2.runComposeUiTest
 import io.github.mobilebytelabs.kmptoolkit.networkmonitor.NetworkChangeEvent
 import io.github.mobilebytelabs.kmptoolkit.networkmonitor.NetworkInfo
 import io.github.mobilebytelabs.kmptoolkit.networkmonitor.NetworkMonitor
 import io.github.mobilebytelabs.kmptoolkit.networkmonitor.NetworkStatus
 import io.github.mobilebytelabs.kmptoolkit.networkmonitor.NetworkType
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import kpt.core.base.store.screen.ScreenState
 import kpt.core.designsystem.theme.KptTheme
 import kpt.core.model.currency.ExchangeRates
 import org.mobilenativefoundation.store.store5.StoreBuilder
@@ -62,6 +70,41 @@ class CurrencyRatesScreenUiTest {
             }
         }
         onNodeWithTag(TestTags.CurrencyRates.ROOT).assertIsDisplayed()
+    }
+
+    /**
+     * Refreshable-screen showcase: the rates list sits inside `RefreshableScreenContent`, and a
+     * pull on it reaches the stream's refresh trigger (`RatesAction.Refresh`) — the cached list
+     * stays rendered as Content throughout.
+     */
+    @Test
+    fun pullingTheRatesListRefreshesTheStream() = runComposeUiTest {
+        val repository = FakeCurrencyRepository()
+        repository.exchangeRatesState.value = ScreenState.Content(
+            ExchangeRates(base = "USD", date = "2026-05-25", rates = mapOf("EUR" to 0.92, "INR" to 83.5)),
+        )
+        val refreshes = mutableListOf<Unit>()
+        val collector = CoroutineScope(Dispatchers.Unconfined)
+        collector.launch { repository.exchangeRatesRefresh.collect { refreshes += it } }
+        val viewModel = CurrencyRatesViewModel(
+            currencyRepository = repository,
+            networkMonitor = UiTestNetworkMonitor,
+        )
+        setContent {
+            KptTheme {
+                CurrencyRatesScreen(onBackClick = {}, viewModel = viewModel)
+            }
+        }
+        onNodeWithTag(TestTags.CurrencyRates.REFRESHABLE).assertIsDisplayed()
+        // The rendered rate row ("EUR" alone also matches the converter's target field).
+        onNodeWithText("0.9200").assertIsDisplayed()
+
+        // M3 pull-to-refresh is driven through nested scroll, so the gesture starts on the list.
+        onNodeWithTag(TestTags.CurrencyRates.RATES_LIST).performTouchInput { swipeDown() }
+        waitUntil(timeoutMillis = 5_000) { refreshes.isNotEmpty() }
+
+        onNodeWithText("0.9200").assertIsDisplayed()
+        collector.cancel()
     }
 }
 

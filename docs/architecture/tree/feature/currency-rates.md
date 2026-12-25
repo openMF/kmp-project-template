@@ -29,10 +29,10 @@ The chart's window length is *part of the store key*, so widening it is a differ
 re-fetch rather than a page append. Getting that wrong produces a chart that silently shows a short
 window's data under a long window's axis.
 
-<!-- api-docs:begin module=feature/currency-rates sha=b7c51113088ab4dbe647324547b5c161359e4a8e -->
+<!-- api-docs:begin module=feature/currency-rates sha=4db95b74eab46cbacd08a99bef2564838b28a6b9 -->
 ## API reference
 
-_Generated from `feature/currency-rates` at tree `b7c51113088a` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/currency-rates` at tree `4db95b74eab4` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published
@@ -136,7 +136,7 @@ sealed interface RatesAction
 ```
 What the screen can be asked to do.
 
-<details><summary>Used in the template — <code>feature/currency-rates/src/commonMain/kotlin/kpt/feature/currencyrates/ui/CurrencyRatesScreen.kt:114</code></summary>
+<details><summary>Used in the template — <code>feature/currency-rates/src/commonMain/kotlin/kpt/feature/currencyrates/ui/CurrencyRatesScreen.kt:115</code></summary>
 
 ```kotlin
                 targetCode = localState.converterTarget,
@@ -235,9 +235,11 @@ Append-only test-tag registry for the currency-rates feature. Consumed by: - Com
 
 - `const val ROOT: String = "currency_rates_root"` — Root `Scaffold` of the currency-rates list screen.
 - `const val CONVERTER: String = "currency_rates_converter"` — The currency-converter card — the NETWORK_ONLY/CACHE_ONLY spot-rate showcase surface (renders `CurrencyRatesViewModel.spotConversionRate`).
+- `const val REFRESHABLE: String = "currency_rates_refreshable"` — The `RefreshableScreenContent` pull-to-refresh container around the rates list (refreshable-screen showcase) — a pull fires `RatesAction.Refresh`.
+- `const val RATES_LIST: String = "currency_rates_list"` — The scrolling rates list inside `REFRESHABLE` — the surface the pull gesture starts on.
 - `const val ROOT: String = "rate_history_root"` — Root `Scaffold` of the rate-history screen.
 
 ---
 
-_11 type(s), 9 function(s)/property(ies); 19 carry KDoc at source; 0 authored example(s); 7 live call site(s)._
+_11 type(s), 11 function(s)/property(ies); 21 carry KDoc at source; 0 authored example(s); 7 live call site(s)._
 <!-- api-docs:end -->

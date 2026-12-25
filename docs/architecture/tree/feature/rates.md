@@ -114,7 +114,7 @@ sealed interface RatesAction
 ```
 What the dashboard can be asked to do.
 
-<details><summary>Used in the template — <code>feature/currency-rates/src/commonMain/kotlin/kpt/feature/currencyrates/ui/CurrencyRatesScreen.kt:114</code></summary>
+<details><summary>Used in the template — <code>feature/currency-rates/src/commonMain/kotlin/kpt/feature/currencyrates/ui/CurrencyRatesScreen.kt:115</code></summary>
 
 ```kotlin
                 targetCode = localState.converterTarget,

@@ -171,7 +171,7 @@ A feature module depends on `core/data`, `core/store`, `core/model`, `core/domai
 | `design-primitives` | cards, hero blocks, chips | `core-base/designsystem` · `AppCard` | showcased — `LoanDetailScreen` |
 | `brand-theme` | brand colours, type, spacing as tokens | `core/designsystem` · `KptTheme` | showcased — `ComposeApp` |
 | `localized-strings` | every string in composeResources, 20 locales | `feature/*/composeResources` | showcased — `feature/loans` |
-| `refreshable-screen` | pull to refresh a read stream, banner while cached content stays | `core-base/ui` · `RefreshableScreenContent` | api-only → KMPPT-136 |
+| `refreshable-screen` | pull to refresh a read stream, banner while cached content stays | `core-base/ui` · `RefreshableScreenContent` | `feature/currency-rates` rates list |
 | `screen-state-cta` | an empty / error state that offers a next step | `core-base/ui` · `ScreenStateCta` | api-only → KMPPT-136 |
 | `data-freshness-indicator` | "updated 2 m ago · stale" chip bound to a freshness band | `core-base/ui` · `DataFreshnessIndicator` | api-only → KMPPT-131 |
 | `submit-button` | the one SubmitState-driven submit button | `core-base/ui` · `SubmitButton` | api-only → KMPPT-132 |

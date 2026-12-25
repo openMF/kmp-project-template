@@ -30,6 +30,9 @@ object TestTags {
 
     /** Tags for [BillRemindersListScreen]. */
     object BillsList {
+        /** The upcoming-bills summary hero (its amount bounces when the total changes). */
+        const val SUMMARY_HERO: String = "bills_list_summary_hero"
+
         /** Extended FAB that opens the "New bill" screen. */
         const val FAB: String = "bills_list_fab"
 

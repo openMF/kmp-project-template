@@ -11,6 +11,7 @@ package kpt.feature.bills.ui
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -44,8 +45,10 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -55,6 +58,7 @@ import com.mobilebytelabs.kmptoolkit.toast.ToastDispatcher
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.todayIn
 import kpt.core.base.designsystem.component.AppCard
+import kpt.core.base.designsystem.component.BounceAnimation
 import kpt.core.base.designsystem.component.HeroCard
 import kpt.core.base.ui.detectLongPressGesture
 import kpt.core.base.ui.screen.ScreenContent
@@ -317,25 +321,41 @@ internal fun BatchPaidBar(
     }
 }
 
+/**
+ * The upcoming-bills summary. Motion showcase: the amount bounces ([BounceAnimation], scale 1 → 1.04 → 1
+ * over 180 ms on the KptAnimationSpecs FastOutSlowIn curve) every time the total changes, so marking a bill
+ * paid is a visible reaction up here, not just a row disappearing below. Keyed on the total, so an unchanged
+ * total never re-plays.
+ */
 @Composable
 internal fun UpcomingSummaryHero(totalAmount: Double, upcomingCount: Int) {
-    HeroCard {
-        AmountDisplay(
-            amountText = formatCurrency(totalAmount),
-            label = stringResource(Res.string.screens_bills_list_summary_label),
-            supporting = {
-                Text(
-                    text = if (upcomingCount == 1) {
-                        stringResource(Res.string.screens_bills_list_summary_due_single, upcomingCount)
-                    } else {
-                        stringResource(Res.string.screens_bills_list_summary_due_plural, upcomingCount)
-                    },
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-            },
-        )
+    Box(modifier = Modifier.testTag(TestTags.BillsList.SUMMARY_HERO)) {
+        HeroCard {
+            key(totalAmount) {
+                BounceAnimation(targetValue = HERO_BOUNCE_SCALE, durationMillis = HERO_BOUNCE_MILLIS) { scale ->
+                    AmountDisplay(
+                        amountText = formatCurrency(totalAmount),
+                        label = stringResource(Res.string.screens_bills_list_summary_label),
+                        supporting = {
+                            Text(
+                                text = if (upcomingCount == 1) {
+                                    stringResource(Res.string.screens_bills_list_summary_due_single, upcomingCount)
+                                } else {
+                                    stringResource(Res.string.screens_bills_list_summary_due_plural, upcomingCount)
+                                },
+                                style = MaterialTheme.typography.bodyMedium,
+                            )
+                        },
+                        modifier = Modifier.scale(scale),
+                    )
+                }
+            }
+        }
     }
 }
+
+private const val HERO_BOUNCE_SCALE = 1.04f
+private const val HERO_BOUNCE_MILLIS = 180
 
 /** A row in the `selecting` state: the leading Checkbox replaces the UrgencyDot and the Paid button. */
 @Composable

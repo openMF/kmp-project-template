@@ -61,6 +61,29 @@ class BillRemindersListScreenUiTest {
         onNodeWithTag(TestTags.BillsList.FAB).assertIsDisplayed()
     }
 
+    /** Motion showcase: the summary hero (its amount bounces on total change) renders over seeded bills. */
+    @Test
+    fun summaryHeroIsDisplayedWithSeededBills() = runComposeUiTest {
+        val repo = FakeBillReminderRepository()
+        runBlocking { repo.upsert(bill(id = "a", name = "Rent")) }
+        val viewModel = BillRemindersListViewModel(
+            repository = repo,
+            scheduler = FakeBillReminderScheduler(),
+        )
+        setContent {
+            KptTheme {
+                BillRemindersListScreen(
+                    onBackClick = {},
+                    onAddBillClick = {},
+                    onEditBillClick = {},
+                    viewModel = viewModel,
+                    toast = RecordingToast(),
+                )
+            }
+        }
+        onNodeWithTag(TestTags.BillsList.SUMMARY_HERO).assertIsDisplayed()
+    }
+
     @Test
     fun selectingTwoBillsAndMarkingPaidShowsBatchBarAndClearsSelection() = runComposeUiTest {
         val repo = FakeBillReminderRepository()

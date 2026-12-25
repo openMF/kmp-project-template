@@ -29,10 +29,10 @@ seam, so the feature spans `core/data` and `core/platform` rather than staying i
 `dueDay` is a day-of-month clamped to the month's length at read time, so 31 is safe in February — the
 kind of detail a screen must not re-derive per render.
 
-<!-- api-docs:begin module=feature/bills sha=a5079937c00c9a9e83d4b312e869b6bbb037d23d -->
+<!-- api-docs:begin module=feature/bills sha=bbfdf80116c72fcaabfff7f6737a247373a3e7d9 -->
 ## API reference
 
-_Generated from `feature/bills` at tree `a5079937c00c` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/bills` at tree `bbfdf80116c7` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published
@@ -244,7 +244,7 @@ sealed interface BillRemindersEvent
 ```
 One-shot events the screen turns into user-visible feedback.
 
-<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:123</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:127</code></summary>
 
 ```kotlin
         viewModel.eventFlow.collect { event ->
@@ -324,6 +324,7 @@ Append-only test-tag registry for the bills feature. Consumed by: - Compose UI t
 
 </details>
 
+- `const val SUMMARY_HERO: String = "bills_list_summary_hero"` — The upcoming-bills summary hero (its amount bounces when the total changes).
 - `const val FAB: String = "bills_list_fab"` — Extended FAB that opens the "New bill" screen.
 - `const val SELECT_MODE: String = "bills_list_select_mode"` — Top-bar action that enters multi-select mode.
 - `const val ROW_CHECKBOX: String = "bills_list_row_checkbox"` — Per-row checkbox while selecting — suffixed with the bill id (`bills_list_row_checkbox_<id>`).
@@ -334,5 +335,5 @@ Append-only test-tag registry for the bills feature. Consumed by: - Compose UI t
 
 ---
 
-_14 type(s), 15 function(s)/property(ies); 29 carry KDoc at source; 0 authored example(s); 12 live call site(s)._
+_14 type(s), 16 function(s)/property(ies); 30 carry KDoc at source; 0 authored example(s); 12 live call site(s)._
 <!-- api-docs:end -->

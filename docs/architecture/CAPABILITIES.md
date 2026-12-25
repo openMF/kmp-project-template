@@ -186,13 +186,13 @@ A feature module depends on `core/data`, `core/store`, `core/model`, `core/domai
 | `shared-element` | shared-element transition list ↔ detail | `core-base/ui` · `sharedElementModifier` | `feature/loans` row title → detail title |
 | `top-app-bars` | small / centered / medium / large / search / profile / settings bars | `core-base/designsystem` · `KptTopAppBar` | showcased — `KptForkScaffold` |
 | `theme-tokens` | the token contract a brand theme fills | `core-base/designsystem` · `KptTheme` (core-base) | showcased — `core/designsystem` `KptTheme` |
-| `motion` | named motion specs + bounce / reveal / stagger animations | `core-base/designsystem` · `KptAnimationSpecs` | api-only → KMPPT-133 |
+| `motion` | named motion specs + bounce / reveal / stagger animations | `core-base/designsystem` · `KptAnimationSpecs` | `feature/bills` summary hero bounce · `feature/loans` detail-pane reveal |
 | `charts` | bar / donut / sparkline geometry | `core-base/designsystem` · `BarGeometry` | showcased — `KptBarChart` |
 | `adaptive-layout` | window width class → compact / medium / expanded | `core-base/designsystem` · `WindowWidth` | showcased — `SecurityContent` (applock) |
 | `adaptive-panes` | list + detail side by side; supporting pane | `core-base/designsystem` · `AdaptiveListDetailPaneScaffold` | `feature/loans` `PersonalLoansListScreen` |
 | `adaptive-navigation-suite` | bar / rail / drawer by width | `core-base/designsystem` · `AdaptiveNavigationSuiteScaffold` | `cmp-navigation` `KptRootScaffold` |
 | `grid-layouts` | grid, masonry, flow row / column, stack | `core-base/designsystem` · `KptGrid` | `feature/home` tools grid · `feature/calculators` scenario grid (+ `KptFlowRow` chips in bills, rate history) |
-| `component-dsl` | component contract + registry-driven renderer | `core-base/designsystem` · `KptComponent` | api-only → KMPPT-126 (keep-with-consumer or retire) |
+| `component-dsl` | component contract + registry-driven renderer | `core-base/designsystem` · `KptComponent` | seam — kept for forks (contract: CONSUMPTION §5; registry/renderer: config-driven UI), no template demo by design |
 
 ## App shell
 

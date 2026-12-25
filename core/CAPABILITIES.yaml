@@ -1249,9 +1249,10 @@ capabilities:
     entry: core-base/designsystem/src/commonMain/kotlin/kpt/core/base/designsystem/component/KptAnimationSpecs.kt
     symbol: KptAnimationSpecs
     docs: core-base/ui/MOTION.md
-    status: api-only
-    reason: "the specs exist beside the theme's Motion tokens but no screen animates with them; the goal-reached celebration and the alerts bell are the homes"
-    planned_in: KMPPT-133
+    status: showcased
+    showcases:
+      - feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt
+      - feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListScreen.kt
     also_covers:
       - core-base/designsystem/src/commonMain/kotlin/kpt/core/base/designsystem/component/BounceAnimation.kt
       - core-base/ui/src/commonMain/kotlin/kpt/core/base/ui/motion/KptFadeThrough.kt
@@ -1332,9 +1333,8 @@ capabilities:
     entry: core-base/designsystem/src/commonMain/kotlin/kpt/core/base/designsystem/core/KptComponent.kt
     symbol: KptComponent
     docs: core-base/designsystem/CONSUMPTION.md
-    status: api-only
-    reason: "only the Clickable and Animatable marker interfaces are referenced; the registry / factory / renderer half has no consumer — Phase 3 decides keep-with-consumer or retire"
-    planned_in: KMPPT-126
+    status: seam
+    reason: "Phase 3 (KMPPT-126) decision: KEEP as a fork seam. The contract half (KptComponent / Clickable / Styleable / Themeable, CONSUMPTION.md §5) is how a fork authors its own component so tests and a11y find it uniformly; the registry / factory / renderer half exists for forks that render UI from a server-driven or config-driven component tree, which the template's demos deliberately do not do. No template consumer by design — a demo would be a toy. Retiring would be a core-base public-signature removal (RULE-ARCH-VERSION-FREEZE-001), so the half stays until a fork needs it or the next major."
     also_covers:
       - core-base/designsystem/src/commonMain/kotlin/kpt/core/base/designsystem/core/ComponentStateHolder.kt
 

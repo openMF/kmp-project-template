@@ -460,10 +460,38 @@ fun BounceAnimation(
 ```
 A composable that briefly enlarges the content to create a bounce effect when triggered.
 
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:335</code></summary>
+
+```kotlin
+        HeroCard {
+            key(totalAmount) {
+                BounceAnimation(targetValue = HERO_BOUNCE_SCALE, durationMillis = HERO_BOUNCE_MILLIS) { scale ->
+                    AmountDisplay(
+                        amountText = formatCurrency(totalAmount),
+                        label = stringResource(Res.string.screens_bills_list_summary_label),
+                        supporting = {
+```
+
+</details>
+
 ```kotlin
 fun RevealAnimation(
 ```
 A composable that reveals or hides content with a combination of fade and scale animations.
+
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListScreen.kt:146</code></summary>
+
+```kotlin
+                var revealed by remember(loanId) { mutableStateOf(false) }
+                LaunchedEffect(loanId) { revealed = true }
+                RevealAnimation(visible = revealed, animationSpec = KptAnimationSpecs.medium) {
+                    detailPane(loanId) { selectedLoanId = null }
+                }
+            }
+        },
+```
+
+</details>
 
 ```kotlin
 fun <T> StaggeredAnimation(
@@ -477,16 +505,16 @@ fun HeroCard(
 ```
 Hero card — the dashboard's first impression.
 
-<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:322</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:333</code></summary>
 
 ```kotlin
-@Composable
 internal fun UpcomingSummaryHero(totalAmount: Double, upcomingCount: Int) {
-    HeroCard {
-        AmountDisplay(
-            amountText = formatCurrency(totalAmount),
-            label = stringResource(Res.string.screens_bills_list_summary_label),
-            supporting = {
+    Box(modifier = Modifier.testTag(TestTags.BillsList.SUMMARY_HERO)) {
+        HeroCard {
+            key(totalAmount) {
+                BounceAnimation(targetValue = HERO_BOUNCE_SCALE, durationMillis = HERO_BOUNCE_MILLIS) { scale ->
+                    AmountDisplay(
+                        amountText = formatCurrency(totalAmount),
 ```
 
 </details>
@@ -516,16 +544,16 @@ val animatedScale by animateFloatAsState(
 
 </details>
 
-<details><summary>Used in the template — <code>core-base/designsystem/src/commonMain/kotlin/kpt/core/base/designsystem/component/BounceAnimation.kt:82</code></summary>
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListScreen.kt:146</code></summary>
 
 ```kotlin
-    visible: Boolean,
-    modifier: Modifier = Modifier,
-    animationSpec: FiniteAnimationSpec<Float> = KptAnimationSpecs.medium,
-    content: @Composable () -> Unit,
-) {
-    AnimatedVisibility(
-        visible = visible,
+                var revealed by remember(loanId) { mutableStateOf(false) }
+                LaunchedEffect(loanId) { revealed = true }
+                RevealAnimation(visible = revealed, animationSpec = KptAnimationSpecs.medium) {
+                    detailPane(loanId) { selectedLoanId = null }
+                }
+            }
+        },
 ```
 
 </details>
@@ -1545,7 +1573,7 @@ AdaptiveListDetailPaneScaffold(
 
 </details>
 
-<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListScreen.kt:118</code></summary>
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListScreen.kt:121</code></summary>
 
 ```kotlin
     var selectedLoanId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -2288,5 +2316,5 @@ inline fun <reified T : Any> NavGraphBuilder.composableWithSlideTransitions(
 
 ---
 
-_66 type(s), 185 function(s)/property(ies); 241 carry KDoc at source; 21 authored example(s); 69 live call site(s)._
+_66 type(s), 185 function(s)/property(ies); 241 carry KDoc at source; 21 authored example(s); 71 live call site(s)._
 <!-- api-docs:end -->

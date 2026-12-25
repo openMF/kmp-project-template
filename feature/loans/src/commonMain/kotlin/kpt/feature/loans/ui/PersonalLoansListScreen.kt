@@ -38,6 +38,7 @@ import androidx.compose.material3.adaptive.layout.ListDetailPaneScaffoldRole
 import androidx.compose.material3.adaptive.layout.PaneAdaptedValue
 import androidx.compose.material3.adaptive.navigation.rememberListDetailPaneScaffoldNavigator
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -49,6 +50,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import com.mobilebytelabs.kmptoolkit.toast.ToastDispatcher
 import kpt.core.base.designsystem.component.HeroCard
+import kpt.core.base.designsystem.component.KptAnimationSpecs
+import kpt.core.base.designsystem.component.RevealAnimation
 import kpt.core.base.designsystem.layout.AdaptiveListDetailPaneScaffold
 import kpt.core.base.ui.effects.EventsEffect
 import kpt.core.base.ui.screen.ScreenContent
@@ -136,7 +139,13 @@ fun PersonalLoansListScreen(
             if (loanId == null) {
                 NoLoanSelected()
             } else {
-                detailPane(loanId) { selectedLoanId = null }
+                // Motion showcase: the pane fades + scales in (RevealAnimation, KptAnimationSpecs.medium)
+                // each time a different loan is picked, so the swap reads as a change, not a snap.
+                var revealed by remember(loanId) { mutableStateOf(false) }
+                LaunchedEffect(loanId) { revealed = true }
+                RevealAnimation(visible = revealed, animationSpec = KptAnimationSpecs.medium) {
+                    detailPane(loanId) { selectedLoanId = null }
+                }
             }
         },
     )

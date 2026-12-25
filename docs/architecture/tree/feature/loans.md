@@ -30,10 +30,10 @@ It is a *tracker*, not a ledger: `principalRemaining`, `monthsRemaining` and `to
 user-maintained, not derived from a payment history. That is a deliberate scope line — a "log a payment"
 feature would recompute them, and until it exists the fields must not pretend to be computed.
 
-<!-- api-docs:begin module=feature/loans sha=44753ce6388993206419892425f26856cfaf867e -->
+<!-- api-docs:begin module=feature/loans sha=327d0c5fa727d7d11b2f390d76e23f0c8e595034 -->
 ## API reference
 
-_Generated from `feature/loans` at tree `44753ce63889` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/loans` at tree `327d0c5fa727` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published
@@ -253,7 +253,7 @@ data class LoansListUiState(
 ```
 Aggregated read-model for the loans list screen: the user-visible loans plus the consolidated totals tile rendered at the top of the screen.
 
-<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListScreen.kt:331</code></summary>
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListScreen.kt:340</code></summary>
 
 ```kotlin
 
@@ -277,7 +277,7 @@ sealed interface LoansListEvent
 ```
 One-shot events the screen reacts to (a toast, a navigation) — never state.
 
-<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListScreen.kt:225</code></summary>
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListScreen.kt:234</code></summary>
 
 ```kotlin
     EventsEffect(eventFlow = viewModel.eventFlow) { event ->

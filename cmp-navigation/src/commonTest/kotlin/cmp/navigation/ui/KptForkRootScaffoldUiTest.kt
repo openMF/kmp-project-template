@@ -28,9 +28,12 @@ import kotlin.test.assertEquals
  * [KptRootScaffold] renders its navigation through the adaptive navigation suite: the same two tabs
  * are a bar, a rail or a drawer depending on the window, and each tab keeps its own test tag so a
  * test (or Maestro) finds it whichever surface the window got.
+ *
+ * File is `KptFork*`-prefixed like the screen it tests: cmp-navigation is a template module with fork
+ * pieces (3-way merged on sync), so its ownership contract is `merge`.
  */
 @OptIn(ExperimentalTestApi::class)
-class KptRootScaffoldUiTest {
+class KptForkRootScaffoldUiTest {
 
     private val tabs = persistentListOf<NavigationItem>(
         AuthenticatedNavBarTabItem.HomeTab,

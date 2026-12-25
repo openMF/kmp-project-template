@@ -40,10 +40,10 @@ the same names remain for test code and the screen-wrapper internals — a ViewM
 [`cross-cutting/store-architecture.md`](../../cross-cutting/store-architecture.md) §3; the worked
 screens: [`core/store-implementation.md`](../core/store-implementation.md).
 
-<!-- api-docs:begin module=core-base/store sha=f1c23e2ca447c7c165bc29e2d58f2244554c83fe -->
+<!-- api-docs:begin module=core-base/store sha=45a6f96716e6028d54b0a5d9bd2e0757cf13d251 -->
 ## API reference
 
-_Generated from `core-base/store` at tree `f1c23e2ca447` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/store` at tree `45a6f96716e6` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is

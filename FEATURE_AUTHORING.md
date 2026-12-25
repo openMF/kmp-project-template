@@ -82,6 +82,6 @@ See [core/domain/CONSUMPTION.md](core/domain/CONSUMPTION.md) (canonical: feature
 2. `provide<Name>Store` annotated `@StoreProvider(id = …, logout = …)` — the qualifier, TTL, cache keys,
    Koin binding and logout registration are all GENERATED from it; there is no wiring step ([core/store](core/store/CONSUMPTION.md)).
 3. Repository interface + `Impl` annotated `@RepositoryBinding` (the Koin binding is GENERATED — never a hand-written `single<XRepository>`), exposing a `ScreenDataStream<T>` and NO raw `Flow<…>` read beside it ([core/data](core/data/CONSUMPTION.md)).
-4. `BaseViewModel` EXPOSING the `ScreenDataStream<UiState>` — derived on the stream with `mapContent` / `combineContent` / `emptyIfContent`; `S = Unit` when the stream owns the state; never `stream.state…stateIn(…)` (`vm-stream-idiom.sh`).
+4. `BaseViewModel` EXPOSING the `ScreenDataStream<UiState>` — derived on the stream with `mapContent` / `combineContent` / `emptyIfContent`; `S = Unit` when the stream owns the state; never `stream.state…stateIn(…)`, never an `init { stream.state…launchIn(…) }` side-collector — a one-shot reaction (analytics, prefetch) is `.onFirstContent { … }` on the stream (`vm-stream-idiom.sh` VS-1..VS-5).
 5. Screen renders via `ScreenContent(stream = viewModel.<name>)` inside `KptScaffold`, nav entries as `NavigationItem` ([core/ui](core/ui/CONSUMPTION.md)).
 6. Preferences (settings/session flags) go through [core/datastore](core/datastore/CONSUMPTION.md), NOT the store/database chain.

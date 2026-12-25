@@ -21,6 +21,10 @@
 #              (`.state` then `.onEach`/`.collect` then `updateState` / `mutableStateFlow` / `update {`)
 #              — waiver `// stream-seed: <reason>` within the 3 lines above the `.state` line, for a
 #              one-shot form prefill that the form, not the store, owns afterwards
+#   VS-5 FAIL  a feature ViewModel launches its OWN collector on a stream (`.state` then `.launchIn(` /
+#              `.collect {` within 8 lines) — an `init { … }` side-collector starts the read before any
+#              screen subscribes; a one-shot reaction belongs on the stream: `.onFirstContent { … }`
+#              — same `// stream-seed:` waiver as VS-3
 #   VS-4 WARN  a core/data repository INTERFACE exposes a raw `Flow<…>` read beside its streams (the
 #              S5-2 split-read path: a second DAO query over rows a stream already carries)
 #              — waiver `// raw-flow: <reason>` on the line above the declaration
@@ -100,6 +104,35 @@ if [ -n "$vms" ] && for f in $vms; do awk '
       exit bad ? 1 : 0
     }' "$f" || exit 1; done; then :; else fail=1; fi
 
+# ── VS-5: a side-collector on a stream inside the ViewModel (≤8 lines, no stream-seed waiver) ───
+# `init { stream.state.onEach { track(it) }.launchIn(viewModelScope) }` copies nothing (so VS-3 is
+# silent) but is still wrong: it is a SECOND subscriber that starts the read the moment the ViewModel
+# exists, before any screen collects, and a hidden side-effect at construction. A one-shot reaction to
+# data (an analytics event, a prefetch) is a TAP on the stream — `.onFirstContent { … }` — which fires
+# when the SCREEN's collector reaches Content and keeps the stream the single subscriber.
+for f in $vms; do
+  awk -v file="$f" '
+    { lines[NR] = $0 }
+    END {
+      for (i = 1; i <= NR; i++) {
+        if (lines[i] !~ /\.state([^A-Za-z_]|$)/) continue
+        if (lines[i] ~ /\.state[[:space:]]*$/ == 0 && lines[i] ~ /\.state\.(first|firstOrNull)/) continue   # one-shot read through the store, not a collector
+        waived = 0
+        for (k = i - 3; k < i; k++) if (k >= 1 && lines[k] ~ /stream-seed:/) waived = 1
+        if (waived) continue
+        for (j = i; j <= i + 8 && j <= NR; j++) {
+          if (lines[j] ~ /\.launchIn\(|\.(collect|collectLatest)[[:space:]]*\{/) {
+            printf "VS-5 FAIL — %s:%d: a side-collector on a stream inside the ViewModel (line %d)\n", file, i, j
+            printf "       → tap the stream instead: `.onFirstContent { … }` fires when the SCREEN collects; the ViewModel never launches its own collector\n"
+            bad = 1; break
+          }
+        }
+      }
+      exit bad ? 1 : 0
+    }' "$f"
+  [ $? -eq 1 ] && fail=1
+done
+
 # ── VS-4: raw Flow reads on a repository interface ──────────────────────────────────────────────
 for f in $repos; do
   awk -v file="$f" '
@@ -119,7 +152,7 @@ for f in $repos; do
 done
 
 if [ "$fail" -eq 1 ]; then
-  echo "vm-stream-idiom: FAIL — a ViewModel re-wraps or copies a ScreenDataStream (VS-1/VS-2/VS-3). Expose the stream; derive on it."
+  echo "vm-stream-idiom: FAIL — a ViewModel re-wraps, copies or side-collects a ScreenDataStream (VS-1/VS-2/VS-3/VS-5). Expose the stream; derive on it; tap it with onFirstContent."
   exit 1
 fi
 if [ "$warn" -eq 1 ]; then

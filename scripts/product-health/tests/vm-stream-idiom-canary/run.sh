@@ -7,6 +7,8 @@
 #   S-4 GREEN: the same collect with a `// stream-seed:` waiver above → PASS (0)
 #   S-5 WARN:  a repository interface with a raw `fun observeTotal(): Flow<Double>` → WARN (2), names VS-4
 #   S-6 GREEN: the same raw Flow with `// raw-flow:` on the line above → PASS (0)
+#   S-7 RED:   `init { stream.state…onEach { track() }.launchIn(scope) }` (copies nothing) → FAIL (1), names VS-5
+#   S-8 GREEN: the reaction as `.onFirstContent { }` + a one-shot `.state.firstOrNull` read → PASS (0)
 # Every RED leg asserts the CHECK ID in the output (CI-1), not just the exit code.
 set -uo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -77,6 +79,32 @@ sb=$(sandbox '    val items: ScreenDataStream<List<Item>> = repository.itemsStre
     fun observeTotal(): Flow<Double>')
 out=$(run "$sb"); code=$?
 if [ "$code" = 0 ]; then ok "S-6 raw-flow waiver passes"; else bad "S-6 raw-flow waiver should pass (exit $code): $out"; fi
+rm -rf "$sb"
+
+# S-7 RED — a side-collector that copies nothing (analytics) is still a second subscriber started in init
+sb=$(sandbox '    val items: ScreenDataStream<List<Item>> = repository.itemsStream(viewModelScope)
+
+    init {
+        items.state
+            .filterIsInstance<ScreenState.Content<List<Item>>>()
+            .take(1)
+            .onEach { tracker.trackListViewed(it.data.size) }
+            .launchIn(viewModelScope)
+    }')
+out=$(run "$sb"); code=$?
+if [ "$code" = 1 ] && printf '%s' "$out" | grep -q 'VS-5'; then ok "S-7 init side-collector fails naming VS-5"; else bad "S-7 init side-collector should fail with VS-5 (exit $code): $out"; fi
+rm -rf "$sb"
+
+# S-8 GREEN — the same reaction as a tap on the stream; a one-shot read via .state.firstOrNull is not a collector
+sb=$(sandbox '    val items: ScreenDataStream<List<Item>> = repository.itemsStream(viewModelScope)
+        .onFirstContent { tracker.trackListViewed(it.size) }
+
+    fun onDelete(id: String) = viewModelScope.launch {
+        val settled = repository.itemStream(id, viewModelScope).state.firstOrNull { it !is ScreenState.Loading }
+        repository.delete(id)
+    }')
+out=$(run "$sb"); code=$?
+if [ "$code" = 0 ]; then ok "S-8 onFirstContent tap + one-shot read pass"; else bad "S-8 onFirstContent tap should pass (exit $code): $out"; fi
 rm -rf "$sb"
 
 [ "$rc" = 0 ] && echo "vm-stream-idiom CANARY PASS" || echo "vm-stream-idiom CANARY FAIL"

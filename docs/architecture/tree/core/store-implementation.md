@@ -98,6 +98,23 @@ val loanOnce: ScreenDataStream<Loan> = repository.loanDetailStream(loanId, viewM
 Showcase: `feature/loans/.../LoanDetailViewModel.kt`. A freshness indicator OUTSIDE the content slot
 (a TopAppBar) collects `stream.freshness` in the screen: `viewModel.rates.freshness.collectAsStateWithLifecycle(FreshnessSignal.initial())`.
 
+### One-shot reaction to data (analytics, prefetch) — tap the stream, never collect it yourself
+```kotlin
+// WRONG — a second subscriber, started at construction, before any screen collects:
+init { loans.state.filterIsInstance<Content<…>>().take(1).onEach { track(it) }.launchIn(viewModelScope) }
+
+// RIGHT — a tap on the exposed stream; fires when the SCREEN's collector reaches the first Content
+val loans: ScreenDataStream<LoansListUiState> = repository.loansStream(viewModelScope)
+    .mapContent { loans, _ -> LoansListUiState(loans) }
+    .onFirstContent { tracker.trackListViewed(loanCount = it.loans.size) }
+
+// a one-shot READ for a side-effect (the kind for a delete event) goes THROUGH the store, not a DAO:
+val settled = loan.state.firstOrNull { it !is ScreenState.Loading }
+```
+The ViewModel never launches its own collector on a stream (`vm-stream-idiom.sh` VS-5): a hidden
+`init` collector starts the read early, is invisible from the API, and is a second subscriber on a
+stream designed to have one. Showcases: `PersonalLoansListViewModel`, `LoanDetailViewModel`.
+
 ---
 
 ## Fetch Policy

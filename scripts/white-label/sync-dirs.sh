@@ -788,21 +788,29 @@ merge_contract_root_files() {
 # — so the merge silently produces exactly the full-copy that declaring `merge` was meant to prevent,
 # with a reassuring "Merged (…) — fork edits preserved" line printed over the top of the loss.
 #
-# `.template-version#template_sha` is the anchor for the copied case, and its own header already
-# says so ("anchors the next sync's 3-way merge base") — the merge loops simply were not reading it.
-# It records the template commit this tree last synced FROM, which is precisely the common ancestor
-# git cannot compute across unrelated histories.
+# `.template-version#template_sha` is the anchor for BOTH cases, and its own header already says so
+# ("anchors the next sync's 3-way merge base") — the merge loops simply were not reading it. It records
+# the template commit this tree last synced FROM: the exact state every merge-owned file was last
+# reconciled against, i.e. the diff3 ancestor by definition.
 #
-# Order: real merge-base (most accurate) → PREV_TEMPLATE_SHA (correct for copied forks) → empty
-# (first-ever sync of a copied fork with no anchor — the caller then falls back to ours, and the
-# loop WARNS rather than claiming a merge it did not perform).
+# Order: PREV_TEMPLATE_SHA (the last sync — correct in both topologies) → real `git merge-base` (a fork
+# that has never synced, or whose anchor is no longer fetchable) → empty (first-ever sync of a copied
+# fork with no anchor — the caller then falls back to ours, and the loop WARNS rather than claiming a
+# merge it did not perform).
+#
+# This order was the reverse until 2026-12-25 — "real merge-base (most accurate) → anchor". It is not
+# more accurate. `git merge-base` is the git FORK-POINT: on a true fork that is the commit the repo was
+# forked AT, often many syncs old, so every template change already synced since then reads as
+# "incoming" again on each run and is re-applied or re-conflicted against fork edits that had already
+# absorbed it. The framework's catalog merge and its FT-5b base resolution documented the anchor-first
+# order while this function did the opposite; mbs/election-india is a shared-history fork that hit it.
 resolve_merge_base() {
     local a="$1" b="$2" mb
-    mb="$(git merge-base "$a" "$b" 2>/dev/null)"
-    if [ -n "$mb" ]; then printf '%s' "$mb"; return 0; fi
-    if [ -n "${PREV_TEMPLATE_SHA:-}" ] && git cat-file -e "$PREV_TEMPLATE_SHA" 2>/dev/null; then
+    if [ -n "${PREV_TEMPLATE_SHA:-}" ] && git cat-file -e "${PREV_TEMPLATE_SHA}^{commit}" 2>/dev/null; then
         printf '%s' "$PREV_TEMPLATE_SHA"; return 0
     fi
+    mb="$(git merge-base "$a" "$b" 2>/dev/null)"
+    if [ -n "$mb" ]; then printf '%s' "$mb"; return 0; fi
     return 1
 }
 

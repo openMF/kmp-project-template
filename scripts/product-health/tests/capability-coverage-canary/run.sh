@@ -6,6 +6,10 @@
 #   C-3 RED:   a `showcased` row with no showcases → FAIL (1), names CAP-3
 #   C-4 RED:   a core/<mod>/src/commonMain module no row claims → FAIL (1), names CAP-4
 #   C-5 RED:   the id is missing from docs/architecture/CAPABILITIES.md → FAIL (1), names CAP-5
+#   C-6 RED:   a core-base/<mod>/src/commonMain file with a public symbol that no row claims → FAIL (1), names CAP-6
+#   C-6b GREEN: the same file listed in a row's `also_covers` → PASS (0)
+#   C-6c GREEN: the same file matched by an `internal_surface` glob → PASS (0)
+#   C-7 RED:   an `api-only` row without `planned_in` → FAIL (1), names CAP-7; with `planned_in: KMPPT-1` → PASS
 # Every RED leg asserts the CHECK ID (CI-1).
 set -uo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -58,6 +62,54 @@ rm -rf "$sb"
 sb=$(sandbox "$ROW" 'val x = AlphaThing' '- `something-else`')
 out=$(run "$sb"); code=$?
 if [ "$code" = 1 ] && printf '%s' "$out" | grep -q 'CAP-5'; then ok "C-5 id missing from the doc fails naming CAP-5"; else bad "C-5 should fail with CAP-5 (exit $code): $out"; fi
+rm -rf "$sb"
+
+# ── CAP-6: the source side of the claim — a public core-base file nobody mapped ──
+ZETA='core-base/zeta/src/commonMain/kotlin/ZetaThing.kt'
+with_zeta() { # with_zeta <sandbox> — add an unclaimed public core-base file + a row claiming the module
+  mkdir -p "$1/core-base/zeta/src/commonMain/kotlin"
+  printf 'class ZetaThing\n' > "$1/$ZETA"
+  printf 'class ZetaOther\n' > "$1/core-base/zeta/src/commonMain/kotlin/ZetaOther.kt"
+  cat >> "$1/core/CAPABILITIES.yaml" <<EOF
+  - id: zeta-other
+    need: "y"
+    module: core-base/zeta
+    entry: core-base/zeta/src/commonMain/kotlin/ZetaOther.kt
+    symbol: ZetaOther
+    docs: docs/architecture/CAPABILITIES.md
+    status: showcased
+    showcases:
+      - feature/beta/src/commonMain/kotlin/BetaScreen.kt
+EOF
+  printf -- '- `zeta-other`\n' >> "$1/docs/architecture/CAPABILITIES.md"
+}
+sb=$(sandbox "$ROW" 'val x = AlphaThing; val y = ZetaOther' '- `alpha-thing`'); with_zeta "$sb"
+out=$(run "$sb"); code=$?
+if [ "$code" = 1 ] && printf '%s' "$out" | grep -q 'CAP-6.*ZetaThing.kt'; then ok "C-6 unclaimed public core-base file fails naming CAP-6"; else bad "C-6 should fail with CAP-6 (exit $code): $out"; fi
+rm -rf "$sb"
+
+sb=$(sandbox "$ROW" 'val x = AlphaThing; val y = ZetaOther' '- `alpha-thing`'); with_zeta "$sb"
+printf '    also_covers:\n      - %s\n' "$ZETA" >> "$sb/core/CAPABILITIES.yaml"
+out=$(run "$sb"); code=$?
+if [ "$code" = 0 ]; then ok "C-6b file claimed through also_covers passes"; else bad "C-6b should pass (exit $code): $out"; fi
+rm -rf "$sb"
+
+sb=$(sandbox "$ROW" 'val x = AlphaThing; val y = ZetaOther' '- `alpha-thing`'); with_zeta "$sb"
+printf '\ninternal_surface:\n  - "core-base/*/src/commonMain/kotlin/ZetaTh*.kt"\n' >> "$sb/core/CAPABILITIES.yaml"
+out=$(run "$sb"); code=$?
+if [ "$code" = 0 ]; then ok "C-6c file matched by an internal_surface glob passes"; else bad "C-6c should pass (exit $code): $out"; fi
+rm -rf "$sb"
+
+# ── CAP-7: api-only must have an owner ──
+API_ROW="$(printf '%s' "$ROW" | sed '/showcases:/,$d' | sed 's/status: showcased/status: api-only/'; printf '    reason: "no demo yet"')"
+sb=$(sandbox "$API_ROW" 'val x = 1' '- `alpha-thing`')
+out=$(run "$sb"); code=$?
+if [ "$code" = 1 ] && printf '%s' "$out" | grep -q 'CAP-7'; then ok "C-7 api-only without planned_in fails naming CAP-7"; else bad "C-7 should fail with CAP-7 (exit $code): $out"; fi
+rm -rf "$sb"
+
+sb=$(sandbox "$(printf '%s\n    planned_in: KMPPT-1' "$API_ROW")" 'val x = 1' '- `alpha-thing`')
+out=$(run "$sb"); code=$?
+if [ "$code" = 0 ]; then ok "C-7b api-only with planned_in passes"; else bad "C-7b should pass (exit $code): $out"; fi
 rm -rf "$sb"
 
 [ "$rc" = 0 ] && echo "capability-coverage-canary: PASS" || echo "capability-coverage-canary: FAIL"

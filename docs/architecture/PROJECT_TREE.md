@@ -56,7 +56,7 @@
 
 | Area | Files | Page |
 |---|---:|---|
-| `scripts/` | 580 | [`scripts/`](tree/scripts.md) |
+| `scripts/` | 582 | [`scripts/`](tree/scripts.md) |
 | `tests/` | 30 | [`tests/`](tree/tests.md) |
 
 ## No page, and why

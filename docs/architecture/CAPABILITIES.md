@@ -8,11 +8,19 @@ or constructs infrastructure the core layers already own.
 
 The machine-readable source of truth is [`core/CAPABILITIES.yaml`](../../core/CAPABILITIES.yaml);
 `scripts/product-health/checks/capability-coverage.sh` verifies every row against the source (entry
-declares the symbol, every showcase still calls it, every `core/*` module is claimed) and that every
-id below is listed here. This page is the readable twin — same ids, same order.
+declares the symbol, every showcase still calls it, every `core/*` module is claimed, every public
+`core-base` source file is claimed by a row or declared plumbing, every `api-only` row names the story
+that gives it a showcase) and that every id below is listed here. This page is the readable twin —
+same ids, same order. `scripts/product-health/checks/core-base-utilization.sh` then asks the question
+from the other side: for every public `core-base` type, does anything outside its module call it? A
+type nothing calls must be an owned gap (`api-only` + `planned_in`) or declared plumbing.
 
 **Status** · `showcased` a demo exercises it top to bottom · `api-only` provided and tested, with a
-stated reason no demo calls it · `seam` a fork-owned extension point the template ships empty on purpose.
+stated reason no demo calls it and the Jira story (`planned_in`) that will — or `structural` when the
+template cannot show it · `seam` a fork-owned extension point the template ships empty on purpose.
+
+Rows marked **api-only → KMPPT-nnn** are the backlog of the core-base full-utilization epic
+(KMPPT-122): each becomes `showcased` when its Money Toolkit feature lands.
 
 ## The one shape every feature follows
 
@@ -48,6 +56,16 @@ A feature module depends on `core/data`, `core/store`, `core/model`, `core/domai
 | `submit-handler` | a simple mutation with Submitting / Submitted / Failed | `core-base/store` · `SubmitHandler` | showcased — `LoanDetailViewModel` |
 | `draft-submit` | a form that survives process death and offline | `core-base/store` · `DraftSubmitHandler` | showcased — `EditLoanViewModel` |
 | `offline-submit-replay` | replay pending drafts when online | `core-base/store` · `OfflineSubmitSyncer` | showcased — `EditLoanViewModel` |
+| `mutation-gateway` | may this write run now? (offline, blocked, confirm) with the reason | `core-base/store` · `MutationGateway` | showcased — `CloudTodoScreen` |
+| `conflict-inbox` | keep sync conflicts and let the user resolve them | `core-base/store` · `ConflictInbox` | showcased — `ConflictInboxViewModel` |
+| `batch-submit` | N payloads as one action — all-or-nothing or independent | `core-base/store` · `BatchSubmitHandler` | api-only → KMPPT-132 |
+| `form-draft-resume` | leave a form half-filled, come back to it | `core-base/store` · `FormDraftRepository` | api-only → KMPPT-133 |
+| `idempotent-submit` | retry a create without duplicating it | `core-base/store` · `IdempotencyKey` | api-only → KMPPT-138 |
+| `delete-sync` | delete now, propagate when online, reconcile | `core-base/store` · `DeleteSync` | api-only → KMPPT-138 |
+| `push-store` | realtime channel → store (insert / merge / delete) | `core-base/store` · `PushStoreAdapter` | api-only → KMPPT-136 |
+| `owner-scoped-store` | partition cached records by the signed-in owner | `core-base/store` · `OwnerScopedStore` | api-only → KMPPT-138 |
+| `freshness-bands` | fresh / aging / stale, rolled up to the worst | `core-base/store` · `FreshnessBand` | showcased — `RateHistoryScreen` |
+| `mutation-stream` | one stream carrying the list and its in-flight mutation | `core-base/store` · `ScreenWithMutationStream` | api-only → KMPPT-136 |
 | `mutable-store-bookkeeping` | write-through store with conflict bookkeeping | `core-base/database` · `BookkeeperDao` | showcased — `CloudTodoStore` |
 
 ## Persistence
@@ -59,6 +77,9 @@ A feature module depends on `core/data`, `core/store`, `core/model`, `core/domai
 | `key-value-preferences` | remember a flag / choice / token — NOT a table, NOT a store | `core/datastore` · `UserPreferencesRepository` | showcased — `UserDataRepositoryImpl` |
 | `fork-preferences` | add YOUR preferences beside the framework's | `core/datastore` · `ForkPreferencesRepository` | seam |
 | `device-scoped-state` | state that belongs to the device, not the user | `core/datastore` · `AppLockStore` | showcased — `AppLockController` |
+| `database-schema-codegen` | declare entity / DAO / converter; database, naming and key wired | `core-base/database` · `@DbEntity` | showcased — `CoinDetailEntity` |
+| `raw-sql` | a statement Room cannot express | `core-base/database` · `RawSqlConnection` | api-only → KMPPT-128 (prove or retire) |
+| `secure-settings` | encrypted key-value store + JSON helper | `core-base/datastore` · `SecureSettingsFactory` | showcased — `cmp-web` `Main` |
 | `sync-state-persistence` | remember when a sync last ran | `core-base/datastore` · `SyncStatePersister` | showcased — `DataSyncWorker` |
 
 ## Network
@@ -69,6 +90,10 @@ A feature module depends on `core/data`, `core/store`, `core/model`, `core/domai
 | `network-access-points` | declare an endpoint once in app-profile, read it typed | `core/network` · `AppAccessPoints` | showcased — `NetworkModule` |
 | `network-auth-header-showcase` | an API with a declared + runtime auth header | `core/network` · `FineractApi` | api-only |
 | `app-server-config` | resolve the backend instance a user talks to | `core/network` · `ServerInstanceApi` | api-only |
+| `access-point-registry` | the typed registry behind app-profile's access points | `core-base/network` · `AccessPointRegistry` | showcased — `NetworkModule` |
+| `auth-token-bridge` | stored credential → Authorization header; react to 401 | `core-base/network` · `AuthTokenSource` | showcased — `AuthTokenBridge` |
+| `dynamic-base-url` | re-point an origin at runtime | `core-base/network` · `DynamicBaseUrlPlugin` | showcased — `NetworkModule` |
+| `runtime-network-config` | user / developer server picker, persisted overrides | `core-base/network` · `NetworkConfigRepository` | api-only → KMPPT-140 |
 | `network-monitor` | know whether the device is online | `core-base/data` · `NetworkMonitorContract` | showcased — `CurrencyRatesViewModel` |
 
 ## Domain
@@ -79,6 +104,8 @@ A feature module depends on `core/data`, `core/store`, `core/model`, `core/domai
 | `pure-calculation` | a computation with no I/O | `core/domain` · `computeEmi` | showcased — `LoanCalcWizardViewModel` |
 | `repository-binding-codegen` | compose a repository, DI generated | `core-base/data` · `@RepositoryBinding` | showcased — `CryptoRepositoryImpl` |
 | `formatting` | money / dates / durations, locale-aware | `core/common` · `formatGrouped` | showcased — `HomeDashboard` |
+| `parcelize` | wizard state across process death, one annotation | `core-base/common` · `@Parcelize` | api-only → KMPPT-134 |
+| `base64-images` | a small image as a base64 data URI | `core-base/common` · `toBase64DataUri` | api-only → KMPPT-128 (prove or retire) |
 | `dispatchers` | a dispatcher without naming `Dispatchers.IO` | `core-base/common` · `DispatcherManager` | showcased — `UserLogoutManagerImpl` |
 
 ## Security
@@ -89,6 +116,11 @@ A feature module depends on `core/data`, `core/store`, `core/model`, `core/domai
 | `biometrics` | Face ID / fingerprint unlock | `core-base/security` · `BiometricAuthenticator` | showcased — `AppLockWiringModule` |
 | `app-lock-gate` | lock the app on return to foreground | `core/data` · `AppLockGate` | showcased — `AppLockViewModel`, `AppLockGateImpl` |
 | `session` | the signed-in session and its expiry | `core-base/security` · `SessionManager` | showcased — `AppLockGate` |
+| `security-gate` | gate the UI on lock state; deep-link validation, secure nav, certificate pins | `core-base/security` · `SecurityGate` | showcased — `AppLockGate` |
+| `passcode-lockout` | passcode hash, failed attempts, lockout countdown, wipe after N | `core-base/security` · `FailedAttemptTracker` | api-only → KMPPT-139 |
+| `tamper-detection` | rooted / debugger notice | `core-base/security` · `TamperDetector` | api-only → KMPPT-139 |
+| `secure-wipe` | erase every local trace and prove it | `core-base/security` · `SecureWiper` | api-only → KMPPT-139 |
+| `release-build-flag` | is this a release build? | `core-base/security` · `declareReleaseBuild` | showcased — `KoinExt` |
 | `field-encryption` | encrypt one column at rest | `core-base/crypto` · `FieldEncryptor` | showcased — `ChargeTypeConverters` |
 | `logout-purge` | wipe caches and drafts on sign-out | `core-base/store` · `StoreCacheManager` | showcased — `UserLogoutManagerImpl` |
 
@@ -98,6 +130,8 @@ A feature module depends on `core/data`, `core/store`, `core/model`, `core/domai
 |---|---|---|---|
 | `background-work` | work that outlives the screen | `core-base/sync` · `WorkScheduler` | showcased — `BillNotificationGateway`, `LoanReminderUseCase` |
 | `local-notifications` | post a local notification | `core-base/sync` · `NotificationWorker` | showcased — `ForkWorkerDeclarations` |
+| `sync-manager` | sync now, is one running, drain drafts | `core-base/sync` · `SyncManager` | showcased — `LoansModule` |
+| `notifier` | notify now / after / periodically from common code | `core-base/sync` · `Notifier` | api-only → KMPPT-135 |
 | `data-sync-worker` | refresh every Syncable repository in the background | `core/sync` · `DataSyncWorker` | showcased — `KoinExt` |
 | `syncable-repository` | take part in the background sync | `core-base/data` · `Syncable` | showcased — `CurrencyRepository` |
 
@@ -120,7 +154,8 @@ A feature module depends on `core/data`, `core/store`, `core/model`, `core/domai
 | `app-review` | ask for a store review | `core-base/platform` · `AppReviewManager` | showcased — `AppViewModel` |
 | `in-app-update` | prompt for / apply an update | `core-base/platform` · `AppUpdateManager` | showcased — `AppViewModel` |
 | `fork-platform-config` | tune a platform capability per fork | `core/platform` · `AppReviewConfig` | showcased — `AppViewModel` |
-| `platform-context` | the expect/actual app context | `core-base/platform` · `AppContext` | showcased — `LocalManagerProviders` |
+| `platform-context` | provide every platform manager to the composition once, from the expect/actual app context | `core-base/platform` · `LocalManagerProvider` | showcased — `SharedApp` |
+| `memory-pressure` | release caches on memory pressure | `core-base/platform` · `GarbageCollectionManager` | showcased — `AppViewModel` |
 
 ## UI
 
@@ -136,12 +171,35 @@ A feature module depends on `core/data`, `core/store`, `core/model`, `core/domai
 | `design-primitives` | cards, hero blocks, chips | `core-base/designsystem` · `AppCard` | showcased — `LoanDetailScreen` |
 | `brand-theme` | brand colours, type, spacing as tokens | `core/designsystem` · `KptTheme` | showcased — `ComposeApp` |
 | `localized-strings` | every string in composeResources, 20 locales | `feature/*/composeResources` | showcased — `feature/loans` |
+| `refreshable-screen` | pull to refresh a read stream, banner while cached content stays | `core-base/ui` · `RefreshableScreenContent` | api-only → KMPPT-136 |
+| `screen-state-cta` | an empty / error state that offers a next step | `core-base/ui` · `ScreenStateCta` | api-only → KMPPT-136 |
+| `data-freshness-indicator` | "updated 2 m ago · stale" chip bound to a freshness band | `core-base/ui` · `DataFreshnessIndicator` | api-only → KMPPT-131 |
+| `submit-button` | the one SubmitState-driven submit button | `core-base/ui` · `SubmitButton` | api-only → KMPPT-132 |
+| `form-draft-banner` | resume / discard banner for a saved form draft | `core-base/ui` · `FormDraftBanner` | api-only → KMPPT-133 |
+| `draft-picker` | list pending drafts; open, retry or discard | `core-base/ui` · `DraftPickerList` | showcased — `SyncAndDraftsPreview` |
+| `base-viewmodel` | ViewModel base: one-shot events, background bus, lifecycle effects | `core-base/ui` · `BaseViewModel` | showcased — `LoanDetailViewModel` |
+| `connectivity-banner` | offline banner inside the affected screen | `core-base/ui` · `KptConnectivityBanner` | showcased — `RootNavScreen` |
+| `gestures` | long-press / double-tap / multi-tap modifiers | `core-base/ui` · `detectLongPressGesture` | api-only → KMPPT-136 |
+| `app-info` | version, build, app name for About | `core-base/ui` · `AppInfo` | showcased — `SettingsScreen` |
+| `image-loading` | one Coil image loader, provided once | `core-base/ui` · `LocalImageLoaderProvider` | showcased — `SharedApp` |
+| `performance-signals` | first-draw + scroll-jank reporting | `core-base/ui` · `TrackScrollJank` | showcased — `JankStatsExtensions` (androidMain) |
+| `shared-element` | shared-element transition list ↔ detail | `core-base/ui` · `LocalSharedTransitionScope` | api-only → KMPPT-140 |
+| `top-app-bars` | small / centered / medium / large / search / profile / settings bars | `core-base/designsystem` · `KptTopAppBar` | showcased — `KptForkScaffold` |
+| `theme-tokens` | the token contract a brand theme fills | `core-base/designsystem` · `KptTheme` (core-base) | showcased — `core/designsystem` `KptTheme` |
+| `motion` | named motion specs + bounce / reveal / stagger animations | `core-base/designsystem` · `KptAnimationSpecs` | api-only → KMPPT-133 |
+| `charts` | bar / donut / sparkline geometry | `core-base/designsystem` · `BarGeometry` | showcased — `KptBarChart` |
+| `adaptive-layout` | window width class → compact / medium / expanded | `core-base/designsystem` · `WindowWidth` | showcased — `SecurityContent` (applock) |
+| `adaptive-panes` | list + detail side by side; supporting pane | `core-base/designsystem` · `AdaptiveListDetailPaneScaffold` | api-only → KMPPT-134 |
+| `adaptive-navigation-suite` | bar / rail / drawer by width | `core-base/designsystem` · `AdaptiveNavigationSuiteScaffold` | api-only → KMPPT-140 |
+| `grid-layouts` | grid, masonry, flow row / column, stack | `core-base/designsystem` · `KptGrid` | api-only → KMPPT-136 |
+| `component-dsl` | component contract + registry-driven renderer | `core-base/designsystem` · `KptComponent` | api-only → KMPPT-126 (keep-with-consumer or retire) |
 
 ## App shell
 
 | id | need | module · entry | status |
 |---|---|---|---|
 | `feature-destination` | put a feature's screens on the signed-in graph — annotate | `core-base/ui` · `@FeatureDestination` | showcased — `RatesNavigation` |
+| `screen-transitions` | push / stay / slide / root-push / shared-axis / fade-through per destination | `core-base/ui` · `composableWithPushTransitions` | showcased — `LoansNavigation` |
 | `feature-tab` | give a feature a bottom-nav tab — annotate | `core/ui` · `@FeatureTab` | showcased — `RatesTab` |
 | `tabs-seam` | decide which tabs the app has — including none | `cmp-navigation` · `ForkTabRegistry` | showcased — `AuthenticatedNavbarNavigationScreen` |
 | `features-seam` | wire cross-feature links | `cmp-navigation` · `ForkFeatureRegistry` | showcased — `AuthenticatedNavigation` |

@@ -44,6 +44,8 @@ import org.mobilenativefoundation.store.store5.StoreWriteRequest
  * @param gateway the single write door for policy-bearing mutations.
  * @param deleteSync the local-first delete, built once in `CloudTodoDataProviders` so the sync
  *   orchestrator retries the SAME tombstones this repository writes.
+ * @param listStore the owner-scoped list. Declared `scope = Owner`, so store-ksp hands this class a
+ *   `Store<Unit, …>` already wrapped in `OwnerScopedStore` — the owner is injected, not passed.
  */
 @RepositoryBinding(binds = CloudTodoRepository::class)
 class CloudTodoRepositoryImpl(
@@ -51,12 +53,20 @@ class CloudTodoRepositoryImpl(
     @FromStore(AppStoreIds.CloudTodoMutable) private val writeStore: MutableStore<CloudTodoKey, CloudTodo>,
     private val gateway: MutationGateway,
     private val deleteSync: DeleteSync<CloudTodoKey>,
+    @FromStore(AppStoreIds.CloudTodoList) private val listStore: Store<Unit, List<CloudTodo>>,
 ) : CloudTodoRepository {
 
     override fun todoStream(id: Int, scope: CoroutineScope): ScreenDataStream<CloudTodo> =
         readStore.asScreenStream(
             key = CloudTodoKey(id),
             cacheKey = AppCacheKeys.CloudTodo.item(id),
+            scope = scope,
+        )
+
+    override fun myTodosStream(scope: CoroutineScope): ScreenDataStream<List<CloudTodo>> =
+        listStore.asScreenStream(
+            key = Unit,
+            cacheKey = AppCacheKeys.CloudTodoList.LIST,
             scope = scope,
         )
 

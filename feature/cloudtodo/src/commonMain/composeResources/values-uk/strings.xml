@@ -42,4 +42,5 @@
     <string name="screens_cloudtodo_outcome_deleted_queued_title">Видалено · у черзі</string>
     <string name="screens_cloudtodo_outcome_deleted_queued_body">Одразу зникло з усіх локальних читань; мережеве видалення позначено й буде повторено після відновлення підключення.</string>
     <string name="screens_cloudtodo_outcome_reload_text">Перезавантажити з сервера</string>
+    <string name="screens_cloudtodo_my_todos_title">Мої завдання (за власником)</string>
 </resources>

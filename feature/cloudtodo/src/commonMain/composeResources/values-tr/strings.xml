@@ -42,4 +42,5 @@
     <string name="screens_cloudtodo_outcome_deleted_queued_title">Silindi · kuyrukta</string>
     <string name="screens_cloudtodo_outcome_deleted_queued_body">Her yerel okumadan anında kalktı; ağ silme işlemi not edildi ve bağlantı dönünce yeniden denenecek.</string>
     <string name="screens_cloudtodo_outcome_reload_text">Sunucudan yeniden yükle</string>
+    <string name="screens_cloudtodo_my_todos_title">Görevlerim (sahibe bağlı)</string>
 </resources>

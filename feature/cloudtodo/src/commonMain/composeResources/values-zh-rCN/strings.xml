@@ -42,4 +42,5 @@
     <string name="screens_cloudtodo_outcome_deleted_queued_title">已删除 · 已排队</string>
     <string name="screens_cloudtodo_outcome_deleted_queued_body">已立即从所有本地读取中移除；网络删除已记录，恢复连接后将重试。</string>
     <string name="screens_cloudtodo_outcome_reload_text">从服务器重新加载</string>
+    <string name="screens_cloudtodo_my_todos_title">我的待办（按所有者）</string>
 </resources>

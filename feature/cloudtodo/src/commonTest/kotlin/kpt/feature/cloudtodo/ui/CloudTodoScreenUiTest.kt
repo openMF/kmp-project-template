@@ -189,6 +189,25 @@ class CloudTodoScreenUiTest {
         waitUntil { onAllNodesWithTag(TestTags.CloudTodo.OUTCOME).fetchSemanticsNodes().isEmpty() }
     }
 
+    /** owner-scoped-store: the "My todos" list renders the signed-in owner's rows from its own stream. */
+    @Test
+    fun myTodosRendersTheOwnerScopedList() = runComposeUiTest {
+        val repo = FakeCloudTodoRepository()
+        setContent {
+            KptTheme {
+                CloudTodoScreen(
+                    onBackClick = {},
+                    onResolveConflict = {},
+                    viewModel = CloudTodoViewModel(repo),
+                )
+            }
+        }
+        onNodeWithTag(TestTags.CloudTodo.MY_TODOS).assertIsDisplayed()
+        waitUntil { onAllNodesWithTag(TestTags.CloudTodo.MY_TODO_PREFIX + "10").fetchSemanticsNodes().isNotEmpty() }
+        onNodeWithTag(TestTags.CloudTodo.MY_TODO_PREFIX + "10").assertIsDisplayed()
+        onNodeWithTag(TestTags.CloudTodo.MY_TODO_PREFIX + "11").assertIsDisplayed()
+    }
+
     @Test
     fun resolveActionIsAbsentOnNonConflictOutcomes() = runComposeUiTest {
         // Guards against offering "Resolve conflict" when there is no conflict to resolve.

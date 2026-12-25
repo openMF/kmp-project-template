@@ -42,4 +42,5 @@
     <string name="screens_cloudtodo_outcome_deleted_queued_title">Gelöscht · in Warteschlange</string>
     <string name="screens_cloudtodo_outcome_deleted_queued_body">Sofort aus jeder lokalen Ansicht entfernt; das Netzwerk-Löschen ist vorgemerkt und wird wiederholt, sobald wieder Verbindung besteht.</string>
     <string name="screens_cloudtodo_outcome_reload_text">Vom Server neu laden</string>
+    <string name="screens_cloudtodo_my_todos_title">Meine Aufgaben (besitzerbezogen)</string>
 </resources>

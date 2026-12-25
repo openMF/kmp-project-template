@@ -42,4 +42,5 @@
     <string name="screens_cloudtodo_outcome_deleted_queued_title">हटाया गया · कतार में</string>
     <string name="screens_cloudtodo_outcome_deleted_queued_body">हर स्थानीय रीड से तुरंत हट गया; नेटवर्क डिलीट दर्ज है और कनेक्टिविटी लौटने पर दोबारा कोशिश होगी।</string>
     <string name="screens_cloudtodo_outcome_reload_text">सर्वर से रीलोड करें</string>
+    <string name="screens_cloudtodo_my_todos_title">मेरे कार्य (स्वामी-सीमित)</string>
 </resources>

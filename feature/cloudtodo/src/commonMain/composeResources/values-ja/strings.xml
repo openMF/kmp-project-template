@@ -42,4 +42,5 @@
     <string name="screens_cloudtodo_outcome_deleted_queued_title">削除済み · 待機中</string>
     <string name="screens_cloudtodo_outcome_deleted_queued_body">ローカルの表示からは即座に消えました。ネットワークの削除は記録され、接続が戻ると再試行されます。</string>
     <string name="screens_cloudtodo_outcome_reload_text">サーバーから再読み込み</string>
+    <string name="screens_cloudtodo_my_todos_title">自分の ToDo（オーナー単位）</string>
 </resources>

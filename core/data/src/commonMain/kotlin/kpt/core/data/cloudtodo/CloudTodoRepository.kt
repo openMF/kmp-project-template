@@ -27,6 +27,15 @@ interface CloudTodoRepository {
      */
     fun todoStream(id: Int, scope: CoroutineScope): ScreenDataStream<CloudTodo>
 
+    /**
+     * The signed-in owner's todos — an OWNER-SCOPED read (`owner-scoped-store`): the store is keyed by
+     * the app's `CurrentOwner` behind the scenes, so this stream re-emits for the new owner when the
+     * demo account changes and never carries another owner's rows.
+     *
+     * @param scope scope the underlying Store shares — usually the ViewModel's.
+     */
+    fun myTodosStream(scope: CoroutineScope): ScreenDataStream<List<CloudTodo>>
+
     /** Flips `completed` and writes back through the MutableStore (Updater → server; Bookkeeper on failure). */
     suspend fun toggleCompleted(todo: CloudTodo)
 

@@ -42,4 +42,5 @@
     <string name="screens_cloudtodo_outcome_deleted_queued_title">Đã xóa · đang chờ</string>
     <string name="screens_cloudtodo_outcome_deleted_queued_body">Biến mất ngay khỏi mọi lượt đọc cục bộ; lệnh xóa trên mạng được ghi nhận và thử lại khi có kết nối.</string>
     <string name="screens_cloudtodo_outcome_reload_text">Tải lại từ máy chủ</string>
+    <string name="screens_cloudtodo_my_todos_title">Việc của tôi (theo chủ sở hữu)</string>
 </resources>

@@ -256,7 +256,7 @@ fun KptScaffold(
 ```
 App screen scaffold for a screen with a BACK affordance — the nav icon is always shown and `onNavigationIconClick` is required.
 
-<details><summary>Used in the template — <code>feature/cloudtodo/src/commonMain/kotlin/kpt/feature/cloudtodo/ui/CloudTodoScreen.kt:96</code></summary>
+<details><summary>Used in the template — <code>feature/cloudtodo/src/commonMain/kotlin/kpt/feature/cloudtodo/ui/CloudTodoScreen.kt:97</code></summary>
 
 ```kotlin
     val outcome by viewModel.lastOutcome.collectAsStateWithLifecycle()
@@ -275,7 +275,7 @@ fun KptScaffold(
 ```
 App screen scaffold whose back affordance is CONDITIONAL — pass `showNavigationIcon` when the same screen is reachable both as a tab root and as a pushed destination.
 
-<details><summary>Used in the template — <code>feature/cloudtodo/src/commonMain/kotlin/kpt/feature/cloudtodo/ui/CloudTodoScreen.kt:96</code></summary>
+<details><summary>Used in the template — <code>feature/cloudtodo/src/commonMain/kotlin/kpt/feature/cloudtodo/ui/CloudTodoScreen.kt:97</code></summary>
 
 ```kotlin
     val outcome by viewModel.lastOutcome.collectAsStateWithLifecycle()
@@ -294,7 +294,7 @@ fun KptScaffold(
 ```
 Fully slot-based scaffold: the caller supplies `topBar`, `bottomBar` and the FAB composables.
 
-<details><summary>Used in the template — <code>feature/cloudtodo/src/commonMain/kotlin/kpt/feature/cloudtodo/ui/CloudTodoScreen.kt:96</code></summary>
+<details><summary>Used in the template — <code>feature/cloudtodo/src/commonMain/kotlin/kpt/feature/cloudtodo/ui/CloudTodoScreen.kt:97</code></summary>
 
 ```kotlin
     val outcome by viewModel.lastOutcome.collectAsStateWithLifecycle()

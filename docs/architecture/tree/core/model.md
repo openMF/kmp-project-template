@@ -307,7 +307,7 @@ data class CloudTodo(
 ```
 A cloud-synced todo — the toolkit's MUTABLE (offline-write) Store5 archetype showcase.
 
-<details><summary>Used in the template — <code>feature/cloudtodo/src/commonMain/kotlin/kpt/feature/cloudtodo/ui/CloudTodoScreen.kt:99</code></summary>
+<details><summary>Used in the template — <code>feature/cloudtodo/src/commonMain/kotlin/kpt/feature/cloudtodo/ui/CloudTodoScreen.kt:100</code></summary>
 
 ```kotlin
         onNavigationIconClick = onBackClick,
@@ -762,16 +762,16 @@ data class ProfileInfo(
 ```
 What the profile screen displays. In the template this carries only the app's display name — the demo profile is a local, signed-out placeholder.
 
-<details><summary>Used in the template — <code>feature/profile/src/commonMain/kotlin/kpt/feature/profile/demo/ProfileDemoBody.kt:66</code></summary>
+<details><summary>Used in the template — <code>feature/profile/src/commonMain/kotlin/kpt/feature/profile/demo/ProfileDemoBody.kt:86</code></summary>
 
 ```kotlin
 @Composable
 private fun ProfileDemoContent(
     profile: ProfileInfo,
+    demoAccountIds: IntRange,
+    demoAccountId: Int,
+    onSelectDemoAccount: (Int) -> Unit,
     modifier: Modifier = Modifier,
-) {
-    val sp = MaterialTheme.spacing
-    Column(
 ```
 
 </details>

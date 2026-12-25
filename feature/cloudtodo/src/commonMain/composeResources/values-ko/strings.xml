@@ -42,4 +42,5 @@
     <string name="screens_cloudtodo_outcome_deleted_queued_title">삭제됨 · 대기 중</string>
     <string name="screens_cloudtodo_outcome_deleted_queued_body">모든 로컬 읽기에서 즉시 사라졌습니다. 네트워크 삭제는 기록되어 연결이 돌아오면 다시 시도합니다.</string>
     <string name="screens_cloudtodo_outcome_reload_text">서버에서 다시 불러오기</string>
+    <string name="screens_cloudtodo_my_todos_title">내 할 일 (소유자 범위)</string>
 </resources>

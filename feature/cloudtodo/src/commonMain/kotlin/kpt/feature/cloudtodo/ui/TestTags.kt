@@ -42,6 +42,12 @@ object TestTags {
         /** "Reload from server" on a deleted outcome — refreshes the read stream (jsonplaceholder never persists). */
         const val OUTCOME_RELOAD: String = "cloudtodo_outcome_reload"
 
+        /** The owner-scoped "My todos" section. */
+        const val MY_TODOS: String = "cloudtodo_my_todos"
+
+        /** One row of the owner-scoped list; suffixed with the todo id. */
+        const val MY_TODO_PREFIX: String = "cloudtodo_my_todo_"
+
         /**
          * The outcome banner, present only after a mutation resolves. Its absence is what a test asserts to prove a
          * write is still in flight.

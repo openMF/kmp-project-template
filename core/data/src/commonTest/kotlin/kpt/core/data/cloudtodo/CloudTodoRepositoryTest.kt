@@ -10,12 +10,21 @@
 package kpt.core.data.cloudtodo
 
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import kpt.core.base.store.mutation.BlockReason
 import kpt.core.base.store.mutation.MutationResult
 import kpt.core.base.store.mutation.delete.DeleteSync
+import kpt.core.base.store.scope.CurrentOwner
+import kpt.core.base.store.scope.OwnerScope
+import kpt.core.base.store.scope.OwnerScopedStore
+import kpt.core.base.store.screen.ScreenState
+import kpt.core.base.store.screen.ScreenStreamContext
 import kpt.core.data.cloudtodo.impl.CloudTodoRepositoryImpl
+import kpt.core.data.infra.InMemoryFetchedAtRepository
+import kpt.core.data.infra.onlineNetworkMonitor
 import kpt.core.data.infra.testMutationGateway
 import kpt.core.database.cloudtodo.CloudTodoDao
 import kpt.core.database.cloudtodo.CloudTodoEntity
@@ -23,9 +32,17 @@ import kpt.core.model.cloudtodo.CloudTodo
 import kpt.core.network.jsonplaceholder.api.JsonPlaceholderApi
 import kpt.core.network.jsonplaceholder.dto.CloudTodoDto
 import kpt.core.store.cloudtodo.impl.CloudTodoKey
+import kpt.core.store.cloudtodo.impl.provideCloudTodoListStore
 import kpt.core.store.cloudtodo.impl.provideCloudTodoReadStore
 import kpt.core.store.cloudtodo.impl.provideCloudTodoStore
+import org.koin.core.context.startKoin
+import org.koin.core.context.stopKoin
+import org.koin.dsl.module
 import org.mobilenativefoundation.store.store5.Bookkeeper
+import org.mobilenativefoundation.store.store5.StoreReadResponse
+import org.mobilenativefoundation.store.store5.StoreReadResponseOrigin
+import kotlin.test.AfterTest
+import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -51,7 +68,23 @@ class CloudTodoRepositoryTest {
     private val bookkeeper = FakeBookkeeper<CloudTodoKey>()
     private val deleteBookkeeper = FakeBookkeeper<CloudTodoKey>()
 
-    private fun repo(online: Boolean): CloudTodoRepositoryImpl {
+    // asScreenStream self-resolves its ScreenStreamContext from Koin, so a test that collects a
+    // stream registers the read-path infra bundle for the duration of the test.
+    @BeforeTest
+    fun startKoinForScreenStream() {
+        startKoin {
+            modules(
+                module {
+                    single { ScreenStreamContext(onlineNetworkMonitor(), InMemoryFetchedAtRepository()) }
+                },
+            )
+        }
+    }
+
+    @AfterTest
+    fun stopKoinAfterTest() = stopKoin()
+
+    private fun repo(online: Boolean, ownerId: Long = 1L): CloudTodoRepositoryImpl {
         val readStore = provideCloudTodoReadStore(api, dao)
         return CloudTodoRepositoryImpl(
             readStore = readStore,
@@ -64,7 +97,27 @@ class CloudTodoRepositoryTest {
                 isOnline = { online },
                 now = { 1L },
             ),
+            // In production store-ksp performs exactly this wrapping from `scope = Owner`.
+            listStore = OwnerScopedStore(
+                owner = CurrentOwner {
+                    flowOf(StoreReadResponse.Data(OwnerScope(ownerId), StoreReadResponseOrigin.SourceOfTruth))
+                },
+                byOwner = provideCloudTodoListStore(api),
+            ),
         )
+    }
+
+    // ─── owner-scoped-store ──────────────────────────────────────────────────
+
+    @Test
+    fun myTodos_areFetchedForTheSignedInOwnerOnly() = runTest {
+        val list = repo(online = true, ownerId = 2L).myTodosStream(backgroundScope)
+        val settled = list.state.first { it is ScreenState.Content<*> }
+
+        @Suppress("UNCHECKED_CAST")
+        val content = settled as ScreenState.Content<List<CloudTodo>>
+        assertEquals(listOf<Int?>(2), api.todosRequestedFor, "the owner is injected as the fetch key, never passed")
+        assertEquals(listOf("todo-2-a", "todo-2-b"), content.data.map { it.title })
     }
 
     @Test
@@ -151,8 +204,16 @@ private class FakeJsonPlaceholderApi : JsonPlaceholderApi {
     var failNextUpdate = false
     val idempotencyKeys = mutableListOf<String>()
     val deleted = mutableListOf<Int>()
+    val todosRequestedFor = mutableListOf<Int?>()
     override suspend fun getTodo(id: Int): CloudTodoDto =
         CloudTodoDto(id = id, title = "todo-$id", completed = false)
+    override suspend fun getTodos(userId: Int?): List<CloudTodoDto> {
+        todosRequestedFor += userId
+        return listOf(
+            CloudTodoDto(id = 10, title = "todo-$userId-a", completed = false, userId = userId ?: 0),
+            CloudTodoDto(id = 11, title = "todo-$userId-b", completed = true, userId = userId ?: 0),
+        )
+    }
     override suspend fun updateTodo(id: Int, todo: CloudTodoDto, idempotencyKey: String): CloudTodoDto {
         updateCalled = true
         idempotencyKeys += idempotencyKey

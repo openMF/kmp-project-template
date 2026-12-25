@@ -696,6 +696,9 @@ rules:
     owner: template
   - glob: "core/datastore/**/kpt/core/datastore/prefs/**"
     owner: template
+  # The demo "signed-in" owner (DemoAccountStore) behind CurrentOwner / owner-scoped stores.
+  - glob: "core/datastore/**/kpt/core/datastore/account/**"
+    owner: template
   # The fork-extension seam — template-owned so a sync keeps delivering upstream fixes.
   # MUST stay above the module catch-all below, which resolves `fork`.
   - glob: "core/datastore/**/kpt/core/datastore/config/**"

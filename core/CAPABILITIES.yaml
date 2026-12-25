@@ -290,9 +290,11 @@ capabilities:
     entry: core-base/store/src/commonMain/kotlin/kpt/core/base/store/scope/OwnerScopedStore.kt
     symbol: OwnerScopedStore
     docs: core/store/CONSUMPTION.md
-    status: api-only
-    reason: "the template has one implicit owner; household profiles in the Money Toolkit are the home"
-    planned_in: KMPPT-138
+    status: showcased
+    showcases:
+      - core/data/src/commonMain/kotlin/kpt/core/data/owner/DemoCurrentOwnerProviders.kt
+      - core/data/src/commonMain/kotlin/kpt/core/data/owner/DemoAccountRepository.kt
+      - core/store/src/commonMain/kotlin/kpt/core/store/cloudtodo/impl/CloudTodoStore.kt
     also_covers:
       - core-base/store/src/commonMain/kotlin/kpt/core/base/store/scope/OwnerKeyedStore.kt
       - core-base/store/src/commonMain/kotlin/kpt/core/base/store/scope/OwnerKey.kt

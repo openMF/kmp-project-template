@@ -37,6 +37,7 @@ import kpt.feature.cloudtodo.generated.resources.screens_cloudtodo_complete_onli
 import kpt.feature.cloudtodo.generated.resources.screens_cloudtodo_delete_text
 import kpt.feature.cloudtodo.generated.resources.screens_cloudtodo_detail_intro
 import kpt.feature.cloudtodo.generated.resources.screens_cloudtodo_detail_title
+import kpt.feature.cloudtodo.generated.resources.screens_cloudtodo_my_todos_title
 import kpt.feature.cloudtodo.generated.resources.screens_cloudtodo_outcome_applied_local_body
 import kpt.feature.cloudtodo.generated.resources.screens_cloudtodo_outcome_applied_local_title
 import kpt.feature.cloudtodo.generated.resources.screens_cloudtodo_outcome_applied_queued_body
@@ -135,6 +136,45 @@ fun CloudTodoScreen(
                     onResolveConflict = onResolveConflict,
                     onReload = viewModel::onReload,
                 )
+            }
+
+            // owner-scoped-store: the list is partitioned by the signed-in owner (CurrentOwner), so the
+            // Profile tab's demo-account switch re-streams it here with no parameter passed.
+            Text(
+                text = stringResource(Res.string.screens_cloudtodo_my_todos_title),
+                style = MaterialTheme.typography.titleSmall,
+                modifier = Modifier.testTag(TestTags.CloudTodo.MY_TODOS),
+            )
+            ScreenContent(
+                stream = viewModel.myTodos,
+                modifier = Modifier.weight(1f, fill = false),
+            ) { todos, _ ->
+                MyTodosList(todos = todos)
+            }
+        }
+    }
+}
+
+/** The owner's todos, one compact row each — the visible half of the owner partition. */
+@Composable
+internal fun MyTodosList(todos: List<CloudTodo>) {
+    val sp = MaterialTheme.spacing
+    Column(verticalArrangement = Arrangement.spacedBy(sp.xs)) {
+        todos.forEach { todo ->
+            Row(
+                modifier = Modifier.fillMaxWidth().testTag(TestTags.CloudTodo.MY_TODO_PREFIX + todo.id),
+                horizontalArrangement = Arrangement.spacedBy(sp.sm),
+            ) {
+                Text(
+                    text = if (todo.completed) {
+                        stringResource(Res.string.screens_cloudtodo_status_completed)
+                    } else {
+                        stringResource(Res.string.screens_cloudtodo_status_not_completed)
+                    },
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Text(text = todo.title, style = MaterialTheme.typography.bodySmall)
             }
         }
     }

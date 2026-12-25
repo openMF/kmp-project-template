@@ -98,6 +98,20 @@ enum class StoreScope
 ```
 Whose records a `@StoreProvider` serves — the records-scoping facet that makes owner-partitioning the default, out-of-box behaviour for owned-record stores rather than a per-store hand-wiring.
 
+<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/cloudtodo/impl/CloudTodoStore.kt:68</code></summary>
+
+```kotlin
+ * per-owner partition is the point, and `cloud_todos` (the detail SoT) carries no owner column.
+ */
+@StoreProvider(id = "cloudTodoList", scope = StoreScope.Owner)
+@CacheKey(name = "LIST", key = "cloudTodo:list")
+fun provideCloudTodoListStore(api: JsonPlaceholderApi): Store<OwnerScope, List<CloudTodo>> =
+    StoreFactory.createMemoryStore(
+        fetcher = Fetcher.of { scope: OwnerScope -> api.getTodos(scope.ownerId?.toInt()).map { it.toDomain() } },
+```
+
+</details>
+
 ```kotlin
 annotation class CacheKey(
 ```
@@ -699,16 +713,15 @@ interface MutationGateway
 ```
 The single WRITE door for every mutation in the app.
 
-<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/cloudtodo/impl/CloudTodoRepositoryImpl.kt:52</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/cloudtodo/impl/CloudTodoRepositoryImpl.kt:54</code></summary>
 
 ```kotlin
     @FromStore(AppStoreIds.CloudTodo) private val readStore: Store<CloudTodoKey, CloudTodo>,
     @FromStore(AppStoreIds.CloudTodoMutable) private val writeStore: MutableStore<CloudTodoKey, CloudTodo>,
     private val gateway: MutationGateway,
     private val deleteSync: DeleteSync<CloudTodoKey>,
+    @FromStore(AppStoreIds.CloudTodoList) private val listStore: Store<Unit, List<CloudTodo>>,
 ) : CloudTodoRepository {
-
-    override fun todoStream(id: Int, scope: CoroutineScope): ScreenDataStream<CloudTodo> =
 ```
 
 </details>
@@ -723,7 +736,7 @@ sealed interface MutationPolicy
 ```
 How a mutation reaches the network relative to the local write. Two policies only — "optimistic" already means queue-and-retry; there is no separate queue-only mode.
 
-<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/cloudtodo/impl/CloudTodoRepositoryImpl.kt:84</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/cloudtodo/impl/CloudTodoRepositoryImpl.kt:94</code></summary>
 
 ```kotlin
             key = CloudTodoKey(todo.id),
@@ -742,7 +755,7 @@ sealed interface MutationResult<out T>
 ```
 The exhaustive outcome of a mutation. The caller (ViewModel) must handle every arm, so an offline write or a conflict can never be silently swallowed.
 
-<details><summary>Used in the template — <code>feature/cloudtodo/src/commonMain/kotlin/kpt/feature/cloudtodo/ui/CloudTodoViewModel.kt:107</code></summary>
+<details><summary>Used in the template — <code>feature/cloudtodo/src/commonMain/kotlin/kpt/feature/cloudtodo/ui/CloudTodoViewModel.kt:113</code></summary>
 
 ```kotlin
  * result arm must not compile until it has somewhere to render.
@@ -761,7 +774,7 @@ enum class BlockReason
 ```
 Why an `MutationPolicy.OnlineRequired` mutation was `MutationResult.Blocked`.
 
-<details><summary>Used in the template — <code>feature/cloudtodo/src/commonMain/kotlin/kpt/feature/cloudtodo/ui/CloudTodoScreen.kt:276</code></summary>
+<details><summary>Used in the template — <code>feature/cloudtodo/src/commonMain/kotlin/kpt/feature/cloudtodo/ui/CloudTodoScreen.kt:316</code></summary>
 
 ```kotlin
     MutationOutcome.AppliedQueued -> stringResource(Res.string.screens_cloudtodo_outcome_applied_queued_body)
@@ -1192,12 +1205,13 @@ data class OwnerScope(
 ```
 WHOSE records a scoped store should read — the key of an owner-partitioned `Store<OwnerScope, T>`. `ownerId` `null` means UNSCOPED: a principal entitled to the whole set (an office-level or admin user).
 
-<details><summary>Used in the template — <code>core-base/store/src/commonMain/kotlin/kpt/core/base/store/scope/CurrentOwner.kt:35</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/owner/DemoCurrentOwnerProviders.kt:36</code></summary>
 
 ```kotlin
-fun interface CurrentOwner {
-    /** The signed-in owner, re-emitted on every change. See the fail-closed contract above. */
-    fun scope(): Flow<StoreReadResponse<OwnerScope>>
+fun provideCurrentOwner(demoAccounts: DemoAccountStore): CurrentOwner = CurrentOwner {
+    demoAccounts.accountId.map { id ->
+        StoreReadResponse.Data(OwnerScope(id.toLong()), StoreReadResponseOrigin.SourceOfTruth)
+    }
 }
 ```
 
@@ -1210,16 +1224,16 @@ class OwnerScopedStore<T : Any>(
 ```
 Presents an owner-partitioned `Store` as an unscoped `Store<Unit, T>`, injecting the signed-in owner from `CurrentOwner` as the inner store's key.
 
-<details><summary>Used in the template — <code>core-base/store/src/commonTest/kotlin/kpt/core/base/store/scope/OwnerScopedStoreTest.kt:76</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonTest/kotlin/kpt/core/data/cloudtodo/CloudTodoRepositoryTest.kt:101</code></summary>
 
 ```kotlin
-    fun aResolvedOfficerReadsOnlyTheirOwnRows() = runTest {
-        val inner = FakeOwnerStore(mapOf(5L to "officer-5 clients"))
-        val store = OwnerScopedStore(ownerEmitting(data(OwnerScope(5L))), inner)
-
-        store.stream(StoreReadRequest.cached(Unit, refresh = false)).test {
-            firstData("officer-5 clients")(awaitItem())
-            cancelAndIgnoreRemainingEvents()
+            ),
+            // In production store-ksp performs exactly this wrapping from `scope = Owner`.
+            listStore = OwnerScopedStore(
+                owner = CurrentOwner {
+                    flowOf(StoreReadResponse.Data(OwnerScope(ownerId), StoreReadResponseOrigin.SourceOfTruth))
+                },
+                byOwner = provideCloudTodoListStore(api),
 ```
 
 </details>
@@ -2553,5 +2567,5 @@ Why a write did not land, for a FAILED draft. `reasonOf` extracts the server's o
 
 ---
 
-_78 type(s), 142 function(s)/property(ies); 205 carry KDoc at source; 25 authored example(s); 87 live call site(s)._
+_78 type(s), 142 function(s)/property(ies); 205 carry KDoc at source; 25 authored example(s); 88 live call site(s)._
 <!-- api-docs:end -->

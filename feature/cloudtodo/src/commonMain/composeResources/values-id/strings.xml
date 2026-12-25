@@ -42,4 +42,5 @@
     <string name="screens_cloudtodo_outcome_deleted_queued_title">Dihapus · antre</string>
     <string name="screens_cloudtodo_outcome_deleted_queued_body">Langsung hilang dari semua pembacaan lokal; penghapusan jaringan ditandai dan dicoba lagi saat koneksi kembali.</string>
     <string name="screens_cloudtodo_outcome_reload_text">Muat ulang dari server</string>
+    <string name="screens_cloudtodo_my_todos_title">Tugas saya (berbasis pemilik)</string>
 </resources>

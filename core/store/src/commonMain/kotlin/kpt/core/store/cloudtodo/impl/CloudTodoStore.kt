@@ -12,8 +12,10 @@ package kpt.core.store.cloudtodo.impl
 import kotlinx.coroutines.flow.map
 import kpt.core.base.store.annotation.CacheKey
 import kpt.core.base.store.annotation.StoreProvider
+import kpt.core.base.store.annotation.StoreScope
 import kpt.core.base.store.infra.ConflictStrategy
 import kpt.core.base.store.infra.StoreFactory
+import kpt.core.base.store.scope.OwnerScope
 import kpt.core.database.cloudtodo.CloudTodoDao
 import kpt.core.database.cloudtodo.CloudTodoEntity
 import kpt.core.database.cloudtodo.toDomain
@@ -52,6 +54,23 @@ fun provideCloudTodoReadStore(
         deleteAll = { dao.deleteAll() },
     ),
 )
+
+/**
+ * cloud-todo OWNER-SCOPED list — the `owner-scoped-store` showcase. `scope = Owner` makes store-ksp
+ * bind this `Store<OwnerScope, List<CloudTodo>>` behind an `OwnerScopedStore` that injects the app's
+ * `CurrentOwner` as the key, so the repository reads an ordinary `Store<Unit, List<CloudTodo>>` and
+ * never sees, passes or can forge the owner. Store5 partitions the cache per [OwnerScope]: switching
+ * the demo account on the Profile tab re-streams this list for the new owner, and a sign-out purge
+ * never shows the previous owner's rows. `OwnerScope(null)` (a principal entitled to the whole set)
+ * fetches every todo; a concrete owner fetches `GET /todos?userId={id}`. Memory-only on purpose — the
+ * per-owner partition is the point, and `cloud_todos` (the detail SoT) carries no owner column.
+ */
+@StoreProvider(id = "cloudTodoList", scope = StoreScope.Owner)
+@CacheKey(name = "LIST", key = "cloudTodo:list")
+fun provideCloudTodoListStore(api: JsonPlaceholderApi): Store<OwnerScope, List<CloudTodo>> =
+    StoreFactory.createMemoryStore(
+        fetcher = Fetcher.of { scope: OwnerScope -> api.getTodos(scope.ownerId?.toInt()).map { it.toDomain() } },
+    )
 
 /**
  * cloud-todo — the toolkit's **MUTABLE (offline-write) Store5 archetype** showcase, and the only

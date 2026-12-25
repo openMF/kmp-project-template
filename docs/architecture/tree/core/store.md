@@ -46,10 +46,10 @@ serves is the S5-2 split-read defect (`vm-stream-idiom.sh` VS-4). The seams a fo
 (domain error → user copy). End-to-end: [`cross-cutting/store-architecture.md`](../../cross-cutting/store-architecture.md);
 the ViewModel/screen half: [`core/store-implementation.md`](store-implementation.md).
 
-<!-- api-docs:begin module=core/store sha=2a4284454b017e8b96364ae3c59894100042be6c -->
+<!-- api-docs:begin module=core/store sha=a482f9f7c9ae3daa4030caca12c2b8f40fca876b -->
 ## API reference
 
-_Generated from `core/store` at tree `2a4284454b01` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/store` at tree `a482f9f7c9ae` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/store/src/commonMain/kotlin/kpt/core/store/alerts/impl/AlertMappers.kt`
@@ -172,7 +172,7 @@ class CloudTodoConflictResolver(
 ```
 The named conflict surface for the cloud-todo MUTABLE archetype (S5-CONFLICT).
 
-<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/cloudtodo/impl/CloudTodoStore.kt:82</code></summary>
+<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/cloudtodo/impl/CloudTodoStore.kt:101</code></summary>
 
 ```kotlin
     bookkeeper: Bookkeeper<CloudTodoKey>,
@@ -193,7 +193,7 @@ class CloudTodoIdempotency
 ```
 One idempotency key per in-flight cloud-todo write — the `idempotent-submit` showcase. The contract `IdempotencyKey` documents: generate ONE key per user intent and send the SAME key on every retry of that intent.
 
-<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/cloudtodo/impl/CloudTodoStore.kt:83</code></summary>
+<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/cloudtodo/impl/CloudTodoStore.kt:102</code></summary>
 
 ```kotlin
 ): MutableStore<CloudTodoKey, CloudTodo> {
@@ -234,6 +234,11 @@ fun provideCloudTodoBookkeeper(dao: BookkeeperDao): Bookkeeper<CloudTodoKey> =
 fun provideCloudTodoReadStore(
 ```
 cloud-todo READ store (`createStore`) — the offline-first read half of the MUTABLE archetype.
+
+```kotlin
+fun provideCloudTodoListStore(api: JsonPlaceholderApi): Store<OwnerScope, List<CloudTodo>> =
+```
+cloud-todo OWNER-SCOPED list — the `owner-scoped-store` showcase.
 
 ```kotlin
 fun provideCloudTodoStore(
@@ -596,5 +601,5 @@ Per-item WRITE store for the watchlist (keyed by coin id).
 
 ---
 
-_12 type(s), 44 function(s)/property(ies); 56 carry KDoc at source; 4 authored example(s); 12 live call site(s)._
+_12 type(s), 45 function(s)/property(ies); 57 carry KDoc at source; 4 authored example(s); 12 live call site(s)._
 <!-- api-docs:end -->

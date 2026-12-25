@@ -42,4 +42,5 @@
     <string name="screens_cloudtodo_outcome_deleted_queued_title">ลบแล้ว · รอคิว</string>
     <string name="screens_cloudtodo_outcome_deleted_queued_body">หายไปจากการอ่านในเครื่องทุกจุดทันที การลบบนเครือข่ายถูกบันทึกไว้และจะลองใหม่เมื่อการเชื่อมต่อกลับมา</string>
     <string name="screens_cloudtodo_outcome_reload_text">โหลดใหม่จากเซิร์ฟเวอร์</string>
+    <string name="screens_cloudtodo_my_todos_title">รายการของฉัน (ผูกกับเจ้าของ)</string>
 </resources>

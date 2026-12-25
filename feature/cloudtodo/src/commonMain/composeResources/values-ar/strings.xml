@@ -42,4 +42,5 @@
     <string name="screens_cloudtodo_outcome_deleted_queued_title">تم الحذف · في قائمة الانتظار</string>
     <string name="screens_cloudtodo_outcome_deleted_queued_body">أُزيل فورًا من كل قراءة محلية؛ حذف الشبكة مسجّل وسيُعاد عند عودة الاتصال.</string>
     <string name="screens_cloudtodo_outcome_reload_text">إعادة التحميل من الخادم</string>
+    <string name="screens_cloudtodo_my_todos_title">مهامي (مرتبطة بالمالك)</string>
 </resources>

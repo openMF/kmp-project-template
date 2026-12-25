@@ -28,10 +28,10 @@ _Authored prose below this marker is preserved by the scaffolder._
 point is enough to put its host on the web relay allowlist. How the relay works and when to choose
 `direct`: [`core-base/network`](../core-base/network.md#web-cors--relay-by-default-direct-as-an-opt-in).
 
-<!-- api-docs:begin module=core/network sha=e3dbc5c55e9030b07d8dae26343dcd362146bbd5 -->
+<!-- api-docs:begin module=core/network sha=565ab860b3a772d773bcae7907bf454367aed501 -->
 ## API reference
 
-_Generated from `core/network` at tree `e3dbc5c55e90` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/network` at tree `565ab860b3a7` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/network/src/commonMain/kotlin/kpt/core/network/coingecko/api/CoinGeckoApi.kt`
@@ -519,6 +519,7 @@ fun provideCloudTodoDeleteSync(
 </details>
 
 - `suspend fun getTodo(@Path("id") id: Int): CloudTodoDto` — One todo by id.
+- `suspend fun getTodos(@Query("userId") userId: Int?): List<CloudTodoDto>` — One owner's todos (`GET /todos?userId={userId}`), or every todo when `userId` is null — the owner-scoped list's fetcher, keyed by the signed-in `OwnerScope`.
 - `suspend fun updateTodo(` — Write-back (`PUT /todos/{id}`) — jsonplaceholder echoes the body as if persisted.
 - `suspend fun deleteTodo(@Path("id") id: Int)` — Remote delete (`DELETE /todos/{id}`) — jsonplaceholder answers 200 and forgets; it never persists.
 
@@ -529,16 +530,16 @@ data class CloudTodoDto(
 ```
 Wire shape for jsonplaceholder `/todos`.
 
-<details><summary>Used in the template — <code>core/data/src/commonTest/kotlin/kpt/core/data/cloudtodo/CloudTodoRepositoryTest.kt:154</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonTest/kotlin/kpt/core/data/cloudtodo/CloudTodoRepositoryTest.kt:208</code></summary>
 
 ```kotlin
-    val idempotencyKeys = mutableListOf<String>()
     val deleted = mutableListOf<Int>()
+    val todosRequestedFor = mutableListOf<Int?>()
     override suspend fun getTodo(id: Int): CloudTodoDto =
         CloudTodoDto(id = id, title = "todo-$id", completed = false)
-    override suspend fun updateTodo(id: Int, todo: CloudTodoDto, idempotencyKey: String): CloudTodoDto {
-        updateCalled = true
-        idempotencyKeys += idempotencyKey
+    override suspend fun getTodos(userId: Int?): List<CloudTodoDto> {
+        todosRequestedFor += userId
+        return listOf(
 ```
 
 </details>
@@ -685,5 +686,5 @@ Custom serializer that destructures the World Bank's `[metadata, observations[]]
 
 ---
 
-_32 type(s), 38 function(s)/property(ies); 59 carry KDoc at source; 3 authored example(s); 25 live call site(s)._
+_32 type(s), 39 function(s)/property(ies); 60 carry KDoc at source; 3 authored example(s); 25 live call site(s)._
 <!-- api-docs:end -->

@@ -42,4 +42,5 @@
     <string name="screens_cloudtodo_outcome_deleted_queued_title">Supprimé · en attente</string>
     <string name="screens_cloudtodo_outcome_deleted_queued_body">Retiré aussitôt de chaque lecture locale ; la suppression réseau est mémorisée et réessayée au retour de la connexion.</string>
     <string name="screens_cloudtodo_outcome_reload_text">Recharger depuis le serveur</string>
+    <string name="screens_cloudtodo_my_todos_title">Mes tâches (limitées au propriétaire)</string>
 </resources>

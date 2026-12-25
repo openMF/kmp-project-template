@@ -42,4 +42,5 @@
     <string name="screens_cloudtodo_outcome_deleted_queued_title">Удалено · в очереди</string>
     <string name="screens_cloudtodo_outcome_deleted_queued_body">Сразу исчезло из всех локальных чтений; сетевое удаление помечено и будет повторено при восстановлении связи.</string>
     <string name="screens_cloudtodo_outcome_reload_text">Перезагрузить с сервера</string>
+    <string name="screens_cloudtodo_my_todos_title">Мои задачи (по владельцу)</string>
 </resources>

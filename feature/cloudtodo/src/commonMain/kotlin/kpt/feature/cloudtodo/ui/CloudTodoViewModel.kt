@@ -43,6 +43,12 @@ class CloudTodoViewModel(
     /** Read side — CACHE_FIRST_SWR stream over the read Store (shares `cloud_todos` with the write store). */
     val todo: ScreenDataStream<CloudTodo> = repository.todoStream(DEMO_TODO_ID, viewModelScope)
 
+    /**
+     * The signed-in owner's todos (`owner-scoped-store`): the store is keyed by the app's `CurrentOwner`
+     * behind the scenes, so switching the demo account on the Profile tab re-streams this list.
+     */
+    val myTodos: ScreenDataStream<List<CloudTodo>> = repository.myTodosStream(viewModelScope)
+
     private val _lastOutcome = MutableStateFlow<MutationOutcome?>(null)
 
     /** Last write outcome. Rendered verbatim so every [MutationResult] arm is observable on device. */

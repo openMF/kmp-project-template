@@ -42,4 +42,5 @@
     <string name="screens_cloudtodo_outcome_deleted_queued_title">Verwijderd · in wachtrij</string>
     <string name="screens_cloudtodo_outcome_deleted_queued_body">Direct uit elke lokale weergave verdwenen; het netwerkverwijderen is genoteerd en wordt opnieuw geprobeerd zodra er weer verbinding is.</string>
     <string name="screens_cloudtodo_outcome_reload_text">Opnieuw laden van server</string>
+    <string name="screens_cloudtodo_my_todos_title">Mijn taken (eigenaargebonden)</string>
 </resources>

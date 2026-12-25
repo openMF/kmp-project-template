@@ -42,4 +42,5 @@
     <string name="screens_cloudtodo_outcome_deleted_queued_title">Excluído · na fila</string>
     <string name="screens_cloudtodo_outcome_deleted_queued_body">Sumiu de toda leitura local na hora; a exclusão na rede ficou marcada e será repetida quando a conexão voltar.</string>
     <string name="screens_cloudtodo_outcome_reload_text">Recarregar do servidor</string>
+    <string name="screens_cloudtodo_my_todos_title">Minhas tarefas (por proprietário)</string>
 </resources>

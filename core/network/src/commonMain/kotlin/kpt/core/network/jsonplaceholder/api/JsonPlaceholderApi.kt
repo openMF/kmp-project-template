@@ -15,6 +15,7 @@ import de.jensklingenberg.ktorfit.http.GET
 import de.jensklingenberg.ktorfit.http.Header
 import de.jensklingenberg.ktorfit.http.PUT
 import de.jensklingenberg.ktorfit.http.Path
+import de.jensklingenberg.ktorfit.http.Query
 import kpt.core.base.network.annotation.ApiBinding
 import kpt.core.network.jsonplaceholder.dto.CloudTodoDto
 
@@ -34,6 +35,13 @@ interface JsonPlaceholderApi {
      */
     @GET("todos/{id}")
     suspend fun getTodo(@Path("id") id: Int): CloudTodoDto
+
+    /**
+     * One owner's todos (`GET /todos?userId={userId}`), or every todo when [userId] is null — the
+     * owner-scoped list's fetcher, keyed by the signed-in `OwnerScope`.
+     */
+    @GET("todos")
+    suspend fun getTodos(@Query("userId") userId: Int?): List<CloudTodoDto>
 
     /**
      * Write-back (`PUT /todos/{id}`) — jsonplaceholder echoes the body as if persisted.

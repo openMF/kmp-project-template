@@ -42,4 +42,5 @@
     <string name="screens_cloudtodo_outcome_deleted_queued_title">Eliminado · en cola</string>
     <string name="screens_cloudtodo_outcome_deleted_queued_body">Desapareció de toda lectura local al instante; la eliminación en red queda marcada y se reintenta cuando vuelve la conectividad.</string>
     <string name="screens_cloudtodo_outcome_reload_text">Recargar del servidor</string>
+    <string name="screens_cloudtodo_my_todos_title">Mis tareas (por propietario)</string>
 </resources>

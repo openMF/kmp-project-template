@@ -57,6 +57,19 @@ class FakeCloudTodoRepository(
     override fun todoStream(id: Int, scope: CoroutineScope): ScreenDataStream<CloudTodo> =
         screenDataStreamForTesting(state = stateFlow, refreshTrigger = refreshTrigger)
 
+    /** The owner-scoped list the screen renders under "My todos" — two rows for the demo owner by default. */
+    val myTodos = MutableStateFlow<ScreenState<List<CloudTodo>>>(
+        ScreenState.Content(
+            listOf(
+                CloudTodo(id = 10, title = "mine-a", completed = false),
+                CloudTodo(id = 11, title = "mine-b", completed = true),
+            ),
+        ),
+    )
+
+    override fun myTodosStream(scope: CoroutineScope): ScreenDataStream<List<CloudTodo>> =
+        screenDataStreamForTesting(state = myTodos)
+
     override suspend fun toggleCompleted(todo: CloudTodo) {
         toggled += todo
     }

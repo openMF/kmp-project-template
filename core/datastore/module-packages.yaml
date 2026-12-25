@@ -53,6 +53,7 @@ module: datastore
 
 # Kept by a clean fork, full-copied by a sync.
 template:
+  - { id: account, status: exists }         # DemoAccountStore — the demo "signed-in" owner behind CurrentOwner
   - { id: config, status: exists }          # the fork-extension seam — see config/README.md
   - { id: di,    status: exists }           # DatastoreModule + the ForkDatastoreModule fork seam
   - { id: prefs, status: exists }           # user + project preference repositories

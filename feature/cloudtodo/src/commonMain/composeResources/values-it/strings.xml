@@ -42,4 +42,5 @@
     <string name="screens_cloudtodo_outcome_deleted_queued_title">Eliminato · in coda</string>
     <string name="screens_cloudtodo_outcome_deleted_queued_body">Sparito subito da ogni lettura locale; la cancellazione di rete è annotata e riprovata al ritorno della connessione.</string>
     <string name="screens_cloudtodo_outcome_reload_text">Ricarica dal server</string>
+    <string name="screens_cloudtodo_my_todos_title">Le mie attività (per proprietario)</string>
 </resources>

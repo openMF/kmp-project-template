@@ -29,6 +29,8 @@ import kpt.core.base.store.screen.ExperimentalScreenDataStreamTestingApi
 import kpt.core.base.store.screen.ScreenDataStream
 import kpt.core.base.store.screen.ScreenState
 import kpt.core.base.store.screen.screenDataStreamForTesting
+import kpt.core.data.security.DeviceIntegrity
+import kpt.core.data.security.DeviceIntegritySnapshot
 import kpt.core.data.user.UserDataRepository
 import kpt.core.model.user.DarkThemeConfig
 import kpt.core.model.user.LanguageConfig
@@ -61,6 +63,9 @@ import kotlin.test.assertTrue
 class SettingsViewModelTest {
 
     private val dispatcher = StandardTestDispatcher()
+
+    /** Nothing detected on the test device. */
+    private val cleanDevice = DeviceIntegrity { DeviceIntegritySnapshot.Clean }
 
     private class RecordingAnalytics : AnalyticsHelper {
         val events = mutableListOf<String>()
@@ -167,7 +172,7 @@ class SettingsViewModelTest {
 
     @Test
     fun projectsEachPreferenceOntoItsOwnField() = runTest(dispatcher) {
-        val vm = SettingsViewModel(FakeUserDataRepository(seed), RecordingAnalytics())
+        val vm = SettingsViewModel(FakeUserDataRepository(seed), RecordingAnalytics(), cleanDevice)
 
         val state = vm.settings.state.first { it !is ScreenState.Loading }
         val settings = assertIs<ScreenState.Content<UserEditableSettings>>(state).data
@@ -189,6 +194,7 @@ class SettingsViewModelTest {
         val vm = SettingsViewModel(
             FakeUserDataRepository(seed, stateFlowOverride = MutableStateFlow(ScreenState.Error(boom))),
             RecordingAnalytics(),
+            cleanDevice,
         )
 
         val state = vm.settings.state.first { it !is ScreenState.Loading }
@@ -201,7 +207,7 @@ class SettingsViewModelTest {
         val trigger = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
         val seen = mutableListOf<Unit>()
         val repo = FakeUserDataRepository(seed, refreshTrigger = trigger)
-        val vm = SettingsViewModel(repo, RecordingAnalytics())
+        val vm = SettingsViewModel(repo, RecordingAnalytics(), cleanDevice)
         backgroundScope.launch { trigger.collect { seen += it } }
         // runCurrent(), not advanceUntilIdle(): the latter leaves the collector unstarted, so the
         // trigger has zero subscribers and a replay-0 tryEmit is silently dropped.
@@ -223,7 +229,7 @@ class SettingsViewModelTest {
         // Distinct arms: a collapsed `when` that routed UpdateLanguage to setThemeBrand would
         // type-check (both are single-arg enum setters) and silently change the wrong preference.
         val repo = FakeUserDataRepository(seed)
-        val vm = SettingsViewModel(repo, RecordingAnalytics())
+        val vm = SettingsViewModel(repo, RecordingAnalytics(), cleanDevice)
 
         vm.updateThemeBrand(ThemeBrand.DEFAULT)
         vm.updateDarkThemeConfig(DarkThemeConfig.LIGHT)
@@ -240,7 +246,7 @@ class SettingsViewModelTest {
     @Test
     fun everyPreferenceWriteIsAnalyticsTracked() = runTest(dispatcher) {
         val analytics = RecordingAnalytics()
-        val vm = SettingsViewModel(FakeUserDataRepository(seed), analytics)
+        val vm = SettingsViewModel(FakeUserDataRepository(seed), analytics, cleanDevice)
 
         vm.updateThemeBrand(ThemeBrand.DEFAULT)
         vm.updateDarkThemeConfig(DarkThemeConfig.LIGHT)
@@ -264,7 +270,7 @@ class SettingsViewModelTest {
         // A withdrawal logged as an analytics event would be processing the user just refused.
         val repo = FakeUserDataRepository(seed)
         val analytics = RecordingAnalytics()
-        val vm = SettingsViewModel(repo, analytics)
+        val vm = SettingsViewModel(repo, analytics, cleanDevice)
 
         vm.updateAnalyticsConsent(false)
         vm.updateCrashReportingConsent(true)

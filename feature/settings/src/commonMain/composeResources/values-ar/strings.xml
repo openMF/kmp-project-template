@@ -75,4 +75,7 @@
     <!-- App lock (KMPPT-106) -->
     <string name="feature_settings_app_lock_row">قفل التطبيق</string>
     <string name="feature_settings_app_lock_row_description">رمز المرور وفتح القفل بالقياسات الحيوية</string>
+    <string name="feature_settings_privacy_integrity_title">تنبيه أمان الجهاز</string>
+    <string name="feature_settings_privacy_device_compromised">يبدو أن هذا الجهاز يعمل بصلاحيات الروت أو الجيلبريك. قد تتمكن برامج خارج هذا التطبيق من قراءة ما يخزّنه هنا.</string>
+    <string name="feature_settings_privacy_debugger_attached">هناك مصحّح أخطاء متصل بهذا التطبيق. قد يكون كل ما تدخله مرئيًا له.</string>
 </resources>

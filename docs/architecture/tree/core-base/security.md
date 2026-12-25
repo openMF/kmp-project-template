@@ -746,16 +746,16 @@ expect class TamperDetector()
 ```
 Detects runtime environment tampering such as root/jailbreak, debugger attachment, and signature mismatch. Each platform provides its own detection heuristics via `expect/actual`.
 
-<details><summary>Used in the template — <code>core-base/security/src/androidMain/kotlin/kpt/core/base/security/TamperDetector.kt:17</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/security/impl/TamperDeviceIntegrity.kt:24</code></summary>
 
 ```kotlin
-
-/** Android implementation of `TamperDetector`. */
-actual class TamperDetector actual constructor() {
-
-    /** `isDeviceCompromised` on Android. */
-    actual fun isDeviceCompromised(): Boolean {
-        return checkRootIndicators()
+@RepositoryBinding(binds = DeviceIntegrity::class)
+class TamperDeviceIntegrity(
+    private val detector: TamperDetector,
+) : DeviceIntegrity {
+    override fun snapshot(): DeviceIntegritySnapshot = DeviceIntegritySnapshot(
+        compromised = detector.isDeviceCompromised(),
+        debuggerAttached = detector.isDebuggerAttached(),
 ```
 
 </details>

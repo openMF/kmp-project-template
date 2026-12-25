@@ -1,15 +1,15 @@
 # `feature/settings/`
 
 > Part of [`feature/`](../feature.md)  
-> **Measured:** 81 tracked files — 34× `.kt`, 23× `.png`, 20× `.xml`, 1× `.gitignore`, 1× `.md`
+> **Measured:** 82 tracked files — 35× `.kt`, 23× `.png`, 20× `.xml`, 1× `.gitignore`, 1× `.md`
 
-**34 Kotlin files** — 4 screen(s), 3 ViewModel(s).
+**35 Kotlin files** — 4 screen(s), 3 ViewModel(s).
 
 Screens: `LicensesScreen`, `NotificationScreen`, `SettingsScreen`, `SyncAndDraftsScreen`
 
 ViewModels: `ConflictInboxViewModel`, `SettingsViewModel`, `SyncAndDraftsViewModel`
 
-**Consumes:** `core/store/user`
+**Consumes:** `core/store/security`, `core/store/user`
 
 ### Docs in the tree
 
@@ -36,10 +36,10 @@ optional (`SettingsBody#onLicensesClick`). The whole flow, including the committ
 `UserEditableSettings` is deliberately narrower than `UserData`, so a settings screen cannot write a
 session or lock field it has no business touching.
 
-<!-- api-docs:begin module=feature/settings sha=b3278b8e2e467b3cf3c9a51ba48814c7c87bbf0d -->
+<!-- api-docs:begin module=feature/settings sha=c7ce339348a81085c26308f5a3b4b8a8a657dd00 -->
 ## API reference
 
-_Generated from `feature/settings` at tree `b3278b8e2e46` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/settings` at tree `c7ce339348a8` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published
@@ -474,6 +474,7 @@ Append-only test-tag registry for the settings feature. Consumed by Compose UI t
 - `const val SHEET: String = "privacy_sheet"` — The bottom sheet itself.
 - `const val ANALYTICS_SWITCH: String = "privacy_analytics_switch"` — The usage-analytics consent switch row.
 - `const val CRASH_REPORTS_SWITCH: String = "privacy_crash_reports_switch"` — The crash-reporting consent switch row.
+- `const val INTEGRITY_NOTICE: String = "privacy_integrity_notice"` — The device-security notice (rooted device, attached debugger) — only when something was found.
 - `const val POLICY_LINK: String = "privacy_policy_link"` — The link that opens the privacy policy in the in-app browser.
 - `const val SCREEN: String = "notification_screen"` — Root scaffold — always rendered regardless of content state.
 - `const val SCREEN: String = "sync_and_drafts_screen"` — Root scaffold — always rendered regardless of content state.
@@ -510,5 +511,5 @@ Koin bindings for the settings feature.
 
 ---
 
-_17 type(s), 33 function(s)/property(ies); 50 carry KDoc at source; 0 authored example(s); 17 live call site(s)._
+_17 type(s), 34 function(s)/property(ies); 51 carry KDoc at source; 0 authored example(s); 17 live call site(s)._
 <!-- api-docs:end -->

@@ -79,6 +79,10 @@
     <string name="feature_settings_privacy_intro">You decide what this app shares. Nothing is sent until you turn it on, and you can change it at any time.</string>
     <string name="feature_settings_privacy_analytics_description">Anonymous information about which features are used, to improve the app.</string>
     <string name="feature_settings_privacy_crash_reports_description">Technical details when the app crashes, so we can fix the problem.</string>
+    <!-- Device-security notice (TamperDetector), shown at the top of the Privacy sheet only when something was found. -->
+    <string name="feature_settings_privacy_integrity_title">Device security notice</string>
+    <string name="feature_settings_privacy_device_compromised">This device looks rooted or jailbroken. Software outside this app may be able to read what it stores here.</string>
+    <string name="feature_settings_privacy_debugger_attached">A debugger is attached to this app. Anything you enter may be visible to it.</string>
 
     <!-- App lock (KMPPT-106) -->
     <string name="feature_settings_app_lock_row">App lock</string>

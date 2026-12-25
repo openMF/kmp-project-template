@@ -69,6 +69,7 @@ template:
   - { id: config, status: exists }          # the fork-extension seam — see config/README.md
   - { id: di,    status: exists }           # DataModule aggregator + the ForkRepositoryModule fork seam
   - { id: infra, status: exists }           # sync/outbox test support
+  - { id: security, status: exists }        # DeviceIntegrity port over core-base/security TamperDetector
   - { id: user,  status: exists }           # UserDataRepository + logout manager
   - { id: util,  status: exists }           # shared flow helpers
 

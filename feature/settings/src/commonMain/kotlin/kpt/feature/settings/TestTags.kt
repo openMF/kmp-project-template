@@ -48,6 +48,9 @@ object TestTags {
         /** The crash-reporting consent switch row. */
         const val CRASH_REPORTS_SWITCH: String = "privacy_crash_reports_switch"
 
+        /** The device-security notice (rooted device, attached debugger) — only when something was found. */
+        const val INTEGRITY_NOTICE: String = "privacy_integrity_notice"
+
         /** The link that opens the privacy policy in the in-app browser. */
         const val POLICY_LINK: String = "privacy_policy_link"
     }

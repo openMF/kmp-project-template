@@ -118,7 +118,7 @@ A feature module depends on `core/data`, `core/store`, `core/model`, `core/domai
 | `session` | the signed-in session and its expiry | `core-base/security` · `SessionManager` | showcased — `AppLockGate` |
 | `security-gate` | gate the UI on lock state; deep-link validation, secure nav, certificate pins | `core-base/security` · `SecurityGate` | showcased — `AppLockGate` |
 | `passcode-lockout` | passcode hash, failed attempts, lockout countdown, wipe after N | `core-base/security` · `FailedAttemptTracker` | `core/data` `AppLockController` (ladder + SecureAuthManager + SensitiveString) · `feature/applock` lock-screen countdown |
-| `tamper-detection` | rooted / debugger notice | `core-base/security` · `TamperDetector` | api-only → KMPPT-139 |
+| `tamper-detection` | rooted / debugger notice | `core-base/security` · `TamperDetector` | `core/data` `TamperDeviceIntegrity` → `feature/settings` Privacy sheet notice |
 | `secure-wipe` | erase every local trace and prove it | `core-base/security` · `SecureWiper` | `core/data` `AppLockController` (wipe after N wrong passcodes; credential buffers scrubbed) |
 | `release-build-flag` | is this a release build? | `core-base/security` · `declareReleaseBuild` | showcased — `KoinExt` |
 | `field-encryption` | encrypt one column at rest | `core-base/crypto` · `FieldEncryptor` | showcased — `ChargeTypeConverters` |

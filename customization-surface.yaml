@@ -815,6 +815,9 @@ rules:
     owner: template
   - glob: "core/data/**/kpt/core/data/util/**"
     owner: template
+  # The feature-facing port over core-base/security tamper detection (Settings → Privacy notice).
+  - glob: "core/data/**/kpt/core/data/security/**"
+    owner: template
   - glob: "core/data/**/kpt/core/data/infra/**"
     owner: template
   - glob: "core/data/**/kpt/core/data/di/**"

@@ -75,4 +75,7 @@
     <!-- App lock (KMPPT-106) -->
     <string name="feature_settings_app_lock_row">Blokada aplikacji</string>
     <string name="feature_settings_app_lock_row_description">Kod dostępu i odblokowanie biometryczne</string>
+    <string name="feature_settings_privacy_integrity_title">Ostrzeżenie o bezpieczeństwie urządzenia</string>
+    <string name="feature_settings_privacy_device_compromised">To urządzenie wygląda na zrootowane lub z jailbreakiem. Oprogramowanie spoza tej aplikacji może odczytać to, co ona tu przechowuje.</string>
+    <string name="feature_settings_privacy_debugger_attached">Do tej aplikacji podłączony jest debuger. Wszystko, co wpiszesz, może być dla niego widoczne.</string>
 </resources>

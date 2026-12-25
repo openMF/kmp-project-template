@@ -75,4 +75,7 @@
     <!-- App lock (KMPPT-106) -->
     <string name="feature_settings_app_lock_row">ล็อกแอป</string>
     <string name="feature_settings_app_lock_row_description">รหัสผ่านและการปลดล็อกด้วยไบโอเมตริก</string>
+    <string name="feature_settings_privacy_integrity_title">ประกาศความปลอดภัยของอุปกรณ์</string>
+    <string name="feature_settings_privacy_device_compromised">อุปกรณ์นี้ดูเหมือนถูกรูทหรือเจลเบรก ซอฟต์แวร์ภายนอกแอปนี้อาจอ่านข้อมูลที่แอปเก็บไว้ที่นี่ได้</string>
+    <string name="feature_settings_privacy_debugger_attached">มีดีบักเกอร์เชื่อมต่อกับแอปนี้อยู่ สิ่งที่คุณป้อนอาจมองเห็นได้โดยดีบักเกอร์</string>
 </resources>

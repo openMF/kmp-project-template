@@ -75,4 +75,7 @@
     <!-- App lock (KMPPT-106) -->
     <string name="feature_settings_app_lock_row">Bloqueo de la app</string>
     <string name="feature_settings_app_lock_row_description">Código y desbloqueo biométrico</string>
+    <string name="feature_settings_privacy_integrity_title">Aviso de seguridad del dispositivo</string>
+    <string name="feature_settings_privacy_device_compromised">Este dispositivo parece tener root o jailbreak. Software ajeno a esta app podría leer lo que guarda aquí.</string>
+    <string name="feature_settings_privacy_debugger_attached">Hay un depurador conectado a esta app. Todo lo que introduzcas podría ser visible para él.</string>
 </resources>

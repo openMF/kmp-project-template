@@ -75,4 +75,7 @@
     <!-- App lock (KMPPT-106) -->
     <string name="feature_settings_app_lock_row">ऐप लॉक</string>
     <string name="feature_settings_app_lock_row_description">पासकोड और बायोमेट्रिक अनलॉक</string>
+    <string name="feature_settings_privacy_integrity_title">डिवाइस सुरक्षा सूचना</string>
+    <string name="feature_settings_privacy_device_compromised">यह डिवाइस रूट या जेलब्रेक किया हुआ लगता है। इस ऐप के बाहर का सॉफ़्टवेयर यहाँ संग्रहित डेटा पढ़ सकता है।</string>
+    <string name="feature_settings_privacy_debugger_attached">इस ऐप से एक डीबगर जुड़ा है। आप जो भी दर्ज करें वह उसे दिखाई दे सकता है।</string>
 </resources>

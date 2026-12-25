@@ -9,6 +9,7 @@
  */
 package kpt.feature.settings
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -36,6 +37,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kpt.core.base.platform.LocalUrlLauncher
 import kpt.core.base.store.screen.ScreenState
 import kpt.core.base.ui.screen.ScreenContent
+import kpt.core.data.security.DeviceIntegritySnapshot
 import kpt.core.designsystem.icon.AppIcons
 import kpt.core.designsystem.theme.spacing
 import kpt.core.model.config.AppPrivacyConfig
@@ -46,6 +48,9 @@ import kpt.feature.settings.generated.resources.feature_settings_privacy_analyti
 import kpt.feature.settings.generated.resources.feature_settings_privacy_analytics_description
 import kpt.feature.settings.generated.resources.feature_settings_privacy_crash_reports
 import kpt.feature.settings.generated.resources.feature_settings_privacy_crash_reports_description
+import kpt.feature.settings.generated.resources.feature_settings_privacy_debugger_attached
+import kpt.feature.settings.generated.resources.feature_settings_privacy_device_compromised
+import kpt.feature.settings.generated.resources.feature_settings_privacy_integrity_title
 import kpt.feature.settings.generated.resources.feature_settings_privacy_intro
 import kpt.feature.settings.generated.resources.feature_settings_privacy_policy
 import org.jetbrains.compose.resources.stringResource
@@ -64,6 +69,10 @@ import org.koin.compose.viewmodel.koinViewModel
  * the same page the store listings link) and opens in the in-app browser — Custom Tabs on Android,
  * SFSafariViewController on iOS — so the user reads it without leaving the app, and the text is updated without a
  * release. The switches stay here because only the app can turn its own collection on or off.
+ *
+ * Tamper-detection showcase (KMPPT-127): the sheet opens with a device-security notice when the platform
+ * TamperDetector found a rooted / jailbroken device or an attached debugger — the one place the app tells the user
+ * that what it stores or what they type here may be visible to other software.
  */
 @Composable
 fun PrivacySheet(onDismiss: () -> Unit, viewModel: SettingsViewModel = koinViewModel()) {
@@ -72,6 +81,7 @@ fun PrivacySheet(onDismiss: () -> Unit, viewModel: SettingsViewModel = koinViewM
     val urlLauncher = LocalUrlLauncher.current
     PrivacySheet(
         settingsState = settingsState,
+        integrity = viewModel.deviceIntegrity,
         onDismiss = onDismiss,
         onRetry = viewModel.settings::retry,
         onChangeAnalyticsConsent = viewModel::updateAnalyticsConsent,
@@ -93,6 +103,7 @@ fun PrivacySheet(
     onChangeAnalyticsConsent: (granted: Boolean) -> Unit,
     onChangeCrashReportingConsent: (granted: Boolean) -> Unit,
     modifier: Modifier = Modifier,
+    integrity: DeviceIntegritySnapshot = DeviceIntegritySnapshot.Clean,
     onOpenPrivacyPolicy: (() -> Unit)? = null,
 ) {
     val sp = MaterialTheme.spacing
@@ -124,6 +135,7 @@ fun PrivacySheet(
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            if (integrity.hasConcern) DeviceIntegrityNotice(integrity)
             HorizontalDivider()
             ScreenContent(
                 state = settingsState,
@@ -157,6 +169,43 @@ fun PrivacySheet(
                     )
                 }
             }
+        }
+    }
+}
+
+/**
+ * The device-security notice: an error-container card naming what the TamperDetector found — a rooted /
+ * jailbroken device, an attached debugger, or both — in plain words about what it means for the user's data.
+ */
+@Composable
+internal fun DeviceIntegrityNotice(integrity: DeviceIntegritySnapshot, modifier: Modifier = Modifier) {
+    val sp = MaterialTheme.spacing
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.errorContainer, MaterialTheme.shapes.medium)
+            .padding(sp.md)
+            .testTag(TestTags.Privacy.INTEGRITY_NOTICE),
+        verticalArrangement = Arrangement.spacedBy(sp.xs),
+    ) {
+        Text(
+            text = stringResource(Res.string.feature_settings_privacy_integrity_title),
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.onErrorContainer,
+        )
+        if (integrity.compromised) {
+            Text(
+                text = stringResource(Res.string.feature_settings_privacy_device_compromised),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onErrorContainer,
+            )
+        }
+        if (integrity.debuggerAttached) {
+            Text(
+                text = stringResource(Res.string.feature_settings_privacy_debugger_attached),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onErrorContainer,
+            )
         }
     }
 }

@@ -2,7 +2,7 @@
 
 > **Layer:** core — fork-owned; a codegen target
 > **Corpus surface:** `CORE_DATA.md`
-> **Measured:** 70 Kotlin files, 23 test files
+> **Measured:** 72 Kotlin files, 23 test files
 
 ## Codegen contracts owned here
 
@@ -17,7 +17,7 @@ Declared in [`../../CONTRACT.yaml`](../../CONTRACT.yaml); that file is the machi
 
 ## Principal types
 
-`AlertsRepository`, `AlertsRepositoryImpl`, `AmortizationCalcRepository`, `AmortizationCalcRepositoryImpl`, `AppLockController`, `AppLockGate`, `BillReminderRepository`, `BillReminderRepositoryImpl`, `BillReminderSubmitSyncer`, `BiometricHooks`, `BiometricOutcome`, `CloudTodoRepository`, `CloudTodoRepositoryImpl`, `CryptoRepository`  …and 27 more
+`AlertsRepository`, `AlertsRepositoryImpl`, `AmortizationCalcRepository`, `AmortizationCalcRepositoryImpl`, `AppLockController`, `AppLockGate`, `BillReminderRepository`, `BillReminderRepositoryImpl`, `BillReminderSubmitSyncer`, `BiometricHooks`, `BiometricOutcome`, `CloudTodoRepository`, `CloudTodoRepositoryImpl`, `CryptoRepository`  …and 30 more
 
 <!-- scaffold:end -->
 
@@ -47,10 +47,10 @@ can never disagree with the list rendered beside it.
 `ScreenContent(stream = …)`; nothing is re-wrapped in a `StateFlow` (`vm-stream-idiom.sh` VS-1..3).
 Walkthrough: [`core/store-implementation.md`](store-implementation.md) · contract: [`core/data/CONSUMPTION.md`](../../../../core/data/CONSUMPTION.md).
 
-<!-- api-docs:begin module=core/data sha=7b3e3fb8aacc07d26ee989a73b6c5435ba46f362 -->
+<!-- api-docs:begin module=core/data sha=2f5bb5bdae1ba2375e41f877e27a5e732815801d -->
 ## API reference
 
-_Generated from `core/data` at tree `7b3e3fb8aacc` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/data` at tree `2f5bb5bdae1b` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/data/src/commonMain/kotlin/kpt/core/data/alerts/AlertsDataProviders.kt`
@@ -702,6 +702,39 @@ class ProfileViewModel(
 
 - `fun profileStream(scope: CoroutineScope): ScreenDataStream<ProfileInfo>` — A `ScreenDataStream` over the profile info.
 
+### `core/data/src/commonMain/kotlin/kpt/core/data/security/DeviceIntegrity.kt`
+
+```kotlin
+data class DeviceIntegritySnapshot(
+```
+What the platform's tamper detection found, read once per screen: the integrity facts a feature may show the user.
+
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/PrivacySheet.kt:106</code></summary>
+
+```kotlin
+    onChangeCrashReportingConsent: (granted: Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+    integrity: DeviceIntegritySnapshot = DeviceIntegritySnapshot.Clean,
+    onOpenPrivacyPolicy: (() -> Unit)? = null,
+) {
+    val sp = MaterialTheme.spacing
+    ModalBottomSheet(
+```
+
+</details>
+
+```kotlin
+fun interface DeviceIntegrity
+```
+The feature-facing port over the template-managed `core-base/security` tamper detection. Features ask for a `snapshot` and render it; they never reach the detector itself.
+
+### `core/data/src/commonMain/kotlin/kpt/core/data/security/impl/TamperDeviceIntegrity.kt`
+
+```kotlin
+class TamperDeviceIntegrity(
+```
+`DeviceIntegrity` over the `core-base/security` `TamperDetector`: root / jailbreak indicators and an attached debugger, per platform `actual`.
+
 ### `core/data/src/commonMain/kotlin/kpt/core/data/user/AuthTokenBridge.kt`
 
 ```kotlin
@@ -881,5 +914,5 @@ class AddToWatchlistViewModel(
 
 ---
 
-_34 type(s), 81 function(s)/property(ies); 110 carry KDoc at source; 2 authored example(s); 28 live call site(s)._
+_36 type(s), 82 function(s)/property(ies); 113 carry KDoc at source; 2 authored example(s); 29 live call site(s)._
 <!-- api-docs:end -->

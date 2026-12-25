@@ -75,4 +75,7 @@
     <!-- App lock (KMPPT-106) -->
     <string name="feature_settings_app_lock_row">App-vergrendeling</string>
     <string name="feature_settings_app_lock_row_description">Toegangscode en biometrisch ontgrendelen</string>
+    <string name="feature_settings_privacy_integrity_title">Melding over apparaatbeveiliging</string>
+    <string name="feature_settings_privacy_device_compromised">Dit apparaat lijkt geroot of gejailbreakt. Software buiten deze app kan mogelijk lezen wat de app hier opslaat.</string>
+    <string name="feature_settings_privacy_debugger_attached">Er is een debugger aan deze app gekoppeld. Alles wat je invoert kan daarvoor zichtbaar zijn.</string>
 </resources>

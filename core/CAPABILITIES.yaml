@@ -1002,9 +1002,9 @@ capabilities:
     entry: core-base/ui/src/commonMain/kotlin/kpt/core/base/ui/screen/DataFreshnessIndicator.kt
     symbol: DataFreshnessIndicator
     docs: docs/architecture/tree/core/store-implementation.md
-    status: api-only
-    reason: "FreshnessIndicator is shown; this band-driven variant is not — the net-worth card is the home"
-    planned_in: KMPPT-131
+    status: showcased
+    showcases:
+      - feature/rates/src/commonMain/kotlin/kpt/feature/rates/ui/InterestRatesScreen.kt
 
   - id: mutation-screen
     need: "Render a read stream AND a submit state in one wrapper (edit forms)"

@@ -798,15 +798,16 @@ fun DataFreshnessIndicator(
 ```
 Compact updating banner shown above content when a background refresh is in flight.
 
-<details><summary>Used in the template — <code>core-base/store/src/commonTest/kotlin/kpt/core/base/store/paging/PagingScreenStreamOfflineTest.kt:188</code></summary>
+<details><summary>Used in the template — <code>feature/rates/src/commonMain/kotlin/kpt/feature/rates/ui/InterestRatesScreen.kt:138</code></summary>
 
 ```kotlin
-        assertNotNull(
-            contentState.fetchedAt,
-            "Successful page load must set fetchedAt so DataFreshnessIndicator shows the timestamp.",
-        )
-    }
-}
+            // shows a single "Refreshing · Last updated Xm ago" strip instead of four stacked ones.
+            Box(modifier = Modifier.testTag(TestTags.Rates.REFRESHING_BANNER)) {
+                DataFreshnessIndicator(signal = aggregateFreshness)
+            }
+            // Each row is its own stream: one failed series renders its own error + retry while the
+            // others keep their content.
+            RateRowCard(
 ```
 
 </details>

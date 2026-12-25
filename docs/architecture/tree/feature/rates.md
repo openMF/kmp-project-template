@@ -29,10 +29,10 @@ The point is the **4-way fan-in**: one slow or failing series must not blank the
 series means extending `RateSeriesCatalog.kt`; no client change is needed, which is the seam a fork
 exercises when it points the feature at its own data.
 
-<!-- api-docs:begin module=feature/rates sha=f2496d6275a51a38835a6f36b9679ecee1b6049f -->
+<!-- api-docs:begin module=feature/rates sha=8cb113f5d4a1ce16bda79960f270871ea56630a1 -->
 ## API reference
 
-_Generated from `feature/rates` at tree `f2496d6275a5` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/rates` at tree `8cb113f5d4a1` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published
@@ -150,10 +150,11 @@ Append-only test-tag registry for the interest-rates feature. Consumed by: - Com
 </details>
 
 - `const val RATES_SCROLL: String = "rates_scroll"` — The root vertically-scrollable `Column` that hosts the four rate-row cards. Always rendered regardless of per-row `ScreenState` — suitable as the stable root assertion node in Compose UI tests.
+- `const val REFRESHING_BANNER: String = "rates_refreshing_banner"` — Box around the aggregate `DataFreshnessIndicator` at the top of the list — the banner inside is visible only while the worst-of-4 freshness signal reports an in-flight refresh.
 - `const val DETAIL_ROOT: String = "rate_detail_root"` — The root `Scaffold` surface of the detail screen. Tagged via the `modifier` parameter so it is always in the composition tree irrespective of the current `ScreenState` (Loading / Error / Content).
 - `const val FRED_KEY_MISSING: String = "rates_fred_key_missing"` — Shown in place of a rate when the build has no FRED key — a setup gap, not a failure to retry.
 
 ---
 
-_7 type(s), 7 function(s)/property(ies); 14 carry KDoc at source; 0 authored example(s); 3 live call site(s)._
+_7 type(s), 8 function(s)/property(ies); 15 carry KDoc at source; 0 authored example(s); 3 live call site(s)._
 <!-- api-docs:end -->

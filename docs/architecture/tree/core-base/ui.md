@@ -2,7 +2,7 @@
 
 > **Layer:** core-base — framework-shared; generators CONSUME, never write
 > **Corpus surface:** `CORE_BASE_UI.md`
-> **Measured:** 86 Kotlin files, 17 test files
+> **Measured:** 87 Kotlin files, 18 test files
 
 **Defines annotations:** `@FeatureDestination`
 
@@ -33,10 +33,10 @@ copied after it, where the platform lets the app check:
 `copyText` now only clears its own clip on Android (it used to erase a newer copy), and on the web it
 writes `navigator.clipboard` (it did nothing before).
 
-<!-- api-docs:begin module=core-base/ui sha=75a9a1af0bd0c71241ab550b70d2803ab1ef7f9e -->
+<!-- api-docs:begin module=core-base/ui sha=2274453ab75026e96472d1d18331cf26b95350de -->
 ## API reference
 
-_Generated from `core-base/ui` at tree `75a9a1af0bd0` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/ui` at tree `2274453ab750` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is
@@ -1862,10 +1862,65 @@ val LocalAnimatedVisibilityScope = compositionLocalOf<AnimatedVisibilityScope?> 
 ```
 CompositionLocal that provides access to an `AnimatedVisibilityScope` within the composition. Default value is null, requiring an explicit provider upstream in the composition.
 
+<details><summary>Used in the template — <code>core-base/ui/src/commonMain/kotlin/kpt/core/base/ui/nav/NavGraphBuilderExtensions.kt:187</code></summary>
+
+```kotlin
+@Composable
+internal fun AnimatedContentScope.withVisibilityScope(content: @Composable () -> Unit) {
+    CompositionLocalProvider(LocalAnimatedVisibilityScope provides this) {
+        content()
+    }
+}
+```
+
+</details>
+
 ```kotlin
 val LocalSharedTransitionScope = compositionLocalOf<SharedTransitionScope?> { null }
 ```
-CompositionLocal that provides access to a `SharedTransitionScope` within the composition. Used for creating shared element transitions between composables. Default value is null, requiring an explicit provider upstream in the composition.
+CompositionLocal that provides access to a `SharedTransitionScope` within the composition. Used for creating shared element transitions between composables.
+
+```kotlin
+fun KptSharedTransitionLayout(
+```
+A `SharedTransitionLayout` that publishes its scope as `LocalSharedTransitionScope`, so any screen inside the `NavHost` it wraps can share an element with another screen through `sharedElementModifier` alone — no scope plumbing through screen signatures. ```kotlin KptSharedTransitionLayout(modifier = Modifier.fillMaxSize()) { NavHost(navController, startDestination = …) { … } } ```
+
+<details><summary>Example</summary>
+
+```kotlin
+KptSharedTransitionLayout(modifier = Modifier.fillMaxSize()) {
+    NavHost(navController, startDestination = …) { … }
+}
+```
+
+</details>
+
+<details><summary>Used in the template — <code>core-base/ui/src/commonTest/kotlin/kpt/core/base/ui/util/SharedElementExtUiTest.kt:48</code></summary>
+
+```kotlin
+        var produced: Modifier? = null
+        setContent {
+            KptSharedTransitionLayout {
+                AnimatedVisibility(visible = true) {
+                    CompositionLocalProvider(LocalAnimatedVisibilityScope provides this) {
+                        val m = sharedElementModifier("k")
+                        produced = m
+```
+
+</details>
+
+```kotlin
+fun sharedElementModifier(key: String): Modifier
+```
+The modifier that marks a composable as the shared element `key` — the same key on a list row's title and on the detail screen's title makes the title travel between the two during the navigation transition.
+
+<details><summary>Example</summary>
+
+```kotlin
+Text(loan.name, modifier = Modifier.weight(1f).then(sharedElementModifier("loan-name-${loan.id}")))
+```
+
+</details>
 
 ### `core-base/ui/src/commonMain/kotlin/kpt/core/base/ui/util/StringExt.kt`
 
@@ -1932,7 +1987,7 @@ object RootTransitionProviders
 ```
 Contains standard "transition providers" that may be used to specify the `EnterTransition` and `ExitTransition` used when building a root `NavHost`, which requires a non-null value.
 
-<details><summary>Used in the template — <code>core-base/ui/src/commonMain/kotlin/kpt/core/base/ui/nav/NavGraphBuilderExtensions.kt:53</code></summary>
+<details><summary>Used in the template — <code>core-base/ui/src/commonMain/kotlin/kpt/core/base/ui/nav/NavGraphBuilderExtensions.kt:55</code></summary>
 
 ```kotlin
         typeMap = typeMap,
@@ -2114,5 +2169,5 @@ How a `BaseMutationViewModel` handles its submit — the single knob that replac
 
 ---
 
-_28 type(s), 154 function(s)/property(ies); 177 carry KDoc at source; 32 authored example(s); 66 live call site(s)._
+_28 type(s), 156 function(s)/property(ies); 179 carry KDoc at source; 34 authored example(s); 68 live call site(s)._
 <!-- api-docs:end -->

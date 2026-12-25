@@ -183,7 +183,7 @@ A feature module depends on `core/data`, `core/store`, `core/model`, `core/domai
 | `app-info` | version, build, app name for About | `core-base/ui` · `AppInfo` | showcased — `SettingsScreen` |
 | `image-loading` | one Coil image loader, provided once | `core-base/ui` · `LocalImageLoaderProvider` | showcased — `SharedApp` |
 | `performance-signals` | first-draw + scroll-jank reporting | `core-base/ui` · `TrackScrollJank` | showcased — `JankStatsExtensions` (androidMain) |
-| `shared-element` | shared-element transition list ↔ detail | `core-base/ui` · `LocalSharedTransitionScope` | api-only → KMPPT-140 |
+| `shared-element` | shared-element transition list ↔ detail | `core-base/ui` · `sharedElementModifier` | `feature/loans` row title → detail title |
 | `top-app-bars` | small / centered / medium / large / search / profile / settings bars | `core-base/designsystem` · `KptTopAppBar` | showcased — `KptForkScaffold` |
 | `theme-tokens` | the token contract a brand theme fills | `core-base/designsystem` · `KptTheme` (core-base) | showcased — `core/designsystem` `KptTheme` |
 | `motion` | named motion specs + bounce / reveal / stagger animations | `core-base/designsystem` · `KptAnimationSpecs` | api-only → KMPPT-133 |

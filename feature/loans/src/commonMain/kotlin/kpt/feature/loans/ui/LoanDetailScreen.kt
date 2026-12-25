@@ -44,6 +44,7 @@ import androidx.compose.ui.platform.testTag
 import kpt.core.base.designsystem.component.AppCard
 import kpt.core.base.designsystem.component.HeroCard
 import kpt.core.base.ui.screen.ScreenContent
+import kpt.core.base.ui.util.sharedElementModifier
 import kpt.core.designsystem.component.AmountDisplay
 import kpt.core.designsystem.component.StatusChip
 import kpt.core.designsystem.component.StatusChipIntent
@@ -163,7 +164,8 @@ internal fun LoanDetailContent(
             Text(
                 text = loan.name,
                 style = MaterialTheme.typography.headlineSmall,
-                modifier = Modifier.weight(1f),
+                // Shared-element showcase: the list row's title (same key) travels into this title.
+                modifier = Modifier.weight(1f).then(sharedElementModifier(loanNameSharedKey(loan.id))),
             )
             StatusChip(
                 text = loanKindLabel(loan.kind),

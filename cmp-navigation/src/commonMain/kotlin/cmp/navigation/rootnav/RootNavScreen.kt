@@ -49,6 +49,7 @@ import com.mobilebytelabs.kmptoolkit.deeplink.DeepLinkHandler
 import kpt.core.base.designsystem.theme.motion
 import kpt.core.base.security.SecureNavHandler
 import kpt.core.base.ui.KptConnectivityBanner
+import kpt.core.base.ui.util.KptSharedTransitionLayout
 import kpt.core.base.ui.util.NonNullEnterTransitionProvider
 import kpt.core.base.ui.util.NonNullExitTransitionProvider
 import kpt.core.base.ui.util.RootTransitionProviders
@@ -101,24 +102,28 @@ fun RootNavScreen(
                 .weight(1f)
                 .consumeWindowInsets(WindowInsets.statusBars),
         ) {
-            NavHost(
-                navController = navController,
-                startDestination = SplashRoute,
-                modifier = Modifier.fillMaxSize(),
-                enterTransition = { pickEnter(fadeThroughEnter, noEnter)(this) },
-                exitTransition = { pickExit(fadeThroughExit, noExit)(this) },
-                popEnterTransition = { pickEnter(fadeThroughEnter, noEnter)(this) },
-                popExitTransition = { pickExit(fadeThroughExit, noExit)(this) },
-            ) {
-                splashDestination()
-                // First-run onboarding (feature/onboarding). Only reached when app-profile/app.yaml
-                // sets security.first_run_onboarding: true; a fork with a server-setup screen passes it here.
-                onboardingDestination()
-                // A fork's root-graph destinations (sign-in, server setup) — ForkAppShell.rootDestinations.
-                ForkAppShell.rootDestinations(this, navController)
-                authenticatedGraph(navController)
-                // The app lock (KMPPT-106): shown whenever the vault is locked or a passcode must be created.
-                appLockDestination()
+            // Shared-element host: publishes the SharedTransitionScope every destination below reads
+            // through Modifier.sharedElementKey(...) (loans list row title → loan detail title).
+            KptSharedTransitionLayout(modifier = Modifier.fillMaxSize()) {
+                NavHost(
+                    navController = navController,
+                    startDestination = SplashRoute,
+                    modifier = Modifier.fillMaxSize(),
+                    enterTransition = { pickEnter(fadeThroughEnter, noEnter)(this) },
+                    exitTransition = { pickExit(fadeThroughExit, noExit)(this) },
+                    popEnterTransition = { pickEnter(fadeThroughEnter, noEnter)(this) },
+                    popExitTransition = { pickExit(fadeThroughExit, noExit)(this) },
+                ) {
+                    splashDestination()
+                    // First-run onboarding (feature/onboarding). Only reached when app-profile/app.yaml
+                    // sets security.first_run_onboarding: true; a fork with a server-setup screen passes it here.
+                    onboardingDestination()
+                    // A fork's root-graph destinations (sign-in, server setup) — ForkAppShell.rootDestinations.
+                    ForkAppShell.rootDestinations(this, navController)
+                    authenticatedGraph(navController)
+                    // The app lock (KMPPT-106): shown whenever the vault is locked or a passcode must be created.
+                    appLockDestination()
+                }
             }
         }
     }

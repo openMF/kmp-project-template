@@ -1170,11 +1170,12 @@ capabilities:
     need: "Shared-element transitions between a list item and its detail"
     module: core-base/ui
     entry: core-base/ui/src/commonMain/kotlin/kpt/core/base/ui/util/SharedElementExt.kt
-    symbol: LocalSharedTransitionScope
+    symbol: sharedElementModifier
     docs: core-base/ui/CONSUMPTION.md
-    status: api-only
-    reason: "the scopes are provided but no screen pair shares an element; loans list → detail in the Money Toolkit shell is the home"
-    planned_in: KMPPT-140
+    status: showcased
+    showcases:
+      - feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/LoanRowCard.kt
+      - feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/LoanDetailScreen.kt
 
   - id: app-scaffold
     need: "A screen frame with top bar, pull-to-refresh and toast host wired"

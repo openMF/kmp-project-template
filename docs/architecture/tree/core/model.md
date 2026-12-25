@@ -207,7 +207,7 @@ Coarse spending category — drives icons and dashboard grouping.
 <details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/AddOrEditBillReminderScreen.kt:355</code></summary>
 
 ```kotlin
-@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+
 @Composable
 internal fun CategorySection(selected: BillCategory, isSubmitting: Boolean, onChange: (BillCategory) -> Unit) {
     val sp = MaterialTheme.spacing
@@ -565,7 +565,7 @@ data class RateHistory(
 ```
 A historical FX series for one pair over a date range.
 
-<details><summary>Used in the template — <code>feature/currency-rates/src/commonMain/kotlin/kpt/feature/currencyrates/ui/RateHistoryScreen.kt:81</code></summary>
+<details><summary>Used in the template — <code>feature/currency-rates/src/commonMain/kotlin/kpt/feature/currencyrates/ui/RateHistoryScreen.kt:80</code></summary>
 
 ```kotlin
 
@@ -623,7 +623,7 @@ class FredApiKeyMissingException : IllegalStateException(
 ```
 The build has no FRED developer key, so no interest-rate series can be fetched. A setup gap, not a failure: retrying cannot succeed, so screens render it as an explicit "not configured" notice rather than a generic error with a retry button.
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:570</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:595</code></summary>
 
 ```kotlin
             error = { error ->
@@ -741,7 +741,7 @@ data class EmiResult(
 ```
 Output of an EMI calculation: the monthly instalment plus the totals it implies.
 
-<details><summary>Used in the template — <code>feature/calculators/src/commonMain/kotlin/kpt/feature/calculators/comparison/LoanComparisonScreen.kt:193</code></summary>
+<details><summary>Used in the template — <code>feature/calculators/src/commonMain/kotlin/kpt/feature/calculators/comparison/LoanComparisonScreen.kt:207</code></summary>
 
 ```kotlin
     index: Int,
@@ -749,8 +749,8 @@ Output of an EMI calculation: the monthly instalment plus the totals it implies.
     result: EmiResult?,
     isCheapest: Boolean,
     onChange: (LoanScenario) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
-    val sp = MaterialTheme.spacing
 ```
 
 </details>

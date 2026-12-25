@@ -41,10 +41,10 @@ Every screen is designed for three window widths — the Material window size cl
   `AdaptivePreview(WindowWidth.Expanded)`; the device-free render tier captures each as a golden. In a
   UI test, `AdaptivePreview(width)` plus `assertWidthIsEqualTo` pins the width a screen gives its content.
 
-<!-- api-docs:begin module=core-base/designsystem sha=4dade1299aee47951c36df1bd191e5d12e7d7144 -->
+<!-- api-docs:begin module=core-base/designsystem sha=73b041cc111f33cb7db47aab53298c5b25669483 -->
 ## API reference
 
-_Generated from `core-base/designsystem` at tree `4dade1299aee` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/designsystem` at tree `73b041cc111f` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is
@@ -439,7 +439,7 @@ fun AppCard(
 ```
 Material 3 elevated card for grouping related content (loan rows, form sections, dashboard tiles).
 
-<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/AddOrEditBillReminderScreen.kt:280</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/AddOrEditBillReminderScreen.kt:281</code></summary>
 
 ```kotlin
 ) {
@@ -1717,16 +1717,16 @@ fun KptFlowRow(
 ```
 Row that wraps onto additional lines when content exceeds the available width.
 
-<details><summary>Used in the template — <code>core-base/designsystem/src/commonTest/kotlin/kpt/core/base/designsystem/layout/KptFlowRowUiTest.kt:42</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/AddOrEditBillReminderScreen.kt:368</code></summary>
 
 ```kotlin
-    fun rendersASingleRowWithoutCrashing() = runComposeUiTest {
-        setContent {
-            KptFlowRow {
-                Box(Modifier.size(20.dp).testTag("a"))
-                Box(Modifier.size(20.dp).testTag("b"))
-            }
-        }
+                style = MaterialTheme.typography.titleSmall,
+            )
+            KptFlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(sp.sm),
+                rowSpacing = sp.sm,
+            ) {
 ```
 
 </details>
@@ -1737,6 +1737,20 @@ Row that wraps onto additional lines when content exceeds the available width.
 fun KptGrid(
 ```
 Responsive grid whose column count derives from the available width via `BreakpointConfiguration`.
+
+<details><summary>Used in the template — <code>feature/calculators/src/commonMain/kotlin/kpt/feature/calculators/comparison/LoanComparisonScreen.kt:136</code></summary>
+
+```kotlin
+            // derives its columns from the window width (4 / 8 / 12); each scenario claims
+            // SCENARIO_SPAN, so the three cards stack on a phone and sit side by side on a tablet.
+            KptGrid(
+                modifier = Modifier.testTag(TestTags.Comparison.SCENARIO_GRID),
+                configuration = GridConfiguration(spacing = sp.md, horizontalPadding = 0.dp),
+            ) {
+                state.scenarios.forEachIndexed { idx, scenario ->
+```
+
+</details>
 
 ```kotlin
 interface GridScope
@@ -1749,6 +1763,20 @@ Receiver for `KptGrid` content — declare items and spans here.
 data class GridConfiguration(
 ```
 Spacing and padding for a `KptGrid`; defaults come from the theme spacing scale.
+
+<details><summary>Used in the template — <code>feature/calculators/src/commonMain/kotlin/kpt/feature/calculators/comparison/LoanComparisonScreen.kt:138</code></summary>
+
+```kotlin
+            KptGrid(
+                modifier = Modifier.testTag(TestTags.Comparison.SCENARIO_GRID),
+                configuration = GridConfiguration(spacing = sp.md, horizontalPadding = 0.dp),
+            ) {
+                state.scenarios.forEachIndexed { idx, scenario ->
+                    val result = analysis.results.getOrNull(idx)
+                    ScenarioCard(
+```
+
+</details>
 
 ```kotlin
 data class BreakpointConfiguration(
@@ -2246,5 +2274,5 @@ inline fun <reified T : Any> NavGraphBuilder.composableWithSlideTransitions(
 
 ---
 
-_66 type(s), 185 function(s)/property(ies); 241 carry KDoc at source; 21 authored example(s); 66 live call site(s)._
+_66 type(s), 185 function(s)/property(ies); 241 carry KDoc at source; 21 authored example(s); 68 live call site(s)._
 <!-- api-docs:end -->

@@ -39,5 +39,7 @@ class LoanComparisonScreenUiTest {
             }
         }
         onNodeWithTag(TestTags.Comparison.SCREEN).assertIsDisplayed()
+        // Grid-layouts showcase: the three scenarios lay out in the responsive KptGrid.
+        onNodeWithTag(TestTags.Comparison.SCENARIO_GRID).assertExists()
     }
 }

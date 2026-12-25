@@ -1316,9 +1316,10 @@ capabilities:
     entry: core-base/designsystem/src/commonMain/kotlin/kpt/core/base/designsystem/layout/KptGrid.kt
     symbol: KptGrid
     docs: core-base/designsystem/CONSUMPTION.md
-    status: api-only
-    reason: "no demo lays out a grid; the calculators hub, the renewal calendar and watchlist chips are the homes"
-    planned_in: KMPPT-136
+    status: showcased
+    showcases:
+      - feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt
+      - feature/calculators/src/commonMain/kotlin/kpt/feature/calculators/comparison/LoanComparisonScreen.kt
     also_covers:
       - core-base/designsystem/src/commonMain/kotlin/kpt/core/base/designsystem/layout/KptMasonryGrid.kt
       - core-base/designsystem/src/commonMain/kotlin/kpt/core/base/designsystem/layout/KptFlowRow.kt

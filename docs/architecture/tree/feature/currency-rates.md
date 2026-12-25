@@ -29,10 +29,10 @@ The chart's window length is *part of the store key*, so widening it is a differ
 re-fetch rather than a page append. Getting that wrong produces a chart that silently shows a short
 window's data under a long window's axis.
 
-<!-- api-docs:begin module=feature/currency-rates sha=4db95b74eab46cbacd08a99bef2564838b28a6b9 -->
+<!-- api-docs:begin module=feature/currency-rates sha=5262e6390941d49a11aa8a30c50a55998c016938 -->
 ## API reference
 
-_Generated from `feature/currency-rates` at tree `4db95b74eab4` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/currency-rates` at tree `5262e6390941` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published
@@ -198,7 +198,7 @@ sealed interface HistoryAction
 ```
 What the chart can be asked to do.
 
-<details><summary>Used in the template — <code>feature/currency-rates/src/commonMain/kotlin/kpt/feature/currencyrates/ui/RateHistoryScreen.kt:137</code></summary>
+<details><summary>Used in the template — <code>feature/currency-rates/src/commonMain/kotlin/kpt/feature/currencyrates/ui/RateHistoryScreen.kt:136</code></summary>
 
 ```kotlin
                         selectedPeriod = localState.periodDays,

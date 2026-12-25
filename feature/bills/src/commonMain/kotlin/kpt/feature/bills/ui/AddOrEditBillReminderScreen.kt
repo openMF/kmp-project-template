@@ -42,6 +42,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kpt.core.base.designsystem.component.AppCard
+import kpt.core.base.designsystem.layout.KptFlowRow
 import kpt.core.base.store.submit.SubmitState
 import kpt.core.base.ui.draft.DraftResolutionPrompt
 import kpt.core.base.ui.submit.MutationScreenContent
@@ -89,7 +90,7 @@ import org.koin.core.parameter.parametersOf
  * submit button shows Saving / Saved / Failed-with-retry, and the Save button + every
  * input are disabled while a submit is in flight.
  */
-@OptIn(ExperimentalMaterial3Api::class, androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AddOrEditBillReminderScreen(
     onBackClick: () -> Unit,
@@ -350,7 +351,6 @@ internal fun RecurrenceSection(selected: Recurrence, isSubmitting: Boolean, onCh
     }
 }
 
-@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 internal fun CategorySection(selected: BillCategory, isSubmitting: Boolean, onChange: (BillCategory) -> Unit) {
     val sp = MaterialTheme.spacing
@@ -365,10 +365,10 @@ internal fun CategorySection(selected: BillCategory, isSubmitting: Boolean, onCh
                 text = stringResource(Res.string.screens_bills_addedit_category_title),
                 style = MaterialTheme.typography.titleSmall,
             )
-            androidx.compose.foundation.layout.FlowRow(
+            KptFlowRow(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(sp.sm),
-                verticalArrangement = Arrangement.spacedBy(sp.sm),
+                rowSpacing = sp.sm,
             ) {
                 BillCategory.entries.forEach { cat ->
                     FilterChip(

@@ -72,5 +72,7 @@ class HomeScreenUiTest {
             }
         }
         onNodeWithTag(TestTags.Home.SCREEN).assertIsDisplayed()
+        // Grid-layouts showcase: the tool tiles lay out in the responsive KptGrid (below the fold).
+        onNodeWithTag(TestTags.Home.TOOLS_GRID).assertExists()
     }
 }

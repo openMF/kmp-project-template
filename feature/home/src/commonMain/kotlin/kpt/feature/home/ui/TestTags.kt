@@ -30,6 +30,9 @@ object TestTags {
         /** The vertically-scrollable dashboard `Column`. */
         const val DASHBOARD_SCROLL: String = "home_dashboard_scroll"
 
+        /** The responsive `KptGrid` of tool tiles under the Tools header (1 / 2 / 3 per row by window width). */
+        const val TOOLS_GRID: String = "home_tools_grid"
+
         /** The rates card's setup notice when the build has no FRED key — shown instead of a retryable error. */
         const val RATES_FRED_KEY_MISSING: String = "home_rates_fred_key_missing"
     }

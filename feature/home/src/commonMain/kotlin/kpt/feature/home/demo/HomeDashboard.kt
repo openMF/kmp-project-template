@@ -54,6 +54,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kpt.core.base.designsystem.component.AppCard
+import kpt.core.base.designsystem.layout.GridConfiguration
+import kpt.core.base.designsystem.layout.KptGrid
 import kpt.core.base.store.freshness.FreshnessSignal
 import kpt.core.base.store.screen.ScreenState
 import kpt.core.base.ui.dashboard.DashboardProgressBar
@@ -235,64 +237,87 @@ fun HomeDashboard(
             title = stringResource(Res.string.screens_home_section_tools),
             supporting = stringResource(Res.string.screens_home_section_tools_subtitle),
         )
-        FeatureRow(
-            title = stringResource(Res.string.screens_home_tool_emi_title),
-            subtitle = stringResource(Res.string.screens_home_tool_emi_subtitle),
-            icon = Icons.Default.Calculate,
-            onClick = onNavigateToEmi,
-        )
-        FeatureRow(
-            title = stringResource(Res.string.screens_home_tool_affordability_title),
-            subtitle = stringResource(Res.string.screens_home_tool_affordability_subtitle),
-            icon = Icons.Default.Savings,
-            onClick = onNavigateToAffordability,
-        )
-        FeatureRow(
-            title = stringResource(Res.string.screens_home_tool_amortization_title),
-            subtitle = stringResource(Res.string.screens_home_tool_amortization_subtitle),
-            icon = Icons.AutoMirrored.Default.TrendingUp,
-            onClick = onNavigateToAmortization,
-        )
-        FeatureRow(
-            title = stringResource(Res.string.screens_home_tool_compare_title),
-            subtitle = stringResource(Res.string.screens_home_tool_compare_subtitle),
-            icon = Icons.Default.Compare,
-            onClick = onNavigateToLoanComparison,
-        )
-        FeatureRow(
-            title = stringResource(Res.string.screens_home_tool_wizard_title),
-            subtitle = stringResource(Res.string.screens_home_tool_wizard_subtitle),
-            icon = Icons.Default.Tune,
-            onClick = onNavigateToLoanCalcWizard,
-        )
-        FeatureRow(
-            title = stringResource(Res.string.screens_home_tool_currency_title),
-            subtitle = stringResource(Res.string.screens_home_tool_currency_subtitle),
-            icon = Icons.Default.CurrencyExchange,
-            onClick = onNavigateToExchangeRates,
-        )
-        FeatureRow(
-            title = stringResource(Res.string.screens_home_tool_history_title),
-            subtitle = stringResource(Res.string.screens_home_tool_history_subtitle),
-            icon = Icons.AutoMirrored.Default.ReceiptLong,
-            onClick = onNavigateToRateHistory,
-        )
-        FeatureRow(
-            title = stringResource(Res.string.screens_home_tool_macro_title),
-            subtitle = stringResource(Res.string.screens_home_tool_macro_subtitle),
-            icon = Icons.Default.Public,
-            onClick = onNavigateToMacro,
-        )
-        FeatureRow(
-            title = stringResource(Res.string.screens_home_tool_crypto_title),
-            subtitle = stringResource(Res.string.screens_home_tool_crypto_subtitle),
-            icon = Icons.AutoMirrored.Default.TrendingUp,
-            onClick = onNavigateToCrypto,
-        )
+        // Grid-layouts showcase: KptGrid derives its column count from the window width (4 on a
+        // phone, 8 on a medium window, 12 expanded); every tile claims TOOL_TILE_SPAN columns, so the
+        // list of tools becomes 1 → 2 → 3 tiles per row with no per-width branching here.
+        KptGrid(
+            modifier = Modifier.testTag(TestTags.Home.TOOLS_GRID),
+            configuration = GridConfiguration(spacing = sp.md, horizontalPadding = 0.dp),
+        ) {
+            FeatureRow(
+                title = stringResource(Res.string.screens_home_tool_emi_title),
+                subtitle = stringResource(Res.string.screens_home_tool_emi_subtitle),
+                icon = Icons.Default.Calculate,
+                onClick = onNavigateToEmi,
+                modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
+            )
+            FeatureRow(
+                title = stringResource(Res.string.screens_home_tool_affordability_title),
+                subtitle = stringResource(Res.string.screens_home_tool_affordability_subtitle),
+                icon = Icons.Default.Savings,
+                onClick = onNavigateToAffordability,
+                modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
+            )
+            FeatureRow(
+                title = stringResource(Res.string.screens_home_tool_amortization_title),
+                subtitle = stringResource(Res.string.screens_home_tool_amortization_subtitle),
+                icon = Icons.AutoMirrored.Default.TrendingUp,
+                onClick = onNavigateToAmortization,
+                modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
+            )
+            FeatureRow(
+                title = stringResource(Res.string.screens_home_tool_compare_title),
+                subtitle = stringResource(Res.string.screens_home_tool_compare_subtitle),
+                icon = Icons.Default.Compare,
+                onClick = onNavigateToLoanComparison,
+                modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
+            )
+            FeatureRow(
+                title = stringResource(Res.string.screens_home_tool_wizard_title),
+                subtitle = stringResource(Res.string.screens_home_tool_wizard_subtitle),
+                icon = Icons.Default.Tune,
+                onClick = onNavigateToLoanCalcWizard,
+                modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
+            )
+            FeatureRow(
+                title = stringResource(Res.string.screens_home_tool_currency_title),
+                subtitle = stringResource(Res.string.screens_home_tool_currency_subtitle),
+                icon = Icons.Default.CurrencyExchange,
+                onClick = onNavigateToExchangeRates,
+                modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
+            )
+            FeatureRow(
+                title = stringResource(Res.string.screens_home_tool_history_title),
+                subtitle = stringResource(Res.string.screens_home_tool_history_subtitle),
+                icon = Icons.AutoMirrored.Default.ReceiptLong,
+                onClick = onNavigateToRateHistory,
+                modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
+            )
+            FeatureRow(
+                title = stringResource(Res.string.screens_home_tool_macro_title),
+                subtitle = stringResource(Res.string.screens_home_tool_macro_subtitle),
+                icon = Icons.Default.Public,
+                onClick = onNavigateToMacro,
+                modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
+            )
+            FeatureRow(
+                title = stringResource(Res.string.screens_home_tool_crypto_title),
+                subtitle = stringResource(Res.string.screens_home_tool_crypto_subtitle),
+                icon = Icons.AutoMirrored.Default.TrendingUp,
+                onClick = onNavigateToCrypto,
+                modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
+            )
+        }
 
         Spacer(Modifier.height(sp.lg))
     }
 }
+
+/**
+ * Columns one tool tile claims in the tools [KptGrid]: a quarter of the 12-column expanded grid, half of
+ * the 8-column medium grid, the whole 4-column compact grid.
+ */
+private const val TOOL_TILE_SPAN = 4
 
 /**
  * Hero card — the dashboard's first impression. Renders the user's outstanding-loans
@@ -765,9 +790,15 @@ private fun WidgetEmpty(message: String) {
 }
 
 @Composable
-private fun FeatureRow(title: String, subtitle: String, icon: ImageVector, onClick: () -> Unit) {
+private fun FeatureRow(
+    title: String,
+    subtitle: String,
+    icon: ImageVector,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     AppCard(
-        modifier = Modifier.clickable(onClick = onClick),
+        modifier = modifier.clickable(onClick = onClick),
         contentPadding = PaddingValues(MaterialTheme.spacing.lg),
     ) {
         Row(

@@ -29,10 +29,10 @@ seam, so the feature spans `core/data` and `core/platform` rather than staying i
 `dueDay` is a day-of-month clamped to the month's length at read time, so 31 is safe in February — the
 kind of detail a screen must not re-derive per render.
 
-<!-- api-docs:begin module=feature/bills sha=913aed8020426f1a4725d33d0a83bf49beb1f0e6 -->
+<!-- api-docs:begin module=feature/bills sha=a5079937c00c9a9e83d4b312e869b6bbb037d23d -->
 ## API reference
 
-_Generated from `feature/bills` at tree `913aed802042` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/bills` at tree `a5079937c00c` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published
@@ -289,7 +289,7 @@ data class BillReminderFormState(
 ```
 UI form state — observable so the screen re-renders on every keystroke / dropdown change. Defaults to "Electricity bill, $50, day 1, monthly, utilities, enabled, 1 day before".
 
-<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/AddOrEditBillReminderScreen.kt:273</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/AddOrEditBillReminderScreen.kt:274</code></summary>
 
 ```kotlin
 @Composable

@@ -387,10 +387,38 @@ fun <E> EventsEffect(
 ```
 Convenience method for observing event flow from `BaseViewModel`. By default, events will only be consumed when the associated screen is resumed, to avoid bugs like duplicate navigation calls.
 
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListScreen.kt:87</code></summary>
+
+```kotlin
+    // (Compose resources need platform resources an Android host test does not have).
+    val deletedMessage = stringResource(Res.string.screens_loans_list_deleted_toast)
+    EventsEffect(eventFlow = viewModel.eventFlow) { event ->
+        when (event) {
+            LoansListEvent.LoanDeleted -> toast.showToast(message = deletedMessage)
+        }
+    }
+```
+
+</details>
+
 ```kotlin
 fun <E> EventsEffect(
 ```
 Convenience method for observing event flow from `BaseViewModel`. By default, events will only be consumed when the associated screen is resumed, to avoid bugs like duplicate navigation calls.
+
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListScreen.kt:87</code></summary>
+
+```kotlin
+    // (Compose resources need platform resources an Android host test does not have).
+    val deletedMessage = stringResource(Res.string.screens_loans_list_deleted_toast)
+    EventsEffect(eventFlow = viewModel.eventFlow) { event ->
+        when (event) {
+            LoansListEvent.LoanDeleted -> toast.showToast(message = deletedMessage)
+        }
+    }
+```
+
+</details>
 
 ### `core-base/ui/src/commonMain/kotlin/kpt/core/base/ui/effects/LifecycleEventEffect.kt`
 
@@ -2007,5 +2035,5 @@ How a `BaseMutationViewModel` handles its submit — the single knob that replac
 
 ---
 
-_27 type(s), 153 function(s)/property(ies); 175 carry KDoc at source; 32 authored example(s); 59 live call site(s)._
+_27 type(s), 153 function(s)/property(ies); 175 carry KDoc at source; 32 authored example(s); 61 live call site(s)._
 <!-- api-docs:end -->

@@ -42,7 +42,7 @@ val LoansModule = module {
     // fork opts in). Banding lives in the tracker, so a ViewModel never decides what leaves the device.
     factory { LoansAnalyticsTracker(analyticsHelper = get()) }
 
-    viewModel { PersonalLoansListViewModel(repository = get(), tracker = get(), toast = get()) }
+    viewModel { PersonalLoansListViewModel(repository = get(), tracker = get()) }
     viewModel { params ->
         LoanDetailViewModel(repository = get(), tracker = get(), loanId = params.get())
     }

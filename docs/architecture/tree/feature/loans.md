@@ -30,10 +30,10 @@ It is a *tracker*, not a ledger: `principalRemaining`, `monthsRemaining` and `to
 user-maintained, not derived from a payment history. That is a deliberate scope line — a "log a payment"
 feature would recompute them, and until it exists the fields must not pretend to be computed.
 
-<!-- api-docs:begin module=feature/loans sha=271ef74f65d9fcb891f7847ddd920c3a4c673a63 -->
+<!-- api-docs:begin module=feature/loans sha=5c80b9f1df4d951377594a99acad2185ff0e5070 -->
 ## API reference
 
-_Generated from `feature/loans` at tree `271ef74f65d9` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/loans` at tree `5c80b9f1df4d` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published
@@ -176,7 +176,7 @@ ViewModel for `LoanDetailScreen` — the SINGLE-KEY DETAIL read shape, plus its 
 <details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/di/LoansModule.kt:47</code></summary>
 
 ```kotlin
-    viewModel { PersonalLoansListViewModel(repository = get(), tracker = get(), toast = get()) }
+    viewModel { PersonalLoansListViewModel(repository = get(), tracker = get()) }
     viewModel { params ->
         LoanDetailViewModel(repository = get(), tracker = get(), loanId = params.get())
     }
@@ -225,7 +225,7 @@ Read-side ViewModel for `PersonalLoansListScreen` — the LOCAL-LIST read shape.
 ```kotlin
     factory { LoansAnalyticsTracker(analyticsHelper = get()) }
 
-    viewModel { PersonalLoansListViewModel(repository = get(), tracker = get(), toast = get()) }
+    viewModel { PersonalLoansListViewModel(repository = get(), tracker = get()) }
     viewModel { params ->
         LoanDetailViewModel(repository = get(), tracker = get(), loanId = params.get())
     }
@@ -239,7 +239,7 @@ data class LoansListUiState(
 ```
 Aggregated read-model for the loans list screen: the user-visible loans plus the consolidated totals tile rendered at the top of the screen.
 
-<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListScreen.kt:178</code></summary>
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListScreen.kt:195</code></summary>
 
 ```kotlin
 
@@ -257,6 +257,25 @@ internal fun SummaryHero(ui: LoansListUiState) {
 sealed interface LoansListAction
 ```
 Action sealed-hierarchy for the loans-list MVI loop.
+
+```kotlin
+sealed interface LoansListEvent
+```
+One-shot events the screen reacts to (a toast, a navigation) — never state.
+
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListScreen.kt:89</code></summary>
+
+```kotlin
+    EventsEffect(eventFlow = viewModel.eventFlow) { event ->
+        when (event) {
+            LoansListEvent.LoanDeleted -> toast.showToast(message = deletedMessage)
+        }
+    }
+
+    val sp = MaterialTheme.spacing
+```
+
+</details>
 
 ### `feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/TestTags.kt`
 
@@ -288,5 +307,5 @@ Append-only test-tag registry for the personal-loans feature. Consumed by: - Per
 
 ---
 
-_13 type(s), 12 function(s)/property(ies); 25 carry KDoc at source; 0 authored example(s); 9 live call site(s)._
+_14 type(s), 12 function(s)/property(ies); 26 carry KDoc at source; 0 authored example(s); 10 live call site(s)._
 <!-- api-docs:end -->

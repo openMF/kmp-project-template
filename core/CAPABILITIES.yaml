@@ -577,14 +577,14 @@ capabilities:
       - feature/settings/src/commonMain/kotlin/kpt/feature/settings/SyncAndDraftsScreen.kt
 
   - id: toast
-    need: "Raise a transient message from a ViewModel and have the shell render it"
+    need: "Raise a transient message (the ViewModel emits a one-shot event; the screen localizes it and dispatches; the shell renders it)"
     module: core-base/designsystem
     entry: core-base/designsystem/src/commonMain/kotlin/kpt/core/base/designsystem/component/KptToastHost.kt
     symbol: ToastDispatcher
     docs: core-base/designsystem/CONSUMPTION.md
     status: showcased
     showcases:
-      - feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListViewModel.kt
+      - feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListScreen.kt
       - cmp-navigation/src/commonMain/kotlin/cmp/navigation/ui/KptForkRootScaffold.kt
 
   - id: design-primitives

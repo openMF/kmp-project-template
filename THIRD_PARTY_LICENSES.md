@@ -12,7 +12,7 @@ How this file is produced and kept current: `docs/architecture/cross-cutting/thi
 | Licence | Libraries |
 |---|---|
 | [Android Software Development Kit License](https://developer.android.com/studio/terms.html) | 13 |
-| [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) | 316 |
+| [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) | 315 |
 | [Bouncy Castle Licence](https://www.bouncycastle.org/licence.html) | 1 |
 | [BSD 3-Clause "New" or "Revised" License](https://spdx.org/licenses/BSD-3-Clause.html) | 1 |
 | [GNU Lesser General Public License v2.1 or later](https://spdx.org/licenses/LGPL-2.1-or-later.html) | 2 |
@@ -21,7 +21,7 @@ How this file is produced and kept current: `docs/architecture/cross-cutting/thi
 
 A library listed under two licences is offered under either.
 
-## Libraries (348)
+## Libraries (347)
 
 | Library | Artifact | Licence |
 |---|---|---|
@@ -229,7 +229,6 @@ A library listed under two licences is offered under either.
 | CMP App Intents | `io.github.mobilebytelabs:cmp-app-intents-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | CMP App Intents Compose | `io.github.mobilebytelabs:cmp-app-intents-compose-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | CMP App Review | `io.github.mobilebytelabs:cmp-app-review-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
-| CMP Bubble | `io.github.mobilebytelabs:cmp-bubble-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | CMP Deep Link | `io.github.mobilebytelabs:cmp-deep-link-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | CMP Firebase | `io.github.mobilebytelabs:cmp-firebase-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |
 | CMP Firebase Compose | `io.github.mobilebytelabs:cmp-firebase-compose-android` | [Apache License 2.0](https://spdx.org/licenses/Apache-2.0.html) |

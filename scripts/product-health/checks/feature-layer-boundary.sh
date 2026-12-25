@@ -29,6 +29,7 @@ set -uo pipefail
 ROOT="$HEALTH_ROOT"
 FEATURES="${FB_FEATURE_DIR:-$ROOT/feature}"
 fail=0
+# Print a failing assertion and mark the run FAIL (exit 1), without stopping — every violation reports in one run.
 bad() { printf '  ✗ %s\n' "$1"; fail=1; }
 
 [ -d "$FEATURES" ] || { echo "  no feature/ — nothing to audit (ok)"; exit 0; }

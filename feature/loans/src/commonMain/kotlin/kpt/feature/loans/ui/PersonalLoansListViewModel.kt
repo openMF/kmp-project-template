@@ -10,7 +10,6 @@
 package kpt.feature.loans.ui
 
 import androidx.lifecycle.viewModelScope
-import com.mobilebytelabs.kmptoolkit.toast.ToastDispatcher
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.launch
 import kpt.core.base.store.screen.ScreenDataStream
@@ -21,9 +20,6 @@ import kpt.core.base.ui.viewmodel.BaseViewModel
 import kpt.core.data.banking.LoanRepository
 import kpt.core.firebase.loans.LoansAnalyticsTracker
 import kpt.core.model.banking.Loan
-import kpt.feature.loans.generated.resources.Res
-import kpt.feature.loans.generated.resources.screens_loans_list_deleted_toast
-import org.jetbrains.compose.resources.getString
 
 /**
  * Read-side ViewModel for [PersonalLoansListScreen] — the LOCAL-LIST read shape.
@@ -34,19 +30,19 @@ import org.jetbrains.compose.resources.getString
  * to `retry()`. `S = Unit` because the stream owns the state — nothing here is re-wrapped in a
  * `StateFlow`, and there is no `onRetry` to keep in step with the stream.
  *
- * Two cross-cutting capabilities are exercised here, deliberately in the ViewModel rather than
- * the screen, so they are testable without composition:
+ * Two cross-cutting capabilities are exercised here:
  * - **Analytics** — [LoansAnalyticsTracker.trackListViewed] once, when the screen's collector
  *   reaches the first Content ([onFirstContent] on the exposed stream — never an `init` collector),
  *   carrying the loan count (banding and PII decisions live in the tracker, not here).
- * - **Toast** — a delete confirms itself through the injected [ToastDispatcher]; the shell's
- *   `KptToastHost` renders whatever any ViewModel raises, so there is no screen-side wiring.
+ * - **Toast** — a delete raises [LoansListEvent.LoanDeleted]; the SCREEN turns the event into a
+ *   localized toast through the injected `ToastDispatcher`. The ViewModel never resolves a string
+ *   resource: Compose `getString` needs platform resources that an Android host test does not have,
+ *   and the text belongs where the locale lives. The event is the testable seam.
  */
 class PersonalLoansListViewModel(
     private val repository: LoanRepository,
     private val tracker: LoansAnalyticsTracker,
-    private val toast: ToastDispatcher,
-) : BaseViewModel<Unit, Nothing, LoansListAction>(Unit) {
+) : BaseViewModel<Unit, LoansListEvent, LoansListAction>(Unit) {
 
     // Portfolio totals are DERIVED from the store's own list — they were two extra
     // `loanDao.observeAll()` queries summing the SAME rows this stream already
@@ -77,7 +73,7 @@ class PersonalLoansListViewModel(
                     .firstOrNull { it !is ScreenState.Loading }
                 repository.delete(action.id)
                 (settled as? ScreenState.Content<Loan>)?.data?.kind?.name?.let { tracker.trackDeleted(kind = it) }
-                toast.showToast(message = getString(Res.string.screens_loans_list_deleted_toast))
+                sendEvent(LoansListEvent.LoanDeleted)
             }
         }
     }
@@ -109,4 +105,10 @@ sealed interface LoansListAction {
      * @property id which loan to delete.
      */
     data class DeleteLoan(val id: String) : LoansListAction
+}
+
+/** One-shot events the screen reacts to (a toast, a navigation) — never state. */
+sealed interface LoansListEvent {
+    /** A loan was deleted; the screen confirms it with a localized toast. */
+    data object LoanDeleted : LoansListEvent
 }

@@ -132,7 +132,7 @@ A feature module depends on `core/data`, `core/store`, `core/model`, `core/domai
 | `dashboard-cards` | N independent cards, one progress rollup | `core-base/ui` · `IndependentCardLayout` | showcased — `CountryMacroScreen` |
 | `freshness-indicator` | how stale cached data is | `core-base/ui` · `FreshnessIndicator` | showcased — `HomeDashboard` |
 | `app-scaffold` | screen frame with top bar, pull-to-refresh, toast host | `core/ui` · `KptScaffold` | showcased — `SyncAndDraftsScreen` |
-| `toast` | a transient message from a ViewModel | `core-base/designsystem` · `ToastDispatcher` | showcased — `PersonalLoansListViewModel` |
+| `toast` | a transient message: ViewModel emits a one-shot event, the screen localizes + dispatches, the shell renders | `core-base/designsystem` · `ToastDispatcher` | showcased — `PersonalLoansListScreen` (event from `PersonalLoansListViewModel`) |
 | `design-primitives` | cards, hero blocks, chips | `core-base/designsystem` · `AppCard` | showcased — `LoanDetailScreen` |
 | `brand-theme` | brand colours, type, spacing as tokens | `core/designsystem` · `KptTheme` | showcased — `ComposeApp` |
 | `localized-strings` | every string in composeResources, 20 locales | `feature/*/composeResources` | showcased — `feature/loans` |

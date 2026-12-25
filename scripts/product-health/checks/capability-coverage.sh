@@ -29,7 +29,9 @@ stripped=0
 wl_demos_stripped "$ROOT" && stripped=1
 
 fail=0; warn=0
+# Print a failing assertion and mark the run FAIL (exit 1), without stopping — every problem reports in one run.
 bad()  { printf '  ✗ %s\n' "$1"; fail=1; }
+# Print an advisory finding and mark the run WARN (exit 2) — a registry smell that does not block the build.
 note() { printf '  ⚠ %s\n' "$1"; warn=1; }
 
 [ -f "$REG" ] || { echo "  ✗ CAP-0 missing $REG — the capability map has no source of truth"; exit 1; }

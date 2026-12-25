@@ -30,7 +30,7 @@ class RecordingAnalytics : AnalyticsHelper {
 fun recordingLoansTracker(analytics: RecordingAnalytics = RecordingAnalytics()): LoansAnalyticsTracker =
     LoansAnalyticsTracker(analytics)
 
-/** Records every toast a ViewModel raises. */
+/** Records what a SCREEN dispatches to the toast queue (the screen localizes; the ViewModel only emits the event). */
 class RecordingToast : ToastDispatcher {
     val messages = mutableListOf<String>()
     override suspend fun showToast(

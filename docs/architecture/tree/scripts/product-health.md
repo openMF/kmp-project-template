@@ -1,12 +1,13 @@
 # `scripts/product-health/`
 
 > Part of [`scripts/`](../scripts.md)  
-> **Measured:** 516 tracked files — 186× `.kt`, 104× `.sh`, 76× `.md`, 55× `.yaml`, 12× `.gitkeep`
+> **Measured:** 518 tracked files — 186× `.kt`, 106× `.sh`, 76× `.md`, 55× `.yaml`, 12× `.gitkeep`
 
 ### Scripts
 
 | Script | Purpose |
 |---|---|
+| `apk-size-hygiene.sh` | the install size stays small by construction, not by a one-off audit. |
 | `appid-consistency.sh` | gradle/fork.properties#app.id is the AUTHORED single source of truth |
 | `cache-key-call-sites.sh` | no production call site spells a cacheKey string literal. |
 | `capability-coverage.sh` | core/CAPABILITIES.yaml stays TRUE: every capability the template claims |
@@ -36,9 +37,8 @@
 | `secrets-alias-namespace.sh` | DIRECTIONAL guard on the vault-facing secrets files |
 | `secrets-needs-generated.sh` | deployment/**/secrets-needs.yaml agree with secrets/LAYOUT.yaml. |
 | `secrets-no-clobber-tracked.sh` | `/secrets pull` (BuildSecrets#materialize!) must NEVER |
-| `security-boundary.sh` | all security stays in core-base; modules above only get and set (KMPPT-108). |
 
-_…and 74 more._
+_…and 76 more._
 
 <!-- tree-scaffold:end -->
 ## Significance

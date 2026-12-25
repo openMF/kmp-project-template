@@ -190,7 +190,7 @@ A feature module depends on `core/data`, `core/store`, `core/model`, `core/domai
 | `charts` | bar / donut / sparkline geometry | `core-base/designsystem` · `BarGeometry` | showcased — `KptBarChart` |
 | `adaptive-layout` | window width class → compact / medium / expanded | `core-base/designsystem` · `WindowWidth` | showcased — `SecurityContent` (applock) |
 | `adaptive-panes` | list + detail side by side; supporting pane | `core-base/designsystem` · `AdaptiveListDetailPaneScaffold` | `feature/loans` `PersonalLoansListScreen` |
-| `adaptive-navigation-suite` | bar / rail / drawer by width | `core-base/designsystem` · `AdaptiveNavigationSuiteScaffold` | api-only → KMPPT-140 |
+| `adaptive-navigation-suite` | bar / rail / drawer by width | `core-base/designsystem` · `AdaptiveNavigationSuiteScaffold` | `cmp-navigation` `KptRootScaffold` |
 | `grid-layouts` | grid, masonry, flow row / column, stack | `core-base/designsystem` · `KptGrid` | `feature/home` tools grid · `feature/calculators` scenario grid (+ `KptFlowRow` chips in bills, rate history) |
 | `component-dsl` | component contract + registry-driven renderer | `core-base/designsystem` · `KptComponent` | api-only → KMPPT-126 (keep-with-consumer or retire) |
 

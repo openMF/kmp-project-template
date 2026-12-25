@@ -1306,9 +1306,9 @@ capabilities:
     entry: core-base/designsystem/src/commonMain/kotlin/kpt/core/base/designsystem/layout/AdaptiveNavigationSuiteScaffold.kt
     symbol: AdaptiveNavigationSuiteScaffold
     docs: core-base/designsystem/CONSUMPTION.md
-    status: api-only
-    reason: "KptRootScaffold hand-switches bar and rail; adopting the suite is part of the Money Toolkit shell"
-    planned_in: KMPPT-140
+    status: showcased
+    showcases:
+      - cmp-navigation/src/commonMain/kotlin/cmp/navigation/ui/KptForkRootScaffold.kt
 
   - id: grid-layouts
     need: "Responsive grid, masonry grid, flow row / column and stack layouts"

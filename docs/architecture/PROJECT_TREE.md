@@ -12,7 +12,7 @@
 | `cmp-desktop/` | 13 | [`cmp-desktop/`](tree/cmp-desktop.md) |
 | `cmp-web/` | 26 | [`cmp-web/`](tree/cmp-web.md) |
 | `cmp-shared/` | 8 | [`cmp-shared/`](tree/cmp-shared.md) |
-| `cmp-navigation/` | 61 | [`cmp-navigation/`](tree/cmp-navigation.md) |
+| `cmp-navigation/` | 62 | [`cmp-navigation/`](tree/cmp-navigation.md) |
 
 ## Features
 

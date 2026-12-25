@@ -278,16 +278,16 @@ interface UserPreferencesRepository
 ```
 Repository interface for managing user preferences with reactive capabilities. This interface provides reactive access to user preferences including theme settings, dark mode configuration, and dynamic color preferences.
 
-<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/di/RepositoryModule.kt:52</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/devtools/impl/SandboxFineractSession.kt:28</code></summary>
 
 ```kotlin
-    // Binds the read PORT declared by core/store — core/store cannot depend on core/datastore,
-    // so this module (which owns UserPreferencesRepository) supplies the preferences flow.
-    single<UserDataSource> { UserDataSource { get<UserPreferencesRepository>().userData } }
-    // Framework FetchedAtRepository — durable lastFetchedAt persistence backing
-    // DataFreshnessIndicator timestamps. Room-only by design (no in-memory fallback).
+class SandboxFineractSession(
+    private val api: FineractApi,
+    private val preferences: UserPreferencesRepository,
+) : FineractSandbox {
 
-    // Framework DraftDao — backing store for SubmitOutbox / DraftSubmitHandler
+    override suspend fun signIn(username: String, password: String): FineractSignIn = runCatching {
+        val auth = api.authenticate(mapOf("username" to username, "password" to password))
 ```
 
 </details>

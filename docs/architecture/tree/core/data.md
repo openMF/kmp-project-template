@@ -2,7 +2,7 @@
 
 > **Layer:** core — fork-owned; a codegen target
 > **Corpus surface:** `CORE_DATA.md`
-> **Measured:** 72 Kotlin files, 23 test files
+> **Measured:** 78 Kotlin files, 25 test files
 
 ## Codegen contracts owned here
 
@@ -17,7 +17,7 @@ Declared in [`../../CONTRACT.yaml`](../../CONTRACT.yaml); that file is the machi
 
 ## Principal types
 
-`AlertsRepository`, `AlertsRepositoryImpl`, `AmortizationCalcRepository`, `AmortizationCalcRepositoryImpl`, `AppLockController`, `AppLockGate`, `BillReminderRepository`, `BillReminderRepositoryImpl`, `BillReminderSubmitSyncer`, `BiometricHooks`, `BiometricOutcome`, `CloudTodoRepository`, `CloudTodoRepositoryImpl`, `CryptoRepository`  …and 30 more
+`AlertsRepository`, `AlertsRepositoryImpl`, `AmortizationCalcRepository`, `AmortizationCalcRepositoryImpl`, `AppLockController`, `AppLockGate`, `BillReminderRepository`, `BillReminderRepositoryImpl`, `BillReminderSubmitSyncer`, `BiometricHooks`, `BiometricOutcome`, `CloudTodoRepository`, `CloudTodoRepositoryImpl`, `CryptoRepository`  …and 36 more
 
 <!-- scaffold:end -->
 
@@ -47,10 +47,10 @@ can never disagree with the list rendered beside it.
 `ScreenContent(stream = …)`; nothing is re-wrapped in a `StateFlow` (`vm-stream-idiom.sh` VS-1..3).
 Walkthrough: [`core/store-implementation.md`](store-implementation.md) · contract: [`core/data/CONSUMPTION.md`](../../../../core/data/CONSUMPTION.md).
 
-<!-- api-docs:begin module=core/data sha=2f5bb5bdae1ba2375e41f877e27a5e732815801d -->
+<!-- api-docs:begin module=core/data sha=d39529e289e00694346238626b21378839d59dcb -->
 ## API reference
 
-_Generated from `core/data` at tree `2f5bb5bdae1b` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/data` at tree `d39529e289e0` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/data/src/commonMain/kotlin/kpt/core/data/alerts/AlertsDataProviders.kt`
@@ -449,6 +449,120 @@ Default `CurrencyRepository` over the Frankfurter-backed exchange-rate and histo
             rateHistoryStore = rateHistoryStore,
             spotRateStore = spotRateStore,
         )
+```
+
+</details>
+
+### `core/data/src/commonMain/kotlin/kpt/core/data/devtools/DatabaseMaintenance.kt`
+
+```kotlin
+data class DatabaseHealth(
+```
+What a maintenance pass over the local database found — the raw-SQL showcase (KMPPT-128): every number here comes from a `PRAGMA`, which no DAO can declare.
+
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:103</code></summary>
+
+```kotlin
+
+@Composable
+private fun DatabaseCard(health: DatabaseHealth?, busy: Boolean, onAction: (DeveloperToolsAction) -> Unit) {
+    val sp = MaterialTheme.spacing
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.padding(sp.md), verticalArrangement = Arrangement.spacedBy(sp.sm)) {
+            Text(
+```
+
+</details>
+
+```kotlin
+interface DatabaseMaintenance
+```
+Maintenance a DAO cannot express, run on the open Room connection from common code. The developer tools screen in Settings is its home; a fork's backup or diagnostics flow is the real consumer.
+
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsViewModel.kt:26</code></summary>
+
+```kotlin
+ */
+class DeveloperToolsViewModel(
+    private val maintenance: DatabaseMaintenance,
+    private val sandbox: FineractSandbox,
+) : BaseViewModel<DeveloperToolsUiState, Nothing, DeveloperToolsAction>(DeveloperToolsUiState()) {
+
+    init {
+```
+
+</details>
+
+- `suspend fun inspect(): DatabaseHealth` — Reads the health pragmas without changing anything.
+- `suspend fun optimize(): DatabaseHealth` — Runs `PRAGMA optimize` and checkpoints the write-ahead log, then re-reads the health pragmas so the caller sees the effect.
+
+### `core/data/src/commonMain/kotlin/kpt/core/data/devtools/FineractSandbox.kt`
+
+```kotlin
+sealed interface FineractSignIn
+```
+What signing in to the Fineract sandbox produced.
+
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:187</code></summary>
+
+```kotlin
+            )
+            when (val outcome = state.sandbox) {
+                is FineractSignIn.SignedIn -> SignedInBlock(outcome, state.sandboxBusy, onAction)
+                is FineractSignIn.Rejected -> SignInForm(state, onAction, rejection = outcome.message)
+                null -> SignInForm(state, onAction)
+            }
+        }
+```
+
+</details>
+
+```kotlin
+interface FineractSandbox
+```
+The auth-header showcase (KMPPT-128): sign in to the public Fineract sandbox, store the credential where the network layer's `AuthTokenSource` reads it, and prove the runtime `Authorization` header reached the server with the smallest authenticated call. The developer tools screen in Settings is its home.
+
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsViewModel.kt:27</code></summary>
+
+```kotlin
+class DeveloperToolsViewModel(
+    private val maintenance: DatabaseMaintenance,
+    private val sandbox: FineractSandbox,
+) : BaseViewModel<DeveloperToolsUiState, Nothing, DeveloperToolsAction>(DeveloperToolsUiState()) {
+
+    init {
+        trySendAction(DeveloperToolsAction.InspectDatabase)
+```
+
+</details>
+
+- `suspend fun signIn(username: String, password: String): FineractSignIn` — Authenticates, stores the returned key as the app's auth token, then reads the offices.
+- `suspend fun signOut()` — Clears the stored token; the next authenticated call goes out without a header again.
+
+### `core/data/src/commonMain/kotlin/kpt/core/data/devtools/impl/RoomDatabaseMaintenance.kt`
+
+```kotlin
+class RoomDatabaseMaintenance(
+```
+`DatabaseMaintenance` over the Room database through `core-base/database`'s `RawSqlConnection`: the raw-SQL showcase (KMPPT-128).
+
+### `core/data/src/commonMain/kotlin/kpt/core/data/devtools/impl/SandboxFineractSession.kt`
+
+```kotlin
+class SandboxFineractSession(
+```
+`FineractSandbox` over the generated `FineractApi` binding (`@ApiBinding("fineract")`, `auth: basic` in app-profile).
+
+<details><summary>Used in the template — <code>core/data/src/commonTest/kotlin/kpt/core/data/devtools/SandboxFineractSessionTest.kt:86</code></summary>
+
+```kotlin
+        override suspend fun clearUserData() = unused()
+
+        private fun unused(): Nothing = throw AssertionError("SandboxFineractSession must not touch this member")
+    }
+
+    private val accepted = FineractAuthResponseDto(
+        username = "mifos",
 ```
 
 </details>
@@ -914,5 +1028,5 @@ class AddToWatchlistViewModel(
 
 ---
 
-_36 type(s), 82 function(s)/property(ies); 113 carry KDoc at source; 2 authored example(s); 29 live call site(s)._
+_42 type(s), 86 function(s)/property(ies); 123 carry KDoc at source; 2 authored example(s); 34 live call site(s)._
 <!-- api-docs:end -->

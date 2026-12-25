@@ -18,14 +18,14 @@
 
 | Area | Files | Page |
 |---|---:|---|
-| `feature/` | 749 | [`feature/`](tree/feature.md) |
+| `feature/` | 752 | [`feature/`](tree/feature.md) |
 
 ## Core layers
 
 | Area | Files | Page |
 |---|---:|---|
-| `core/` | 490 | [`core/`](tree/core.md) |
-| `core-base/` | 602 | [`core-base/`](tree/core-base.md) |
+| `core/` | 496 | [`core/`](tree/core.md) |
+| `core-base/` | 601 | [`core-base/`](tree/core-base.md) |
 
 ## Codegen
 

@@ -606,16 +606,16 @@ KptButton(onClick = viewModel::onSubmit, enabled = uiState.canInteract) {
 
 </details>
 
-<details><summary>Used in the template — <code>core-base/ui/src/commonMain/kotlin/kpt/core/base/ui/submit/DraftResumeBanner.kt:82</code></summary>
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:125</code></summary>
 
 ```kotlin
-                    Text(stringResource(Res.string.draft_discard))
-                }
-                KptButton(onClick = onResume) {
-                    Text(stringResource(Res.string.draft_resume))
-                }
-            }
-        }
+                    modifier = Modifier.testTag(TestTags.DeveloperTools.DB_CHECK),
+                ) { Text(stringResource(Res.string.feature_settings_devtools_db_inspect)) }
+                KptButton(
+                    onClick = { onAction(DeveloperToolsAction.OptimizeDatabase) },
+                    enabled = !busy,
+                    modifier = Modifier.testTag(TestTags.DeveloperTools.DB_OPTIMIZE),
+                ) { Text(stringResource(Res.string.feature_settings_devtools_db_optimize)) }
 ```
 
 </details>
@@ -624,6 +624,20 @@ KptButton(onClick = viewModel::onSubmit, enabled = uiState.canInteract) {
 fun KptOutlinedButton(
 ```
 Outlined variant of `KptButton`.
+
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:120</code></summary>
+
+```kotlin
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(sp.sm)) {
+                KptOutlinedButton(
+                    onClick = { onAction(DeveloperToolsAction.InspectDatabase) },
+                    enabled = !busy,
+                    modifier = Modifier.testTag(TestTags.DeveloperTools.DB_CHECK),
+                ) { Text(stringResource(Res.string.feature_settings_devtools_db_inspect)) }
+```
+
+</details>
 
 ```kotlin
 fun KptTextButton(
@@ -2316,5 +2330,5 @@ inline fun <reified T : Any> NavGraphBuilder.composableWithSlideTransitions(
 
 ---
 
-_66 type(s), 185 function(s)/property(ies); 241 carry KDoc at source; 21 authored example(s); 71 live call site(s)._
+_66 type(s), 185 function(s)/property(ies); 241 carry KDoc at source; 21 authored example(s); 72 live call site(s)._
 <!-- api-docs:end -->

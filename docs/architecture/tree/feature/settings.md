@@ -1,15 +1,15 @@
 # `feature/settings/`
 
 > Part of [`feature/`](../feature.md)  
-> **Measured:** 82 tracked files — 35× `.kt`, 23× `.png`, 20× `.xml`, 1× `.gitignore`, 1× `.md`
+> **Measured:** 85 tracked files — 38× `.kt`, 23× `.png`, 20× `.xml`, 1× `.gitignore`, 1× `.md`
 
-**35 Kotlin files** — 4 screen(s), 3 ViewModel(s).
+**38 Kotlin files** — 5 screen(s), 4 ViewModel(s).
 
-Screens: `LicensesScreen`, `NotificationScreen`, `SettingsScreen`, `SyncAndDraftsScreen`
+Screens: `DeveloperToolsScreen`, `LicensesScreen`, `NotificationScreen`, `SettingsScreen`, `SyncAndDraftsScreen`
 
-ViewModels: `ConflictInboxViewModel`, `SettingsViewModel`, `SyncAndDraftsViewModel`
+ViewModels: `ConflictInboxViewModel`, `DeveloperToolsViewModel`, `SettingsViewModel`, `SyncAndDraftsViewModel`
 
-**Consumes:** `core/store/security`, `core/store/user`
+**Consumes:** `core/store/devtools`, `core/store/security`, `core/store/user`
 
 ### Docs in the tree
 
@@ -36,10 +36,10 @@ optional (`SettingsBody#onLicensesClick`). The whole flow, including the committ
 `UserEditableSettings` is deliberately narrower than `UserData`, so a settings screen cannot write a
 session or lock field it has no business touching.
 
-<!-- api-docs:begin module=feature/settings sha=c7ce339348a81085c26308f5a3b4b8a8a657dd00 -->
+<!-- api-docs:begin module=feature/settings sha=f532bbcbb005a8c6709979b9ea621c4cc6368c7c -->
 ## API reference
 
-_Generated from `feature/settings` at tree `c7ce339348a8` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/settings` at tree `f532bbcbb005` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published
@@ -109,6 +109,65 @@ DevMenuEntry — a generic row in the Settings screen's "Developer" section.
     onLicensesClick: (() -> Unit)? = null,
     onAppLockClick: (() -> Unit)? = null,
 ) {
+```
+
+</details>
+
+### `feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsViewModel.kt`
+
+```kotlin
+class DeveloperToolsViewModel(
+```
+Settings → Developer tools (debug builds only): the two `core-base` proofs that have no product surface — database maintenance over raw SQL (`PRAGMA`s a DAO cannot declare) and a Fineract sandbox sign-in that drives the runtime `Authorization` header pipeline end to end.
+
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:69</code></summary>
+
+```kotlin
+internal fun DeveloperToolsScreen(
+    onBackClick: () -> Unit,
+    viewModel: DeveloperToolsViewModel = koinViewModel(),
+) {
+    val state by viewModel.stateFlow.collectAsStateWithLifecycle()
+    DeveloperToolsContent(state = state, onBackClick = onBackClick, onAction = viewModel::trySendAction)
+}
+```
+
+</details>
+
+```kotlin
+data class DeveloperToolsUiState(
+```
+What the Developer tools screen shows.
+
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:78</code></summary>
+
+```kotlin
+@Composable
+internal fun DeveloperToolsContent(
+    state: DeveloperToolsUiState,
+    onBackClick: () -> Unit,
+    onAction: (DeveloperToolsAction) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+```
+
+</details>
+
+```kotlin
+sealed interface DeveloperToolsAction
+```
+Everything the Developer tools screen can ask for.
+
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:80</code></summary>
+
+```kotlin
+    state: DeveloperToolsUiState,
+    onBackClick: () -> Unit,
+    onAction: (DeveloperToolsAction) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val sp = MaterialTheme.spacing
+    KptScaffold(
 ```
 
 </details>
@@ -325,9 +384,24 @@ fun NavGraphBuilder.syncAndDraftsDestination(
 `draftExtras` lets the app name its drafts and reopen their forms (`DraftRowExtras`): called once per screen, it returns the per-row lookup. Default = the template's raw form-key rows.
 
 ```kotlin
+data object DeveloperToolsRoute
+```
+Settings → Developer tools (debug builds only; reached from the dev menu).
+
+```kotlin
+fun NavController.navigateToDeveloperTools(navOptions: NavOptions? = null) = navigate(DeveloperToolsRoute, navOptions)
+```
+Opens Developer tools; the dev menu entry in `cmp-navigation` calls this on non-release builds.
+
+```kotlin
+fun NavGraphBuilder.developerToolsDestination(onBackClick: () -> Unit)
+```
+Registers the Developer tools destination; `onBackClick` pops back to Settings.
+
+```kotlin
 fun NavController.navigateToLicenses(navOptions: NavOptions? = null) = navigate(LicensesRoute, navOptions)
 ```
-Navigates to the third-party licence notices.
+Opens the third-party licence notices.
 
 ```kotlin
 fun NavGraphBuilder.licensesDestination(librariesJson: suspend () -> String, onBackClick: () -> Unit)
@@ -477,9 +551,10 @@ Append-only test-tag registry for the settings feature. Consumed by Compose UI t
 - `const val INTEGRITY_NOTICE: String = "privacy_integrity_notice"` — The device-security notice (rooted device, attached debugger) — only when something was found.
 - `const val POLICY_LINK: String = "privacy_policy_link"` — The link that opens the privacy policy in the in-app browser.
 - `const val SCREEN: String = "notification_screen"` — Root scaffold — always rendered regardless of content state.
-- `const val SCREEN: String = "sync_and_drafts_screen"` — Root scaffold — always rendered regardless of content state.
-- `const val PRUNE: String = "sync_and_drafts_prune"` — The manual "Prune expired" button (rendered only when there is content).
-- `const val OPEN: String = "sync_and_drafts_open"` — A draft row's "Open" button, which resumes the draft in its form.
+- `const val SCREEN: String = "developer_tools_screen"` — Root scaffold.
+- `const val DB_INTEGRITY: String = "developer_tools_db_integrity"` — The integrity row of the database card.
+- `const val DB_CHECK: String = "developer_tools_db_check"` — Re-read the database pragmas.
+  _…more members; read the file._
 
 ### `feature/settings/src/commonMain/kotlin/kpt/feature/settings/demo/SettingsBody.kt`
 
@@ -511,5 +586,5 @@ Koin bindings for the settings feature.
 
 ---
 
-_17 type(s), 34 function(s)/property(ies); 51 carry KDoc at source; 0 authored example(s); 17 live call site(s)._
+_21 type(s), 36 function(s)/property(ies); 57 carry KDoc at source; 0 authored example(s); 20 live call site(s)._
 <!-- api-docs:end -->

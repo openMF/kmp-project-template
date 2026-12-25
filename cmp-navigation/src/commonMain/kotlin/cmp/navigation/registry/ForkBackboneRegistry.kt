@@ -36,6 +36,7 @@ import kpt.feature.macro.navigation.navigateToMacroGraph
 import kpt.feature.profile.demo.ProfileDemoBody
 import kpt.feature.rates.navigation.navigateToRates
 import kpt.feature.settings.demo.SettingsBody
+import kpt.feature.settings.developerToolsDestination
 import kpt.feature.settings.licensesDestination
 import kpt.feature.settings.navigateToLicenses
 import kpt.feature.settings.navigateToSettings
@@ -157,6 +158,8 @@ object ForkBackboneRegistry {
     val backboneDestinations: NavGraphBuilder.(NavController) -> Unit = { navController ->
         notificationDestination(onBackClick = { navController.popBackStackSafely() })
         syncAndDraftsDestination(onBackClick = { navController.popBackStackSafely() })
+        // Debug-only Developer tools (raw-SQL maintenance + Fineract sandbox); the dev menu is its only door.
+        developerToolsDestination(onBackClick = { navController.popBackStackSafely() })
         securityDestination(onBackClick = { navController.popBackStackSafely() })
         // Third-party licence notices. The list is exported into this module's resources on every build
         // (cmp-navigation/build.gradle.kts → exportLibraryDefinitions); keep this destination reachable.

@@ -2,7 +2,7 @@
 
 > **Layer:** core-base — framework-shared; generators CONSUME, never write
 > **Corpus surface:** `CORE_BASE_COMMON.md`
-> **Measured:** 13 Kotlin files, 1 test files
+> **Measured:** 12 Kotlin files, 1 test files
 
 **Defines annotations:** `@IgnoredOnParcel`, `@Parcelize`, `@TypeParceler`
 
@@ -16,53 +16,16 @@
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core-base/common sha=1ec551a2bea0d8eb8c5a34365edaba729b2d9319 -->
+<!-- api-docs:begin module=core-base/common sha=51dc7620b33954e21722f12a2be34a01b6c81ca5 -->
 ## API reference
 
-_Generated from `core-base/common` at tree `1ec551a2bea0` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/common` at tree `51dc7620b339` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is
 something a feature CALLS; re-declaring one of these in `core/**` is the duplicate-the-
 framework defect. A change here is a TEMPLATE change and flows upstream as a draft PR
 (RULE-TEMPLATE-MODULE-FIX-UPSTREAM-001), never a local fix.
-
-### `core-base/common/src/commonMain/kotlin/kpt/core/base/common/ImageExtension.kt`
-
-```kotlin
-fun ByteArray.toBase64(): String
-```
-Extension function to convert ByteArray to Base64 string
-
-```kotlin
-fun ByteArray.toBase64DataUri(mimeType: String = "application/octet-stream"): String
-```
-Extension function to convert ByteArray to Base64 string with data URI prefix
-
-```kotlin
-fun String.fromBase64(): ByteArray
-```
-Extension function to convert Base64 string to ByteArray
-
-```kotlin
-fun String.fromBase64OrNull(): ByteArray?
-```
-Extension function to safely convert Base64 string to ByteArray
-
-```kotlin
-fun String.fromBase64DataUri(): ByteArray
-```
-Extension function to convert Base64 data URI to ByteArray Handles data URIs in format: "data:mime/type;base64,actualBase64Data"
-
-```kotlin
-fun String.fromBase64DataUriOrNull(): ByteArray?
-```
-Extension function to safely convert Base64 data URI to ByteArray
-
-```kotlin
-fun String.extractMimeTypeFromDataUri(): String?
-```
-Extension function to extract MIME type from Base64 data URI
 
 ### `core-base/common/src/commonMain/kotlin/kpt/core/base/common/Parcelize.kt`
 
@@ -280,5 +243,5 @@ A `WipeTarget` with an explicit `name`.
 
 ---
 
-_8 type(s), 20 function(s)/property(ies); 28 carry KDoc at source; 0 authored example(s); 10 live call site(s)._
+_8 type(s), 13 function(s)/property(ies); 21 carry KDoc at source; 0 authored example(s); 10 live call site(s)._
 <!-- api-docs:end -->

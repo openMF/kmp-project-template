@@ -344,9 +344,9 @@ capabilities:
     entry: core-base/database/src/commonMain/kotlin/kpt/core/base/database/RawSqlConnection.kt
     symbol: RawSqlConnection
     docs: core-base/database/CONSUMPTION.md
-    status: api-only
-    reason: "nothing in the template needs raw SQL; prove it (database maintenance in Settings → Developer) or retire it"
-    planned_in: KMPPT-128
+    status: showcased
+    showcases:
+      - core/data/src/commonMain/kotlin/kpt/core/data/devtools/impl/RoomDatabaseMaintenance.kt
 
   - id: secure-settings
     need: "An encrypted key-value store on every platform, with a JSON helper for small objects"
@@ -507,9 +507,9 @@ capabilities:
     entry: core/network/src/commonMain/kotlin/kpt/core/network/fineract/api/FineractApi.kt
     symbol: FineractApi
     docs: core/network/CONSUMPTION.md
-    status: api-only
-    reason: "exists to prove the header pipeline of @ApiBinding end to end at the network layer; no demo screen reads Fineract data"
-    planned_in: KMPPT-128
+    status: showcased
+    showcases:
+      - core/data/src/commonMain/kotlin/kpt/core/data/devtools/impl/SandboxFineractSession.kt
 
   - id: app-server-config
     need: "Resolve the backend instance a signed-in user talks to"
@@ -600,16 +600,6 @@ capabilities:
     status: api-only
     reason: "no demo saves instance state yet; the loan-comparison wizard is the home"
     planned_in: KMPPT-134
-
-  - id: base64-images
-    need: "Carry a small image as a base64 data URI (avatar in preferences, inline thumbnail)"
-    module: core-base/common
-    entry: core-base/common/src/commonMain/kotlin/kpt/core/base/common/ImageExtension.kt
-    symbol: toBase64DataUri
-    docs: core-base/common/CONSUMPTION.md
-    status: api-only
-    reason: "nothing stores an image inline yet; the profile avatar is the home — or the helpers are retired"
-    planned_in: KMPPT-128
 
   # ── Security ────────────────────────────────────────────────────────────────────────────────
   - id: secure-vault

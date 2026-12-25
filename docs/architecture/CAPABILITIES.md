@@ -78,7 +78,7 @@ A feature module depends on `core/data`, `core/store`, `core/model`, `core/domai
 | `fork-preferences` | add YOUR preferences beside the framework's | `core/datastore` · `ForkPreferencesRepository` | seam |
 | `device-scoped-state` | state that belongs to the device, not the user | `core/datastore` · `AppLockStore` | showcased — `AppLockController` |
 | `database-schema-codegen` | declare entity / DAO / converter; database, naming and key wired | `core-base/database` · `@DbEntity` | showcased — `CoinDetailEntity` |
-| `raw-sql` | a statement Room cannot express | `core-base/database` · `RawSqlConnection` | api-only → KMPPT-128 (prove or retire) |
+| `raw-sql` | a statement Room cannot express | `core-base/database` · `RawSqlConnection` | `core/data` `RoomDatabaseMaintenance` → Settings → Developer tools (PRAGMA health + optimize) |
 | `secure-settings` | encrypted key-value store + JSON helper | `core-base/datastore` · `SecureSettingsFactory` | showcased — `cmp-web` `Main` |
 | `sync-state-persistence` | remember when a sync last ran | `core-base/datastore` · `SyncStatePersister` | showcased — `DataSyncWorker` |
 
@@ -88,7 +88,7 @@ A feature module depends on `core/data`, `core/store`, `core/model`, `core/domai
 |---|---|---|---|
 | `api-binding-codegen` | call a REST endpoint — client, base URL, headers, DI generated | `core-base/network` · `@ApiBinding` | showcased — `WorldBankApi` |
 | `network-access-points` | declare an endpoint once in app-profile, read it typed | `core/network` · `AppAccessPoints` | showcased — `NetworkModule` |
-| `network-auth-header-showcase` | an API with a declared + runtime auth header | `core/network` · `FineractApi` | api-only |
+| `network-auth-header-showcase` | an API with a declared + runtime auth header | `core/network` · `FineractApi` | `core/data` `SandboxFineractSession` → Settings → Developer tools sandbox sign-in |
 | `app-server-config` | resolve the backend instance a user talks to | `core/network` · `ServerInstanceApi` | api-only |
 | `access-point-registry` | the typed registry behind app-profile's access points | `core-base/network` · `AccessPointRegistry` | showcased — `NetworkModule` |
 | `auth-token-bridge` | stored credential → Authorization header; react to 401 | `core-base/network` · `AuthTokenSource` | showcased — `AuthTokenBridge` |
@@ -105,7 +105,6 @@ A feature module depends on `core/data`, `core/store`, `core/model`, `core/domai
 | `repository-binding-codegen` | compose a repository, DI generated | `core-base/data` · `@RepositoryBinding` | showcased — `CryptoRepositoryImpl` |
 | `formatting` | money / dates / durations, locale-aware | `core/common` · `formatGrouped` | showcased — `HomeDashboard` |
 | `parcelize` | wizard state across process death, one annotation | `core-base/common` · `@Parcelize` | api-only → KMPPT-134 |
-| `base64-images` | a small image as a base64 data URI | `core-base/common` · `toBase64DataUri` | api-only → KMPPT-128 (prove or retire) |
 | `dispatchers` | a dispatcher without naming `Dispatchers.IO` | `core-base/common` · `DispatcherManager` | showcased — `UserLogoutManagerImpl` |
 
 ## Security

@@ -101,6 +101,21 @@ fun NavGraphBuilder.syncAndDraftsDestination(
 }
 
 /** Navigates to the third-party licence notices. */
+/** Settings → Developer tools (debug builds only; reached from the dev menu). */
+@Serializable
+data object DeveloperToolsRoute
+
+/** Opens Developer tools; the dev menu entry in `cmp-navigation` calls this on non-release builds. */
+fun NavController.navigateToDeveloperTools(navOptions: NavOptions? = null) = navigate(DeveloperToolsRoute, navOptions)
+
+/** Registers the Developer tools destination; [onBackClick] pops back to Settings. */
+fun NavGraphBuilder.developerToolsDestination(onBackClick: () -> Unit) {
+    composableWithPushTransitions<DeveloperToolsRoute> {
+        DeveloperToolsScreen(onBackClick = onBackClick)
+    }
+}
+
+/** Opens the third-party licence notices. */
 fun NavController.navigateToLicenses(navOptions: NavOptions? = null) = navigate(LicensesRoute, navOptions)
 
 /**

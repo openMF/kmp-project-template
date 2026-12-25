@@ -58,6 +58,20 @@ class RawSqlConnection internal constructor(private val connection: PooledConnec
 ```
 Raw SQL against a Room database from common code, for statements a DAO cannot declare: `ATTACH` / `DETACH`, `PRAGMA`, or SQL over a schema Room does not know (an attached file). Obtained from `withRawConnection`.
 
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/devtools/impl/RoomDatabaseMaintenance.kt:38</code></summary>
+
+```kotlin
+    }
+
+    private suspend fun RawSqlConnection.health(): DatabaseHealth = DatabaseHealth.from(
+        quickCheck = query("PRAGMA quick_check").map { row -> row["quick_check"] as? String },
+        pageCount = scalar("PRAGMA page_count", "page_count"),
+        pageSize = scalar("PRAGMA page_size", "page_size"),
+        userVersion = scalar("PRAGMA user_version", "user_version"),
+```
+
+</details>
+
 ```kotlin
 suspend fun <R> RoomDatabase.withRawConnection(block: suspend RawSqlConnection.() -> R): R =
 ```
@@ -326,5 +340,5 @@ Persistent record of the last successful network fetch for a Store, keyed by the
 
 ---
 
-_13 type(s), 27 function(s)/property(ies); 40 carry KDoc at source; 2 authored example(s); 11 live call site(s)._
+_13 type(s), 27 function(s)/property(ies); 40 carry KDoc at source; 2 authored example(s); 12 live call site(s)._
 <!-- api-docs:end -->

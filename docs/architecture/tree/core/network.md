@@ -302,6 +302,20 @@ interface FineractApi
 ```
 Mifos Fineract sandbox — the showcase for DECLARED, RUNTIME-VALUED headers.
 
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/devtools/impl/SandboxFineractSession.kt:27</code></summary>
+
+```kotlin
+@RepositoryBinding(binds = FineractSandbox::class)
+class SandboxFineractSession(
+    private val api: FineractApi,
+    private val preferences: UserPreferencesRepository,
+) : FineractSandbox {
+
+    override suspend fun signIn(username: String, password: String): FineractSignIn = runCatching {
+```
+
+</details>
+
 - `suspend fun authenticate(@Body request: Map<String, String>): FineractAuthResponseDto` — Sign in. The `Authorization` header is NOT required for this call — it is what produces it: the returned `base64EncodedAuthenticationKey` becomes `Basic <key>` in the runtime store.
 - `suspend fun offices(): List<FineractOfficeDto>` — The smallest authenticated read. Useful as a proof that the runtime header reached the server: it answers 401 before sign-in and 200 after, with no client rebuild in between.
 
@@ -312,16 +326,16 @@ data class FineractAuthResponseDto(
 ```
 `POST /authentication` response — the Fineract sandbox's sign-in. The showcase for a RUNTIME header: nothing here is known at build time, and every subsequent call needs the credential this returns.
 
-<details><summary>Used in the template — <code>core/network/src/commonMain/kotlin/kpt/core/network/fineract/api/FineractApi.kt:44</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonTest/kotlin/kpt/core/data/devtools/SandboxFineractSessionTest.kt:37</code></summary>
 
 ```kotlin
-     */
-    @POST("authentication")
-    suspend fun authenticate(@Body request: Map<String, String>): FineractAuthResponseDto
 
-    /**
-     * The smallest authenticated read. Useful as a proof that the runtime header reached the server:
-     * it answers 401 before sign-in and 200 after, with no client rebuild in between.
+    private class FakeFineractApi(
+        private val auth: FineractAuthResponseDto,
+        private val offices: List<FineractOfficeDto> = emptyList(),
+        private val officesFail: Throwable? = null,
+    ) : FineractApi {
+        var tokenWhenOfficesRead: String? = null
 ```
 
 </details>
@@ -331,13 +345,16 @@ data class FineractOfficeDto(
 ```
 `GET /offices` row — the smallest authenticated read that proves the header reached the server.
 
-<details><summary>Used in the template — <code>core/network/src/commonMain/kotlin/kpt/core/network/fineract/api/FineractApi.kt:51</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonTest/kotlin/kpt/core/data/devtools/SandboxFineractSessionTest.kt:38</code></summary>
 
 ```kotlin
-     */
-    @GET("offices")
-    suspend fun offices(): List<FineractOfficeDto>
-}
+    private class FakeFineractApi(
+        private val auth: FineractAuthResponseDto,
+        private val offices: List<FineractOfficeDto> = emptyList(),
+        private val officesFail: Throwable? = null,
+    ) : FineractApi {
+        var tokenWhenOfficesRead: String? = null
+        var tokenReader: () -> String? = { null }
 ```
 
 </details>
@@ -686,5 +703,5 @@ Custom serializer that destructures the World Bank's `[metadata, observations[]]
 
 ---
 
-_32 type(s), 39 function(s)/property(ies); 60 carry KDoc at source; 3 authored example(s); 25 live call site(s)._
+_32 type(s), 39 function(s)/property(ies); 60 carry KDoc at source; 3 authored example(s); 26 live call site(s)._
 <!-- api-docs:end -->

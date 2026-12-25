@@ -40,6 +40,26 @@
     <string name="feature_settings_dev_transition_gallery">Transition Gallery</string>
     <string name="feature_settings_dev_state_gallery">State Gallery</string>
     <string name="feature_settings_dev_close">Close</string>
+    <!-- Settings → Developer tools (debug builds): raw-SQL database maintenance + Fineract sandbox sign-in. -->
+    <string name="feature_settings_devtools_title">Developer tools</string>
+    <string name="feature_settings_devtools_db_section">Local database</string>
+    <string name="feature_settings_devtools_db_integrity">Integrity</string>
+    <string name="feature_settings_devtools_db_integrity_ok">OK</string>
+    <string name="feature_settings_devtools_db_integrity_bad">Problems found</string>
+    <string name="feature_settings_devtools_db_size">Size on disk</string>
+    <string name="feature_settings_devtools_db_size_kb">%1$d KB</string>
+    <string name="feature_settings_devtools_db_schema">Schema version</string>
+    <string name="feature_settings_devtools_db_inspect">Check</string>
+    <string name="feature_settings_devtools_db_optimize">Optimize</string>
+    <string name="feature_settings_devtools_sandbox_section">Fineract sandbox</string>
+    <string name="feature_settings_devtools_sandbox_intro">Sign in to the public sandbox. The key it returns becomes the Authorization header on every call that follows.</string>
+    <string name="feature_settings_devtools_sandbox_username">Username</string>
+    <string name="feature_settings_devtools_sandbox_password">Password</string>
+    <string name="feature_settings_devtools_sandbox_sign_in">Sign in</string>
+    <string name="feature_settings_devtools_sandbox_sign_out">Sign out</string>
+    <string name="feature_settings_devtools_sandbox_signed_in">Signed in as %1$s · %2$d offices</string>
+    <string name="feature_settings_devtools_sandbox_office">Office: %1$s</string>
+    <string name="feature_settings_devtools_working">Working…</string>
 
     <!-- NotificationScreen — empty state -->
     <string name="feature_settings_notifications_empty_title">No notifications yet</string>

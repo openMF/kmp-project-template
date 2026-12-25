@@ -818,6 +818,9 @@ rules:
   # The feature-facing port over core-base/security tamper detection (Settings → Privacy notice).
   - glob: "core/data/**/kpt/core/data/security/**"
     owner: template
+  # Settings → Developer tools ports (database maintenance over raw SQL, Fineract sandbox sign-in).
+  - glob: "core/data/**/kpt/core/data/devtools/**"
+    owner: template
   - glob: "core/data/**/kpt/core/data/infra/**"
     owner: template
   - glob: "core/data/**/kpt/core/data/di/**"

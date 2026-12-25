@@ -10,6 +10,7 @@
 package kpt.feature.settings.di
 
 import kpt.feature.settings.ConflictInboxViewModel
+import kpt.feature.settings.DeveloperToolsViewModel
 import kpt.feature.settings.SettingsViewModel
 import kpt.feature.settings.SyncAndDraftsViewModel
 import org.koin.core.module.dsl.viewModelOf
@@ -19,6 +20,8 @@ import org.koin.dsl.module
 val SettingsModule = module {
     viewModelOf(::SettingsViewModel)
     viewModelOf(::SyncAndDraftsViewModel)
+    // Developer tools (debug builds) — raw-SQL maintenance + Fineract sandbox sign-in over core/data ports.
+    viewModelOf(::DeveloperToolsViewModel)
     // Sync conflicts screen — a live window over the framework ConflictInbox (provided by
     // core-base StoreModule, included via appStoreModule).
     viewModelOf(::ConflictInboxViewModel)

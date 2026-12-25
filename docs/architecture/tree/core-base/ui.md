@@ -274,7 +274,7 @@ fun <T> IndependentCardLayout(
 ```
 Renders a vertical stack of cards where each card carries its OWN `ScreenState` — so a slow card can still spin while a fast one shows content, and a single failed fetch only ruins one card instead of blanking the whole dashboard.
 
-<details><summary>Used in the template — <code>feature/macro/src/commonMain/kotlin/kpt/feature/macro/ui/CountryMacroScreen.kt:203</code></summary>
+<details><summary>Used in the template — <code>feature/macro/src/commonMain/kotlin/kpt/feature/macro/ui/CountryMacroScreen.kt:208</code></summary>
 
 ```kotlin
             )
@@ -303,7 +303,7 @@ IndependentCardLayout(
 
 </details>
 
-<details><summary>Used in the template — <code>feature/macro/src/commonMain/kotlin/kpt/feature/macro/ui/CountryMacroScreen.kt:203</code></summary>
+<details><summary>Used in the template — <code>feature/macro/src/commonMain/kotlin/kpt/feature/macro/ui/CountryMacroScreen.kt:208</code></summary>
 
 ```kotlin
             )
@@ -1118,16 +1118,16 @@ data class ScreenStateEmpty(
 ```
 Configuration for the empty state.
 
-<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/config/KptScreenStateDefaults.kt:99</code></summary>
+<details><summary>Used in the template — <code>feature/macro/src/commonMain/kotlin/kpt/feature/macro/ui/CountryMacroScreen.kt:224</code></summary>
 
 ```kotlin
-        ScreenStateDefaults(
-            loading = ScreenStateLoading.Skeleton(rowCount = 5),
-            empty = ScreenStateEmpty(
-                visual = ScreenStateVisual.Lottie(spec = DefaultLottieAnimations.empty),
-                title = emptyTitle,
-                message = emptyMessage,
-            ),
+                    Box(modifier = Modifier.testTag(TestTags.CountryMacro.EMPTY_PREFIX + index)) {
+                        DefaultEmptyContent(
+                            config = ScreenStateEmpty(
+                                message = stringResource(Res.string.screens_macro_card_empty),
+                                cta = ScreenStateCta(
+                                    label = stringResource(Res.string.screens_macro_card_empty_cta),
+                                    onClick = onPickCountry,
 ```
 
 </details>
@@ -1214,15 +1214,16 @@ data class ScreenStateCta(
 ```
 A primary call-to-action shown alongside an empty/error state.
 
-<details><summary>Used in the template — <code>core-base/ui/src/commonTest/kotlin/kpt/core/base/ui/screen/ScreenStateDefaultsTest.kt:98</code></summary>
+<details><summary>Used in the template — <code>feature/macro/src/commonMain/kotlin/kpt/feature/macro/ui/CountryMacroScreen.kt:226</code></summary>
 
 ```kotlin
-    @Test
-    fun screenStateEmpty_ctaIsNullByDefaultButCarriesData() {
-        val cta = ScreenStateCta(label = "Add new") { /* no-op */ }
-        val cfg = ScreenStateEmpty(cta = cta)
-        assertEquals("Add new", cfg.cta?.label)
-    }
+                            config = ScreenStateEmpty(
+                                message = stringResource(Res.string.screens_macro_card_empty),
+                                cta = ScreenStateCta(
+                                    label = stringResource(Res.string.screens_macro_card_empty_cta),
+                                    onClick = onPickCountry,
+                                ),
+                            ),
 ```
 
 </details>

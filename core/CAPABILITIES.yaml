@@ -992,9 +992,9 @@ capabilities:
     entry: core-base/ui/src/commonMain/kotlin/kpt/core/base/ui/screen/ScreenStateDefaults.kt
     symbol: ScreenStateCta
     docs: core/store/README.md
-    status: api-only
-    reason: "every demo empty state is text only; the macro country picker and first-run states in the Money Toolkit are the homes"
-    planned_in: KMPPT-136
+    status: showcased
+    showcases:
+      - feature/macro/src/commonMain/kotlin/kpt/feature/macro/ui/CountryMacroScreen.kt
 
   - id: data-freshness-indicator
     need: "A compact 'updated 2 m ago · stale' chip bound to a stream's freshness band"

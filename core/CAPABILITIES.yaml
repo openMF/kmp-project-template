@@ -656,9 +656,10 @@ capabilities:
     entry: core-base/security/src/commonMain/kotlin/kpt/core/base/security/FailedAttemptTracker.kt
     symbol: FailedAttemptTracker
     docs: core-base/security/CONSUMPTION.md
-    status: api-only
-    reason: "feature/applock implements its own passcode flow through core/data and never reaches these primitives — rebuilding it on them is the home"
-    planned_in: KMPPT-139
+    status: showcased
+    showcases:
+      - core/data/src/commonMain/kotlin/kpt/core/data/applock/AppLockController.kt
+      - feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/AppLockViewModel.kt
     also_covers:
       - core-base/security/src/commonMain/kotlin/kpt/core/base/security/PasscodeHasher.kt
       - core-base/security/src/commonMain/kotlin/kpt/core/base/security/SecureAuthManager.kt
@@ -682,9 +683,9 @@ capabilities:
     entry: core-base/security/src/commonMain/kotlin/kpt/core/base/security/SecureWiper.kt
     symbol: SecureWiper
     docs: core-base/security/CONSUMPTION.md
-    status: api-only
-    reason: "wired to the wipe targets but no flow triggers it; wipe-after-N-failed-attempts in the rebuilt app lock is the home"
-    planned_in: KMPPT-139
+    status: showcased
+    showcases:
+      - core/data/src/commonMain/kotlin/kpt/core/data/applock/AppLockController.kt
     also_covers:
       - core-base/common/src/commonMain/kotlin/kpt/core/base/common/security/WipeTarget.kt
 

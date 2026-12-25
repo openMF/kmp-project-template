@@ -12,6 +12,7 @@ package cmp.navigation.applock
 import kpt.core.base.security.BiometricAuthenticator
 import kpt.core.data.applock.AppLockController
 import kpt.core.data.applock.AppLockGate
+import kpt.core.data.applock.BiometricHooks
 import kpt.core.datastore.applock.AppLockStore
 import kpt.core.datastore.applock.SettingsAppLockStore
 import kpt.feature.applock.di.AppLockModule
@@ -32,12 +33,17 @@ val AppLockWiringModule = module {
         val biometric = get<BiometricAuthenticator>()
         AppLockController(
             vault = get(),
+            tracker = get(),
+            auth = get(),
+            wiper = get(),
             store = get(),
             policy = get(),
-            method = platformBiometricMethod(),
-            biometricAvailable = biometric::isAvailable,
-            enrollmentChanged = biometric::enrollmentChanged,
-            rememberEnrollment = biometric::rememberEnrollment,
+            biometric = BiometricHooks(
+                method = platformBiometricMethod(),
+                isAvailable = biometric::isAvailable,
+                enrollmentChanged = biometric::enrollmentChanged,
+                rememberEnrollment = biometric::rememberEnrollment,
+            ),
         )
     }
 

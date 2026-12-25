@@ -1,7 +1,7 @@
 # `feature/`
 
 > **Kind:** Kotlin Multiplatform module group  
-> **Measured:** 747 tracked files — 364× `.xml`, 291× `.kt`, 50× `.png`, 19× `.kts`, 16× `.md`
+> **Measured:** 748 tracked files — 364× `.xml`, 292× `.kt`, 50× `.png`, 19× `.kts`, 16× `.md`
 
 ## Shape
 
@@ -14,9 +14,9 @@
 | `feature/bills/` | 43 |
 | `feature/onboarding/` | 41 |
 | `feature/rates/` | 40 |
+| `feature/applock/` | 37 |
 | `feature/currency-rates/` | 37 |
 | `feature/alerts/` | 36 |
-| `feature/applock/` | 36 |
 | `feature/crypto/` | 36 |
 | `feature/home/` | 36 |
 | `feature/profile/` | 36 |
@@ -35,7 +35,7 @@
 | `feature:add-to-watchlist` | 5 Kotlin files — [guide](feature/add-to-watchlist.md) |
 | `feature:alerts` | 14 Kotlin files — [guide](feature/alerts.md) |
 | `feature:amortization` | 9 Kotlin files — [guide](feature/amortization.md) |
-| `feature:applock` | 17 Kotlin files — [guide](feature/applock.md) |
+| `feature:applock` | 18 Kotlin files — [guide](feature/applock.md) |
 | `feature:bills` | 21 Kotlin files — [guide](feature/bills.md) |
 | `feature:calculators` | 27 Kotlin files — [guide](feature/calculators.md) |
 | `feature:cloudtodo` | 9 Kotlin files — [guide](feature/cloudtodo.md) |
@@ -59,7 +59,7 @@
 | `feature/add-to-watchlist/` | 27 | [add-to-watchlist](feature/add-to-watchlist.md) |
 | `feature/alerts/` | 36 | [alerts](feature/alerts.md) |
 | `feature/amortization/` | 31 | [amortization](feature/amortization.md) |
-| `feature/applock/` | 36 | [applock](feature/applock.md) |
+| `feature/applock/` | 37 | [applock](feature/applock.md) |
 | `feature/bills/` | 43 | [bills](feature/bills.md) |
 | `feature/calculators/` | 49 | [calculators](feature/calculators.md) |
 | `feature/cloudtodo/` | 30 | [cloudtodo](feature/cloudtodo.md) |

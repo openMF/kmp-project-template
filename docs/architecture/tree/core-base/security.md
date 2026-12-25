@@ -91,16 +91,16 @@ expect class BiometricAuthenticator() : BiometricKeyBinding
 ```
 Platform-agnostic biometric authentication interface.
 
-<details><summary>Used in the template — <code>core-base/security/src/androidMain/kotlin/kpt/core/base/security/BiometricAuthenticator.kt:45</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonTest/kotlin/kpt/core/data/applock/AppLockControllerTest.kt:72</code></summary>
 
 ```kotlin
- * read straight after a match, by the fingers and faces enrolled when it was sealed.
- */
-actual class BiometricAuthenticator actual constructor() : BiometricKeyBinding {
-
-    /** A fingerprint or face is enrolled and the hardware can check it. */
-    actual fun isAvailable(): Boolean {
-        val context = ForegroundActivity.application ?: return false
+            vault = vault,
+            tracker = tracker,
+            auth = SecureAuthManager(tracker, session, BiometricAuthenticator()),
+            wiper = wiper,
+            store = prefs,
+            policy = policy,
+            biometric = BiometricHooks(BiometricMethod.FINGERPRINT, { false }, { false }, {}),
 ```
 
 </details>
@@ -131,15 +131,16 @@ interface BiometricKeyBinding
 ```
 Seals a secret with a key the OS releases only after a biometric match, and invalidates when the enrolled biometrics change.
 
-<details><summary>Used in the template — <code>core/datastore/src/commonTest/kotlin/kpt/core/datastore/prefs/TestVault.kt:44</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonTest/kotlin/kpt/core/data/applock/AppLockControllerTest.kt:163</code></summary>
 
 ```kotlin
-}
 
+/** No biometric on the test device. */
 private object NoBiometric : BiometricKeyBinding {
-    override fun canBindKey() = false
-
-    override suspend fun seal(secret: ByteArray, reason: String) = BiometricSealResult.Unavailable
+    override fun canBindKey(): Boolean = false
+    override suspend fun seal(secret: ByteArray, reason: String): BiometricSealResult = BiometricSealResult.Unavailable
+    override suspend fun open(sealed: ByteArray, reason: String): BiometricOpenResult = BiometricOpenResult.Unavailable
+    override fun forget() = Unit
 ```
 
 </details>
@@ -154,13 +155,13 @@ sealed interface BiometricSealResult
 ```
 The outcome of `BiometricKeyBinding.seal`.
 
-<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/applock/AppLockController.kt:133</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/applock/AppLockController.kt:212</code></summary>
 
 ```kotlin
     /** Turns biometric unlock on after sealing the data key; returns whether it succeeded. */
     suspend fun enableBiometric(reason: String): Boolean {
         val sealed = vault.enableBiometric(reason) is kpt.core.base.security.BiometricSealResult.Sealed
-        if (sealed) rememberEnrollment()
+        if (sealed) biometric.rememberEnrollment()
         return sealed
     }
 ```
@@ -172,15 +173,16 @@ sealed interface BiometricOpenResult
 ```
 The outcome of `BiometricKeyBinding.open`.
 
-<details><summary>Used in the template — <code>core/datastore/src/commonTest/kotlin/kpt/core/datastore/prefs/TestVault.kt:49</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonTest/kotlin/kpt/core/data/applock/AppLockControllerTest.kt:166</code></summary>
 
 ```kotlin
-    override suspend fun seal(secret: ByteArray, reason: String) = BiometricSealResult.Unavailable
-
-    override suspend fun open(sealed: ByteArray, reason: String) = BiometricOpenResult.Unavailable
-
+    override fun canBindKey(): Boolean = false
+    override suspend fun seal(secret: ByteArray, reason: String): BiometricSealResult = BiometricSealResult.Unavailable
+    override suspend fun open(sealed: ByteArray, reason: String): BiometricOpenResult = BiometricOpenResult.Unavailable
     override fun forget() = Unit
 }
+
+private class InMemoryAppLockStore : AppLockStore {
 ```
 
 </details>
@@ -245,16 +247,16 @@ class FailedAttemptTracker(
 ```
 Tracks failed authentication attempts, imposes an increasing delay once the lockout threshold is reached, and wipes local data at the wipe threshold. The count and the end of the current delay live in `ledger`.
 
-<details><summary>Used in the template — <code>core/datastore/src/commonTest/kotlin/kpt/core/datastore/prefs/TestVault.kt:35</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/applock/AppLockController.kt:104</code></summary>
 
 ```kotlin
-    return SecureVault(
-        store = store,
-        tracker = FailedAttemptTracker(SecurityPolicy(), wiper, ledger = VaultAttemptLedger(store)),
-        biometric = NoBiometric,
-        secureWiper = wiper,
-        randomBytes = Random::nextBytes,
-        iterations = 10,
+class AppLockController(
+    private val vault: SecureVault,
+    private val tracker: FailedAttemptTracker,
+    private val auth: SecureAuthManager,
+    private val wiper: SecureWiper,
+    private val store: AppLockStore,
+    private val policy: SecurityPolicy,
 ```
 
 </details>
@@ -286,6 +288,20 @@ class VaultAttemptLedger(private val store: VaultStore) : AttemptLedger {
 class InMemoryAttemptLedger : AttemptLedger
 ```
 A ledger that forgets everything when the process ends. For tests; the app uses `VaultAttemptLedger`.
+
+<details><summary>Used in the template — <code>core/data/src/commonTest/kotlin/kpt/core/data/applock/AppLockControllerTest.kt:59</code></summary>
+
+```kotlin
+        val session = SessionManager(policy, clock = { now })
+        val wiper = SecureWiper(listOf(WipeTarget("vault-store") { store.clear() }))
+        val tracker = FailedAttemptTracker(policy, wiper, ledger = InMemoryAttemptLedger(), clock = { now })
+        val vault = SecureVault(
+            store = store,
+            tracker = tracker,
+            biometric = NoBiometric,
+```
+
+</details>
 
 ```kotlin
 enum class FailureAction
@@ -346,16 +362,16 @@ authManager.onAuthSuccess()
 
 </details>
 
-<details><summary>Used in the template — <code>core-base/security/src/commonMain/kotlin/kpt/core/base/security/di/SecurityModule.kt:71</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/applock/AppLockController.kt:105</code></summary>
 
 ```kotlin
-    single { DeepLinkValidator() }
-    single { SecureNavHandler(get()) }
-    single { SecureAuthManager(get(), get(), get()) }
-    single { PasscodeHasher(randomBytes = get<SecureRandom>()::nextBytes) }
-}
-
-/**
+    private val vault: SecureVault,
+    private val tracker: FailedAttemptTracker,
+    private val auth: SecureAuthManager,
+    private val wiper: SecureWiper,
+    private val store: AppLockStore,
+    private val policy: SecurityPolicy,
+    private val biometric: BiometricHooks,
 ```
 
 </details>
@@ -387,16 +403,16 @@ class SecureVault(
 ```
 _No KDoc at source._
 
-<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/applock/AppLockController.kt:67</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/applock/AppLockController.kt:103</code></summary>
 
 ```kotlin
  */
 class AppLockController(
     private val vault: SecureVault,
+    private val tracker: FailedAttemptTracker,
+    private val auth: SecureAuthManager,
+    private val wiper: SecureWiper,
     private val store: AppLockStore,
-    private val policy: SecurityPolicy,
-    /** The platform's biometric method, for the unlock label and icon (resolved by core/platform). */
-    val method: BiometricMethod,
 ```
 
 </details>
@@ -406,7 +422,7 @@ sealed interface VaultState
 ```
 What the vault is doing now.
 
-<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/applock/AppLockController.kt:81</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/applock/AppLockController.kt:120</code></summary>
 
 ```kotlin
         val state = vault.state.value
@@ -425,16 +441,16 @@ sealed interface UnlockResult
 ```
 The outcome of `SecureVault.unlock`.
 
-<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/applock/AppLockController.kt:107</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/applock/AppLockController.kt:179</code></summary>
 
 ```kotlin
-    /** Checks [digits] and counts a wrong one toward the sign-out limit. */
-    suspend fun check(digits: String): PasscodeCheck = when (val result = vault.unlock(digits)) {
-        UnlockResult.Unlocked -> PasscodeCheck.Correct
-        UnlockResult.Wiped, is UnlockResult.LockedOut, UnlockResult.NotSetUp -> PasscodeCheck.LockedOut
-        is UnlockResult.WrongCredential -> {
-            val failedCount = policy.wipeAfterFailedAttempts - result.attemptsBeforeWipe
-            if (failedCount >= policy.lockAfterFailedAttempts) {
+        }
+        return when (result) {
+            UnlockResult.Unlocked -> {
+                auth.onAuthSuccess()
+                PasscodeCheck.Correct
+            }
+            UnlockResult.Wiped -> {
 ```
 
 </details>
@@ -444,16 +460,16 @@ sealed interface BiometricUnlockResult
 ```
 The outcome of `SecureVault.unlockWithBiometric`.
 
-<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/applock/AppLockController.kt:121</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/applock/AppLockController.kt:199</code></summary>
 
 ```kotlin
     /** Opens the vault with biometric. [EnrollmentChanged][BiometricOutcome.EnrollmentChanged] when it was reset. */
     suspend fun unlockBiometric(reason: String): BiometricOutcome = when (vault.unlockWithBiometric(reason)) {
         BiometricUnlockResult.Unlocked -> {
-            rememberEnrollment()
+            biometric.rememberEnrollment()
+            auth.onAuthSuccess()
             BiometricOutcome.Success
         }
-        BiometricUnlockResult.Invalidated -> BiometricOutcome.EnrollmentChanged
 ```
 
 </details>
@@ -481,15 +497,16 @@ interface VaultStore
 ```
 Where the vault keeps its record and attempt ledger. Must be encrypted and integrity-protected by a device key — in the app it is the secure settings (`SettingsVaultStore`).
 
-<details><summary>Used in the template — <code>core-base/security/src/commonMain/kotlin/kpt/core/base/security/SettingsVaultStore.kt:23</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonTest/kotlin/kpt/core/data/applock/AppLockControllerTest.kt:149</code></summary>
 
 ```kotlin
- * The secure settings are a wipe target of their own, so a wipe clears the vault record twice over.
- */
-class SettingsVaultStore(private val settings: Settings) : VaultStore {
-    override fun get(key: String): String? = settings.getStringOrNull(key)
 
-    override fun put(key: String, value: String) = settings.putString(key, value)
+/** A vault store in a map; `clear()` is its wipe. */
+private class InMemoryVaultStore : VaultStore {
+    private val values = mutableMapOf<String, String>()
+    val isEmpty: Boolean get() = values.isEmpty()
+    override fun get(key: String): String? = values[key]
+    override fun put(key: String, value: String) {
 ```
 
 </details>
@@ -524,16 +541,16 @@ class SecureWiper(private val targets: List<WipeTarget>)
 ```
 Destroys local sensitive data: the encryption key, the secure settings and the database files. It runs every `WipeTarget` registered in Koin.
 
-<details><summary>Used in the template — <code>core/datastore/src/commonTest/kotlin/kpt/core/datastore/prefs/TestVault.kt:32</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/applock/AppLockController.kt:106</code></summary>
 
 ```kotlin
-internal fun testVault(secure: Settings): SecureVault {
-    val store = SettingsVaultStore(secure)
-    val wiper = SecureWiper(listOf(WipeTarget("secure settings") { secure.clear() }))
-    return SecureVault(
-        store = store,
-        tracker = FailedAttemptTracker(SecurityPolicy(), wiper, ledger = VaultAttemptLedger(store)),
-        biometric = NoBiometric,
+    private val tracker: FailedAttemptTracker,
+    private val auth: SecureAuthManager,
+    private val wiper: SecureWiper,
+    private val store: AppLockStore,
+    private val policy: SecurityPolicy,
+    private val biometric: BiometricHooks,
+) {
 ```
 
 </details>
@@ -595,16 +612,15 @@ data class SecurityPolicy(
 ```
 Configurable security policy. Consumer apps can adjust thresholds based on their risk profile.
 
-<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/applock/AppLockController.kt:69</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/applock/AppLockController.kt:108</code></summary>
 
 ```kotlin
-    private val vault: SecureVault,
+    private val wiper: SecureWiper,
     private val store: AppLockStore,
     private val policy: SecurityPolicy,
-    /** The platform's biometric method, for the unlock label and icon (resolved by core/platform). */
-    val method: BiometricMethod,
-    private val biometricAvailable: () -> Boolean,
-    private val enrollmentChanged: () -> Boolean,
+    private val biometric: BiometricHooks,
+) {
+    private var wipeNoticePending = false
 ```
 
 </details>
@@ -667,15 +683,16 @@ SensitiveString.fromChars(passwordField).use { secret ->
 
 </details>
 
-<details><summary>Used in the template — <code>core-base/security/src/commonTest/kotlin/kpt/core/base/security/SensitiveStringTest.kt:25</code></summary>
+<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/AppLockViewModel.kt:56</code></summary>
 
 ```kotlin
-    @Test
-    fun readGivesTheCharactersInScope() {
-        SensitiveString.fromString("secret123").use { secret ->
-            assertEquals("secret123", secret.read { it.concatToString() })
-        }
-    }
+    private val buffer = CharArray(MAX_PASSCODE_LENGTH)
+    private var typed = 0
+    private var firstEntry: SensitiveString? = null
+    private var lockoutJob: Job? = null
+
+    init {
+        account?.let { provider ->
 ```
 
 </details>
@@ -687,16 +704,16 @@ class SessionManager(
 ```
 Manages user session lifecycle with inactivity timeout. Call `touch` on every user interaction to reset the inactivity timer. Call `checkTimeout` periodically (e.g., on app foreground) to verify the session hasn't expired.
 
-<details><summary>Used in the template — <code>core-base/security/src/commonMain/kotlin/kpt/core/base/security/SecureAuthManager.kt:31</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonTest/kotlin/kpt/core/data/applock/AppLockControllerTest.kt:57</code></summary>
 
 ```kotlin
-class SecureAuthManager(
-    private val failedAttemptTracker: FailedAttemptTracker,
-    private val sessionManager: SessionManager,
-    private val biometricAuthenticator: BiometricAuthenticator,
-) {
-    /**
-     * Call after successful authentication. Resets the failure counter
+        var now = 1_000_000L
+        val store = InMemoryVaultStore()
+        val session = SessionManager(policy, clock = { now })
+        val wiper = SecureWiper(listOf(WipeTarget("vault-store") { store.clear() }))
+        val tracker = FailedAttemptTracker(policy, wiper, ledger = InMemoryAttemptLedger(), clock = { now })
+        val vault = SecureVault(
+            store = store,
 ```
 
 </details>
@@ -771,5 +788,5 @@ Per-target security bindings supplied by each `actual` — the keystore/keychain
 
 ---
 
-_29 type(s), 16 function(s)/property(ies); 44 carry KDoc at source; 3 authored example(s); 31 live call site(s)._
+_29 type(s), 16 function(s)/property(ies); 44 carry KDoc at source; 3 authored example(s); 32 live call site(s)._
 <!-- api-docs:end -->

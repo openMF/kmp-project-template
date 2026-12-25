@@ -17,6 +17,8 @@ kotlin {
         commonMain.dependencies {
             // The app lock's seam over the template-managed vault (core/data/applock → core-base/security).
             implementation(projects.core.data)
+            // Only for SensitiveString: the typed digits live in a wipeable buffer, never a String (KMPPT-127).
+            implementation(projects.coreBase.security)
             implementation(projects.core.model)
             // BrandBand / BrandPane + PoweredByMifos (white-label brand surfaces).
             implementation(projects.core.ui)

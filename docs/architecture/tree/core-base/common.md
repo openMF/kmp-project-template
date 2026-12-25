@@ -264,16 +264,16 @@ fun WipeTarget(name: String, wipe: () -> Unit): WipeTarget = object : WipeTarget
 ```
 A `WipeTarget` with an explicit `name`.
 
-<details><summary>Used in the template — <code>core/datastore/src/commonTest/kotlin/kpt/core/datastore/prefs/TestVault.kt:32</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonTest/kotlin/kpt/core/data/applock/AppLockControllerTest.kt:58</code></summary>
 
 ```kotlin
-internal fun testVault(secure: Settings): SecureVault {
-    val store = SettingsVaultStore(secure)
-    val wiper = SecureWiper(listOf(WipeTarget("secure settings") { secure.clear() }))
-    return SecureVault(
-        store = store,
-        tracker = FailedAttemptTracker(SecurityPolicy(), wiper, ledger = VaultAttemptLedger(store)),
-        biometric = NoBiometric,
+        val store = InMemoryVaultStore()
+        val session = SessionManager(policy, clock = { now })
+        val wiper = SecureWiper(listOf(WipeTarget("vault-store") { store.clear() }))
+        val tracker = FailedAttemptTracker(policy, wiper, ledger = InMemoryAttemptLedger(), clock = { now })
+        val vault = SecureVault(
+            store = store,
+            tracker = tracker,
 ```
 
 </details>

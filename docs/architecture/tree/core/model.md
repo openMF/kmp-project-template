@@ -100,7 +100,7 @@ object AppLockPolicy
 ```
 The app-lock policy. A fork (or, later, a server field) may set a stricter limit; the stricter one wins over the user's choice.
 
-<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/AppLockState.kt:103</code></summary>
+<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/AppLockState.kt:114</code></summary>
 
 ```kotlin
     val step: LockStep,
@@ -125,7 +125,7 @@ data class AppLockSettings(
 ```
 The app lock's non-secret settings. The passcode itself is NEVER here (the template-managed `kpt.core.base.security.SecureVault` holds the passcode-wrapped data key); this is only the prefs the UI reads.
 
-<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/applock/AppLockController.kt:78</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/applock/AppLockController.kt:117</code></summary>
 
 ```kotlin
 

@@ -97,16 +97,16 @@ interface AppLockStore
 ```
 The app lock's NON-SECRET device prefs: the auto-lock timer and the passcode length.
 
-<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/applock/AppLockController.kt:68</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/applock/AppLockController.kt:107</code></summary>
 
 ```kotlin
-class AppLockController(
-    private val vault: SecureVault,
+    private val auth: SecureAuthManager,
+    private val wiper: SecureWiper,
     private val store: AppLockStore,
     private val policy: SecurityPolicy,
-    /** The platform's biometric method, for the unlock label and icon (resolved by core/platform). */
-    val method: BiometricMethod,
-    private val biometricAvailable: () -> Boolean,
+    private val biometric: BiometricHooks,
+) {
+    private var wipeNoticePending = false
 ```
 
 </details>

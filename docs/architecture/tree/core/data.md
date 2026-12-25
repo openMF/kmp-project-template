@@ -2,7 +2,7 @@
 
 > **Layer:** core — fork-owned; a codegen target
 > **Corpus surface:** `CORE_DATA.md`
-> **Measured:** 69 Kotlin files, 22 test files
+> **Measured:** 70 Kotlin files, 23 test files
 
 ## Codegen contracts owned here
 
@@ -17,7 +17,7 @@ Declared in [`../../CONTRACT.yaml`](../../CONTRACT.yaml); that file is the machi
 
 ## Principal types
 
-`AlertsRepository`, `AlertsRepositoryImpl`, `AmortizationCalcRepository`, `AmortizationCalcRepositoryImpl`, `AppLockController`, `AppLockGate`, `BillReminderRepository`, `BillReminderRepositoryImpl`, `BillReminderSubmitSyncer`, `BiometricOutcome`, `CloudTodoRepository`, `CloudTodoRepositoryImpl`, `CryptoRepository`, `CryptoRepositoryImpl`  …and 26 more
+`AlertsRepository`, `AlertsRepositoryImpl`, `AmortizationCalcRepository`, `AmortizationCalcRepositoryImpl`, `AppLockController`, `AppLockGate`, `BillReminderRepository`, `BillReminderRepositoryImpl`, `BillReminderSubmitSyncer`, `BiometricHooks`, `BiometricOutcome`, `CloudTodoRepository`, `CloudTodoRepositoryImpl`, `CryptoRepository`  …and 27 more
 
 <!-- scaffold:end -->
 
@@ -47,10 +47,10 @@ can never disagree with the list rendered beside it.
 `ScreenContent(stream = …)`; nothing is re-wrapped in a `StateFlow` (`vm-stream-idiom.sh` VS-1..3).
 Walkthrough: [`core/store-implementation.md`](store-implementation.md) · contract: [`core/data/CONSUMPTION.md`](../../../../core/data/CONSUMPTION.md).
 
-<!-- api-docs:begin module=core/data sha=9454299923813e7e40d756704937046b456b63b1 -->
+<!-- api-docs:begin module=core/data sha=7b3e3fb8aacc07d26ee989a73b6c5435ba46f362 -->
 ## API reference
 
-_Generated from `core/data` at tree `945429992381` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/data` at tree `7b3e3fb8aacc` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/data/src/commonMain/kotlin/kpt/core/data/alerts/AlertsDataProviders.kt`
@@ -97,16 +97,16 @@ sealed interface PasscodeCheck
 ```
 The outcome of a passcode entered on the lock screen or in Change passcode.
 
-<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/AppLockViewModel.kt:133</code></summary>
+<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/AppLockViewModel.kt:162</code></summary>
 
 ```kotlin
         viewModelScope.launch {
             when (val result = controller.check(entry)) {
                 PasscodeCheck.Correct -> {
-                    setDigits("")
-                    mutableStateFlow.value = state.copy(message = null)
+                    mutableStateFlow.value = state.copy(entered = 0, message = null)
                     onCorrect()
                 }
+                is PasscodeCheck.Wrong ->
 ```
 
 </details>
@@ -116,7 +116,7 @@ sealed interface BiometricOutcome
 ```
 The outcome of a biometric unlock attempt.
 
-<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/AppLockViewModel.kt:159</code></summary>
+<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/AppLockViewModel.kt:217</code></summary>
 
 ```kotlin
     private fun unlockWithBiometric(reason: String) = viewModelScope.launch {
@@ -131,11 +131,30 @@ The outcome of a biometric unlock attempt.
 </details>
 
 ```kotlin
+class BiometricHooks(
+```
+The platform's biometric facts the controller needs, resolved by the app shell (core/platform + the `core-base/security` authenticator) so neither the controller nor the feature touches a platform API.
+
+<details><summary>Used in the template — <code>core/data/src/commonTest/kotlin/kpt/core/data/applock/AppLockControllerTest.kt:76</code></summary>
+
+```kotlin
+            store = prefs,
+            policy = policy,
+            biometric = BiometricHooks(BiometricMethod.FINGERPRINT, { false }, { false }, {}),
+        )
+    }
+
+    private fun passcode(value: String) = SensitiveString.fromString(value)
+```
+
+</details>
+
+```kotlin
 class AppLockController(
 ```
-The app lock's single seam over the TEMPLATE-MANAGED `SecureVault` (feature appLock, business_logic `crud`).
+The app lock's single seam over the TEMPLATE-MANAGED `core-base/security` primitives (feature appLock, business_logic `crud`): the `SecureVault` holds the passcode-wrapped data key, the `FailedAttemptTracker` keeps the persisted wrong-attempt ledger and runs the lockout ladder / wipe threshold, the `SecureAuthManager` is the one success entry (it resets the ledger and starts the security session), and the `SecureWiper` scrubs every credential buffer once the vault has seen it. This adapter translates their results into the UI's vocabulary and holds only the two non-secret prefs (`AppLockStore`: auto-lock timer + passcode length). Passcodes arrive as `SensitiveString`s and are closed here: nothing above this class keeps a credential after the check, and nothing in this class keeps one at all. `feature/applock` depends on THIS (a `core/` seam) for every vault operation; it reaches `core-base/security` directly only for the `SensitiveString` buffer type.
 
-<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/AppLockViewModel.kt:39</code></summary>
+<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/AppLockViewModel.kt:48</code></summary>
 
 ```kotlin
 class AppLockViewModel(
@@ -156,7 +175,7 @@ interface AppLockGate
 ```
 How the app lock leaves — implemented by the app shell (`cmp-navigation`), which owns the root navigation and the security session (core-base/security `SessionManager` / `SecurityGate`). The feature only declares the intent.
 
-<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/AppLockViewModel.kt:40</code></summary>
+<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/AppLockViewModel.kt:49</code></summary>
 
 ```kotlin
     mode: LockMode,
@@ -862,5 +881,5 @@ class AddToWatchlistViewModel(
 
 ---
 
-_33 type(s), 81 function(s)/property(ies); 109 carry KDoc at source; 2 authored example(s); 27 live call site(s)._
+_34 type(s), 81 function(s)/property(ies); 110 carry KDoc at source; 2 authored example(s); 28 live call site(s)._
 <!-- api-docs:end -->

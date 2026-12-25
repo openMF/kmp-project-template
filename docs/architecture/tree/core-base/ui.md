@@ -51,7 +51,7 @@ object AppInfo
 ```
 The SINGLE common-code accessor for the app's user-facing display name.
 
-<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/LockColumns.kt:96</code></summary>
+<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/LockColumns.kt:98</code></summary>
 
 ```kotlin
     val start = width != WindowWidth.Compact

@@ -130,7 +130,7 @@ fun PoweredByMifos(modifier: Modifier = Modifier)
 ```
 "Powered by Mifos Initiative" — the one piece of branding a partner build cannot change (FR-BRAND-02).
 
-<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/LockColumns.kt:391</code></summary>
+<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/LockColumns.kt:395</code></summary>
 
 ```kotlin
             }

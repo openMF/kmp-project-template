@@ -1,9 +1,9 @@
 # `feature/settings/`
 
 > Part of [`feature/`](../feature.md)  
-> **Measured:** 86 tracked files — 39× `.kt`, 23× `.png`, 20× `.xml`, 1× `.gitignore`, 1× `.md`
+> **Measured:** 85 tracked files — 38× `.kt`, 23× `.png`, 20× `.xml`, 1× `.gitignore`, 1× `.md`
 
-**39 Kotlin files** — 5 screen(s), 4 ViewModel(s).
+**38 Kotlin files** — 5 screen(s), 4 ViewModel(s).
 
 Screens: `DeveloperToolsScreen`, `LicensesScreen`, `NotificationScreen`, `SettingsScreen`, `SyncAndDraftsScreen`
 
@@ -36,10 +36,10 @@ optional (`SettingsBody#onLicensesClick`). The whole flow, including the committ
 `UserEditableSettings` is deliberately narrower than `UserData`, so a settings screen cannot write a
 session or lock field it has no business touching.
 
-<!-- api-docs:begin module=feature/settings sha=a524ed9ff90186ed7030fd74d3a167ad511ed72b -->
+<!-- api-docs:begin module=feature/settings sha=799abbd4fe4cada3707ff4961df4823462152ad3 -->
 ## API reference
 
-_Generated from `feature/settings` at tree `a524ed9ff901` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/settings` at tree `799abbd4fe4c` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published

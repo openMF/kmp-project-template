@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="screens_accounts_kind_cash">現金</string>
+    <string name="screens_accounts_kind_bank">銀行</string>
+    <string name="screens_accounts_kind_mobile_wallet">行動錢包</string>
+    <string name="screens_accounts_kind_savings">儲蓄</string>
+    <string name="screens_accounts_kind_loan">貸款</string>
+
+    <string name="screens_accounts_list_title">帳戶</string>
+    <string name="screens_accounts_list_back_cd">返回</string>
+    <string name="screens_accounts_list_new_fab_text">新增帳戶</string>
+    <string name="screens_accounts_list_networth_label">淨值</string>
+    <string name="screens_accounts_list_assets_label">資產</string>
+    <string name="screens_accounts_list_liabilities_label">負債</string>
+    <string name="screens_accounts_list_accounts_label">帳戶</string>
+    <string name="screens_accounts_list_count_single">%d 個帳戶</string>
+    <string name="screens_accounts_list_count_plural">%d 個帳戶</string>
+    <string name="screens_accounts_list_section_title">您的帳戶</string>
+    <string name="screens_accounts_list_freshness_fresh">最新</string>
+    <string name="screens_accounts_list_empty_title">尚無帳戶</string>
+    <string name="screens_accounts_list_empty_message">新增您的現金、銀行、儲蓄和貸款帳戶以查看淨值。</string>
+    <string name="screens_accounts_list_empty_cta">新增您的第一個帳戶</string>
+
+    <string name="screens_accounts_detail_back_cd">返回</string>
+    <string name="screens_accounts_detail_balance_label">目前餘額</string>
+    <string name="screens_accounts_detail_trend_label">餘額趨勢</string>
+    <string name="screens_accounts_detail_history_label">餘額記錄</string>
+    <string name="screens_accounts_detail_update_balance">更新餘額</string>
+    <string name="screens_accounts_detail_edit_cd">編輯帳戶</string>
+    <string name="screens_accounts_detail_delete_cd">刪除帳戶</string>
+    <string name="screens_accounts_detail_delete_dialog_title">刪除帳戶？</string>
+    <string name="screens_accounts_detail_delete_dialog_message">這將刪除 %1$s 及其餘額記錄。</string>
+    <string name="screens_accounts_detail_delete_confirm">刪除</string>
+    <string name="screens_accounts_detail_delete_cancel">取消</string>
+    <string name="screens_accounts_detail_update_dialog_title">更新餘額</string>
+    <string name="screens_accounts_detail_update_dialog_hint">新餘額</string>
+    <string name="screens_accounts_detail_update_confirm">儲存</string>
+    <string name="screens_accounts_detail_update_cancel">取消</string>
+
+    <string name="screens_accounts_form_add_title">新增帳戶</string>
+    <string name="screens_accounts_form_edit_title">編輯帳戶</string>
+    <string name="screens_accounts_form_name_label">帳戶名稱</string>
+    <string name="screens_accounts_form_kind_label">帳戶類型</string>
+    <string name="screens_accounts_form_currency_label">貨幣</string>
+    <string name="screens_accounts_form_balance_label">目前餘額</string>
+    <string name="screens_accounts_form_save">儲存</string>
+    <string name="screens_accounts_form_cancel">取消</string>
+</resources>

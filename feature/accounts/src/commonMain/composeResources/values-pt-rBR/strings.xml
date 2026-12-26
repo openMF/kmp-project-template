@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="screens_accounts_kind_cash">Dinheiro</string>
+    <string name="screens_accounts_kind_bank">Banco</string>
+    <string name="screens_accounts_kind_mobile_wallet">Carteira móvel</string>
+    <string name="screens_accounts_kind_savings">Poupança</string>
+    <string name="screens_accounts_kind_loan">Empréstimo</string>
+
+    <string name="screens_accounts_list_title">Contas</string>
+    <string name="screens_accounts_list_back_cd">Voltar</string>
+    <string name="screens_accounts_list_new_fab_text">Adicionar conta</string>
+    <string name="screens_accounts_list_networth_label">Patrimônio líquido</string>
+    <string name="screens_accounts_list_assets_label">Ativos</string>
+    <string name="screens_accounts_list_liabilities_label">Passivos</string>
+    <string name="screens_accounts_list_accounts_label">Contas</string>
+    <string name="screens_accounts_list_count_single">%d conta</string>
+    <string name="screens_accounts_list_count_plural">%d contas</string>
+    <string name="screens_accounts_list_section_title">Suas contas</string>
+    <string name="screens_accounts_list_freshness_fresh">Atualizado</string>
+    <string name="screens_accounts_list_empty_title">Nenhuma conta ainda</string>
+    <string name="screens_accounts_list_empty_message">Adicione suas contas em dinheiro, bancárias, de poupança e de empréstimo para ver seu patrimônio líquido.</string>
+    <string name="screens_accounts_list_empty_cta">Adicione sua primeira conta</string>
+
+    <string name="screens_accounts_detail_back_cd">Voltar</string>
+    <string name="screens_accounts_detail_balance_label">Saldo atual</string>
+    <string name="screens_accounts_detail_trend_label">Tendência do saldo</string>
+    <string name="screens_accounts_detail_history_label">Histórico de saldos</string>
+    <string name="screens_accounts_detail_update_balance">Atualizar saldo</string>
+    <string name="screens_accounts_detail_edit_cd">Editar conta</string>
+    <string name="screens_accounts_detail_delete_cd">Excluir conta</string>
+    <string name="screens_accounts_detail_delete_dialog_title">Excluir conta?</string>
+    <string name="screens_accounts_detail_delete_dialog_message">Isso remove %1$s e seu histórico de saldos.</string>
+    <string name="screens_accounts_detail_delete_confirm">Excluir</string>
+    <string name="screens_accounts_detail_delete_cancel">Cancelar</string>
+    <string name="screens_accounts_detail_update_dialog_title">Atualizar saldo</string>
+    <string name="screens_accounts_detail_update_dialog_hint">Novo saldo</string>
+    <string name="screens_accounts_detail_update_confirm">Salvar</string>
+    <string name="screens_accounts_detail_update_cancel">Cancelar</string>
+
+    <string name="screens_accounts_form_add_title">Adicionar conta</string>
+    <string name="screens_accounts_form_edit_title">Editar conta</string>
+    <string name="screens_accounts_form_name_label">Nome da conta</string>
+    <string name="screens_accounts_form_kind_label">Tipo de conta</string>
+    <string name="screens_accounts_form_currency_label">Moeda</string>
+    <string name="screens_accounts_form_balance_label">Saldo atual</string>
+    <string name="screens_accounts_form_save">Salvar</string>
+    <string name="screens_accounts_form_cancel">Cancelar</string>
+</resources>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="screens_accounts_kind_cash">Nakit</string>
+    <string name="screens_accounts_kind_bank">Banka</string>
+    <string name="screens_accounts_kind_mobile_wallet">Mobil cüzdan</string>
+    <string name="screens_accounts_kind_savings">Tasarruf</string>
+    <string name="screens_accounts_kind_loan">Kredi</string>
+
+    <string name="screens_accounts_list_title">Hesaplar</string>
+    <string name="screens_accounts_list_back_cd">Geri</string>
+    <string name="screens_accounts_list_new_fab_text">Hesap ekle</string>
+    <string name="screens_accounts_list_networth_label">Net değer</string>
+    <string name="screens_accounts_list_assets_label">Varlıklar</string>
+    <string name="screens_accounts_list_liabilities_label">Yükümlülükler</string>
+    <string name="screens_accounts_list_accounts_label">Hesaplar</string>
+    <string name="screens_accounts_list_count_single">%d hesap</string>
+    <string name="screens_accounts_list_count_plural">%d hesap</string>
+    <string name="screens_accounts_list_section_title">Hesaplarınız</string>
+    <string name="screens_accounts_list_freshness_fresh">Güncel</string>
+    <string name="screens_accounts_list_empty_title">Henüz hesap yok</string>
+    <string name="screens_accounts_list_empty_message">Net değerinizi görmek için nakit, banka, tasarruf ve kredi hesaplarınızı ekleyin.</string>
+    <string name="screens_accounts_list_empty_cta">İlk hesabınızı ekleyin</string>
+
+    <string name="screens_accounts_detail_back_cd">Geri</string>
+    <string name="screens_accounts_detail_balance_label">Güncel bakiye</string>
+    <string name="screens_accounts_detail_trend_label">Bakiye eğilimi</string>
+    <string name="screens_accounts_detail_history_label">Bakiye geçmişi</string>
+    <string name="screens_accounts_detail_update_balance">Bakiyeyi güncelle</string>
+    <string name="screens_accounts_detail_edit_cd">Hesabı düzenle</string>
+    <string name="screens_accounts_detail_delete_cd">Hesabı sil</string>
+    <string name="screens_accounts_detail_delete_dialog_title">Hesap silinsin mi?</string>
+    <string name="screens_accounts_detail_delete_dialog_message">Bu, %1$s ve bakiye geçmişini siler.</string>
+    <string name="screens_accounts_detail_delete_confirm">Sil</string>
+    <string name="screens_accounts_detail_delete_cancel">İptal</string>
+    <string name="screens_accounts_detail_update_dialog_title">Bakiyeyi güncelle</string>
+    <string name="screens_accounts_detail_update_dialog_hint">Yeni bakiye</string>
+    <string name="screens_accounts_detail_update_confirm">Kaydet</string>
+    <string name="screens_accounts_detail_update_cancel">İptal</string>
+
+    <string name="screens_accounts_form_add_title">Hesap ekle</string>
+    <string name="screens_accounts_form_edit_title">Hesabı düzenle</string>
+    <string name="screens_accounts_form_name_label">Hesap adı</string>
+    <string name="screens_accounts_form_kind_label">Hesap türü</string>
+    <string name="screens_accounts_form_currency_label">Para birimi</string>
+    <string name="screens_accounts_form_balance_label">Güncel bakiye</string>
+    <string name="screens_accounts_form_save">Kaydet</string>
+    <string name="screens_accounts_form_cancel">İptal</string>
+</resources>

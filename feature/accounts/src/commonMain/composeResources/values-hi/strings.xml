@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="screens_accounts_kind_cash">नकद</string>
+    <string name="screens_accounts_kind_bank">बैंक</string>
+    <string name="screens_accounts_kind_mobile_wallet">मोबाइल वॉलेट</string>
+    <string name="screens_accounts_kind_savings">बचत</string>
+    <string name="screens_accounts_kind_loan">ऋण</string>
+
+    <string name="screens_accounts_list_title">खाते</string>
+    <string name="screens_accounts_list_back_cd">वापस</string>
+    <string name="screens_accounts_list_new_fab_text">खाता जोड़ें</string>
+    <string name="screens_accounts_list_networth_label">निवल मूल्य</string>
+    <string name="screens_accounts_list_assets_label">संपत्तियाँ</string>
+    <string name="screens_accounts_list_liabilities_label">देयताएँ</string>
+    <string name="screens_accounts_list_accounts_label">खाते</string>
+    <string name="screens_accounts_list_count_single">%d खाता</string>
+    <string name="screens_accounts_list_count_plural">%d खाते</string>
+    <string name="screens_accounts_list_section_title">आपके खाते</string>
+    <string name="screens_accounts_list_freshness_fresh">अद्यतित</string>
+    <string name="screens_accounts_list_empty_title">अभी तक कोई खाता नहीं</string>
+    <string name="screens_accounts_list_empty_message">अपना निवल मूल्य देखने के लिए अपने नकद, बैंक, बचत और ऋण खाते जोड़ें।</string>
+    <string name="screens_accounts_list_empty_cta">अपना पहला खाता जोड़ें</string>
+
+    <string name="screens_accounts_detail_back_cd">वापस</string>
+    <string name="screens_accounts_detail_balance_label">वर्तमान शेष</string>
+    <string name="screens_accounts_detail_trend_label">शेष प्रवृत्ति</string>
+    <string name="screens_accounts_detail_history_label">शेष इतिहास</string>
+    <string name="screens_accounts_detail_update_balance">शेष अपडेट करें</string>
+    <string name="screens_accounts_detail_edit_cd">खाता संपादित करें</string>
+    <string name="screens_accounts_detail_delete_cd">खाता हटाएँ</string>
+    <string name="screens_accounts_detail_delete_dialog_title">खाता हटाएँ?</string>
+    <string name="screens_accounts_detail_delete_dialog_message">इससे %1$s और उसका शेष इतिहास हट जाएगा।</string>
+    <string name="screens_accounts_detail_delete_confirm">हटाएँ</string>
+    <string name="screens_accounts_detail_delete_cancel">रद्द करें</string>
+    <string name="screens_accounts_detail_update_dialog_title">शेष अपडेट करें</string>
+    <string name="screens_accounts_detail_update_dialog_hint">नया शेष</string>
+    <string name="screens_accounts_detail_update_confirm">सहेजें</string>
+    <string name="screens_accounts_detail_update_cancel">रद्द करें</string>
+
+    <string name="screens_accounts_form_add_title">खाता जोड़ें</string>
+    <string name="screens_accounts_form_edit_title">खाता संपादित करें</string>
+    <string name="screens_accounts_form_name_label">खाते का नाम</string>
+    <string name="screens_accounts_form_kind_label">खाते का प्रकार</string>
+    <string name="screens_accounts_form_currency_label">मुद्रा</string>
+    <string name="screens_accounts_form_balance_label">वर्तमान शेष</string>
+    <string name="screens_accounts_form_save">सहेजें</string>
+    <string name="screens_accounts_form_cancel">रद्द करें</string>
+</resources>

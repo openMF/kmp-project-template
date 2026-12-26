@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="screens_accounts_kind_cash">Наличные</string>
+    <string name="screens_accounts_kind_bank">Банк</string>
+    <string name="screens_accounts_kind_mobile_wallet">Мобильный кошелёк</string>
+    <string name="screens_accounts_kind_savings">Сбережения</string>
+    <string name="screens_accounts_kind_loan">Кредит</string>
+
+    <string name="screens_accounts_list_title">Счета</string>
+    <string name="screens_accounts_list_back_cd">Назад</string>
+    <string name="screens_accounts_list_new_fab_text">Добавить счёт</string>
+    <string name="screens_accounts_list_networth_label">Чистая стоимость</string>
+    <string name="screens_accounts_list_assets_label">Активы</string>
+    <string name="screens_accounts_list_liabilities_label">Обязательства</string>
+    <string name="screens_accounts_list_accounts_label">Счета</string>
+    <string name="screens_accounts_list_count_single">%d счёт</string>
+    <string name="screens_accounts_list_count_plural">%d счетов</string>
+    <string name="screens_accounts_list_section_title">Ваши счета</string>
+    <string name="screens_accounts_list_freshness_fresh">Актуально</string>
+    <string name="screens_accounts_list_empty_title">Пока нет счетов</string>
+    <string name="screens_accounts_list_empty_message">Добавьте наличные, банковские, сберегательные и кредитные счета, чтобы увидеть чистую стоимость.</string>
+    <string name="screens_accounts_list_empty_cta">Добавьте первый счёт</string>
+
+    <string name="screens_accounts_detail_back_cd">Назад</string>
+    <string name="screens_accounts_detail_balance_label">Текущий баланс</string>
+    <string name="screens_accounts_detail_trend_label">Динамика баланса</string>
+    <string name="screens_accounts_detail_history_label">История баланса</string>
+    <string name="screens_accounts_detail_update_balance">Обновить баланс</string>
+    <string name="screens_accounts_detail_edit_cd">Изменить счёт</string>
+    <string name="screens_accounts_detail_delete_cd">Удалить счёт</string>
+    <string name="screens_accounts_detail_delete_dialog_title">Удалить счёт?</string>
+    <string name="screens_accounts_detail_delete_dialog_message">Это удалит %1$s и историю баланса.</string>
+    <string name="screens_accounts_detail_delete_confirm">Удалить</string>
+    <string name="screens_accounts_detail_delete_cancel">Отмена</string>
+    <string name="screens_accounts_detail_update_dialog_title">Обновить баланс</string>
+    <string name="screens_accounts_detail_update_dialog_hint">Новый баланс</string>
+    <string name="screens_accounts_detail_update_confirm">Сохранить</string>
+    <string name="screens_accounts_detail_update_cancel">Отмена</string>
+
+    <string name="screens_accounts_form_add_title">Добавить счёт</string>
+    <string name="screens_accounts_form_edit_title">Изменить счёт</string>
+    <string name="screens_accounts_form_name_label">Название счёта</string>
+    <string name="screens_accounts_form_kind_label">Тип счёта</string>
+    <string name="screens_accounts_form_currency_label">Валюта</string>
+    <string name="screens_accounts_form_balance_label">Текущий баланс</string>
+    <string name="screens_accounts_form_save">Сохранить</string>
+    <string name="screens_accounts_form_cancel">Отмена</string>
+</resources>

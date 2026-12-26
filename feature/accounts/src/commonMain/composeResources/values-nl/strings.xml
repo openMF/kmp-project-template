@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="screens_accounts_kind_cash">Contant geld</string>
+    <string name="screens_accounts_kind_bank">Bank</string>
+    <string name="screens_accounts_kind_mobile_wallet">Mobiele portemonnee</string>
+    <string name="screens_accounts_kind_savings">Spaargeld</string>
+    <string name="screens_accounts_kind_loan">Lening</string>
+
+    <string name="screens_accounts_list_title">Rekeningen</string>
+    <string name="screens_accounts_list_back_cd">Terug</string>
+    <string name="screens_accounts_list_new_fab_text">Rekening toevoegen</string>
+    <string name="screens_accounts_list_networth_label">Nettowaarde</string>
+    <string name="screens_accounts_list_assets_label">Activa</string>
+    <string name="screens_accounts_list_liabilities_label">Passiva</string>
+    <string name="screens_accounts_list_accounts_label">Rekeningen</string>
+    <string name="screens_accounts_list_count_single">%d rekening</string>
+    <string name="screens_accounts_list_count_plural">%d rekeningen</string>
+    <string name="screens_accounts_list_section_title">Uw rekeningen</string>
+    <string name="screens_accounts_list_freshness_fresh">Bijgewerkt</string>
+    <string name="screens_accounts_list_empty_title">Nog geen rekeningen</string>
+    <string name="screens_accounts_list_empty_message">Voeg uw contante, bank-, spaar- en leningrekeningen toe om uw nettowaarde te zien.</string>
+    <string name="screens_accounts_list_empty_cta">Voeg uw eerste rekening toe</string>
+
+    <string name="screens_accounts_detail_back_cd">Terug</string>
+    <string name="screens_accounts_detail_balance_label">Huidig saldo</string>
+    <string name="screens_accounts_detail_trend_label">Saldoverloop</string>
+    <string name="screens_accounts_detail_history_label">Saldohistorie</string>
+    <string name="screens_accounts_detail_update_balance">Saldo bijwerken</string>
+    <string name="screens_accounts_detail_edit_cd">Rekening bewerken</string>
+    <string name="screens_accounts_detail_delete_cd">Rekening verwijderen</string>
+    <string name="screens_accounts_detail_delete_dialog_title">Rekening verwijderen?</string>
+    <string name="screens_accounts_detail_delete_dialog_message">Hiermee worden %1$s en de saldohistorie verwijderd.</string>
+    <string name="screens_accounts_detail_delete_confirm">Verwijderen</string>
+    <string name="screens_accounts_detail_delete_cancel">Annuleren</string>
+    <string name="screens_accounts_detail_update_dialog_title">Saldo bijwerken</string>
+    <string name="screens_accounts_detail_update_dialog_hint">Nieuw saldo</string>
+    <string name="screens_accounts_detail_update_confirm">Opslaan</string>
+    <string name="screens_accounts_detail_update_cancel">Annuleren</string>
+
+    <string name="screens_accounts_form_add_title">Rekening toevoegen</string>
+    <string name="screens_accounts_form_edit_title">Rekening bewerken</string>
+    <string name="screens_accounts_form_name_label">Rekeningnaam</string>
+    <string name="screens_accounts_form_kind_label">Rekeningtype</string>
+    <string name="screens_accounts_form_currency_label">Valuta</string>
+    <string name="screens_accounts_form_balance_label">Huidig saldo</string>
+    <string name="screens_accounts_form_save">Opslaan</string>
+    <string name="screens_accounts_form_cancel">Annuleren</string>
+</resources>

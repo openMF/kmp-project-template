@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="screens_accounts_kind_cash">Готівка</string>
+    <string name="screens_accounts_kind_bank">Банк</string>
+    <string name="screens_accounts_kind_mobile_wallet">Мобільний гаманець</string>
+    <string name="screens_accounts_kind_savings">Заощадження</string>
+    <string name="screens_accounts_kind_loan">Кредит</string>
+
+    <string name="screens_accounts_list_title">Рахунки</string>
+    <string name="screens_accounts_list_back_cd">Назад</string>
+    <string name="screens_accounts_list_new_fab_text">Додати рахунок</string>
+    <string name="screens_accounts_list_networth_label">Чиста вартість</string>
+    <string name="screens_accounts_list_assets_label">Активи</string>
+    <string name="screens_accounts_list_liabilities_label">Зобов’язання</string>
+    <string name="screens_accounts_list_accounts_label">Рахунки</string>
+    <string name="screens_accounts_list_count_single">%d рахунок</string>
+    <string name="screens_accounts_list_count_plural">%d рахунків</string>
+    <string name="screens_accounts_list_section_title">Ваші рахунки</string>
+    <string name="screens_accounts_list_freshness_fresh">Актуально</string>
+    <string name="screens_accounts_list_empty_title">Ще немає рахунків</string>
+    <string name="screens_accounts_list_empty_message">Додайте готівкові, банківські, ощадні та кредитні рахунки, щоб побачити чисту вартість.</string>
+    <string name="screens_accounts_list_empty_cta">Додайте перший рахунок</string>
+
+    <string name="screens_accounts_detail_back_cd">Назад</string>
+    <string name="screens_accounts_detail_balance_label">Поточний баланс</string>
+    <string name="screens_accounts_detail_trend_label">Динаміка балансу</string>
+    <string name="screens_accounts_detail_history_label">Історія балансу</string>
+    <string name="screens_accounts_detail_update_balance">Оновити баланс</string>
+    <string name="screens_accounts_detail_edit_cd">Редагувати рахунок</string>
+    <string name="screens_accounts_detail_delete_cd">Видалити рахунок</string>
+    <string name="screens_accounts_detail_delete_dialog_title">Видалити рахунок?</string>
+    <string name="screens_accounts_detail_delete_dialog_message">Це видалить %1$s та історію балансу.</string>
+    <string name="screens_accounts_detail_delete_confirm">Видалити</string>
+    <string name="screens_accounts_detail_delete_cancel">Скасувати</string>
+    <string name="screens_accounts_detail_update_dialog_title">Оновити баланс</string>
+    <string name="screens_accounts_detail_update_dialog_hint">Новий баланс</string>
+    <string name="screens_accounts_detail_update_confirm">Зберегти</string>
+    <string name="screens_accounts_detail_update_cancel">Скасувати</string>
+
+    <string name="screens_accounts_form_add_title">Додати рахунок</string>
+    <string name="screens_accounts_form_edit_title">Редагувати рахунок</string>
+    <string name="screens_accounts_form_name_label">Назва рахунку</string>
+    <string name="screens_accounts_form_kind_label">Тип рахунку</string>
+    <string name="screens_accounts_form_currency_label">Валюта</string>
+    <string name="screens_accounts_form_balance_label">Поточний баланс</string>
+    <string name="screens_accounts_form_save">Зберегти</string>
+    <string name="screens_accounts_form_cancel">Скасувати</string>
+</resources>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="screens_accounts_kind_cash">Gotówka</string>
+    <string name="screens_accounts_kind_bank">Bank</string>
+    <string name="screens_accounts_kind_mobile_wallet">Portfel mobilny</string>
+    <string name="screens_accounts_kind_savings">Oszczędności</string>
+    <string name="screens_accounts_kind_loan">Pożyczka</string>
+
+    <string name="screens_accounts_list_title">Konta</string>
+    <string name="screens_accounts_list_back_cd">Wstecz</string>
+    <string name="screens_accounts_list_new_fab_text">Dodaj konto</string>
+    <string name="screens_accounts_list_networth_label">Wartość netto</string>
+    <string name="screens_accounts_list_assets_label">Aktywa</string>
+    <string name="screens_accounts_list_liabilities_label">Zobowiązania</string>
+    <string name="screens_accounts_list_accounts_label">Konta</string>
+    <string name="screens_accounts_list_count_single">%d konto</string>
+    <string name="screens_accounts_list_count_plural">%d kont</string>
+    <string name="screens_accounts_list_section_title">Twoje konta</string>
+    <string name="screens_accounts_list_freshness_fresh">Aktualne</string>
+    <string name="screens_accounts_list_empty_title">Brak kont</string>
+    <string name="screens_accounts_list_empty_message">Dodaj konta gotówkowe, bankowe, oszczędnościowe i pożyczkowe, aby zobaczyć swoją wartość netto.</string>
+    <string name="screens_accounts_list_empty_cta">Dodaj pierwsze konto</string>
+
+    <string name="screens_accounts_detail_back_cd">Wstecz</string>
+    <string name="screens_accounts_detail_balance_label">Bieżące saldo</string>
+    <string name="screens_accounts_detail_trend_label">Trend salda</string>
+    <string name="screens_accounts_detail_history_label">Historia sald</string>
+    <string name="screens_accounts_detail_update_balance">Zaktualizuj saldo</string>
+    <string name="screens_accounts_detail_edit_cd">Edytuj konto</string>
+    <string name="screens_accounts_detail_delete_cd">Usuń konto</string>
+    <string name="screens_accounts_detail_delete_dialog_title">Usunąć konto?</string>
+    <string name="screens_accounts_detail_delete_dialog_message">Spowoduje to usunięcie %1$s i jego historii sald.</string>
+    <string name="screens_accounts_detail_delete_confirm">Usuń</string>
+    <string name="screens_accounts_detail_delete_cancel">Anuluj</string>
+    <string name="screens_accounts_detail_update_dialog_title">Zaktualizuj saldo</string>
+    <string name="screens_accounts_detail_update_dialog_hint">Nowe saldo</string>
+    <string name="screens_accounts_detail_update_confirm">Zapisz</string>
+    <string name="screens_accounts_detail_update_cancel">Anuluj</string>
+
+    <string name="screens_accounts_form_add_title">Dodaj konto</string>
+    <string name="screens_accounts_form_edit_title">Edytuj konto</string>
+    <string name="screens_accounts_form_name_label">Nazwa konta</string>
+    <string name="screens_accounts_form_kind_label">Typ konta</string>
+    <string name="screens_accounts_form_currency_label">Waluta</string>
+    <string name="screens_accounts_form_balance_label">Bieżące saldo</string>
+    <string name="screens_accounts_form_save">Zapisz</string>
+    <string name="screens_accounts_form_cancel">Anuluj</string>
+</resources>

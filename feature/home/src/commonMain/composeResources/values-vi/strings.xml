@@ -58,4 +58,11 @@
     <string name="screens_home_tool_crypto_subtitle">Giá tiền mã hóa trực tiếp và danh sách theo dõi</string>
     <string name="screens_home_money_zero">$0.00</string>
     <string name="screens_home_rates_fred_key_missing">Chưa cấu hình khóa API FRED</string>
+    <string name="screens_home_net_worth_label">Giá trị ròng</string>
+    <string name="screens_home_net_worth_empty">Thêm tài khoản để xem giá trị ròng của bạn.</string>
+    <string name="screens_home_net_worth_delta_up">+$%1$s kể từ lần cập nhật gần nhất</string>
+    <string name="screens_home_net_worth_delta_down">−$%1$s kể từ lần cập nhật gần nhất</string>
+    <string name="screens_home_net_worth_assets_label">Tài sản</string>
+    <string name="screens_home_net_worth_liabilities_label">Nợ phải trả</string>
+    <string name="screens_home_net_worth_accounts_label">Tài khoản</string>
 </resources>

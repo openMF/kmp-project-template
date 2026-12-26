@@ -58,4 +58,11 @@
     <string name="screens_home_tool_crypto_subtitle">Live cryptoprijzen en volglijst</string>
     <string name="screens_home_money_zero">$0.00</string>
     <string name="screens_home_rates_fred_key_missing">FRED API-sleutel niet geconfigureerd</string>
+    <string name="screens_home_net_worth_label">Nettowaarde</string>
+    <string name="screens_home_net_worth_empty">Voeg rekeningen toe om je nettowaarde te zien.</string>
+    <string name="screens_home_net_worth_delta_up">+$%1$s sinds de laatste update</string>
+    <string name="screens_home_net_worth_delta_down">−$%1$s sinds de laatste update</string>
+    <string name="screens_home_net_worth_assets_label">Activa</string>
+    <string name="screens_home_net_worth_liabilities_label">Passiva</string>
+    <string name="screens_home_net_worth_accounts_label">Rekeningen</string>
 </resources>

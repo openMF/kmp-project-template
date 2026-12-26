@@ -20,6 +20,15 @@
     <string name="screens_home_app_title">App Toolkit</string>
     <string name="screens_home_settings_cd">Settings</string>
 
+    <!-- ===== HomeScreen — NetWorthCard (F1 Accounts & net worth) ===== -->
+    <string name="screens_home_net_worth_label">Net worth</string>
+    <string name="screens_home_net_worth_empty">Add accounts to see your net worth.</string>
+    <string name="screens_home_net_worth_delta_up">+$%1$s since last update</string>
+    <string name="screens_home_net_worth_delta_down">−$%1$s since last update</string>
+    <string name="screens_home_net_worth_assets_label">Assets</string>
+    <string name="screens_home_net_worth_liabilities_label">Liabilities</string>
+    <string name="screens_home_net_worth_accounts_label">Accounts</string>
+
     <!-- ===== HomeScreen — HeroSnapshot ===== -->
     <string name="screens_home_outstanding_label">Outstanding balance</string>
     <string name="screens_home_no_loans_message">No active loans — start by adding one.</string>

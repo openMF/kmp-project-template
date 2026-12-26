@@ -30,6 +30,9 @@ object TestTags {
         /** The vertically-scrollable dashboard `Column`. */
         const val DASHBOARD_SCROLL: String = "home_dashboard_scroll"
 
+        /** The net-worth headline hero (accounts slot, F1). Tap target → onNavigateToAccounts. */
+        const val NET_WORTH_CARD: String = "home_net_worth_card"
+
         /** The responsive `KptGrid` of tool tiles under the Tools header (1 / 2 / 3 per row by window width). */
         const val TOOLS_GRID: String = "home_tools_grid"
 

@@ -58,4 +58,11 @@
     <string name="screens_home_tool_crypto_subtitle">ราคาคริปโตสดและรายการติดตาม</string>
     <string name="screens_home_money_zero">$0.00</string>
     <string name="screens_home_rates_fred_key_missing">ยังไม่ได้กำหนดค่าคีย์ FRED API</string>
+    <string name="screens_home_net_worth_label">มูลค่าสุทธิ</string>
+    <string name="screens_home_net_worth_empty">เพิ่มบัญชีเพื่อดูมูลค่าสุทธิของคุณ</string>
+    <string name="screens_home_net_worth_delta_up">+$%1$s นับตั้งแต่อัปเดตล่าสุด</string>
+    <string name="screens_home_net_worth_delta_down">−$%1$s นับตั้งแต่อัปเดตล่าสุด</string>
+    <string name="screens_home_net_worth_assets_label">สินทรัพย์</string>
+    <string name="screens_home_net_worth_liabilities_label">หนี้สิน</string>
+    <string name="screens_home_net_worth_accounts_label">บัญชี</string>
 </resources>

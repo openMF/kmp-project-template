@@ -58,4 +58,11 @@
     <string name="screens_home_tool_crypto_subtitle">实时加密货币价格与自选</string>
     <string name="screens_home_money_zero">$0.00</string>
     <string name="screens_home_rates_fred_key_missing">未配置 FRED API 密钥</string>
+    <string name="screens_home_net_worth_label">净资产</string>
+    <string name="screens_home_net_worth_empty">添加账户以查看净资产。</string>
+    <string name="screens_home_net_worth_delta_up">+$%1$s 自上次更新以来</string>
+    <string name="screens_home_net_worth_delta_down">−$%1$s 自上次更新以来</string>
+    <string name="screens_home_net_worth_assets_label">资产</string>
+    <string name="screens_home_net_worth_liabilities_label">负债</string>
+    <string name="screens_home_net_worth_accounts_label">账户</string>
 </resources>

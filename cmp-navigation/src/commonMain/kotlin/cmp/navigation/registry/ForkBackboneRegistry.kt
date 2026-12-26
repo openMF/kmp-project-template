@@ -19,6 +19,7 @@ import kpt.core.base.platform.review.AppReviewManager
 import kpt.core.base.ui.nav.popBackStackSafely
 import kpt.core.datastore.prefs.AppReviewPromptStore
 import kpt.core.platform.config.AppReviewConfig
+import kpt.feature.accounts.navigation.navigateToAccounts
 import kpt.feature.applock.navigateToSecurity
 import kpt.feature.applock.securityDestination
 import kpt.feature.bills.navigation.navigateToBills
@@ -70,6 +71,7 @@ object ForkBackboneRegistry {
     val homeBody: @Composable (NavController) -> Unit = { navController ->
         // demo:begin — default demo dashboard body. Replace with your fork's home content.
         HomeDashboard(
+            onNavigateToAccounts = { navController.navigateToAccounts() },
             onNavigateToLoans = { navController.navigateToLoans() },
             onNavigateToBills = { navController.navigateToBills() },
             onNavigateToRates = { navController.navigateToRates() },

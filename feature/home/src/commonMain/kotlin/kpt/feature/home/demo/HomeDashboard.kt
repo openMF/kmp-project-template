@@ -9,6 +9,7 @@
  */
 package kpt.feature.home.demo
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -48,6 +49,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -82,6 +85,7 @@ import kpt.core.model.economic.FredApiKeyMissingException
 import kpt.feature.home.demo.ui.HomeAction
 import kpt.feature.home.demo.ui.HomeViewModel
 import kpt.feature.home.demo.ui.LoansSummary
+import kpt.feature.home.demo.ui.NetWorthSummary
 import kpt.feature.home.demo.ui.RatesQuickView
 import kpt.feature.home.generated.resources.Res
 import kpt.feature.home.generated.resources.screens_home_active_loans_plural
@@ -97,6 +101,13 @@ import kpt.feature.home.generated.resources.screens_home_loans_label
 import kpt.feature.home.generated.resources.screens_home_money_value
 import kpt.feature.home.generated.resources.screens_home_money_zero
 import kpt.feature.home.generated.resources.screens_home_monthly_emi_label
+import kpt.feature.home.generated.resources.screens_home_net_worth_accounts_label
+import kpt.feature.home.generated.resources.screens_home_net_worth_assets_label
+import kpt.feature.home.generated.resources.screens_home_net_worth_delta_down
+import kpt.feature.home.generated.resources.screens_home_net_worth_delta_up
+import kpt.feature.home.generated.resources.screens_home_net_worth_empty
+import kpt.feature.home.generated.resources.screens_home_net_worth_label
+import kpt.feature.home.generated.resources.screens_home_net_worth_liabilities_label
 import kpt.feature.home.generated.resources.screens_home_no_loans_message
 import kpt.feature.home.generated.resources.screens_home_outstanding_label
 import kpt.feature.home.generated.resources.screens_home_rates_card_title
@@ -148,6 +159,7 @@ import org.koin.compose.viewmodel.koinViewModel as retainedKoinViewModel
  */
 @Composable
 fun HomeDashboard(
+    onNavigateToAccounts: () -> Unit,
     onNavigateToLoans: () -> Unit,
     onNavigateToBills: () -> Unit,
     onNavigateToRates: () -> Unit,
@@ -163,8 +175,10 @@ fun HomeDashboard(
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = retainedKoinViewModel(),
 ) {
-    // Four independent streams, collected here for four independent cards. The ViewModel exposes
+    // Five independent streams, collected here for five independent cards. The ViewModel exposes
     // the streams; it never copies their states into a dashboard object — so no card can lag.
+    val netWorth by viewModel.netWorth.state.collectAsStateWithLifecycle(ScreenState.Loading)
+    val netWorthTrend by viewModel.netWorthTrend.collectAsStateWithLifecycle()
     val loans by viewModel.loans.state.collectAsStateWithLifecycle(ScreenState.Loading)
     val bills by viewModel.bills.state.collectAsStateWithLifecycle(ScreenState.Loading)
     val rates by viewModel.rates.state.collectAsStateWithLifecycle(ScreenState.Loading)
@@ -197,11 +211,19 @@ fun HomeDashboard(
         // there is nothing to surface — the per-card independence + retry below is untouched.
         DashboardProgressBar(
             state = listOf(
+                netWorth,
                 loans,
                 bills,
                 rates,
                 exchangeRate,
             ).toDashboardProgressState(),
+        )
+
+        // ── Net-worth headline (F1) — the Money Toolkit's top figure; tap → Accounts ──
+        NetWorthCard(
+            state = netWorth,
+            trend = netWorthTrend,
+            onClick = onNavigateToAccounts,
         )
 
         // ── Hero: at-a-glance financial snapshot ─────────────────────────
@@ -318,6 +340,120 @@ fun HomeDashboard(
  * the 8-column medium grid, the whole 4-column compact grid.
  */
 private const val TOOL_TILE_SPAN = 4
+
+/**
+ * Net-worth headline card (F1 Accounts & net worth) — the Money Toolkit's top figure on a
+ * primary-gradient [kpt.core.base.designsystem.component.HeroCard]. The whole card is tappable →
+ * the Accounts list. Empty (no accounts yet) shows an "add accounts" prompt instead of $0; Content
+ * renders net worth, the delta since the last snapshot, the asset / liability / account split, and a
+ * trend [Sparkline] (hidden until there are at least two points).
+ */
+@Composable
+private fun NetWorthCard(
+    state: ScreenState<NetWorthSummary>,
+    trend: List<Double>,
+    onClick: () -> Unit,
+) {
+    kpt.core.base.designsystem.component.HeroCard(
+        modifier = Modifier
+            .clickable(onClick = onClick)
+            .testTag(TestTags.Home.NET_WORTH_CARD),
+    ) {
+        ScreenContent(
+            state = state,
+            onRetry = {},
+            modifier = Modifier.fillMaxWidth(),
+            empty = {
+                Column {
+                    AmountDisplay(
+                        amountText = stringResource(Res.string.screens_home_money_zero),
+                        label = stringResource(Res.string.screens_home_net_worth_label),
+                    )
+                    Spacer(Modifier.height(MaterialTheme.spacing.sm))
+                    Text(
+                        text = stringResource(Res.string.screens_home_net_worth_empty),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
+            },
+        ) { summary, _ ->
+            val delta = if (trend.size >= 2) trend.last() - trend[trend.size - 2] else null
+            Column(verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.sm)) {
+                AmountDisplay(
+                    amountText = stringResource(
+                        Res.string.screens_home_money_value,
+                        summary.netWorth.formatGrouped(2),
+                    ),
+                    label = stringResource(Res.string.screens_home_net_worth_label),
+                )
+                if (delta != null) {
+                    Text(
+                        text = stringResource(
+                            if (delta >= 0) {
+                                Res.string.screens_home_net_worth_delta_up
+                            } else {
+                                Res.string.screens_home_net_worth_delta_down
+                            },
+                            kotlin.math.abs(delta).formatGrouped(2),
+                        ),
+                        style = MaterialTheme.typography.labelMedium,
+                    )
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    HeroStat(
+                        label = stringResource(Res.string.screens_home_net_worth_assets_label),
+                        value = stringResource(
+                            Res.string.screens_home_money_value,
+                            summary.totalAssets.formatGrouped(2),
+                        ),
+                    )
+                    HeroStat(
+                        label = stringResource(Res.string.screens_home_net_worth_liabilities_label),
+                        value = stringResource(
+                            Res.string.screens_home_money_value,
+                            summary.totalLiabilities.formatGrouped(2),
+                        ),
+                    )
+                    HeroStat(
+                        label = stringResource(Res.string.screens_home_net_worth_accounts_label),
+                        value = summary.accountCount.toString(),
+                    )
+                }
+                if (trend.size >= 2) {
+                    Sparkline(
+                        points = trend,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(40.dp),
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** Minimal trend sparkline: a polyline over the points, in the hero's on-primary colour. */
+@Composable
+private fun Sparkline(points: List<Double>, modifier: Modifier = Modifier) {
+    val lineColor = MaterialTheme.colorScheme.onPrimary
+    Canvas(modifier = modifier) {
+        if (points.size < 2) return@Canvas
+        val min = points.min()
+        val max = points.max()
+        val range = (max - min).takeIf { it != 0.0 } ?: 1.0
+        val stepX = size.width / (points.size - 1)
+        val path = Path()
+        points.forEachIndexed { index, value ->
+            val x = stepX * index
+            val y = size.height - ((value - min) / range * size.height).toFloat()
+            if (index == 0) path.moveTo(x, y) else path.lineTo(x, y)
+        }
+        drawPath(path = path, color = lineColor, style = Stroke(width = 3f))
+    }
+}
 
 /**
  * Hero card — the dashboard's first impression. Renders the user's outstanding-loans

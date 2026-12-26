@@ -75,6 +75,8 @@
     <string name="screens_home_tool_transactions_subtitle">Log income and expenses, track budgets</string>
     <string name="screens_home_tool_goals_title">Savings goals</string>
     <string name="screens_home_tool_goals_subtitle">Save toward targets, track progress</string>
+    <string name="screens_home_tool_debts_title">Debts &amp; payoff</string>
+    <string name="screens_home_tool_debts_subtitle">Track balances, plan avalanche or snowball</string>
     <string name="screens_home_tool_emi_title">EMI Calculator</string>
     <string name="screens_home_tool_emi_subtitle">Monthly payment for any loan</string>
     <string name="screens_home_tool_affordability_title">Affordability</string>

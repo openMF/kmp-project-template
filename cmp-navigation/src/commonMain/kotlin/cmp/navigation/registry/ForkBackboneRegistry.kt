@@ -30,7 +30,9 @@ import kpt.feature.calculators.navigation.navigateToLoanComparison
 import kpt.feature.crypto.navigation.navigateToCrypto
 import kpt.feature.currencyrates.navigation.navigateToCurrencyRates
 import kpt.feature.currencyrates.navigation.navigateToRateHistory
+import kpt.feature.debts.navigation.navigateToDebts
 import kpt.feature.emicalculator.navigation.navigateToEmiCalculator
+import kpt.feature.goals.navigation.navigateToGoals
 import kpt.feature.home.demo.HomeDashboard
 import kpt.feature.loans.navigation.navigateToLoans
 import kpt.feature.macro.navigation.navigateToMacroGraph
@@ -75,6 +77,7 @@ object ForkBackboneRegistry {
             onNavigateToAccounts = { navController.navigateToAccounts() },
             onNavigateToTransactions = { navController.navigateToTransactions() },
             onNavigateToGoals = { navController.navigateToGoals() },
+            onNavigateToDebts = { navController.navigateToDebts() },
             onNavigateToLoans = { navController.navigateToLoans() },
             onNavigateToBills = { navController.navigateToBills() },
             onNavigateToRates = { navController.navigateToRates() },

@@ -35,6 +35,7 @@ import androidx.compose.material.icons.automirrored.filled.ReceiptLong
 import androidx.compose.material.icons.automirrored.filled.TrendingUp
 import androidx.compose.material.icons.filled.Calculate
 import androidx.compose.material.icons.filled.Compare
+import androidx.compose.material.icons.filled.CreditCard
 import androidx.compose.material.icons.filled.CurrencyExchange
 import androidx.compose.material.icons.filled.Flag
 import androidx.compose.material.icons.filled.Key
@@ -133,6 +134,8 @@ import kpt.feature.home.generated.resources.screens_home_tool_crypto_subtitle
 import kpt.feature.home.generated.resources.screens_home_tool_crypto_title
 import kpt.feature.home.generated.resources.screens_home_tool_currency_subtitle
 import kpt.feature.home.generated.resources.screens_home_tool_currency_title
+import kpt.feature.home.generated.resources.screens_home_tool_debts_subtitle
+import kpt.feature.home.generated.resources.screens_home_tool_debts_title
 import kpt.feature.home.generated.resources.screens_home_tool_emi_subtitle
 import kpt.feature.home.generated.resources.screens_home_tool_emi_title
 import kpt.feature.home.generated.resources.screens_home_tool_goals_subtitle
@@ -167,6 +170,7 @@ fun HomeDashboard(
     onNavigateToAccounts: () -> Unit,
     onNavigateToTransactions: () -> Unit,
     onNavigateToGoals: () -> Unit,
+    onNavigateToDebts: () -> Unit,
     onNavigateToLoans: () -> Unit,
     onNavigateToBills: () -> Unit,
     onNavigateToRates: () -> Unit,
@@ -285,6 +289,13 @@ fun HomeDashboard(
                 subtitle = stringResource(Res.string.screens_home_tool_goals_subtitle),
                 icon = Icons.Default.Flag,
                 onClick = onNavigateToGoals,
+                modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
+            )
+            FeatureRow(
+                title = stringResource(Res.string.screens_home_tool_debts_title),
+                subtitle = stringResource(Res.string.screens_home_tool_debts_subtitle),
+                icon = Icons.Default.CreditCard,
+                onClick = onNavigateToDebts,
                 modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
             )
             FeatureRow(

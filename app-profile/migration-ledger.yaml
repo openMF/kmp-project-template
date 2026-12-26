@@ -21,7 +21,7 @@
 # `from`/`to` edge is a contract with every installed device, and renumbering strands them.
 
 # Effective Room schema version. Owned outright by this fork — the template does not contribute to it.
-version: 16
+version: 17
 
 # Units already folded into this fork's INITIAL schema. A fresh fork is created with the framework
 # tables in their current shape, so it needs no migration for them — it records them here instead.
@@ -51,4 +51,6 @@ migrations:
   - { from: 14, to: 15, unit: showcase-money-ledger }
   # F3 Money Toolkit — Savings goals: additive CREATE TABLE for money_goals + money_goal_contributions.
   - { from: 15, to: 16, unit: showcase-money-goals }
+  # F4 Money Toolkit — Debts & payoff: additive CREATE TABLE for money_debts + money_debt_payments.
+  - { from: 16, to: 17, unit: showcase-money-debts }
   # showcase:end

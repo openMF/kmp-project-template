@@ -14,6 +14,7 @@
     <string name="feature_settings_title">Налаштування</string>
     <string name="feature_settings_loading">Завантаження…</string>
     <string name="feature_settings_privacy_policy">Політика конфіденційності</string>
+    <string name="feature_settings_privacy_system_settings">Відкрити системні налаштування</string>
     <string name="feature_settings_licenses">Ліцензії</string>
     <string name="feature_settings_brand_guidelines">Правила бренду</string>
     <string name="feature_settings_feedback">Відгук</string>
@@ -75,4 +76,7 @@
     <!-- App lock (KMPPT-106) -->
     <string name="feature_settings_app_lock_row">Блокування застосунку</string>
     <string name="feature_settings_app_lock_row_description">Код доступу та розблокування біометрією</string>
+    <string name="feature_settings_privacy_integrity_title">Попередження про безпеку пристрою</string>
+    <string name="feature_settings_privacy_device_compromised">Схоже, на цьому пристрої є root або jailbreak. Програми поза цим застосунком можуть прочитати те, що він тут зберігає.</string>
+    <string name="feature_settings_privacy_debugger_attached">До цього застосунку підключено налагоджувач. Усе, що ви вводите, може бути йому видно.</string>
 </resources>

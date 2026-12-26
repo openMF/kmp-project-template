@@ -96,7 +96,17 @@ internal fun AppLockContent(state: AppLockState, onAction: (AppLockAction) -> Un
         onBackCompleted = { onAction(AppLockAction.Back) },
     )
     val focus = remember { FocusRequester() }
-    LaunchedEffect(state.showsPad) { if (state.showsPad) runCatching { focus.requestFocus() } }
+    LaunchedEffect(state.showsPad) {
+        if (state.showsPad) {
+            // requestFocus() throws if the node isn't attached yet; the pad is still usable without
+            // auto-focus, so a missed focus is safe to ignore.
+            try {
+                focus.requestFocus()
+            } catch (_: IllegalStateException) {
+                // focus target not composed yet — no-op
+            }
+        }
+    }
     val keys = modifier.padKeys(state.showsPad, focus, onAction)
     if (state.mode == LockMode.Security) {
         SecurityContent(state = state, onAction = onAction, modifier = keys)

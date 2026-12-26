@@ -1,15 +1,15 @@
 # `feature/profile/`
 
 > Part of [`feature/`](../feature.md)  
-> **Measured:** 35 tracked files — 21× `.xml`, 10× `.kt`, 1× `.gitignore`, 1× `.md`, 1× `.kts`
+> **Measured:** 36 tracked files — 21× `.xml`, 11× `.kt`, 1× `.gitignore`, 1× `.md`, 1× `.kts`
 
-**10 Kotlin files** — 1 screen(s), 1 ViewModel(s).
+**11 Kotlin files** — 1 screen(s), 1 ViewModel(s).
 
 Screens: `ProfileScreen`
 
 ViewModels: `ProfileViewModel`
 
-**Consumes:** `core/store/profile`
+**Consumes:** `core/store/owner`, `core/store/profile`
 
 ### Docs in the tree
 
@@ -25,10 +25,10 @@ only the app's display name, yet it is a real domain model rather than a raw `St
 replaces the *fetcher*, not the screen. Swapping in a signed-in user means widening the model and
 returning it from the store, with the ViewModel and composable untouched.
 
-<!-- api-docs:begin module=feature/profile sha=693606cea2ceb89e52b11573cad5c1b9e8818867 -->
+<!-- api-docs:begin module=feature/profile sha=bc9c79a54ea20ed569dcf246d16b1c856055dcf0 -->
 ## API reference
 
-_Generated from `feature/profile` at tree `693606cea2ce` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/profile` at tree `bc9c79a54ea2` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published
@@ -75,6 +75,8 @@ Append-only test-tag registry for the profile feature. Consumed by Compose UI te
 </details>
 
 - `const val SCREEN: String = "profile_screen"` — Root scaffold — always rendered regardless of content state.
+- `const val DEMO_ACCOUNT_CARD: String = "profile_demo_account_card"` — The demo-account picker card — the toolkit's stand-in for sign-in.
+- `const val DEMO_ACCOUNT_PREFIX: String = "profile_demo_account_"` — One selectable demo account chip; suffixed with the account id.
 
 ### `feature/profile/src/commonMain/kotlin/kpt/feature/profile/demo/ProfileDemoBody.kt`
 
@@ -83,16 +85,16 @@ fun ProfileDemoBody(
 ```
 The profile tab's fork-owned INNER content (the default demo body).
 
-<details><summary>Used in the template — <code>feature/profile/src/commonTest/kotlin/kpt/feature/profile/ProfileDemoBodyUiTest.kt:65</code></summary>
+<details><summary>Used in the template — <code>feature/profile/src/commonTest/kotlin/kpt/feature/profile/ProfileDemoBodyUiTest.kt:57</code></summary>
 
 ```kotlin
         setContent {
             KptTheme {
-                ProfileScreen(profileBody = { ProfileDemoBody(viewModel = ProfileViewModel(FakeProfileRepository())) })
+                ProfileScreen(profileBody = { ProfileDemoBody(viewModel = vm) })
             }
         }
         onNodeWithTag(TestTags.Profile.SCREEN).assertIsDisplayed()
-    }
+        waitUntil { onAllNodesWithTag(TestTags.Profile.DEMO_ACCOUNT_CARD).fetchSemanticsNodes().isNotEmpty() }
 ```
 
 </details>
@@ -104,7 +106,7 @@ class ProfileViewModel(
 ```
 ViewModel for the profile DEMO body (`feature_profile.combo_id: static_content`).
 
-<details><summary>Used in the template — <code>feature/profile/src/commonMain/kotlin/kpt/feature/profile/demo/ProfileDemoBody.kt:47</code></summary>
+<details><summary>Used in the template — <code>feature/profile/src/commonMain/kotlin/kpt/feature/profile/demo/ProfileDemoBody.kt:61</code></summary>
 
 ```kotlin
 fun ProfileDemoBody(
@@ -127,5 +129,5 @@ Koin bindings for the profile feature.
 
 ---
 
-_3 type(s), 5 function(s)/property(ies); 8 carry KDoc at source; 0 authored example(s); 3 live call site(s)._
+_3 type(s), 7 function(s)/property(ies); 10 carry KDoc at source; 0 authored example(s); 3 live call site(s)._
 <!-- api-docs:end -->

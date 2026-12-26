@@ -13,4 +13,8 @@
     <string name="screens_watchlist_back_cd">Wstecz</string>
     <string name="screens_watchlist_remove_cd">Usuń z obserwowanych</string>
     <string name="screens_watchlist_empty">Twoja lista obserwowanych jest pusta</string>
+    <string name="screens_watchlist_remove_failed">Nie udało się usunąć %1$s</string>
+    <string name="screens_watchlist_remove_retry">Ponów</string>
+    <string name="screens_watchlist_remove_dismiss">Zamknij</string>
+    <string name="screens_watchlist_removing_cd">Usuwanie %1$s</string>
 </resources>

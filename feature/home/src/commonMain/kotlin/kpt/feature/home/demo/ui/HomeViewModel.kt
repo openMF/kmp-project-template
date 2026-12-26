@@ -10,6 +10,9 @@
 package kpt.feature.home.demo.ui
 
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.stateIn
 import kpt.core.base.store.screen.FetchPolicy
 import kpt.core.base.store.screen.ScreenDataStream
 import kpt.core.base.store.screen.asLocalScreenDataStream
@@ -21,6 +24,7 @@ import kpt.core.data.banking.BillReminderRepository
 import kpt.core.data.banking.LoanRepository
 import kpt.core.data.currency.CurrencyRepository
 import kpt.core.data.economic.EconomicRatesRepository
+import kpt.core.data.money.AccountRepository
 import kpt.core.model.banking.BillReminder
 import kpt.core.model.currency.ExchangeRates
 import kpt.core.store.economic.impl.InterestRateSeriesKey
@@ -48,7 +52,34 @@ class HomeViewModel(
     billReminderRepository: BillReminderRepository,
     economicRatesRepository: EconomicRatesRepository,
     currencyRepository: CurrencyRepository,
+    accountRepository: AccountRepository,
 ) : BaseViewModel<Unit, Nothing, HomeAction>(Unit) {
+
+    /**
+     * **Net-worth headline card (F1 Accounts & net worth).** The Money Toolkit's top figure — net
+     * worth (assets − liabilities), its split and account count, derived from the accounts Store's
+     * stream with [mapContent] and lifted to `Empty` when there are no accounts yet, so the card
+     * shows a "add accounts" prompt rather than $0. The trend series for the sparkline is a SECOND
+     * flow ([netWorthTrend]) — different data, not a split-read of the account rows.
+     */
+    val netWorth: ScreenDataStream<NetWorthSummary> = accountRepository.accountsStream(viewModelScope)
+        .mapContent { accounts, _ ->
+            NetWorthSummary(
+                netWorth = accounts.sumOf { it.netWorthContribution },
+                totalAssets = accounts.filterNot { it.isLiability }.sumOf { it.currentBalance },
+                totalLiabilities = accounts.filter { it.isLiability }.sumOf { it.currentBalance },
+                accountCount = accounts.size,
+            )
+        }
+        .emptyIfContent { it.accountCount == 0 }
+
+    /**
+     * The net-worth trend (oldest first), folded from every account's balance snapshots — drives the
+     * card's sparkline and the "since last update" delta. A local `Flow` lifted to a `StateFlow`, kept
+     * alive only while the dashboard is on screen.
+     */
+    val netWorthTrend: StateFlow<List<Double>> = accountRepository.netWorthTrend()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STATE_TIMEOUT_MS), emptyList())
 
     /**
      * **Archetype showcase: PERIODIC(300_000L)**
@@ -112,6 +143,9 @@ class HomeViewModel(
         /** Lookahead window for the "Upcoming Bills" widget. */
         const val UPCOMING_BILLS_WINDOW_DAYS: Int = 7
 
+        /** `WhileSubscribed` stop-timeout for the net-worth trend `StateFlow` (ms). */
+        const val STATE_TIMEOUT_MS: Long = 5_000L
+
         /**
          * **Archetype: PERIODIC** — background refresh cadence for the exchange-rate tile.
          *
@@ -171,6 +205,21 @@ data class LoansSummary(
 data class RatesQuickView(
     val fedFundsPercent: Double,
     val mortgage30YPercent: Double,
+)
+
+/**
+ * Compact net-worth projection for the home dashboard headline card (F1).
+ *
+ * @property netWorth Assets minus liabilities, summed over every account.
+ * @property totalAssets Sum of asset balances.
+ * @property totalLiabilities Sum of liability balances (as a positive figure).
+ * @property accountCount Number of accounts.
+ */
+data class NetWorthSummary(
+    val netWorth: Double,
+    val totalAssets: Double,
+    val totalLiabilities: Double,
+    val accountCount: Int,
 )
 
 /** What the dashboard can be asked to do. */

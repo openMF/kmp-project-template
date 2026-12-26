@@ -145,6 +145,7 @@ class HomeDashboardViewModelTest {
         billReminderRepository = EmptyBillReminderRepository,
         economicRatesRepository = LoadingEconomicRatesRepository,
         currencyRepository = currency,
+        accountRepository = FakeAccountRepository(),
     )
 
     // endregion

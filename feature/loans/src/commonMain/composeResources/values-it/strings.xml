@@ -38,8 +38,11 @@
     <string name="screens_loans_addedit_draft_resume_resume">Riprendi modifica</string>
     <string name="screens_loans_addedit_draft_resume_discard">Elimina bozza</string>
     <string name="screens_loans_addedit_draft_resume_start_fresh">Ricomincia</string>
+    <string name="screens_loans_addedit_save_exit">Salva ed esci</string>
+    <string name="screens_loans_addedit_draft_untitled">Nuovo prestito</string>
     <string name="screens_loans_detail_title">Dettagli del prestito</string>
     <string name="screens_loans_detail_back_cd">Indietro</string>
+    <string name="screens_loans_detail_share_cd">Condividi questo prestito</string>
     <string name="screens_loans_detail_delete_dialog_title">Eliminare il prestito?</string>
     <string name="screens_loans_detail_delete_dialog_message">Questo prestito e la sua cronologia verranno rimossi.</string>
     <string name="screens_loans_detail_delete_confirm">Elimina</string>
@@ -60,6 +63,7 @@
     <string name="screens_loans_detail_schedule_button">Piano</string>
     <string name="screens_loans_detail_delete_button">Elimina</string>
     <string name="screens_loans_list_title">Prestiti personali</string>
+    <string name="screens_loans_list_select_prompt">Seleziona un prestito per vederne i dettagli</string>
     <string name="screens_loans_list_back_cd">Indietro</string>
     <string name="screens_loans_list_new_fab_text">Nuovo prestito</string>
     <string name="screens_loans_list_delete_dialog_title">Eliminare il prestito?</string>

@@ -14,10 +14,10 @@
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core-base/datastore sha=36bd69c920128c33d1b952f1f602b9821fb65e6f -->
+<!-- api-docs:begin module=core-base/datastore sha=6c0e90360eede62ddcb37dc9db9c385eb98926ca -->
 ## API reference
 
-_Generated from `core-base/datastore` at tree `36bd69c92012` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/datastore` at tree `6c0e90360eed` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is
@@ -58,7 +58,7 @@ val DatastoreBaseModule = module
 ```
 Provides two `Settings` instances via Koin named qualifiers: - `named("plain")`: Standard unencrypted settings - `named("secure")`: Encrypted settings backed by platform secure storage
 
-<details><summary>Used in the template — <code>core/datastore/src/commonMain/kotlin/kpt/core/datastore/di/DatastoreModule.kt:33</code></summary>
+<details><summary>Used in the template — <code>core/datastore/src/commonMain/kotlin/kpt/core/datastore/di/DatastoreModule.kt:35</code></summary>
 
 ```kotlin
  */
@@ -112,7 +112,7 @@ interface SyncStatePersister
 ```
 Persistence seam for the `Synchronizer`'s per-feature last-synced version map. Backed by Multiplatform Settings (same store used by `UserPreferencesRepositoryImpl` for plain user prefs) — survives process restart but not data wipe.
 
-<details><summary>Used in the template — <code>core/datastore/src/commonMain/kotlin/kpt/core/datastore/di/DatastoreModule.kt:52</code></summary>
+<details><summary>Used in the template — <code>core/datastore/src/commonMain/kotlin/kpt/core/datastore/di/DatastoreModule.kt:59</code></summary>
 
 ```kotlin
     // Sync state persister — Settings-backed (same store as user prefs).
@@ -133,7 +133,7 @@ class SettingsSyncStatePersister(
 ```
 `SyncStatePersister` backed by multiplatform-settings — the per-feature last-synced version map, serialised under a single key.
 
-<details><summary>Used in the template — <code>core/datastore/src/commonMain/kotlin/kpt/core/datastore/di/DatastoreModule.kt:53</code></summary>
+<details><summary>Used in the template — <code>core/datastore/src/commonMain/kotlin/kpt/core/datastore/di/DatastoreModule.kt:60</code></summary>
 
 ```kotlin
     // Read by Synchronizer at sync start; written on snapshot/changeList completion.

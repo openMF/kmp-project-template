@@ -2,7 +2,7 @@
 
 > **Layer:** core — fork-owned; a codegen target
 > **Corpus surface:** `CORE_DATA.md`
-> **Measured:** 64 Kotlin files, 21 test files
+> **Measured:** 80 Kotlin files, 25 test files
 
 ## Codegen contracts owned here
 
@@ -17,7 +17,7 @@ Declared in [`../../CONTRACT.yaml`](../../CONTRACT.yaml); that file is the machi
 
 ## Principal types
 
-`AlertsRepository`, `AlertsRepositoryImpl`, `AmortizationCalcRepository`, `AmortizationCalcRepositoryImpl`, `AppLockController`, `AppLockGate`, `BillReminderRepository`, `BillReminderRepositoryImpl`, `BillReminderSubmitSyncer`, `BiometricOutcome`, `CloudTodoRepository`, `CloudTodoRepositoryImpl`, `CryptoRepository`, `CryptoRepositoryImpl`  …and 24 more
+`AlertsRepository`, `AlertsRepositoryImpl`, `AmortizationCalcRepository`, `AmortizationCalcRepositoryImpl`, `AppLockController`, `AppLockGate`, `BillReminderRepository`, `BillReminderRepositoryImpl`, `BillReminderSubmitSyncer`, `BiometricHooks`, `BiometricOutcome`, `CloudTodoRepository`, `CloudTodoRepositoryImpl`, `CryptoRepository`  …and 39 more
 
 <!-- scaffold:end -->
 
@@ -47,10 +47,10 @@ can never disagree with the list rendered beside it.
 `ScreenContent(stream = …)`; nothing is re-wrapped in a `StateFlow` (`vm-stream-idiom.sh` VS-1..3).
 Walkthrough: [`core/store-implementation.md`](store-implementation.md) · contract: [`core/data/CONSUMPTION.md`](../../../../core/data/CONSUMPTION.md).
 
-<!-- api-docs:begin module=core/data sha=cf1e5b3d3499b4d10802fca1711c7497d576f672 -->
+<!-- api-docs:begin module=core/data sha=e3f04fedbd4ce3128b9917c37332ec8d8d5edf80 -->
 ## API reference
 
-_Generated from `core/data` at tree `cf1e5b3d3499` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/data` at tree `e3f04fedbd4c` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/data/src/commonMain/kotlin/kpt/core/data/alerts/AlertsDataProviders.kt`
@@ -97,16 +97,16 @@ sealed interface PasscodeCheck
 ```
 The outcome of a passcode entered on the lock screen or in Change passcode.
 
-<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/AppLockViewModel.kt:133</code></summary>
+<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/AppLockViewModel.kt:162</code></summary>
 
 ```kotlin
         viewModelScope.launch {
             when (val result = controller.check(entry)) {
                 PasscodeCheck.Correct -> {
-                    setDigits("")
-                    mutableStateFlow.value = state.copy(message = null)
+                    mutableStateFlow.value = state.copy(entered = 0, message = null)
                     onCorrect()
                 }
+                is PasscodeCheck.Wrong ->
 ```
 
 </details>
@@ -116,7 +116,7 @@ sealed interface BiometricOutcome
 ```
 The outcome of a biometric unlock attempt.
 
-<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/AppLockViewModel.kt:159</code></summary>
+<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/AppLockViewModel.kt:217</code></summary>
 
 ```kotlin
     private fun unlockWithBiometric(reason: String) = viewModelScope.launch {
@@ -131,11 +131,30 @@ The outcome of a biometric unlock attempt.
 </details>
 
 ```kotlin
+class BiometricHooks(
+```
+The platform's biometric facts the controller needs, resolved by the app shell (core/platform + the `core-base/security` authenticator) so neither the controller nor the feature touches a platform API.
+
+<details><summary>Used in the template — <code>core/data/src/commonTest/kotlin/kpt/core/data/applock/AppLockControllerTest.kt:76</code></summary>
+
+```kotlin
+            store = prefs,
+            policy = policy,
+            biometric = BiometricHooks(BiometricMethod.FINGERPRINT, { false }, { false }, {}),
+        )
+    }
+
+    private fun passcode(value: String) = SensitiveString.fromString(value)
+```
+
+</details>
+
+```kotlin
 class AppLockController(
 ```
-The app lock's single seam over the TEMPLATE-MANAGED `SecureVault` (feature appLock, business_logic `crud`).
+The app lock's single seam over the TEMPLATE-MANAGED `core-base/security` primitives (feature appLock, business_logic `crud`): the `SecureVault` holds the passcode-wrapped data key, the `FailedAttemptTracker` keeps the persisted wrong-attempt ledger and runs the lockout ladder / wipe threshold, the `SecureAuthManager` is the one success entry (it resets the ledger and starts the security session), and the `SecureWiper` scrubs every credential buffer once the vault has seen it. This adapter translates their results into the UI's vocabulary and holds only the two non-secret prefs (`AppLockStore`: auto-lock timer + passcode length). Passcodes arrive as `SensitiveString`s and are closed here: nothing above this class keeps a credential after the check, and nothing in this class keeps one at all. `feature/applock` depends on THIS (a `core/` seam) for every vault operation; it reaches `core-base/security` directly only for the `SensitiveString` buffer type.
 
-<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/AppLockViewModel.kt:39</code></summary>
+<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/AppLockViewModel.kt:48</code></summary>
 
 ```kotlin
 class AppLockViewModel(
@@ -156,7 +175,7 @@ interface AppLockGate
 ```
 How the app lock leaves — implemented by the app shell (`cmp-navigation`), which owns the root navigation and the security session (core-base/security `SessionManager` / `SecurityGate`). The feature only declares the intent.
 
-<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/AppLockViewModel.kt:40</code></summary>
+<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/AppLockViewModel.kt:49</code></summary>
 
 ```kotlin
     mode: LockMode,
@@ -218,7 +237,7 @@ interface BillReminderRepository
 ```
 User's bill reminders — purely local persistence, no remote sync. Backs the B4 Bill Reminders feature. Reads are reactive `Flow`s; writes are `suspend`.
 
-<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListViewModel.kt:39</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListViewModel.kt:50</code></summary>
 
 ```kotlin
  */
@@ -226,7 +245,7 @@ class BillRemindersListViewModel(
     private val repository: BillReminderRepository,
     private val scheduler: BillNotificationGateway,
     private val clock: Clock = Clock.System,
-) : BaseViewModel<Unit, Nothing, BillRemindersAction>(Unit) {
+) : BaseViewModel<BillRemindersListUiState, BillRemindersEvent, BillRemindersAction>(BillRemindersListUiState()) {
 ```
 
 </details>
@@ -295,6 +314,16 @@ fun provideCloudTodoBookkeeper(dao: BookkeeperDao): Bookkeeper<CloudTodoKey> =
 MUTABLE (offline-write) archetype wiring. The bookkeeper records failed writes for retry-on-reconnect and is injected into the core/store MutableStore via Koin.
 
 ```kotlin
+fun provideCloudTodoDeleteBookkeeper(dao: BookkeeperDao): Bookkeeper<CloudTodoKey> =
+```
+A SECOND bookkeeper, for pending DELETE tombstones, under its own prefix and qualifier.
+
+```kotlin
+fun provideCloudTodoDeleteSync(
+```
+The local-first delete (the `delete-sync` showcase): clears the row THROUGH the read store (its source-of-truth `delete`, so every reader over `cloud_todos` drops it at once — never a DAO call from the data layer), then syncs `DELETE /todos/{id}`; offline or on failure the key is tombstoned in the delete bookkeeper and replayed by `provideCloudTodoSyncOrchestrator` on reconnect. Built once and shared by the repository (which calls `delete`) and the orchestrator (which calls `retry`), so both act on the same tombstones.
+
+```kotlin
 fun provideCloudTodoSyncOrchestrator(
 ```
 Eager: drains the cloud-todo write backlog on the offline -> online edge.
@@ -306,7 +335,7 @@ interface CloudTodoRepository
 ```
 Read + offline-write surface over the cloud-todo `org.mobilenativefoundation.store.store5.MutableStore`.
 
-<details><summary>Used in the template — <code>feature/cloudtodo/src/commonMain/kotlin/kpt/feature/cloudtodo/ui/CloudTodoViewModel.kt:37</code></summary>
+<details><summary>Used in the template — <code>feature/cloudtodo/src/commonMain/kotlin/kpt/feature/cloudtodo/ui/CloudTodoViewModel.kt:40</code></summary>
 
 ```kotlin
  */
@@ -321,8 +350,10 @@ class CloudTodoViewModel(
 </details>
 
 - `fun todoStream(id: Int, scope: CoroutineScope): ScreenDataStream<CloudTodo>` — Offline-first stream for one todo.
+- `fun myTodosStream(scope: CoroutineScope): ScreenDataStream<List<CloudTodo>>` — The signed-in owner's todos — an OWNER-SCOPED read (`owner-scoped-store`): the store is keyed by the app's `CurrentOwner` behind the scenes, so this stream re-emits for the new owner when the demo account changes and never carries another owner's rows.
 - `suspend fun toggleCompleted(todo: CloudTodo)` — Flips `completed` and writes back through the MutableStore (Updater → server; Bookkeeper on failure).
 - `suspend fun completeOnline(todo: CloudTodo): kpt.core.base.store.mutation.MutationResult<CloudTodo>` — Mark `todo` complete with the `OnlineRequired` policy — the network PUT is awaited first and the server record ingested; when offline the mutation is `kpt.core.base.store.mutation.MutationResult.Blocked` and nothing is written locally (unlike the optimistic `toggleCompleted`). The demo reference for network-first mutations that must not show an unconfirmed local state (payments, approvals).
+- `suspend fun delete(todo: CloudTodo): Boolean` — Local-first delete through `kpt.core.base.store.mutation.delete.DeleteSync`: the row is cleared from the Store (so every read over `cloud_todos` drops it at once), then the network `DELETE` is synced.
 
 ### `core/data/src/commonMain/kotlin/kpt/core/data/cloudtodo/impl/CloudTodoRepositoryImpl.kt`
 
@@ -331,16 +362,16 @@ class CloudTodoRepositoryImpl(
 ```
 The MUTABLE (offline-write) Store5 archetype, wired end to end: reads stream from Room, a toggle writes through the Updater, and a write that fails offline is left to the Bookkeeper to retry.
 
-<details><summary>Used in the template — <code>core/data/src/commonTest/kotlin/kpt/core/data/cloudtodo/CloudTodoRepositoryTest.kt:47</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonTest/kotlin/kpt/core/data/cloudtodo/CloudTodoRepositoryTest.kt:87</code></summary>
 
 ```kotlin
-    private val bookkeeper = FakeBookkeeper<CloudTodoKey>()
+    fun stopKoinAfterTest() = stopKoin()
 
-    private fun repo(online: Boolean) = CloudTodoRepositoryImpl(
-        readStore = provideCloudTodoReadStore(api, dao),
-        writeStore = provideCloudTodoStore(api, dao, bookkeeper),
-        gateway = testMutationGateway(isOnline = online),
-    )
+    private fun repo(online: Boolean, ownerId: Long = 1L): CloudTodoRepositoryImpl {
+        val readStore = provideCloudTodoReadStore(api, dao)
+        return CloudTodoRepositoryImpl(
+            readStore = readStore,
+            writeStore = provideCloudTodoStore(api, dao, bookkeeper),
 ```
 
 </details>
@@ -422,6 +453,171 @@ Default `CurrencyRepository` over the Frankfurter-backed exchange-rate and histo
 
 </details>
 
+### `core/data/src/commonMain/kotlin/kpt/core/data/devtools/DatabaseMaintenance.kt`
+
+```kotlin
+data class DatabaseHealth(
+```
+What a maintenance pass over the local database found — the raw-SQL showcase (KMPPT-128): every number here comes from a `PRAGMA`, which no DAO can declare.
+
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:110</code></summary>
+
+```kotlin
+
+@Composable
+private fun DatabaseCard(health: DatabaseHealth?, busy: Boolean, onAction: (DeveloperToolsAction) -> Unit) {
+    val sp = MaterialTheme.spacing
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.padding(sp.md), verticalArrangement = Arrangement.spacedBy(sp.sm)) {
+            Text(
+```
+
+</details>
+
+```kotlin
+interface DatabaseMaintenance
+```
+Maintenance a DAO cannot express, run on the open Room connection from common code. The developer tools screen in Settings is its home; a fork's backup or diagnostics flow is the real consumer.
+
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsViewModel.kt:28</code></summary>
+
+```kotlin
+ */
+class DeveloperToolsViewModel(
+    private val maintenance: DatabaseMaintenance,
+    private val sandbox: FineractSandbox,
+    private val serverSwitcher: ServerSwitcher,
+) : BaseViewModel<DeveloperToolsUiState, Nothing, DeveloperToolsAction>(DeveloperToolsUiState()) {
+```
+
+</details>
+
+- `suspend fun inspect(): DatabaseHealth` — Reads the health pragmas without changing anything.
+- `suspend fun optimize(): DatabaseHealth` — Runs `PRAGMA optimize` and checkpoints the write-ahead log, then re-reads the health pragmas so the caller sees the effect.
+
+### `core/data/src/commonMain/kotlin/kpt/core/data/devtools/FineractSandbox.kt`
+
+```kotlin
+sealed interface FineractSignIn
+```
+What signing in to the Fineract sandbox produced.
+
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:251</code></summary>
+
+```kotlin
+            )
+            when (val outcome = state.sandbox) {
+                is FineractSignIn.SignedIn -> SignedInBlock(outcome, state.sandboxBusy, onAction)
+                is FineractSignIn.Rejected -> SignInForm(state, onAction, rejection = outcome.message)
+                null -> SignInForm(state, onAction)
+            }
+        }
+```
+
+</details>
+
+```kotlin
+interface FineractSandbox
+```
+The auth-header showcase (KMPPT-128): sign in to the public Fineract sandbox, store the credential where the network layer's `AuthTokenSource` reads it, and prove the runtime `Authorization` header reached the server with the smallest authenticated call. The developer tools screen in Settings is its home.
+
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsViewModel.kt:29</code></summary>
+
+```kotlin
+class DeveloperToolsViewModel(
+    private val maintenance: DatabaseMaintenance,
+    private val sandbox: FineractSandbox,
+    private val serverSwitcher: ServerSwitcher,
+) : BaseViewModel<DeveloperToolsUiState, Nothing, DeveloperToolsAction>(DeveloperToolsUiState()) {
+
+    init {
+```
+
+</details>
+
+- `suspend fun signIn(username: String, password: String): FineractSignIn` — Authenticates, stores the returned key as the app's auth token, then reads the offices.
+- `suspend fun signOut()` — Clears the stored token; the next authenticated call goes out without a header again.
+
+### `core/data/src/commonMain/kotlin/kpt/core/data/devtools/ServerSwitcher.kt`
+
+```kotlin
+data class ServerOption(val id: String, val baseUrl: String, val active: Boolean)
+```
+One backend the main access point can be pointed at (the runtime-network-config showcase).
+
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:208</code></summary>
+
+```kotlin
+
+@Composable
+private fun ServerRow(server: ServerOption, onSelect: () -> Unit) {
+    val sp = MaterialTheme.spacing
+    Row(
+        modifier = Modifier.fillMaxWidth().testTag(TestTags.DeveloperTools.serverRow(server.id)),
+        horizontalArrangement = Arrangement.spacedBy(sp.sm),
+```
+
+</details>
+
+```kotlin
+interface ServerSwitcher
+```
+The feature-facing port over `core-base/network`'s `NetworkConfigRepository`: list the servers the main access point can switch between, make one of them main, or clear the override. Settings → Developer tools is its home.
+
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsViewModel.kt:30</code></summary>
+
+```kotlin
+    private val maintenance: DatabaseMaintenance,
+    private val sandbox: FineractSandbox,
+    private val serverSwitcher: ServerSwitcher,
+) : BaseViewModel<DeveloperToolsUiState, Nothing, DeveloperToolsAction>(DeveloperToolsUiState()) {
+
+    init {
+        trySendAction(DeveloperToolsAction.InspectDatabase)
+```
+
+</details>
+
+- `fun servers(): List<ServerOption>` — The configs the main slot can switch between (same kind as the declared main), the active one marked.
+- `fun select(id: String)` — Point the main access point at the config `id`; a later `servers` reflects it.
+- `fun reset()` — Clear every runtime network override — back to the app-profile declared main.
+- `val changed: Boolean` — Whether a non-declared main is in effect (the declared main is the first server listed).
+
+### `core/data/src/commonMain/kotlin/kpt/core/data/devtools/impl/NetworkConfigServerSwitcher.kt`
+
+```kotlin
+class NetworkConfigServerSwitcher(
+```
+`ServerSwitcher` over `core-base/network`'s `NetworkConfigRepository` — the runtime-network-config showcase.
+
+### `core/data/src/commonMain/kotlin/kpt/core/data/devtools/impl/RoomDatabaseMaintenance.kt`
+
+```kotlin
+class RoomDatabaseMaintenance(
+```
+`DatabaseMaintenance` over the Room database through `core-base/database`'s `RawSqlConnection`: the raw-SQL showcase (KMPPT-128).
+
+### `core/data/src/commonMain/kotlin/kpt/core/data/devtools/impl/SandboxFineractSession.kt`
+
+```kotlin
+class SandboxFineractSession(
+```
+`FineractSandbox` over the generated `FineractApi` binding (`@ApiBinding("fineract")`, `auth: basic` in app-profile).
+
+<details><summary>Used in the template — <code>core/data/src/commonTest/kotlin/kpt/core/data/devtools/SandboxFineractSessionTest.kt:86</code></summary>
+
+```kotlin
+        override suspend fun clearUserData() = unused()
+
+        private fun unused(): Nothing = throw AssertionError("SandboxFineractSession must not touch this member")
+    }
+
+    private val accepted = FineractAuthResponseDto(
+        username = "mifos",
+```
+
+</details>
+
 ### `core/data/src/commonMain/kotlin/kpt/core/data/di/ForkRepositoryModule.kt`
 
 ```kotlin
@@ -478,6 +674,13 @@ expect val platformModule: Module
 ```
 Per-target repository bindings supplied by each `actual` — the pieces that cannot be expressed in common code.
 
+### `core/data/src/commonMain/kotlin/kpt/core/data/draft/FormDraftDataProviders.kt`
+
+```kotlin
+fun provideFormDraftRepository(dao: DraftDao): FormDraftRepository =
+```
+The one `FormDraftRepository` every form's `FormDraftSlot` is built over — resume-only ("Save & exit") and server-refused drafts, kept in the same `framework_submit_drafts` table the offline outboxes use, so Sync & Drafts lists them unchanged. `forms` is empty on purpose: `observeAll()` is the per-form lister a dedicated drafts screen would use, and the template's Sync & Drafts screen reads `DraftInventory` instead. A fork that wants a "My drafts" surface passes its form keys here.
+
 ### `core/data/src/commonMain/kotlin/kpt/core/data/economic/EconomicRatesRepository.kt`
 
 ```kotlin
@@ -532,7 +735,7 @@ object SupportedCountries
 ```
 Curated list of countries the Banking Utility Toolkit's macro-snapshot screen ships with out of the box. Selection criteria: - The G20 plus a handful of other large economies the template's adopters are most likely to demo against.
 
-<details><summary>Used in the template — <code>feature/macro/src/commonMain/kotlin/kpt/feature/macro/ui/CountryMacroScreen.kt:135</code></summary>
+<details><summary>Used in the template — <code>feature/macro/src/commonMain/kotlin/kpt/feature/macro/ui/CountryMacroScreen.kt:140</code></summary>
 
 ```kotlin
     modifier: Modifier = Modifier,
@@ -602,19 +805,19 @@ class EmiCalculatorViewModel(
 
 - `fun emiStream(params: EmiParams, scope: CoroutineScope): ScreenDataStream<EmiResult>` — A `ScreenDataStream` over the EMI computed for `params`.
 
-### `core/data/src/commonMain/kotlin/kpt/core/data/profile/ProfileRepository.kt`
+### `core/data/src/commonMain/kotlin/kpt/core/data/owner/DemoAccountRepository.kt`
 
 ```kotlin
-interface ProfileRepository
+interface DemoAccountRepository
 ```
-Read surface for the profile screen (`static_content`, MEMORY_ONLY).
+The demo "signed-in" account — the feature-facing port over `core/datastore`'s `DemoAccountStore`.
 
-<details><summary>Used in the template — <code>feature/profile/src/commonMain/kotlin/kpt/feature/profile/demo/ui/ProfileViewModel.kt:37</code></summary>
+<details><summary>Used in the template — <code>feature/profile/src/commonMain/kotlin/kpt/feature/profile/demo/ui/ProfileViewModel.kt:45</code></summary>
 
 ```kotlin
- */
 class ProfileViewModel(
     repository: ProfileRepository,
+    private val demoAccounts: DemoAccountRepository,
 ) : ViewModel() {
 
     /** The repository-built stream — the screen renders it directly. */
@@ -623,7 +826,79 @@ class ProfileViewModel(
 
 </details>
 
+- `val accountIds: IntRange` — The selectable demo accounts (jsonplaceholder users).
+- `val accountId: StateFlow<Int>` — The selected demo account id, re-emitted on every change.
+- `fun select(id: Int)` — Switch the demo account; owner-scoped stores re-stream for it.
+
+### `core/data/src/commonMain/kotlin/kpt/core/data/owner/DemoCurrentOwnerProviders.kt`
+
+```kotlin
+fun provideCurrentOwner(demoAccounts: DemoAccountStore): CurrentOwner = CurrentOwner
+```
+The template's `CurrentOwner` — the `owner-scoped-store` showcase's identity half.
+
+### `core/data/src/commonMain/kotlin/kpt/core/data/owner/impl/DemoAccountRepositoryImpl.kt`
+
+```kotlin
+class DemoAccountRepositoryImpl(
+```
+Thin adapter over the `Settings`-backed `DemoAccountStore`; the one place a feature reaches it.
+
+### `core/data/src/commonMain/kotlin/kpt/core/data/profile/ProfileRepository.kt`
+
+```kotlin
+interface ProfileRepository
+```
+Read surface for the profile screen (`static_content`, MEMORY_ONLY).
+
+<details><summary>Used in the template — <code>feature/profile/src/commonMain/kotlin/kpt/feature/profile/demo/ui/ProfileViewModel.kt:44</code></summary>
+
+```kotlin
+ */
+class ProfileViewModel(
+    repository: ProfileRepository,
+    private val demoAccounts: DemoAccountRepository,
+) : ViewModel() {
+
+    /** The repository-built stream — the screen renders it directly. */
+```
+
+</details>
+
 - `fun profileStream(scope: CoroutineScope): ScreenDataStream<ProfileInfo>` — A `ScreenDataStream` over the profile info.
+
+### `core/data/src/commonMain/kotlin/kpt/core/data/security/DeviceIntegrity.kt`
+
+```kotlin
+data class DeviceIntegritySnapshot(
+```
+What the platform's tamper detection found, read once per screen: the integrity facts a feature may show the user.
+
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/PrivacySheet.kt:114</code></summary>
+
+```kotlin
+    onChangeCrashReportingConsent: (granted: Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+    integrity: DeviceIntegritySnapshot = DeviceIntegritySnapshot.Clean,
+    onOpenPrivacyPolicy: (() -> Unit)? = null,
+    onOpenSystemSettings: (() -> Unit)? = null,
+) {
+    val sp = MaterialTheme.spacing
+```
+
+</details>
+
+```kotlin
+fun interface DeviceIntegrity
+```
+The feature-facing port over the template-managed `core-base/security` tamper detection. Features ask for a `snapshot` and render it; they never reach the detector itself.
+
+### `core/data/src/commonMain/kotlin/kpt/core/data/security/impl/TamperDeviceIntegrity.kt`
+
+```kotlin
+class TamperDeviceIntegrity(
+```
+`DeviceIntegrity` over the `core-base/security` `TamperDetector`: root / jailbreak indicators and an attached debugger, per platform `actual`.
 
 ### `core/data/src/commonMain/kotlin/kpt/core/data/user/AuthTokenBridge.kt`
 
@@ -804,5 +1079,5 @@ class AddToWatchlistViewModel(
 
 ---
 
-_31 type(s), 72 function(s)/property(ies); 98 carry KDoc at source; 2 authored example(s); 26 live call site(s)._
+_45 type(s), 90 function(s)/property(ies); 130 carry KDoc at source; 2 authored example(s); 36 live call site(s)._
 <!-- api-docs:end -->

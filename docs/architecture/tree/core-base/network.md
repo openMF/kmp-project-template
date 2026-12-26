@@ -638,16 +638,16 @@ class NetworkConfigRepository(
 ```
 The app's network configs at runtime: every access point app-profile declares, changeable, plus any added at runtime — with one of them MAIN. **Main.** App-profile marks one access point `main: true`.
 
-<details><summary>Used in the template — <code>core/network/src/commonTest/kotlin/kpt/core/network/config/NetworkConfigRepositoryTest.kt:61</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/devtools/impl/NetworkConfigServerSwitcher.kt:24</code></summary>
 
 ```kotlin
+@RepositoryBinding(binds = ServerSwitcher::class)
+class NetworkConfigServerSwitcher(
+    private val repository: NetworkConfigRepository,
+) : ServerSwitcher {
 
-    private fun repo(store: InMemoryNetworkConfigStore = InMemoryNetworkConfigStore()) =
-        NetworkConfigRepository(registry, store)
-
-    @Test
-    fun withNoChangesEveryPointUsesWhatAppProfileDeclares() {
-        val r = repo()
+    override fun servers(): List<ServerOption> {
+        val mainKind = repository.declaredMain?.kind ?: return emptyList()
 ```
 
 </details>

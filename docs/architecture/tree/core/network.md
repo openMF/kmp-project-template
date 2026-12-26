@@ -28,10 +28,10 @@ _Authored prose below this marker is preserved by the scaffolder._
 point is enough to put its host on the web relay allowlist. How the relay works and when to choose
 `direct`: [`core-base/network`](../core-base/network.md#web-cors--relay-by-default-direct-as-an-opt-in).
 
-<!-- api-docs:begin module=core/network sha=1c3ef50c473f3892d8434c3c8aa7941c3f165c64 -->
+<!-- api-docs:begin module=core/network sha=565ab860b3a772d773bcae7907bf454367aed501 -->
 ## API reference
 
-_Generated from `core/network` at tree `1c3ef50c473f` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/network` at tree `565ab860b3a7` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/network/src/commonMain/kotlin/kpt/core/network/coingecko/api/CoinGeckoApi.kt`
@@ -302,6 +302,20 @@ interface FineractApi
 ```
 Mifos Fineract sandbox — the showcase for DECLARED, RUNTIME-VALUED headers.
 
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/devtools/impl/SandboxFineractSession.kt:27</code></summary>
+
+```kotlin
+@RepositoryBinding(binds = FineractSandbox::class)
+class SandboxFineractSession(
+    private val api: FineractApi,
+    private val preferences: UserPreferencesRepository,
+) : FineractSandbox {
+
+    override suspend fun signIn(username: String, password: String): FineractSignIn = runCatching {
+```
+
+</details>
+
 - `suspend fun authenticate(@Body request: Map<String, String>): FineractAuthResponseDto` — Sign in. The `Authorization` header is NOT required for this call — it is what produces it: the returned `base64EncodedAuthenticationKey` becomes `Basic <key>` in the runtime store.
 - `suspend fun offices(): List<FineractOfficeDto>` — The smallest authenticated read. Useful as a proof that the runtime header reached the server: it answers 401 before sign-in and 200 after, with no client rebuild in between.
 
@@ -312,16 +326,16 @@ data class FineractAuthResponseDto(
 ```
 `POST /authentication` response — the Fineract sandbox's sign-in. The showcase for a RUNTIME header: nothing here is known at build time, and every subsequent call needs the credential this returns.
 
-<details><summary>Used in the template — <code>core/network/src/commonMain/kotlin/kpt/core/network/fineract/api/FineractApi.kt:44</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonTest/kotlin/kpt/core/data/devtools/SandboxFineractSessionTest.kt:37</code></summary>
 
 ```kotlin
-     */
-    @POST("authentication")
-    suspend fun authenticate(@Body request: Map<String, String>): FineractAuthResponseDto
 
-    /**
-     * The smallest authenticated read. Useful as a proof that the runtime header reached the server:
-     * it answers 401 before sign-in and 200 after, with no client rebuild in between.
+    private class FakeFineractApi(
+        private val auth: FineractAuthResponseDto,
+        private val offices: List<FineractOfficeDto> = emptyList(),
+        private val officesFail: Throwable? = null,
+    ) : FineractApi {
+        var tokenWhenOfficesRead: String? = null
 ```
 
 </details>
@@ -331,13 +345,16 @@ data class FineractOfficeDto(
 ```
 `GET /offices` row — the smallest authenticated read that proves the header reached the server.
 
-<details><summary>Used in the template — <code>core/network/src/commonMain/kotlin/kpt/core/network/fineract/api/FineractApi.kt:51</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonTest/kotlin/kpt/core/data/devtools/SandboxFineractSessionTest.kt:38</code></summary>
 
 ```kotlin
-     */
-    @GET("offices")
-    suspend fun offices(): List<FineractOfficeDto>
-}
+    private class FakeFineractApi(
+        private val auth: FineractAuthResponseDto,
+        private val offices: List<FineractOfficeDto> = emptyList(),
+        private val officesFail: Throwable? = null,
+    ) : FineractApi {
+        var tokenWhenOfficesRead: String? = null
+        var tokenReader: () -> String? = { null }
 ```
 
 </details>
@@ -502,24 +519,26 @@ Single observation row from FRED. `value` arrives as a string because FRED uses 
 ```kotlin
 interface JsonPlaceholderApi
 ```
-jsonplaceholder `/todos` — a free WRITABLE demo REST API (POST/PUT accepted, echoed back).
+jsonplaceholder `/todos` — a free WRITABLE demo REST API (POST/PUT/DELETE accepted, echoed back).
 
-<details><summary>Used in the template — <code>core/data/src/commonTest/kotlin/kpt/core/data/cloudtodo/CloudTodoRepositoryTest.kt:90</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/cloudtodo/CloudTodoDataProviders.kt:70</code></summary>
 
 ```kotlin
-}
-
-private class FakeJsonPlaceholderApi : JsonPlaceholderApi {
-    var updateCalled = false
-    override suspend fun getTodo(id: Int): CloudTodoDto =
-        CloudTodoDto(id = id, title = "todo-$id", completed = false)
-    override suspend fun updateTodo(id: Int, todo: CloudTodoDto): CloudTodoDto {
+fun provideCloudTodoDeleteSync(
+    @FromStore(AppStoreIds.CloudTodo) readStore: Store<CloudTodoKey, CloudTodo>,
+    api: JsonPlaceholderApi,
+    @FromQualifier(CLOUD_TODO_DELETE_BOOKKEEPER) deleteBookkeeper: Bookkeeper<CloudTodoKey>,
+    networkMonitor: NetworkMonitor,
+): DeleteSync<CloudTodoKey> = DeleteSync(
+    clearLocal = { key -> readStore.clear(key) },
 ```
 
 </details>
 
 - `suspend fun getTodo(@Path("id") id: Int): CloudTodoDto` — One todo by id.
-- `suspend fun updateTodo(@Path("id") id: Int, @Body todo: CloudTodoDto): CloudTodoDto` — Write-back (`PUT /todos/{id}`) — jsonplaceholder echoes the body as if persisted.
+- `suspend fun getTodos(@Query("userId") userId: Int?): List<CloudTodoDto>` — One owner's todos (`GET /todos?userId={userId}`), or every todo when `userId` is null — the owner-scoped list's fetcher, keyed by the signed-in `OwnerScope`.
+- `suspend fun updateTodo(` — Write-back (`PUT /todos/{id}`) — jsonplaceholder echoes the body as if persisted.
+- `suspend fun deleteTodo(@Path("id") id: Int)` — Remote delete (`DELETE /todos/{id}`) — jsonplaceholder answers 200 and forgets; it never persists.
 
 ### `core/network/src/commonMain/kotlin/kpt/core/network/jsonplaceholder/dto/CloudTodoDto.kt`
 
@@ -528,16 +547,16 @@ data class CloudTodoDto(
 ```
 Wire shape for jsonplaceholder `/todos`.
 
-<details><summary>Used in the template — <code>core/data/src/commonTest/kotlin/kpt/core/data/cloudtodo/CloudTodoRepositoryTest.kt:92</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonTest/kotlin/kpt/core/data/cloudtodo/CloudTodoRepositoryTest.kt:208</code></summary>
 
 ```kotlin
-private class FakeJsonPlaceholderApi : JsonPlaceholderApi {
-    var updateCalled = false
+    val deleted = mutableListOf<Int>()
+    val todosRequestedFor = mutableListOf<Int?>()
     override suspend fun getTodo(id: Int): CloudTodoDto =
         CloudTodoDto(id = id, title = "todo-$id", completed = false)
-    override suspend fun updateTodo(id: Int, todo: CloudTodoDto): CloudTodoDto {
-        updateCalled = true
-        return todo // the server echoes the write back
+    override suspend fun getTodos(userId: Int?): List<CloudTodoDto> {
+        todosRequestedFor += userId
+        return listOf(
 ```
 
 </details>
@@ -684,5 +703,5 @@ Custom serializer that destructures the World Bank's `[metadata, observations[]]
 
 ---
 
-_32 type(s), 37 function(s)/property(ies); 58 carry KDoc at source; 3 authored example(s); 25 live call site(s)._
+_32 type(s), 39 function(s)/property(ies); 60 carry KDoc at source; 3 authored example(s); 26 live call site(s)._
 <!-- api-docs:end -->

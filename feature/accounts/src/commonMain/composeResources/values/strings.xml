@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Account kinds -->
+    <string name="screens_accounts_kind_cash">Cash</string>
+    <string name="screens_accounts_kind_bank">Bank</string>
+    <string name="screens_accounts_kind_mobile_wallet">Mobile wallet</string>
+    <string name="screens_accounts_kind_savings">Savings</string>
+    <string name="screens_accounts_kind_loan">Loan</string>
+
+    <!-- Accounts list -->
+    <string name="screens_accounts_list_title">Accounts</string>
+    <string name="screens_accounts_list_back_cd">Back</string>
+    <string name="screens_accounts_list_new_fab_text">Add account</string>
+    <string name="screens_accounts_list_networth_label">Net worth</string>
+    <string name="screens_accounts_list_assets_label">Assets</string>
+    <string name="screens_accounts_list_liabilities_label">Liabilities</string>
+    <string name="screens_accounts_list_accounts_label">Accounts</string>
+    <string name="screens_accounts_list_count_single">%d account</string>
+    <string name="screens_accounts_list_count_plural">%d accounts</string>
+    <string name="screens_accounts_list_section_title">Your accounts</string>
+    <string name="screens_accounts_list_freshness_fresh">Up to date</string>
+    <string name="screens_accounts_list_empty_title">No accounts yet</string>
+    <string name="screens_accounts_list_empty_message">Add your cash, bank, savings and loan accounts to see your net worth.</string>
+    <string name="screens_accounts_list_empty_cta">Add your first account</string>
+
+    <!-- Account detail -->
+    <string name="screens_accounts_detail_back_cd">Back</string>
+    <string name="screens_accounts_detail_balance_label">Current balance</string>
+    <string name="screens_accounts_detail_trend_label">Balance trend</string>
+    <string name="screens_accounts_detail_history_label">Balance history</string>
+    <string name="screens_accounts_detail_update_balance">Update balance</string>
+    <string name="screens_accounts_detail_edit_cd">Edit account</string>
+    <string name="screens_accounts_detail_delete_cd">Delete account</string>
+    <string name="screens_accounts_detail_delete_dialog_title">Delete account?</string>
+    <string name="screens_accounts_detail_delete_dialog_message">This removes %1$s and its balance history.</string>
+    <string name="screens_accounts_detail_delete_confirm">Delete</string>
+    <string name="screens_accounts_detail_delete_cancel">Cancel</string>
+    <string name="screens_accounts_detail_update_dialog_title">Update balance</string>
+    <string name="screens_accounts_detail_update_dialog_hint">New balance</string>
+    <string name="screens_accounts_detail_update_confirm">Save</string>
+    <string name="screens_accounts_detail_update_cancel">Cancel</string>
+
+    <!-- Add / edit form -->
+    <string name="screens_accounts_form_add_title">Add account</string>
+    <string name="screens_accounts_form_edit_title">Edit account</string>
+    <string name="screens_accounts_form_name_label">Account name</string>
+    <string name="screens_accounts_form_kind_label">Account kind</string>
+    <string name="screens_accounts_form_currency_label">Currency</string>
+    <string name="screens_accounts_form_balance_label">Current balance</string>
+    <string name="screens_accounts_form_save">Save</string>
+    <string name="screens_accounts_form_cancel">Cancel</string>
+</resources>

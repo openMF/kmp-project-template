@@ -37,6 +37,15 @@ object TestTags {
          * showcase surface (renders `CurrencyRatesViewModel.spotConversionRate`).
          */
         const val CONVERTER: String = "currency_rates_converter"
+
+        /**
+         * The `RefreshableScreenContent` pull-to-refresh container around the rates list
+         * (refreshable-screen showcase) — a pull fires `RatesAction.Refresh`.
+         */
+        const val REFRESHABLE: String = "currency_rates_refreshable"
+
+        /** The scrolling rates list inside [REFRESHABLE] — the surface the pull gesture starts on. */
+        const val RATES_LIST: String = "currency_rates_list"
     }
 
     /** Tags for [RateHistoryScreen]. */

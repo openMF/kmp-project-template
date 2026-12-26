@@ -13,5 +13,5 @@ import kotlinx.browser.window
 
 /** `writeBrowserClipboard` on Kotlin/JS. */
 internal actual fun writeBrowserClipboard(text: String) {
-    window.navigator.clipboard.writeText(text).catch { it }
+    window.navigator.clipboard.writeText(text).catch { it }.let { } // fire-and-forget; swallow rejection
 }

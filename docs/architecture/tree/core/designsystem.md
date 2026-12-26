@@ -152,7 +152,7 @@ fun KptSparkline(
 ```
 Minimal Canvas-based sparkline — a one-pass connected polyline whose y-axis is normalized to the series's own `[min, max]` range. No external chart dependency.
 
-<details><summary>Used in the template — <code>feature/rates/src/commonMain/kotlin/kpt/feature/rates/ui/InterestRatesScreen.kt:242</code></summary>
+<details><summary>Used in the template — <code>feature/rates/src/commonMain/kotlin/kpt/feature/rates/ui/InterestRatesScreen.kt:251</code></summary>
 
 ```kotlin
         }
@@ -173,16 +173,16 @@ fun AmountDisplay(
 ```
 Big-and-bold currency presentation used at the top of dashboards and detail screens. Layout: optional label (small, dimmed) → large amount → optional supporting metadata row.
 
-<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:161</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:336</code></summary>
 
 ```kotlin
-internal fun UpcomingSummaryHero(totalAmount: Double, upcomingCount: Int) {
-    HeroCard {
-        AmountDisplay(
-            amountText = formatCurrency(totalAmount),
-            label = stringResource(Res.string.screens_bills_list_summary_label),
-            supporting = {
-                Text(
+            key(totalAmount) {
+                BounceAnimation(targetValue = HERO_BOUNCE_SCALE, durationMillis = HERO_BOUNCE_MILLIS) { scale ->
+                    AmountDisplay(
+                        amountText = formatCurrency(totalAmount),
+                        label = stringResource(Res.string.screens_bills_list_summary_label),
+                        supporting = {
+                            Text(
 ```
 
 </details>
@@ -194,10 +194,10 @@ fun MoneyText(
 ```
 Currency text that picks its color from `MaterialTheme.finance` based on the amount's sign (or a forced `MoneyTone`). Use everywhere a monetary value is rendered so the app has a single visual grammar for money.
 
-<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:219</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:391</code></summary>
 
 ```kotlin
-                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                overflow = TextOverflow.Ellipsis,
             )
             MoneyText(
                 text = formatCurrency(bill.amount),
@@ -215,7 +215,7 @@ enum class MoneyTone
 ```
 Money tone — how a monetary amount should be colored regardless of the raw value's sign.
 
-<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:221</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:393</code></summary>
 
 ```kotlin
             MoneyText(
@@ -224,6 +224,7 @@ Money tone — how a monetary amount should be colored regardless of the raw val
                 style = MaterialTheme.typography.titleMedium,
             )
         }
+        Spacer(Modifier.height(sp.sm))
 ```
 
 </details>
@@ -235,7 +236,7 @@ fun RateBadge(delta: String, direction: RateDirection, modifier: Modifier = Modi
 ```
 Compact rate-change indicator — directional icon + percentage / delta text, both colored from `MaterialTheme.finance` (rateUp / rateDown / rateFlat). Renders inside a tinted container so it reads as a single visual unit.
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:747</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:772</code></summary>
 
 ```kotlin
         )
@@ -256,7 +257,7 @@ enum class RateDirection
 ```
 Direction of a rate / price / metric change relative to the prior period.
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:590</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:615</code></summary>
 
 ```kotlin
                         rates.fedFundsPercent.formatDecimal(2),
@@ -277,7 +278,7 @@ fun SectionHeader(
 ```
 Section header — title (+ optional supporting text) + optional trailing action button. Use to break dashboards into scannable groups (Loans, Bills, Rates, Currencies).
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:212</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:214</code></summary>
 
 ```kotlin
 
@@ -298,12 +299,12 @@ fun StatusChip(text: String, intent: StatusChipIntent, modifier: Modifier = Modi
 ```
 Compact colored pill used to convey state at a glance — bill status, loan stage, rate direction, sync state. Stays one line; no icons (use `UrgencyDot` when you want a leading accent).
 
-<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:235</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:405</code></summary>
 
 ```kotlin
             horizontalArrangement = Arrangement.spacedBy(sp.sm),
         ) {
-            StatusChip(text = shortDueLabel(diff), intent = statusIntent)
+            StatusChip(text = shortDueLabel(diff), intent = statusIntentFor(diff))
             StatusChip(
                 text = bill.category.name.lowercase().replaceFirstChar { it.uppercase() },
                 intent = StatusChipIntent.Neutral,
@@ -319,16 +320,16 @@ enum class StatusChipIntent
 ```
 Semantic intent of a `StatusChip`. Maps to a (container, content) color pair derived from the active Material color scheme + finance palette.
 
-<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:189</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:408</code></summary>
 
 ```kotlin
-    }
-    val statusIntent = when {
-        diff < 0 -> StatusChipIntent.Danger
-        diff <= 1 -> StatusChipIntent.Warning
-        diff <= 7 -> StatusChipIntent.Info
-        else -> StatusChipIntent.Neutral
-    }
+            StatusChip(
+                text = bill.category.name.lowercase().replaceFirstChar { it.uppercase() },
+                intent = StatusChipIntent.Neutral,
+            )
+        }
+        if (!bill.enabled) {
+            Spacer(Modifier.height(sp.xs))
 ```
 
 </details>
@@ -340,7 +341,7 @@ enum class Urgency
 ```
 Due-date urgency tier — informs the color of a leading dot on a list row.
 
-<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:183</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:434</code></summary>
 
 ```kotlin
     val diff = bill.dueDay - today
@@ -361,7 +362,7 @@ fun UrgencyDot(urgency: Urgency, modifier: Modifier = Modifier, size: Dp = 10.dp
 ```
 Solid colored dot used as the leading accent on a list row (bill reminder, loan due, task). Pairs cheaply with any list-item layout to encode urgency at a glance without stealing focus from the row's text content.
 
-<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:211</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:458</code></summary>
 
 ```kotlin
             horizontalArrangement = Arrangement.spacedBy(sp.md),
@@ -487,7 +488,7 @@ object AppIcons
 ```
 The app's icon set, named by ROLE rather than by glyph.
 
-<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/LockColumns.kt:476</code></summary>
+<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/LockColumns.kt:499</code></summary>
 
 ```kotlin
     ) {
@@ -876,16 +877,16 @@ data class Elevation(
 ```
 Shared elevation tier scale — five named tiers matching Material 3 elevation guidance. Access from any Composable via `MaterialTheme.elevation`.
 
-<details><summary>Used in the template — <code>core/designsystem/src/androidMain/kotlin/kpt/core/designsystem/theme/FinanceTokenPreview.kt:58</code></summary>
+<details><summary>Used in the template — <code>feature/watchlist/src/commonMain/kotlin/kpt/feature/watchlist/ui/WatchlistScreen.kt:185</code></summary>
 
 ```kotlin
-}
-
-@Preview(name = "Elevation tiers", showBackground = true, widthDp = 360)
-@Composable
-private fun ElevationTiersPreview() {
-    KptTheme(darkTheme = false) {
-        Surface { ElevationSwatches() }
+        contentColor = MaterialTheme.colorScheme.onErrorContainer,
+        shape = MaterialTheme.shapes.medium,
+        tonalElevation = 1.dp,
+    ) {
+        Row(
+            modifier = Modifier.padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
 ```
 
 </details>
@@ -1031,16 +1032,16 @@ data class Spacing(
 ```
 Shared spacing scale — replaces raw `.dp` literals scattered across features with a disciplined 4 / 8 / 12 / 16 / 24 / 32 / 48 progression. Access from any Composable via `MaterialTheme.spacing`.
 
-<details><summary>Used in the template — <code>core/designsystem/src/androidMain/kotlin/kpt/core/designsystem/theme/FinanceTokenPreview.kt:50</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/AddOrEditBillReminderScreen.kt:371</code></summary>
 
 ```kotlin
-}
-
-@Preview(name = "Spacing scale", showBackground = true, widthDp = 360)
-@Composable
-private fun SpacingScalePreview() {
-    KptTheme(darkTheme = false) {
-        Surface { SpacingSwatches() }
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(sp.sm),
+                rowSpacing = sp.sm,
+            ) {
+                BillCategory.entries.forEach { cat ->
+                    FilterChip(
+                        selected = selected == cat,
 ```
 
 </details>

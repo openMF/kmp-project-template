@@ -696,6 +696,9 @@ rules:
     owner: template
   - glob: "core/datastore/**/kpt/core/datastore/prefs/**"
     owner: template
+  # The demo "signed-in" owner (DemoAccountStore) behind CurrentOwner / owner-scoped stores.
+  - glob: "core/datastore/**/kpt/core/datastore/account/**"
+    owner: template
   # The fork-extension seam — template-owned so a sync keeps delivering upstream fixes.
   # MUST stay above the module catch-all below, which resolves `fork`.
   - glob: "core/datastore/**/kpt/core/datastore/config/**"
@@ -811,6 +814,12 @@ rules:
   - glob: "core/data/**/kpt/core/data/user/**"
     owner: template
   - glob: "core/data/**/kpt/core/data/util/**"
+    owner: template
+  # The feature-facing port over core-base/security tamper detection (Settings → Privacy notice).
+  - glob: "core/data/**/kpt/core/data/security/**"
+    owner: template
+  # Settings → Developer tools ports (database maintenance over raw SQL, Fineract sandbox sign-in).
+  - glob: "core/data/**/kpt/core/data/devtools/**"
     owner: template
   - glob: "core/data/**/kpt/core/data/infra/**"
     owner: template

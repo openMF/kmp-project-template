@@ -100,7 +100,7 @@ object AppLockPolicy
 ```
 The app-lock policy. A fork (or, later, a server field) may set a stricter limit; the stricter one wins over the user's choice.
 
-<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/AppLockState.kt:103</code></summary>
+<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/AppLockState.kt:114</code></summary>
 
 ```kotlin
     val step: LockStep,
@@ -125,7 +125,7 @@ data class AppLockSettings(
 ```
 The app lock's non-secret settings. The passcode itself is NEVER here (the template-managed `kpt.core.base.security.SecureVault` holds the passcode-wrapped data key); this is only the prefs the UI reads.
 
-<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/applock/AppLockController.kt:78</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/applock/AppLockController.kt:117</code></summary>
 
 ```kotlin
 
@@ -204,10 +204,10 @@ enum class BillCategory
 ```
 Coarse spending category — drives icons and dashboard grouping.
 
-<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/AddOrEditBillReminderScreen.kt:357</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/AddOrEditBillReminderScreen.kt:355</code></summary>
 
 ```kotlin
-@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+
 @Composable
 internal fun CategorySection(selected: BillCategory, isSubmitting: Boolean, onChange: (BillCategory) -> Unit) {
     val sp = MaterialTheme.spacing
@@ -307,7 +307,7 @@ data class CloudTodo(
 ```
 A cloud-synced todo — the toolkit's MUTABLE (offline-write) Store5 archetype showcase.
 
-<details><summary>Used in the template — <code>feature/cloudtodo/src/commonMain/kotlin/kpt/feature/cloudtodo/ui/CloudTodoScreen.kt:92</code></summary>
+<details><summary>Used in the template — <code>feature/cloudtodo/src/commonMain/kotlin/kpt/feature/cloudtodo/ui/CloudTodoScreen.kt:100</code></summary>
 
 ```kotlin
         onNavigationIconClick = onBackClick,
@@ -527,7 +527,7 @@ data class ExchangeRates(
 ```
 FX rates for one base currency on one day — the `rates` map is quote-code → rate.
 
-<details><summary>Used in the template — <code>feature/currency-rates/src/commonMain/kotlin/kpt/feature/currencyrates/ui/CurrencyRatesScreen.kt:182</code></summary>
+<details><summary>Used in the template — <code>feature/currency-rates/src/commonMain/kotlin/kpt/feature/currencyrates/ui/CurrencyRatesScreen.kt:193</code></summary>
 
 ```kotlin
     amount: String,
@@ -565,7 +565,7 @@ data class RateHistory(
 ```
 A historical FX series for one pair over a date range.
 
-<details><summary>Used in the template — <code>feature/currency-rates/src/commonMain/kotlin/kpt/feature/currencyrates/ui/RateHistoryScreen.kt:81</code></summary>
+<details><summary>Used in the template — <code>feature/currency-rates/src/commonMain/kotlin/kpt/feature/currencyrates/ui/RateHistoryScreen.kt:80</code></summary>
 
 ```kotlin
 
@@ -623,7 +623,7 @@ class FredApiKeyMissingException : IllegalStateException(
 ```
 The build has no FRED developer key, so no interest-rate series can be fetched. A setup gap, not a failure: retrying cannot succeed, so screens render it as an explicit "not configured" notice rather than a generic error with a retry button.
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:570</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:595</code></summary>
 
 ```kotlin
             error = { error ->
@@ -741,7 +741,7 @@ data class EmiResult(
 ```
 Output of an EMI calculation: the monthly instalment plus the totals it implies.
 
-<details><summary>Used in the template — <code>feature/calculators/src/commonMain/kotlin/kpt/feature/calculators/comparison/LoanComparisonScreen.kt:193</code></summary>
+<details><summary>Used in the template — <code>feature/calculators/src/commonMain/kotlin/kpt/feature/calculators/comparison/LoanComparisonScreen.kt:207</code></summary>
 
 ```kotlin
     index: Int,
@@ -749,8 +749,8 @@ Output of an EMI calculation: the monthly instalment plus the totals it implies.
     result: EmiResult?,
     isCheapest: Boolean,
     onChange: (LoanScenario) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
-    val sp = MaterialTheme.spacing
 ```
 
 </details>
@@ -762,16 +762,16 @@ data class ProfileInfo(
 ```
 What the profile screen displays. In the template this carries only the app's display name — the demo profile is a local, signed-out placeholder.
 
-<details><summary>Used in the template — <code>feature/profile/src/commonMain/kotlin/kpt/feature/profile/demo/ProfileDemoBody.kt:66</code></summary>
+<details><summary>Used in the template — <code>feature/profile/src/commonMain/kotlin/kpt/feature/profile/demo/ProfileDemoBody.kt:86</code></summary>
 
 ```kotlin
 @Composable
 private fun ProfileDemoContent(
     profile: ProfileInfo,
+    demoAccountIds: IntRange,
+    demoAccountId: Int,
+    onSelectDemoAccount: (Int) -> Unit,
     modifier: Modifier = Modifier,
-) {
-    val sp = MaterialTheme.spacing
-    Column(
 ```
 
 </details>

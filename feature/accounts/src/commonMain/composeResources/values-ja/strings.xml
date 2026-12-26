@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="screens_accounts_kind_cash">現金</string>
+    <string name="screens_accounts_kind_bank">銀行</string>
+    <string name="screens_accounts_kind_mobile_wallet">モバイルウォレット</string>
+    <string name="screens_accounts_kind_savings">貯金</string>
+    <string name="screens_accounts_kind_loan">ローン</string>
+
+    <string name="screens_accounts_list_title">口座</string>
+    <string name="screens_accounts_list_back_cd">戻る</string>
+    <string name="screens_accounts_list_new_fab_text">口座を追加</string>
+    <string name="screens_accounts_list_networth_label">純資産</string>
+    <string name="screens_accounts_list_assets_label">資産</string>
+    <string name="screens_accounts_list_liabilities_label">負債</string>
+    <string name="screens_accounts_list_accounts_label">口座</string>
+    <string name="screens_accounts_list_count_single">%d 件の口座</string>
+    <string name="screens_accounts_list_count_plural">%d 件の口座</string>
+    <string name="screens_accounts_list_section_title">あなたの口座</string>
+    <string name="screens_accounts_list_freshness_fresh">最新</string>
+    <string name="screens_accounts_list_empty_title">口座がまだありません</string>
+    <string name="screens_accounts_list_empty_message">純資産を確認するには、現金・銀行・貯金・ローンの口座を追加してください。</string>
+    <string name="screens_accounts_list_empty_cta">最初の口座を追加</string>
+
+    <string name="screens_accounts_detail_back_cd">戻る</string>
+    <string name="screens_accounts_detail_balance_label">現在の残高</string>
+    <string name="screens_accounts_detail_trend_label">残高の推移</string>
+    <string name="screens_accounts_detail_history_label">残高履歴</string>
+    <string name="screens_accounts_detail_update_balance">残高を更新</string>
+    <string name="screens_accounts_detail_edit_cd">口座を編集</string>
+    <string name="screens_accounts_detail_delete_cd">口座を削除</string>
+    <string name="screens_accounts_detail_delete_dialog_title">口座を削除しますか？</string>
+    <string name="screens_accounts_detail_delete_dialog_message">これにより %1$s と残高履歴が削除されます。</string>
+    <string name="screens_accounts_detail_delete_confirm">削除</string>
+    <string name="screens_accounts_detail_delete_cancel">キャンセル</string>
+    <string name="screens_accounts_detail_update_dialog_title">残高を更新</string>
+    <string name="screens_accounts_detail_update_dialog_hint">新しい残高</string>
+    <string name="screens_accounts_detail_update_confirm">保存</string>
+    <string name="screens_accounts_detail_update_cancel">キャンセル</string>
+
+    <string name="screens_accounts_form_add_title">口座を追加</string>
+    <string name="screens_accounts_form_edit_title">口座を編集</string>
+    <string name="screens_accounts_form_name_label">口座名</string>
+    <string name="screens_accounts_form_kind_label">口座の種類</string>
+    <string name="screens_accounts_form_currency_label">通貨</string>
+    <string name="screens_accounts_form_balance_label">現在の残高</string>
+    <string name="screens_accounts_form_save">保存</string>
+    <string name="screens_accounts_form_cancel">キャンセル</string>
+</resources>

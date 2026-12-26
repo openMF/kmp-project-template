@@ -11,4 +11,7 @@
 <resources>
     <string name="screens_profile_local_title">Hồ sơ cục bộ</string>
     <string name="screens_profile_local_message">%1$s chạy hoàn toàn trên thiết bị. Không cần tài khoản.</string>
+    <string name="screens_profile_demo_account_title">Tài khoản demo</string>
+    <string name="screens_profile_demo_account_hint">Các store theo chủ sở hữu chỉ đọc tài khoản này. Bản demo đồng bộ đám mây liệt kê các mục của nó.</string>
+    <string name="screens_profile_demo_account_chip">Tài khoản %1$d</string>
 </resources>

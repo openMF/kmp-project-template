@@ -1,9 +1,9 @@
 # `feature/applock/`
 
 > Part of [`feature/`](../feature.md)  
-> **Measured:** 36 tracked files — 17× `.kt`, 17× `.png`, 1× `.kts`, 1× `.xml`
+> **Measured:** 37 tracked files — 18× `.kt`, 17× `.png`, 1× `.kts`, 1× `.xml`
 
-**17 Kotlin files** — 1 screen(s), 1 ViewModel(s).
+**18 Kotlin files** — 1 screen(s), 1 ViewModel(s).
 
 Screens: `AppLockScreen`
 
@@ -26,10 +26,10 @@ not a store stream, so it is folded into `S` rather than exposed as a `ScreenDat
 a store-backed read uses the stream idiom instead (`feature/loans`). Forks keep the gate and swap the
 provider; the passcode itself lives in `core/datastore` via `UserDataRepository`, never here.
 
-<!-- api-docs:begin module=feature/applock sha=bbbced1a8c63661da700c914ab26781bae71350b -->
+<!-- api-docs:begin module=feature/applock sha=049eb99d7076bd5bb20900922295ca9d515cd639 -->
 ## API reference
 
-_Generated from `feature/applock` at tree `bbbced1a8c63` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/applock` at tree `049eb99d7076` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published
@@ -231,7 +231,7 @@ object AppLockTestTags
 ```
 The app lock's test tags — ui.yaml#components testTag, verbatim.
 
-<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/AppLockScreen.kt:121</code></summary>
+<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/AppLockScreen.kt:131</code></summary>
 
 ```kotlin
             Row(Modifier.fillMaxSize()) {

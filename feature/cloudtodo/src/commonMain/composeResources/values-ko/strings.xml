@@ -36,4 +36,11 @@
     <string name="screens_cloudtodo_conflicts_empty_text">해결되지 않은 충돌이 없습니다.</string>
     <string name="screens_cloudtodo_conflict_accept_server_text">서버 버전 유지</string>
     <string name="screens_cloudtodo_conflict_retry_local_text">내 버전으로 다시 시도</string>
+    <string name="screens_cloudtodo_delete_text">삭제 (로컬 우선)</string>
+    <string name="screens_cloudtodo_outcome_deleted_synced_title">삭제됨 · 동기화됨</string>
+    <string name="screens_cloudtodo_outcome_deleted_synced_body">모든 로컬 읽기에서 즉시 사라졌고 서버가 삭제를 확인했습니다. jsonplaceholder는 저장하지 않으므로 다시 불러오면 데모 행이 돌아옵니다.</string>
+    <string name="screens_cloudtodo_outcome_deleted_queued_title">삭제됨 · 대기 중</string>
+    <string name="screens_cloudtodo_outcome_deleted_queued_body">모든 로컬 읽기에서 즉시 사라졌습니다. 네트워크 삭제는 기록되어 연결이 돌아오면 다시 시도합니다.</string>
+    <string name="screens_cloudtodo_outcome_reload_text">서버에서 다시 불러오기</string>
+    <string name="screens_cloudtodo_my_todos_title">내 할 일 (소유자 범위)</string>
 </resources>

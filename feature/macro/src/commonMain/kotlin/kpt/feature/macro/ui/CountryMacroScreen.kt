@@ -11,6 +11,7 @@ package kpt.feature.macro.ui
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -36,6 +37,9 @@ import kpt.core.base.store.screen.ScreenState
 import kpt.core.base.ui.dashboard.DashboardProgressBar
 import kpt.core.base.ui.dashboard.IndependentCardLayout
 import kpt.core.base.ui.dashboard.toDashboardProgressState
+import kpt.core.base.ui.screen.DefaultEmptyContent
+import kpt.core.base.ui.screen.ScreenStateCta
+import kpt.core.base.ui.screen.ScreenStateEmpty
 import kpt.core.data.economic.SupportedCountries
 import kpt.core.designsystem.component.StatusChip
 import kpt.core.designsystem.component.StatusChipIntent
@@ -45,6 +49,7 @@ import kpt.feature.macro.generated.resources.Res
 import kpt.feature.macro.generated.resources.screens_macro_back_cd
 import kpt.feature.macro.generated.resources.screens_macro_card_captive_portal
 import kpt.feature.macro.generated.resources.screens_macro_card_empty
+import kpt.feature.macro.generated.resources.screens_macro_card_empty_cta
 import kpt.feature.macro.generated.resources.screens_macro_card_generic_error
 import kpt.feature.macro.generated.resources.screens_macro_card_offline
 import kpt.feature.macro.generated.resources.screens_macro_country_title
@@ -211,10 +216,20 @@ internal fun CountryMacroScreenContent(
                 },
                 loading = { MacroLoadingBody() },
                 empty = { index ->
-                    MacroInlineMessage(
-                        text = stringResource(Res.string.screens_macro_card_empty),
-                        onRetry = { onRetryIndicator(index) },
-                    )
+                    // Screen-state-cta showcase: an empty read is a SUCCESSFUL read with nothing to
+                    // show, so the framework empty slot offers the next step — pick a country that
+                    // publishes this indicator — instead of a retry of something that already worked.
+                    Box(modifier = Modifier.testTag(TestTags.CountryMacro.EMPTY_PREFIX + index)) {
+                        DefaultEmptyContent(
+                            config = ScreenStateEmpty(
+                                message = stringResource(Res.string.screens_macro_card_empty),
+                                cta = ScreenStateCta(
+                                    label = stringResource(Res.string.screens_macro_card_empty_cta),
+                                    onClick = onPickCountry,
+                                ),
+                            ),
+                        )
+                    }
                 },
                 noNetwork = { index, isCaptivePortal ->
                     MacroInlineMessage(

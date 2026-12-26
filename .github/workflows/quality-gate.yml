@@ -145,6 +145,22 @@ jobs:
           fi
           echo "✅ every derived file matches app-profile"
 
+  # Every Kotlin compiler warning is an error here. The opt-in property warningsAsErrors
+  # (build-logic KotlinMultiplatform.kt + KotlinAndroid.kt, default OFF for local builds) is
+  # passed true so a w:-level diagnostic — a deprecation, an unused must-use return, a missing
+  # opt-in — fails the gate instead of scrolling past. Compiles every ubuntu-runnable KMP target;
+  # commonMain (shared with iOS) is covered by the desktop compile, and iOS/native diagnostics
+  # surface through the same convention flag on the macOS pr-check build.
+  warnings-as-errors:
+    name: Warnings as Errors
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: zulu, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v5
+      - run: ./gradlew compileKotlinDesktop compileKotlinJs compileKotlinWasmJs compileAndroidMain -PwarningsAsErrors=true
+
   coverage:
     name: Kover Coverage
     runs-on: ubuntu-latest

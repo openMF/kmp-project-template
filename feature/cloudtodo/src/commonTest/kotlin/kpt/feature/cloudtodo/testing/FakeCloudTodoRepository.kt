@@ -48,8 +48,27 @@ class FakeCloudTodoRepository(
     var nextResult: MutationResult<CloudTodo> =
         MutationResult.Applied(CloudTodo(id = 1, title = "demo", completed = true), synced = true)
 
+    /** Calls recorded from the local-first delete path. */
+    val deleted = mutableListOf<CloudTodo>()
+
+    /** Scripted answer for [delete]: true = the network DELETE landed, false = tombstoned for retry. */
+    var nextDeleteLanded: Boolean = true
+
     override fun todoStream(id: Int, scope: CoroutineScope): ScreenDataStream<CloudTodo> =
         screenDataStreamForTesting(state = stateFlow, refreshTrigger = refreshTrigger)
+
+    /** The owner-scoped list the screen renders under "My todos" — two rows for the demo owner by default. */
+    val myTodos = MutableStateFlow<ScreenState<List<CloudTodo>>>(
+        ScreenState.Content(
+            listOf(
+                CloudTodo(id = 10, title = "mine-a", completed = false),
+                CloudTodo(id = 11, title = "mine-b", completed = true),
+            ),
+        ),
+    )
+
+    override fun myTodosStream(scope: CoroutineScope): ScreenDataStream<List<CloudTodo>> =
+        screenDataStreamForTesting(state = myTodos)
 
     override suspend fun toggleCompleted(todo: CloudTodo) {
         toggled += todo
@@ -58,6 +77,13 @@ class FakeCloudTodoRepository(
     override suspend fun completeOnline(todo: CloudTodo): MutationResult<CloudTodo> {
         completedOnline += todo
         return nextResult
+    }
+
+    override suspend fun delete(todo: CloudTodo): Boolean {
+        deleted += todo
+        // Local-first: the row is gone from every read before the network is even consulted.
+        stateFlow.value = ScreenState.Empty
+        return nextDeleteLanded
     }
 
     /** Push a new read state (e.g. to assert an optimistic write re-emitted). */

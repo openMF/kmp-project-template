@@ -58,6 +58,7 @@ class EditLoanViewModelTest {
         val vm = EditLoanViewModel(
             repository = repo,
             outbox = outbox,
+            drafts = InMemoryFormDraftRepository(),
             tracker = recordingLoansTracker(),
             loanId = null,
         )
@@ -86,6 +87,7 @@ class EditLoanViewModelTest {
         val vm = EditLoanViewModel(
             repository = repo,
             outbox = outbox,
+            drafts = InMemoryFormDraftRepository(),
             tracker = recordingLoansTracker(),
             loanId = null,
         )
@@ -113,6 +115,7 @@ class EditLoanViewModelTest {
             repository = repo,
 
             outbox = outbox,
+            drafts = InMemoryFormDraftRepository(),
 
             tracker = recordingLoansTracker(),
 
@@ -150,6 +153,7 @@ class EditLoanViewModelTest {
             repository = offlineRepo,
 
             outbox = outbox,
+            drafts = InMemoryFormDraftRepository(),
 
             tracker = recordingLoansTracker(),
 
@@ -159,12 +163,14 @@ class EditLoanViewModelTest {
         val vm2 = EditLoanViewModel(
             repository = offlineRepo,
             outbox = outbox,
+            drafts = InMemoryFormDraftRepository(),
             tracker = recordingLoansTracker(),
             loanId = "L2",
         )
         val vm3 = EditLoanViewModel(
             repository = offlineRepo,
             outbox = outbox,
+            drafts = InMemoryFormDraftRepository(),
             tracker = recordingLoansTracker(),
             loanId = "L3",
         )
@@ -224,6 +230,7 @@ class EditLoanViewModelTest {
             repository = offlineRepo,
 
             outbox = outbox,
+            drafts = InMemoryFormDraftRepository(),
 
             tracker = recordingLoansTracker(),
 
@@ -233,6 +240,7 @@ class EditLoanViewModelTest {
         val editVm = EditLoanViewModel(
             repository = offlineRepo,
             outbox = outbox,
+            drafts = InMemoryFormDraftRepository(),
             tracker = recordingLoansTracker(),
             loanId = "L1",
         )
@@ -269,6 +277,7 @@ class EditLoanViewModelTest {
             repository = offlineRepo,
 
             outbox = outbox,
+            drafts = InMemoryFormDraftRepository(),
 
             tracker = recordingLoansTracker(),
 
@@ -300,6 +309,7 @@ class EditLoanViewModelTest {
         val vm = EditLoanViewModel(
             repository = repo,
             outbox = outbox,
+            drafts = InMemoryFormDraftRepository(),
             tracker = recordingLoansTracker(),
             loanId = null,
         )
@@ -327,6 +337,7 @@ class EditLoanViewModelTest {
         val vm = EditLoanViewModel(
             repository = repo,
             outbox = outbox,
+            drafts = InMemoryFormDraftRepository(),
             tracker = recordingLoansTracker(),
             loanId = null,
         )
@@ -353,6 +364,7 @@ class EditLoanViewModelTest {
         val vm = EditLoanViewModel(
             repository = repo,
             outbox = outbox,
+            drafts = InMemoryFormDraftRepository(),
             tracker = recordingLoansTracker(),
             loanId = null,
         )
@@ -362,6 +374,134 @@ class EditLoanViewModelTest {
         // No leakage from any existing loan.
         assertNull(vm.formState.value.name.ifEmpty { null })
     }
+
+    // ─── Form-draft resume (add mode) ────────────────────────────────────────
+
+    @Test
+    fun saveAndExitKeepsAResumeOnlyDraftTheNextAddFormOffers() = runTest {
+        val drafts = InMemoryFormDraftRepository()
+        val first = newAddViewModel(drafts)
+        first.onNameChange("Car loan")
+        first.onPrincipalChange(18_500.0)
+        first.onTenureMonthsChange(48)
+
+        first.saveAndExit(untitledTitle = "New loan")
+        dispatcher.scheduler.advanceUntilIdle()
+
+        val kept = drafts.current.single()
+        assertEquals(SubmitOutboxStatus.DRAFT, kept.status, "Save & exit is resume-only: never PENDING")
+        assertEquals("Car loan", kept.draft.title)
+        assertEquals(EditLoanViewModel.NEW_LOAN_KEY, kept.slot)
+
+        val second = newAddViewModel(drafts)
+        dispatcher.scheduler.advanceUntilIdle()
+        assertNotNull(second.savedForm.value, "A fresh add form must offer the kept draft")
+
+        second.onResumeSavedForm()
+        dispatcher.scheduler.advanceUntilIdle()
+        assertEquals("Car loan", second.formState.value.name)
+        assertEquals(18_500.0, second.formState.value.principal)
+        assertEquals(48, second.formState.value.tenureMonths)
+        assertNull(second.savedForm.value, "Once resumed the banner hides")
+    }
+
+    @Test
+    fun saveAndExitWithoutANameFallsBackToTheUntitledTitle() = runTest {
+        val drafts = InMemoryFormDraftRepository()
+        val vm = newAddViewModel(drafts)
+        vm.onPrincipalChange(5_000.0)
+
+        vm.saveAndExit(untitledTitle = "New loan")
+        dispatcher.scheduler.advanceUntilIdle()
+
+        assertEquals("New loan", drafts.current.single().draft.title)
+    }
+
+    @Test
+    fun discardSavedFormDeletesTheKeptDraft() = runTest {
+        val drafts = InMemoryFormDraftRepository()
+        newAddViewModel(drafts).apply { onNameChange("Bike") }.saveAndExit(untitledTitle = "New loan")
+        dispatcher.scheduler.advanceUntilIdle()
+
+        val vm = newAddViewModel(drafts)
+        dispatcher.scheduler.advanceUntilIdle()
+        assertNotNull(vm.savedForm.value)
+
+        vm.onDiscardSavedForm()
+        dispatcher.scheduler.advanceUntilIdle()
+
+        assertNull(vm.savedForm.value)
+        assertTrue(drafts.current.isEmpty(), "Discard deletes the slot row")
+        assertEquals("", vm.formState.value.name, "Discard never touches the live form")
+    }
+
+    @Test
+    fun successfulSubmitClearsTheKeptDraft() = runTest {
+        val drafts = InMemoryFormDraftRepository()
+        newAddViewModel(drafts).apply { onNameChange("Bike") }.saveAndExit(untitledTitle = "New loan")
+        dispatcher.scheduler.advanceUntilIdle()
+
+        val vm = newAddViewModel(drafts)
+        dispatcher.scheduler.advanceUntilIdle()
+        vm.onResumeSavedForm()
+        vm.onPrincipalChange(3_000.0)
+        vm.onTenureMonthsChange(12)
+        vm.onAnnualRatePercentChange(9.0)
+        vm.onSubmit()
+        dispatcher.scheduler.advanceUntilIdle()
+
+        assertIs<SubmitState.Submitted<*>>(vm.uiState.value.submit)
+        assertTrue(drafts.current.isEmpty(), "The landed form has nothing left to offer")
+    }
+
+    @Test
+    fun pendingOutboxDraftsAreNotOfferedByTheFormSlot() = runTest {
+        val drafts = InMemoryFormDraftRepository()
+        drafts.save(
+            slot = EditLoanViewModel.NEW_LOAN_KEY,
+            draft = kpt.core.base.store.submit.draft.FormDraft(
+                form = EditLoanViewModel.FORM_KEY,
+                title = "Offline",
+                payload = "{}",
+                state = "{}",
+            ),
+            failure = null,
+        )
+
+        val vm = newAddViewModel(drafts)
+        dispatcher.scheduler.advanceUntilIdle()
+
+        assertNull(vm.savedForm.value, "PENDING belongs to the outbox prompt, never the banner")
+    }
+
+    @Test
+    fun editModeHasNoFormSlot() = runTest {
+        val drafts = InMemoryFormDraftRepository()
+        newAddViewModel(drafts).apply { onNameChange("Bike") }.saveAndExit(untitledTitle = "New loan")
+        dispatcher.scheduler.advanceUntilIdle()
+
+        val vm = EditLoanViewModel(
+            repository = FakeLoanRepository(),
+            outbox = InMemorySubmitOutbox(),
+            drafts = drafts,
+            tracker = recordingLoansTracker(),
+            loanId = "loan-1",
+        )
+        dispatcher.scheduler.advanceUntilIdle()
+
+        assertNull(vm.savedForm.value)
+        vm.saveAndExit(untitledTitle = "New loan")
+        dispatcher.scheduler.advanceUntilIdle()
+        assertEquals(1, drafts.current.size, "Edit mode never writes to the add slot")
+    }
+
+    private fun newAddViewModel(drafts: InMemoryFormDraftRepository) = EditLoanViewModel(
+        repository = FakeLoanRepository(),
+        outbox = InMemorySubmitOutbox(),
+        drafts = drafts,
+        tracker = recordingLoansTracker(),
+        loanId = null,
+    )
 }
 
 /**

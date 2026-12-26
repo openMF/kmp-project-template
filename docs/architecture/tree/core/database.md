@@ -208,16 +208,16 @@ interface CloudTodoDao
 ```
 Room DAO for the cloud-todo demo rows — the MUTABLE (offline-write) archetype's source of truth. Bound into the Store's `SourceOfTruth` — the reader/writer/delete lambdas are the ONLY callers of these members (S5-1).
 
-<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/cloudtodo/CloudTodoDataProviders.kt:52</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/cloudtodo/CloudTodoDataProviders.kt:98</code></summary>
 
 ```kotlin
     bookkeeperDao: BookkeeperDao,
     bookkeeper: Bookkeeper<CloudTodoKey>,
     todoDao: CloudTodoDao,
     repository: CloudTodoRepository,
+    deleteSync: DeleteSync<CloudTodoKey>,
     crashReporter: CrashReporter?,
 ): CloudTodoSyncOrchestrator = CloudTodoSyncOrchestrator(
-    scope = scope,
 ```
 
 </details>
@@ -235,16 +235,16 @@ data class CloudTodoEntity(
 ```
 Room mirror of a `kpt.core.model.cloudtodo.CloudTodo` (the Store5 MutableStore SoT).
 
-<details><summary>Used in the template — <code>core/data/src/commonTest/kotlin/kpt/core/data/cloudtodo/CloudTodoRepositoryTest.kt:76</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonTest/kotlin/kpt/core/data/cloudtodo/CloudTodoRepositoryTest.kt:166</code></summary>
 
 ```kotlin
+    @Test
+    fun delete_whenOnline_clearsTheRowAndLandsTheNetworkDelete() = runTest {
+        dao.upsert(CloudTodoEntity(id = 4, title = "old", completed = false))
+        val landed = repo(online = true).delete(CloudTodo(id = 4, title = "old", completed = false))
 
-private class FakeCloudTodoDao : CloudTodoDao {
-    private val rows = mutableMapOf<Int, CloudTodoEntity>()
-    override fun observeById(id: Int): Flow<CloudTodoEntity?> = flow { emit(rows[id]) }
-    override suspend fun getById(id: Int): CloudTodoEntity? = rows[id]
-    override suspend fun upsert(entity: CloudTodoEntity) {
-        rows[entity.id] = entity
+        assertTrue(landed)
+        assertNull(dao.getById(4), "the row is gone from the source of truth")
 ```
 
 </details>

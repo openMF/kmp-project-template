@@ -9,6 +9,7 @@
  */
 package kpt.feature.settings
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -28,14 +29,18 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.launch
+import kpt.core.base.platform.LocalIntentManager
 import kpt.core.base.platform.LocalUrlLauncher
 import kpt.core.base.store.screen.ScreenState
 import kpt.core.base.ui.screen.ScreenContent
+import kpt.core.data.security.DeviceIntegritySnapshot
 import kpt.core.designsystem.icon.AppIcons
 import kpt.core.designsystem.theme.spacing
 import kpt.core.model.config.AppPrivacyConfig
@@ -46,8 +51,12 @@ import kpt.feature.settings.generated.resources.feature_settings_privacy_analyti
 import kpt.feature.settings.generated.resources.feature_settings_privacy_analytics_description
 import kpt.feature.settings.generated.resources.feature_settings_privacy_crash_reports
 import kpt.feature.settings.generated.resources.feature_settings_privacy_crash_reports_description
+import kpt.feature.settings.generated.resources.feature_settings_privacy_debugger_attached
+import kpt.feature.settings.generated.resources.feature_settings_privacy_device_compromised
+import kpt.feature.settings.generated.resources.feature_settings_privacy_integrity_title
 import kpt.feature.settings.generated.resources.feature_settings_privacy_intro
 import kpt.feature.settings.generated.resources.feature_settings_privacy_policy
+import kpt.feature.settings.generated.resources.feature_settings_privacy_system_settings
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -64,14 +73,21 @@ import org.koin.compose.viewmodel.koinViewModel
  * the same page the store listings link) and opens in the in-app browser — Custom Tabs on Android,
  * SFSafariViewController on iOS — so the user reads it without leaving the app, and the text is updated without a
  * release. The switches stay here because only the app can turn its own collection on or off.
+ *
+ * Tamper-detection showcase (KMPPT-127): the sheet opens with a device-security notice when the platform
+ * TamperDetector found a rooted / jailbroken device or an attached debugger — the one place the app tells the user
+ * that what it stores or what they type here may be visible to other software.
  */
 @Composable
 fun PrivacySheet(onDismiss: () -> Unit, viewModel: SettingsViewModel = koinViewModel()) {
     // Collected here (not in the ViewModel) so the stateless overload below stays the preview/test seam.
     val settingsState by viewModel.settings.state.collectAsStateWithLifecycle(ScreenState.Loading)
     val urlLauncher = LocalUrlLauncher.current
+    val intentManager = LocalIntentManager.current
+    val scope = rememberCoroutineScope()
     PrivacySheet(
         settingsState = settingsState,
+        integrity = viewModel.deviceIntegrity,
         onDismiss = onDismiss,
         onRetry = viewModel.settings::retry,
         onChangeAnalyticsConsent = viewModel::updateAnalyticsConsent,
@@ -80,6 +96,8 @@ fun PrivacySheet(onDismiss: () -> Unit, viewModel: SettingsViewModel = koinViewM
         onOpenPrivacyPolicy = AppPrivacyConfig.PRIVACY_POLICY_URL.takeIf { it.isNotEmpty() }?.let { url ->
             { urlLauncher.launchInApp(url) }
         },
+        // The OS app settings — where permissions and notification access are withdrawn (system-intents).
+        onOpenSystemSettings = { scope.launch { intentManager.openAppSettings() } },
     )
 }
 
@@ -93,7 +111,9 @@ fun PrivacySheet(
     onChangeAnalyticsConsent: (granted: Boolean) -> Unit,
     onChangeCrashReportingConsent: (granted: Boolean) -> Unit,
     modifier: Modifier = Modifier,
+    integrity: DeviceIntegritySnapshot = DeviceIntegritySnapshot.Clean,
     onOpenPrivacyPolicy: (() -> Unit)? = null,
+    onOpenSystemSettings: (() -> Unit)? = null,
 ) {
     val sp = MaterialTheme.spacing
     ModalBottomSheet(
@@ -124,6 +144,7 @@ fun PrivacySheet(
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            if (integrity.hasConcern) DeviceIntegrityNotice(integrity)
             HorizontalDivider()
             ScreenContent(
                 state = settingsState,
@@ -157,6 +178,52 @@ fun PrivacySheet(
                     )
                 }
             }
+            onOpenSystemSettings?.let { open ->
+                TextButton(onClick = open, modifier = Modifier.testTag(TestTags.Privacy.SYSTEM_SETTINGS)) {
+                    Icon(imageVector = AppIcons.Settings, contentDescription = null)
+                    Text(
+                        text = stringResource(Res.string.feature_settings_privacy_system_settings),
+                        modifier = Modifier.padding(start = sp.sm),
+                    )
+                }
+            }
+        }
+    }
+}
+
+/**
+ * The device-security notice: an error-container card naming what the TamperDetector found — a rooted /
+ * jailbroken device, an attached debugger, or both — in plain words about what it means for the user's data.
+ */
+@Composable
+internal fun DeviceIntegrityNotice(integrity: DeviceIntegritySnapshot, modifier: Modifier = Modifier) {
+    val sp = MaterialTheme.spacing
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.errorContainer, MaterialTheme.shapes.medium)
+            .padding(sp.md)
+            .testTag(TestTags.Privacy.INTEGRITY_NOTICE),
+        verticalArrangement = Arrangement.spacedBy(sp.xs),
+    ) {
+        Text(
+            text = stringResource(Res.string.feature_settings_privacy_integrity_title),
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.onErrorContainer,
+        )
+        if (integrity.compromised) {
+            Text(
+                text = stringResource(Res.string.feature_settings_privacy_device_compromised),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onErrorContainer,
+            )
+        }
+        if (integrity.debuggerAttached) {
+            Text(
+                text = stringResource(Res.string.feature_settings_privacy_debugger_attached),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onErrorContainer,
+            )
         }
     }
 }

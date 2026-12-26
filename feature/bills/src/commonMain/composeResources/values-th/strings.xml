@@ -42,4 +42,11 @@
     <string name="screens_bills_list_mark_paid_cd">ทำเครื่องหมายว่าชำระแล้ว</string>
     <string name="screens_bills_list_paid_button">ชำระแล้ว</string>
     <string name="screens_bills_list_reminders_disabled">ปิดการเตือน</string>
+    <string name="screens_bills_list_select_cd">เลือกบิล</string>
+    <string name="screens_bills_list_select_bill_cd">เลือก %1$s</string>
+    <string name="screens_bills_list_selected_count">เลือกแล้ว %1$d รายการ</string>
+    <string name="screens_bills_list_cancel_selection">ยกเลิก</string>
+    <string name="screens_bills_list_mark_selected_paid">ทำเครื่องหมายว่าจ่ายแล้ว</string>
+    <string name="screens_bills_list_batch_paid_all">ทำเครื่องหมายจ่ายแล้ว %1$d บิล</string>
+    <string name="screens_bills_list_batch_paid_partial">ทำเครื่องหมายจ่ายแล้ว %1$d จาก %2$d บิล</string>
 </resources>

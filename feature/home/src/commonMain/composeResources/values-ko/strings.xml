@@ -58,4 +58,11 @@
     <string name="screens_home_tool_crypto_subtitle">실시간 암호화폐 시세와 관심 목록</string>
     <string name="screens_home_money_zero">$0.00</string>
     <string name="screens_home_rates_fred_key_missing">FRED API 키가 구성되지 않았습니다</string>
+    <string name="screens_home_net_worth_label">순자산</string>
+    <string name="screens_home_net_worth_empty">순자산을 보려면 계좌를 추가하세요.</string>
+    <string name="screens_home_net_worth_delta_up">+$%1$s 마지막 업데이트 이후</string>
+    <string name="screens_home_net_worth_delta_down">−$%1$s 마지막 업데이트 이후</string>
+    <string name="screens_home_net_worth_assets_label">자산</string>
+    <string name="screens_home_net_worth_liabilities_label">부채</string>
+    <string name="screens_home_net_worth_accounts_label">계좌</string>
 </resources>

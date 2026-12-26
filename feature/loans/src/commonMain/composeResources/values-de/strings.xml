@@ -38,8 +38,11 @@
     <string name="screens_loans_addedit_draft_resume_resume">Bearbeitung fortsetzen</string>
     <string name="screens_loans_addedit_draft_resume_discard">Entwurf verwerfen</string>
     <string name="screens_loans_addedit_draft_resume_start_fresh">Neu beginnen</string>
+    <string name="screens_loans_addedit_save_exit">Speichern &amp; beenden</string>
+    <string name="screens_loans_addedit_draft_untitled">Neues Darlehen</string>
     <string name="screens_loans_detail_title">Darlehensdetails</string>
     <string name="screens_loans_detail_back_cd">Zurück</string>
+    <string name="screens_loans_detail_share_cd">Diesen Kredit teilen</string>
     <string name="screens_loans_detail_delete_dialog_title">Darlehen löschen?</string>
     <string name="screens_loans_detail_delete_dialog_message">Dieses Darlehen und sein Verlauf werden entfernt.</string>
     <string name="screens_loans_detail_delete_confirm">Löschen</string>
@@ -60,6 +63,7 @@
     <string name="screens_loans_detail_schedule_button">Tilgungsplan</string>
     <string name="screens_loans_detail_delete_button">Löschen</string>
     <string name="screens_loans_list_title">Privatdarlehen</string>
+    <string name="screens_loans_list_select_prompt">Wähle ein Darlehen, um Details zu sehen</string>
     <string name="screens_loans_list_back_cd">Zurück</string>
     <string name="screens_loans_list_new_fab_text">Neues Darlehen</string>
     <string name="screens_loans_list_delete_dialog_title">Darlehen löschen?</string>

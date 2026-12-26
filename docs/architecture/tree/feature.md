@@ -1,25 +1,25 @@
 # `feature/`
 
 > **Kind:** Kotlin Multiplatform module group  
-> **Measured:** 743 tracked files — 364× `.xml`, 287× `.kt`, 50× `.png`, 19× `.kts`, 16× `.md`
+> **Measured:** 753 tracked files — 364× `.xml`, 297× `.kt`, 50× `.png`, 19× `.kts`, 16× `.md`
 
 ## Shape
 
 | Path | Files |
 |---|---:|
-| `feature/settings/` | 81 |
+| `feature/settings/` | 85 |
+| `feature/loans/` | 50 |
 | `feature/calculators/` | 49 |
-| `feature/loans/` | 49 |
+| `feature/bills/` | 44 |
 | `feature/macro/` | 44 |
-| `feature/bills/` | 42 |
 | `feature/onboarding/` | 41 |
 | `feature/rates/` | 40 |
+| `feature/applock/` | 37 |
 | `feature/currency-rates/` | 37 |
-| `feature/applock/` | 36 |
+| `feature/alerts/` | 36 |
 | `feature/crypto/` | 36 |
 | `feature/home/` | 36 |
-| `feature/alerts/` | 35 |
-| `feature/profile/` | 35 |
+| `feature/profile/` | 36 |
 | `feature/amortization/` | 31 |
 | `feature/emi-calculator/` | 31 |
 | `feature/showcase/` | 31 |
@@ -33,22 +33,22 @@
 | | |
 |---|---|
 | `feature:add-to-watchlist` | 5 Kotlin files — [guide](feature/add-to-watchlist.md) |
-| `feature:alerts` | 13 Kotlin files — [guide](feature/alerts.md) |
+| `feature:alerts` | 14 Kotlin files — [guide](feature/alerts.md) |
 | `feature:amortization` | 9 Kotlin files — [guide](feature/amortization.md) |
-| `feature:applock` | 17 Kotlin files — [guide](feature/applock.md) |
-| `feature:bills` | 20 Kotlin files — [guide](feature/bills.md) |
+| `feature:applock` | 18 Kotlin files — [guide](feature/applock.md) |
+| `feature:bills` | 22 Kotlin files — [guide](feature/bills.md) |
 | `feature:calculators` | 27 Kotlin files — [guide](feature/calculators.md) |
 | `feature:cloudtodo` | 9 Kotlin files — [guide](feature/cloudtodo.md) |
 | `feature:crypto` | 14 Kotlin files — [guide](feature/crypto.md) |
 | `feature:currency-rates` | 15 Kotlin files — [guide](feature/currency-rates.md) |
 | `feature:emi-calculator` | 9 Kotlin files — [guide](feature/emi-calculator.md) |
 | `feature:home` | 11 Kotlin files — [guide](feature/home.md) |
-| `feature:loans` | 27 Kotlin files — [guide](feature/loans.md) |
+| `feature:loans` | 28 Kotlin files — [guide](feature/loans.md) |
 | `feature:macro` | 22 Kotlin files — [guide](feature/macro.md) |
 | `feature:onboarding` | 9 Kotlin files — [guide](feature/onboarding.md) |
-| `feature:profile` | 10 Kotlin files — [guide](feature/profile.md) |
+| `feature:profile` | 11 Kotlin files — [guide](feature/profile.md) |
 | `feature:rates` | 18 Kotlin files — [guide](feature/rates.md) |
-| `feature:settings` | 34 Kotlin files — [guide](feature/settings.md) |
+| `feature:settings` | 38 Kotlin files — [guide](feature/settings.md) |
 | `feature:showcase` | 9 Kotlin files — [guide](feature/showcase.md) |
 | `feature:watchlist` | 9 Kotlin files — [guide](feature/watchlist.md) |
 
@@ -57,22 +57,22 @@
 | Unit | Files | Page |
 |---|---:|---|
 | `feature/add-to-watchlist/` | 27 | [add-to-watchlist](feature/add-to-watchlist.md) |
-| `feature/alerts/` | 35 | [alerts](feature/alerts.md) |
+| `feature/alerts/` | 36 | [alerts](feature/alerts.md) |
 | `feature/amortization/` | 31 | [amortization](feature/amortization.md) |
-| `feature/applock/` | 36 | [applock](feature/applock.md) |
-| `feature/bills/` | 42 | [bills](feature/bills.md) |
+| `feature/applock/` | 37 | [applock](feature/applock.md) |
+| `feature/bills/` | 44 | [bills](feature/bills.md) |
 | `feature/calculators/` | 49 | [calculators](feature/calculators.md) |
 | `feature/cloudtodo/` | 30 | [cloudtodo](feature/cloudtodo.md) |
 | `feature/crypto/` | 36 | [crypto](feature/crypto.md) |
 | `feature/currency-rates/` | 37 | [currency-rates](feature/currency-rates.md) |
 | `feature/emi-calculator/` | 31 | [emi-calculator](feature/emi-calculator.md) |
 | `feature/home/` | 36 | [home](feature/home.md) |
-| `feature/loans/` | 49 | [loans](feature/loans.md) |
+| `feature/loans/` | 50 | [loans](feature/loans.md) |
 | `feature/macro/` | 44 | [macro](feature/macro.md) |
 | `feature/onboarding/` | 41 | [onboarding](feature/onboarding.md) |
-| `feature/profile/` | 35 | [profile](feature/profile.md) |
+| `feature/profile/` | 36 | [profile](feature/profile.md) |
 | `feature/rates/` | 40 | [rates](feature/rates.md) |
-| `feature/settings/` | 81 | [settings](feature/settings.md) |
+| `feature/settings/` | 85 | [settings](feature/settings.md) |
 | `feature/showcase/` | 31 | [showcase](feature/showcase.md) |
 | `feature/watchlist/` | 31 | [watchlist](feature/watchlist.md) |
 

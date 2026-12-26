@@ -42,4 +42,11 @@
     <string name="screens_bills_list_mark_paid_cd">支払済みにする</string>
     <string name="screens_bills_list_paid_button">支払済み</string>
     <string name="screens_bills_list_reminders_disabled">リマインダー無効</string>
+    <string name="screens_bills_list_select_cd">請求を選択</string>
+    <string name="screens_bills_list_select_bill_cd">%1$s を選択</string>
+    <string name="screens_bills_list_selected_count">%1$d 件選択中</string>
+    <string name="screens_bills_list_cancel_selection">キャンセル</string>
+    <string name="screens_bills_list_mark_selected_paid">支払済みにする</string>
+    <string name="screens_bills_list_batch_paid_all">%1$d 件を支払済みにしました</string>
+    <string name="screens_bills_list_batch_paid_partial">%2$d 件中 %1$d 件を支払済みにしました</string>
 </resources>

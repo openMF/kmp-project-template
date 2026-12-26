@@ -58,4 +58,11 @@
     <string name="screens_home_tool_crypto_subtitle">Live-Kryptopreise und Merkliste</string>
     <string name="screens_home_money_zero">$0.00</string>
     <string name="screens_home_rates_fred_key_missing">FRED-API-Schlüssel nicht konfiguriert</string>
+    <string name="screens_home_net_worth_label">Nettovermögen</string>
+    <string name="screens_home_net_worth_empty">Füge Konten hinzu, um dein Nettovermögen zu sehen.</string>
+    <string name="screens_home_net_worth_delta_up">+$%1$s seit dem letzten Update</string>
+    <string name="screens_home_net_worth_delta_down">−$%1$s seit dem letzten Update</string>
+    <string name="screens_home_net_worth_assets_label">Vermögen</string>
+    <string name="screens_home_net_worth_liabilities_label">Verbindlichkeiten</string>
+    <string name="screens_home_net_worth_accounts_label">Konten</string>
 </resources>

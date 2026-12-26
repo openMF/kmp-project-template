@@ -38,8 +38,11 @@
     <string name="screens_loans_addedit_draft_resume_resume">แก้ไขต่อ</string>
     <string name="screens_loans_addedit_draft_resume_discard">ทิ้งฉบับร่าง</string>
     <string name="screens_loans_addedit_draft_resume_start_fresh">เริ่มใหม่</string>
+    <string name="screens_loans_addedit_save_exit">บันทึกและออก</string>
+    <string name="screens_loans_addedit_draft_untitled">สินเชื่อใหม่</string>
     <string name="screens_loans_detail_title">รายละเอียดสินเชื่อ</string>
     <string name="screens_loans_detail_back_cd">ย้อนกลับ</string>
+    <string name="screens_loans_detail_share_cd">แชร์สินเชื่อนี้</string>
     <string name="screens_loans_detail_delete_dialog_title">ลบสินเชื่อไหม</string>
     <string name="screens_loans_detail_delete_dialog_message">สินเชื่อนี้และประวัติการติดตามจะถูกลบ</string>
     <string name="screens_loans_detail_delete_confirm">ลบ</string>
@@ -60,6 +63,7 @@
     <string name="screens_loans_detail_schedule_button">ตารางชำระ</string>
     <string name="screens_loans_detail_delete_button">ลบ</string>
     <string name="screens_loans_list_title">สินเชื่อส่วนบุคคล</string>
+    <string name="screens_loans_list_select_prompt">เลือกสินเชื่อเพื่อดูรายละเอียด</string>
     <string name="screens_loans_list_back_cd">ย้อนกลับ</string>
     <string name="screens_loans_list_new_fab_text">สินเชื่อใหม่</string>
     <string name="screens_loans_list_delete_dialog_title">ลบสินเชื่อไหม</string>

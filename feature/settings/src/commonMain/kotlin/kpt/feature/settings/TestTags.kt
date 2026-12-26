@@ -48,6 +48,12 @@ object TestTags {
         /** The crash-reporting consent switch row. */
         const val CRASH_REPORTS_SWITCH: String = "privacy_crash_reports_switch"
 
+        /** The device-security notice (rooted device, attached debugger) — only when something was found. */
+        const val INTEGRITY_NOTICE: String = "privacy_integrity_notice"
+
+        /** Opens the OS app settings (system-intents showcase). */
+        const val SYSTEM_SETTINGS: String = "privacy_system_settings"
+
         /** The link that opens the privacy policy in the in-app browser. */
         const val POLICY_LINK: String = "privacy_policy_link"
     }
@@ -56,6 +62,42 @@ object TestTags {
     object Notification {
         /** Root scaffold — always rendered regardless of content state. */
         const val SCREEN: String = "notification_screen"
+    }
+
+    /** Settings → Developer tools (debug builds): database maintenance + Fineract sandbox sign-in. */
+    object DeveloperTools {
+        /** Root scaffold. */
+        const val SCREEN: String = "developer_tools_screen"
+
+        /** The integrity row of the database card. */
+        const val DB_INTEGRITY: String = "developer_tools_db_integrity"
+
+        /** Re-read the database pragmas. */
+        const val DB_CHECK: String = "developer_tools_db_check"
+
+        /** `PRAGMA optimize` + WAL checkpoint. */
+        const val DB_OPTIMIZE: String = "developer_tools_db_optimize"
+
+        /** Sandbox username field. */
+        const val USERNAME: String = "developer_tools_sandbox_username"
+
+        /** Sandbox password field. */
+        const val PASSWORD: String = "developer_tools_sandbox_password"
+
+        /** Sign in to the sandbox. */
+        const val SIGN_IN: String = "developer_tools_sandbox_sign_in"
+
+        /** Clear the stored sandbox credential. */
+        const val SIGN_OUT: String = "developer_tools_sandbox_sign_out"
+
+        /** The sign-in outcome text (signed-in summary or the rejection). */
+        const val SANDBOX_RESULT: String = "developer_tools_sandbox_result"
+
+        /** Reset the runtime server override back to the declared main. */
+        const val SERVER_RESET: String = "developer_tools_server_reset"
+
+        /** One server row, keyed by its config id. */
+        fun serverRow(id: String): String = "developer_tools_server_$id"
     }
 
     /** Tags for [SyncAndDraftsScreen]. */

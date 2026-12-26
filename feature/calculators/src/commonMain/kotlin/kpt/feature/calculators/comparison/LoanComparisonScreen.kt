@@ -42,6 +42,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kpt.core.base.designsystem.component.AppCard
 import kpt.core.base.designsystem.component.HeroCard
+import kpt.core.base.designsystem.layout.GridConfiguration
+import kpt.core.base.designsystem.layout.KptGrid
 import kpt.core.common.format.formatGrouped
 import kpt.core.designsystem.component.AmountDisplay
 import kpt.core.designsystem.component.StatusChip
@@ -128,19 +130,28 @@ fun LoanComparisonScreen(
         ) {
             ComparisonHero(analysis = analysis)
 
-            state.scenarios.forEachIndexed { idx, scenario ->
-                val result = analysis.results.getOrNull(idx)
-                ScenarioCard(
-                    index = idx,
-                    scenario = scenario,
-                    result = result,
-                    isCheapest = idx == analysis.cheapestIndex && analysis.results.size > 1,
-                    onChange = { updated ->
-                        viewModel.trySendAction(
-                            LoanComparisonAction.UpdateScenario(idx, updated),
-                        )
-                    },
-                )
+            // Grid-layouts showcase: "side-by-side" is literal once the window allows it. KptGrid
+            // derives its columns from the window width (4 / 8 / 12); each scenario claims
+            // SCENARIO_SPAN, so the three cards stack on a phone and sit side by side on a tablet.
+            KptGrid(
+                modifier = Modifier.testTag(TestTags.Comparison.SCENARIO_GRID),
+                configuration = GridConfiguration(spacing = sp.md, horizontalPadding = 0.dp),
+            ) {
+                state.scenarios.forEachIndexed { idx, scenario ->
+                    val result = analysis.results.getOrNull(idx)
+                    ScenarioCard(
+                        index = idx,
+                        scenario = scenario,
+                        result = result,
+                        isCheapest = idx == analysis.cheapestIndex && analysis.results.size > 1,
+                        onChange = { updated ->
+                            viewModel.trySendAction(
+                                LoanComparisonAction.UpdateScenario(idx, updated),
+                            )
+                        },
+                        modifier = Modifier.gridItem(span = SCENARIO_SPAN),
+                    )
+                }
             }
         }
     }
@@ -186,6 +197,9 @@ internal fun ComparisonHero(analysis: LoanComparisonAnalysis) {
     }
 }
 
+/** Columns one scenario card claims in the comparison [KptGrid]: 1 per row compact, 2 medium, 3 expanded. */
+private const val SCENARIO_SPAN = 4
+
 @Composable
 internal fun ScenarioCard(
     index: Int,
@@ -193,9 +207,11 @@ internal fun ScenarioCard(
     result: EmiResult?,
     isCheapest: Boolean,
     onChange: (LoanScenario) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val sp = MaterialTheme.spacing
     AppCard(
+        modifier = modifier,
         accentColor = if (isCheapest) MaterialTheme.colorScheme.secondary else null,
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(sp.md)) {

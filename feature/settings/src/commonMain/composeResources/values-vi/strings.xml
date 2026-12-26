@@ -14,6 +14,7 @@
     <string name="feature_settings_title">Cài đặt</string>
     <string name="feature_settings_loading">Đang tải…</string>
     <string name="feature_settings_privacy_policy">Chính sách quyền riêng tư</string>
+    <string name="feature_settings_privacy_system_settings">Mở cài đặt hệ thống</string>
     <string name="feature_settings_licenses">Giấy phép</string>
     <string name="feature_settings_brand_guidelines">Nguyên tắc thương hiệu</string>
     <string name="feature_settings_feedback">Phản hồi</string>
@@ -75,4 +76,7 @@
     <!-- App lock (KMPPT-106) -->
     <string name="feature_settings_app_lock_row">Khóa ứng dụng</string>
     <string name="feature_settings_app_lock_row_description">Mã khóa và mở khóa bằng sinh trắc học</string>
+    <string name="feature_settings_privacy_integrity_title">Thông báo bảo mật thiết bị</string>
+    <string name="feature_settings_privacy_device_compromised">Thiết bị này có vẻ đã root hoặc jailbreak. Phần mềm bên ngoài ứng dụng này có thể đọc được những gì ứng dụng lưu tại đây.</string>
+    <string name="feature_settings_privacy_debugger_attached">Có một trình gỡ lỗi đang gắn vào ứng dụng này. Mọi thứ bạn nhập có thể hiển thị với nó.</string>
 </resources>

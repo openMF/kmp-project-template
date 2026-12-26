@@ -58,4 +58,11 @@
     <string name="screens_home_tool_crypto_subtitle">Canlı kripto fiyatları ve izleme listesi</string>
     <string name="screens_home_money_zero">$0.00</string>
     <string name="screens_home_rates_fred_key_missing">FRED API anahtarı yapılandırılmamış</string>
+    <string name="screens_home_net_worth_label">Net değer</string>
+    <string name="screens_home_net_worth_empty">Net değerinizi görmek için hesap ekleyin.</string>
+    <string name="screens_home_net_worth_delta_up">+$%1$s son güncellemeden bu yana</string>
+    <string name="screens_home_net_worth_delta_down">−$%1$s son güncellemeden bu yana</string>
+    <string name="screens_home_net_worth_assets_label">Varlıklar</string>
+    <string name="screens_home_net_worth_liabilities_label">Yükümlülükler</string>
+    <string name="screens_home_net_worth_accounts_label">Hesaplar</string>
 </resources>

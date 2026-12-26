@@ -36,4 +36,11 @@
     <string name="screens_cloudtodo_conflicts_empty_text">沒有未解決的衝突。</string>
     <string name="screens_cloudtodo_conflict_accept_server_text">保留伺服器版本</string>
     <string name="screens_cloudtodo_conflict_retry_local_text">重試我的版本</string>
+    <string name="screens_cloudtodo_delete_text">刪除（本機優先）</string>
+    <string name="screens_cloudtodo_outcome_deleted_synced_title">已刪除 · 已同步</string>
+    <string name="screens_cloudtodo_outcome_deleted_synced_body">已立即從所有本機讀取中移除，伺服器已確認刪除。jsonplaceholder 不會持久保存，重新載入會讓示範列回來。</string>
+    <string name="screens_cloudtodo_outcome_deleted_queued_title">已刪除 · 已排入佇列</string>
+    <string name="screens_cloudtodo_outcome_deleted_queued_body">已立即從所有本機讀取中移除；網路刪除已記錄，連線恢復後將重試。</string>
+    <string name="screens_cloudtodo_outcome_reload_text">從伺服器重新載入</string>
+    <string name="screens_cloudtodo_my_todos_title">我的待辦（依擁有者）</string>
 </resources>

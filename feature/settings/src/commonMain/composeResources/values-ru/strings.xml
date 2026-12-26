@@ -14,6 +14,7 @@
     <string name="feature_settings_title">Настройки</string>
     <string name="feature_settings_loading">Загрузка…</string>
     <string name="feature_settings_privacy_policy">Политика конфиденциальности</string>
+    <string name="feature_settings_privacy_system_settings">Открыть системные настройки</string>
     <string name="feature_settings_licenses">Лицензии</string>
     <string name="feature_settings_brand_guidelines">Руководство по бренду</string>
     <string name="feature_settings_feedback">Обратная связь</string>
@@ -75,4 +76,7 @@
     <!-- App lock (KMPPT-106) -->
     <string name="feature_settings_app_lock_row">Блокировка приложения</string>
     <string name="feature_settings_app_lock_row_description">Код-пароль и разблокировка биометрией</string>
+    <string name="feature_settings_privacy_integrity_title">Предупреждение о безопасности устройства</string>
+    <string name="feature_settings_privacy_device_compromised">Похоже, на этом устройстве есть root или jailbreak. Программы вне этого приложения могут прочитать то, что оно здесь хранит.</string>
+    <string name="feature_settings_privacy_debugger_attached">К этому приложению подключён отладчик. Всё, что вы вводите, может быть ему видно.</string>
 </resources>

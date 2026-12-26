@@ -20,5 +20,11 @@ object TestTags {
     object Profile {
         /** Root scaffold — always rendered regardless of content state. */
         const val SCREEN: String = "profile_screen"
+
+        /** The demo-account picker card — the toolkit's stand-in for sign-in. */
+        const val DEMO_ACCOUNT_CARD: String = "profile_demo_account_card"
+
+        /** One selectable demo account chip; suffixed with the account id. */
+        const val DEMO_ACCOUNT_PREFIX: String = "profile_demo_account_"
     }
 }

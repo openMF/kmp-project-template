@@ -13,6 +13,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kpt.core.base.store.freshness.FreshnessSignal
 import kpt.core.base.store.screen.ExperimentalScreenDataStreamTestingApi
 import kpt.core.base.store.screen.ScreenDataStream
 import kpt.core.base.store.screen.ScreenState
@@ -32,6 +33,9 @@ internal class FakeEconomicRatesRepository : EconomicRatesRepository {
         MutableStateFlow(ScreenState.Loading)
     val refreshTrigger: MutableSharedFlow<Unit> = MutableSharedFlow(extraBufferCapacity = 8)
 
+    /** The freshness every stream reports — drive `isRefreshing` to show the aggregate banner. */
+    val freshness: MutableStateFlow<FreshnessSignal> = MutableStateFlow(FreshnessSignal.initial())
+
     /** Keys that the ViewModel opened the stream with. */
     val openedKeys: MutableList<InterestRateSeriesKey> = mutableListOf()
 
@@ -40,11 +44,12 @@ internal class FakeEconomicRatesRepository : EconomicRatesRepository {
         scope: CoroutineScope,
     ): ScreenDataStream<InterestRateSeries> {
         openedKeys += key
-        return screenDataStreamForTesting(state = state, refreshTrigger = refreshTrigger)
+        return screenDataStreamForTesting(state = state, refreshTrigger = refreshTrigger, freshness = freshness)
     }
 
     override fun interestRateSeriesStream(
         keyFlow: Flow<InterestRateSeriesKey>,
         scope: CoroutineScope,
-    ): ScreenDataStream<InterestRateSeries> = screenDataStreamForTesting(state = state, refreshTrigger = refreshTrigger)
+    ): ScreenDataStream<InterestRateSeries> =
+        screenDataStreamForTesting(state = state, refreshTrigger = refreshTrigger, freshness = freshness)
 }

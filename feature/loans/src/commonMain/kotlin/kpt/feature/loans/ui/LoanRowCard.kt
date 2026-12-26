@@ -27,6 +27,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kpt.core.base.designsystem.component.AppCard
+import kpt.core.base.ui.util.sharedElementModifier
 import kpt.core.designsystem.component.MoneyText
 import kpt.core.designsystem.component.StatusChip
 import kpt.core.designsystem.component.StatusChipIntent
@@ -44,10 +45,17 @@ import org.jetbrains.compose.resources.stringResource
  * Tappable row representing a single [Loan] in the list screen.
  *
  * Short-tap → navigate to detail (via [onClick]). Long-press → fire [onLongPress], which
- * the list screen wires to a delete-confirmation dialog.
+ * the list screen wires to a delete-confirmation dialog. [selected] tints the card when its
+ * loan is the one open in the detail pane beside the list (wide windows only).
  */
 @Composable
-internal fun LoanRowCard(loan: Loan, onClick: () -> Unit, onLongPress: () -> Unit, modifier: Modifier = Modifier) {
+internal fun LoanRowCard(
+    loan: Loan,
+    onClick: () -> Unit,
+    onLongPress: () -> Unit,
+    modifier: Modifier = Modifier,
+    selected: Boolean = false,
+) {
     val sp = MaterialTheme.spacing
     val progress = if (loan.principal > 0) {
         (1.0 - (loan.principalRemaining / loan.principal)).toFloat().coerceIn(0f, 1f)
@@ -57,6 +65,11 @@ internal fun LoanRowCard(loan: Loan, onClick: () -> Unit, onLongPress: () -> Uni
 
     AppCard(
         modifier = modifier.combinedClickable(onClick = onClick, onLongClick = onLongPress),
+        containerColor = if (selected) {
+            MaterialTheme.colorScheme.secondaryContainer
+        } else {
+            MaterialTheme.colorScheme.surfaceContainerLowest
+        },
         accentColor = loanKindAccent(loan.kind),
     ) {
         Row(
@@ -67,7 +80,9 @@ internal fun LoanRowCard(loan: Loan, onClick: () -> Unit, onLongPress: () -> Uni
             Text(
                 text = loan.name,
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-                modifier = Modifier.weight(1f),
+                // Shared-element showcase: the same key on the detail title makes the name travel
+                // from this row into the detail screen during the push transition.
+                modifier = Modifier.weight(1f).then(sharedElementModifier(loanNameSharedKey(loan.id))),
             )
             StatusChip(text = loanKindLabel(loan.kind), intent = StatusChipIntent.Info)
         }
@@ -136,6 +151,9 @@ internal fun LoanRowCard(loan: Loan, onClick: () -> Unit, onLongPress: () -> Uni
         }
     }
 }
+
+/** The shared-element key the list row's title and the detail screen's title agree on. */
+internal fun loanNameSharedKey(loanId: String): String = "loan-name-$loanId"
 
 /**
  * Loan-kind → accent stripe colour. Mirrored in the Home carousel

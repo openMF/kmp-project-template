@@ -42,4 +42,11 @@
     <string name="screens_bills_list_mark_paid_cd">Позначити оплаченим</string>
     <string name="screens_bills_list_paid_button">Оплачено</string>
     <string name="screens_bills_list_reminders_disabled">Нагадування вимкнено</string>
+    <string name="screens_bills_list_select_cd">Вибрати рахунки</string>
+    <string name="screens_bills_list_select_bill_cd">Вибрати %1$s</string>
+    <string name="screens_bills_list_selected_count">Вибрано: %1$d</string>
+    <string name="screens_bills_list_cancel_selection">Скасувати</string>
+    <string name="screens_bills_list_mark_selected_paid">Позначити сплаченими</string>
+    <string name="screens_bills_list_batch_paid_all">Рахунків позначено сплаченими: %1$d</string>
+    <string name="screens_bills_list_batch_paid_partial">Позначено сплаченими %1$d з %2$d</string>
 </resources>

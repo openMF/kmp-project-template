@@ -1,20 +1,20 @@
 # `cmp-navigation/`
 
 > **Kind:** Kotlin Multiplatform module  
-> **Measured:** 61 tracked files — 36× `.kt`, 20× `.xml`, 3× `.md`, 1× `.gitignore`, 1× `.kts`
+> **Measured:** 62 tracked files — 37× `.kt`, 20× `.xml`, 3× `.md`, 1× `.gitignore`, 1× `.kts`
 
 ## Shape
 
 | Path | Files |
 |---|---:|
-| `cmp-navigation/src/` | 57 |
+| `cmp-navigation/src/` | 58 |
 | (files at the root) | 4 |
 
 ## Modules
 
 | | |
 |---|---|
-| `cmp-navigation:src` | 36 Kotlin files |
+| `cmp-navigation:src` | 37 Kotlin files |
 
 ## Docs in the tree
 

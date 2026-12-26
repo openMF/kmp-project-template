@@ -38,8 +38,11 @@
     <string name="screens_loans_addedit_draft_resume_resume">संपादन जारी रखें</string>
     <string name="screens_loans_addedit_draft_resume_discard">ड्राफ़्ट हटाएँ</string>
     <string name="screens_loans_addedit_draft_resume_start_fresh">नया शुरू करें</string>
+    <string name="screens_loans_addedit_save_exit">सहेजें और बाहर निकलें</string>
+    <string name="screens_loans_addedit_draft_untitled">नया ऋण</string>
     <string name="screens_loans_detail_title">ऋण विवरण</string>
     <string name="screens_loans_detail_back_cd">वापस</string>
+    <string name="screens_loans_detail_share_cd">यह ऋण साझा करें</string>
     <string name="screens_loans_detail_delete_dialog_title">ऋण हटाएँ?</string>
     <string name="screens_loans_detail_delete_dialog_message">यह ऋण और इसका ट्रैकिंग इतिहास हटा दिया जाएगा।</string>
     <string name="screens_loans_detail_delete_confirm">हटाएँ</string>
@@ -60,6 +63,7 @@
     <string name="screens_loans_detail_schedule_button">अनुसूची</string>
     <string name="screens_loans_detail_delete_button">हटाएँ</string>
     <string name="screens_loans_list_title">व्यक्तिगत ऋण</string>
+    <string name="screens_loans_list_select_prompt">विवरण देखने के लिए एक ऋण चुनें</string>
     <string name="screens_loans_list_back_cd">वापस</string>
     <string name="screens_loans_list_new_fab_text">नया ऋण</string>
     <string name="screens_loans_list_delete_dialog_title">ऋण हटाएँ?</string>

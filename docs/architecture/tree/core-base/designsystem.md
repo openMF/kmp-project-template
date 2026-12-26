@@ -41,10 +41,10 @@ Every screen is designed for three window widths — the Material window size cl
   `AdaptivePreview(WindowWidth.Expanded)`; the device-free render tier captures each as a golden. In a
   UI test, `AdaptivePreview(width)` plus `assertWidthIsEqualTo` pins the width a screen gives its content.
 
-<!-- api-docs:begin module=core-base/designsystem sha=4dade1299aee47951c36df1bd191e5d12e7d7144 -->
+<!-- api-docs:begin module=core-base/designsystem sha=73b041cc111f33cb7db47aab53298c5b25669483 -->
 ## API reference
 
-_Generated from `core-base/designsystem` at tree `4dade1299aee` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/designsystem` at tree `73b041cc111f` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is
@@ -439,7 +439,7 @@ fun AppCard(
 ```
 Material 3 elevated card for grouping related content (loan rows, form sections, dashboard tiles).
 
-<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/AddOrEditBillReminderScreen.kt:282</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/AddOrEditBillReminderScreen.kt:281</code></summary>
 
 ```kotlin
 ) {
@@ -460,10 +460,38 @@ fun BounceAnimation(
 ```
 A composable that briefly enlarges the content to create a bounce effect when triggered.
 
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:335</code></summary>
+
+```kotlin
+        HeroCard {
+            key(totalAmount) {
+                BounceAnimation(targetValue = HERO_BOUNCE_SCALE, durationMillis = HERO_BOUNCE_MILLIS) { scale ->
+                    AmountDisplay(
+                        amountText = formatCurrency(totalAmount),
+                        label = stringResource(Res.string.screens_bills_list_summary_label),
+                        supporting = {
+```
+
+</details>
+
 ```kotlin
 fun RevealAnimation(
 ```
 A composable that reveals or hides content with a combination of fade and scale animations.
+
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListScreen.kt:149</code></summary>
+
+```kotlin
+                var revealed by remember(loanId) { mutableStateOf(false) }
+                LaunchedEffect(loanId) { revealed = true }
+                RevealAnimation(visible = revealed, animationSpec = KptAnimationSpecs.medium) {
+                    detailPane(loanId) { selectedLoanId = null }
+                }
+            }
+        },
+```
+
+</details>
 
 ```kotlin
 fun <T> StaggeredAnimation(
@@ -477,16 +505,16 @@ fun HeroCard(
 ```
 Hero card — the dashboard's first impression.
 
-<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:160</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:333</code></summary>
 
 ```kotlin
-@Composable
 internal fun UpcomingSummaryHero(totalAmount: Double, upcomingCount: Int) {
-    HeroCard {
-        AmountDisplay(
-            amountText = formatCurrency(totalAmount),
-            label = stringResource(Res.string.screens_bills_list_summary_label),
-            supporting = {
+    Box(modifier = Modifier.testTag(TestTags.BillsList.SUMMARY_HERO)) {
+        HeroCard {
+            key(totalAmount) {
+                BounceAnimation(targetValue = HERO_BOUNCE_SCALE, durationMillis = HERO_BOUNCE_MILLIS) { scale ->
+                    AmountDisplay(
+                        amountText = formatCurrency(totalAmount),
 ```
 
 </details>
@@ -516,16 +544,16 @@ val animatedScale by animateFloatAsState(
 
 </details>
 
-<details><summary>Used in the template — <code>core-base/designsystem/src/commonMain/kotlin/kpt/core/base/designsystem/component/BounceAnimation.kt:82</code></summary>
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListScreen.kt:149</code></summary>
 
 ```kotlin
-    visible: Boolean,
-    modifier: Modifier = Modifier,
-    animationSpec: FiniteAnimationSpec<Float> = KptAnimationSpecs.medium,
-    content: @Composable () -> Unit,
-) {
-    AnimatedVisibility(
-        visible = visible,
+                var revealed by remember(loanId) { mutableStateOf(false) }
+                LaunchedEffect(loanId) { revealed = true }
+                RevealAnimation(visible = revealed, animationSpec = KptAnimationSpecs.medium) {
+                    detailPane(loanId) { selectedLoanId = null }
+                }
+            }
+        },
 ```
 
 </details>
@@ -578,16 +606,16 @@ KptButton(onClick = viewModel::onSubmit, enabled = uiState.canInteract) {
 
 </details>
 
-<details><summary>Used in the template — <code>core-base/ui/src/commonMain/kotlin/kpt/core/base/ui/submit/DraftResumeBanner.kt:82</code></summary>
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:132</code></summary>
 
 ```kotlin
-                    Text(stringResource(Res.string.draft_discard))
-                }
-                KptButton(onClick = onResume) {
-                    Text(stringResource(Res.string.draft_resume))
-                }
-            }
-        }
+                    modifier = Modifier.testTag(TestTags.DeveloperTools.DB_CHECK),
+                ) { Text(stringResource(Res.string.feature_settings_devtools_db_inspect)) }
+                KptButton(
+                    onClick = { onAction(DeveloperToolsAction.OptimizeDatabase) },
+                    enabled = !busy,
+                    modifier = Modifier.testTag(TestTags.DeveloperTools.DB_OPTIMIZE),
+                ) { Text(stringResource(Res.string.feature_settings_devtools_db_optimize)) }
 ```
 
 </details>
@@ -597,21 +625,35 @@ fun KptOutlinedButton(
 ```
 Outlined variant of `KptButton`.
 
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:127</code></summary>
+
+```kotlin
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(sp.sm)) {
+                KptOutlinedButton(
+                    onClick = { onAction(DeveloperToolsAction.InspectDatabase) },
+                    enabled = !busy,
+                    modifier = Modifier.testTag(TestTags.DeveloperTools.DB_CHECK),
+                ) { Text(stringResource(Res.string.feature_settings_devtools_db_inspect)) }
+```
+
+</details>
+
 ```kotlin
 fun KptTextButton(
 ```
 Text (flat) variant of `KptButton`.
 
-<details><summary>Used in the template — <code>core-base/ui/src/commonMain/kotlin/kpt/core/base/ui/submit/DraftResumeBanner.kt:79</code></summary>
+<details><summary>Used in the template — <code>feature/settings/src/commonMain/kotlin/kpt/feature/settings/DeveloperToolsScreen.kt:229</code></summary>
 
 ```kotlin
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                KptTextButton(onClick = onDiscard) {
-                    Text(stringResource(Res.string.draft_discard))
-                }
-                KptButton(onClick = onResume) {
-                    Text(stringResource(Res.string.draft_resume))
+        } else {
+            KptTextButton(onClick = onSelect) {
+                Text(stringResource(Res.string.feature_settings_devtools_server_use))
+            }
+        }
+    }
 ```
 
 </details>
@@ -1021,16 +1063,16 @@ interface Clickable
 ```
 Mixed into components that respond to a tap. `interactionSource` is exposed so a caller can hoist ripple/press state — a component that owns it privately cannot participate in a parent's interaction handling.
 
-<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/LoanRowCard.kt:59</code></summary>
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/LoanRowCard.kt:67</code></summary>
 
 ```kotlin
 
     AppCard(
         modifier = modifier.combinedClickable(onClick = onClick, onLongClick = onLongPress),
-        accentColor = loanKindAccent(loan.kind),
-    ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
+        containerColor = if (selected) {
+            MaterialTheme.colorScheme.secondaryContainer
+        } else {
+            MaterialTheme.colorScheme.surfaceContainerLowest
 ```
 
 </details>
@@ -1545,6 +1587,20 @@ AdaptiveListDetailPaneScaffold(
 
 </details>
 
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListScreen.kt:124</code></summary>
+
+```kotlin
+    var selectedLoanId by rememberSaveable { mutableStateOf<String?>(null) }
+
+    AdaptiveListDetailPaneScaffold(
+        modifier = modifier,
+        navigator = navigator,
+        testTag = TestTags.LoansList.PANES,
+        mainPaneContent = {
+```
+
+</details>
+
 ### `core-base/designsystem/src/commonMain/kotlin/kpt/core/base/designsystem/layout/AdaptiveNavigableListDetailScaffold.kt`
 
 ```kotlin
@@ -1642,7 +1698,7 @@ enum class WindowWidth(
 ```
 The three window widths every screen is designed for — the Material window size classes. Read it with `currentWindowWidth`. Most screens never need it: `adaptiveContentWidth` keeps a form or a detail readable at any width on its own.
 
-<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/AppLockScreen.kt:111</code></summary>
+<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/AppLockScreen.kt:121</code></summary>
 
 ```kotlin
 @Composable
@@ -1717,16 +1773,16 @@ fun KptFlowRow(
 ```
 Row that wraps onto additional lines when content exceeds the available width.
 
-<details><summary>Used in the template — <code>core-base/designsystem/src/commonTest/kotlin/kpt/core/base/designsystem/layout/KptFlowRowUiTest.kt:42</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/AddOrEditBillReminderScreen.kt:368</code></summary>
 
 ```kotlin
-    fun rendersASingleRowWithoutCrashing() = runComposeUiTest {
-        setContent {
-            KptFlowRow {
-                Box(Modifier.size(20.dp).testTag("a"))
-                Box(Modifier.size(20.dp).testTag("b"))
-            }
-        }
+                style = MaterialTheme.typography.titleSmall,
+            )
+            KptFlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(sp.sm),
+                rowSpacing = sp.sm,
+            ) {
 ```
 
 </details>
@@ -1737,6 +1793,20 @@ Row that wraps onto additional lines when content exceeds the available width.
 fun KptGrid(
 ```
 Responsive grid whose column count derives from the available width via `BreakpointConfiguration`.
+
+<details><summary>Used in the template — <code>feature/calculators/src/commonMain/kotlin/kpt/feature/calculators/comparison/LoanComparisonScreen.kt:136</code></summary>
+
+```kotlin
+            // derives its columns from the window width (4 / 8 / 12); each scenario claims
+            // SCENARIO_SPAN, so the three cards stack on a phone and sit side by side on a tablet.
+            KptGrid(
+                modifier = Modifier.testTag(TestTags.Comparison.SCENARIO_GRID),
+                configuration = GridConfiguration(spacing = sp.md, horizontalPadding = 0.dp),
+            ) {
+                state.scenarios.forEachIndexed { idx, scenario ->
+```
+
+</details>
 
 ```kotlin
 interface GridScope
@@ -1749,6 +1819,20 @@ Receiver for `KptGrid` content — declare items and spans here.
 data class GridConfiguration(
 ```
 Spacing and padding for a `KptGrid`; defaults come from the theme spacing scale.
+
+<details><summary>Used in the template — <code>feature/calculators/src/commonMain/kotlin/kpt/feature/calculators/comparison/LoanComparisonScreen.kt:138</code></summary>
+
+```kotlin
+            KptGrid(
+                modifier = Modifier.testTag(TestTags.Comparison.SCENARIO_GRID),
+                configuration = GridConfiguration(spacing = sp.md, horizontalPadding = 0.dp),
+            ) {
+                state.scenarios.forEachIndexed { idx, scenario ->
+                    val result = analysis.results.getOrNull(idx)
+                    ScenarioCard(
+```
+
+</details>
 
 ```kotlin
 data class BreakpointConfiguration(
@@ -2230,7 +2314,7 @@ object MotionSnapshot
 ```
 Last-read snapshot of the active `Motion`. Updated as a side effect whenever any `@Composable` site reads `MaterialTheme.motion`.
 
-<details><summary>Used in the template — <code>core-base/ui/src/commonMain/kotlin/kpt/core/base/ui/nav/NavGraphBuilderExtensions.kt:41</code></summary>
+<details><summary>Used in the template — <code>core-base/ui/src/commonMain/kotlin/kpt/core/base/ui/nav/NavGraphBuilderExtensions.kt:43</code></summary>
 
 ```kotlin
     deepLinks: List<NavDeepLink> = emptyList(),
@@ -2246,5 +2330,5 @@ inline fun <reified T : Any> NavGraphBuilder.composableWithSlideTransitions(
 
 ---
 
-_66 type(s), 185 function(s)/property(ies); 241 carry KDoc at source; 21 authored example(s); 66 live call site(s)._
+_66 type(s), 185 function(s)/property(ies); 241 carry KDoc at source; 21 authored example(s); 72 live call site(s)._
 <!-- api-docs:end -->

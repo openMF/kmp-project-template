@@ -12,20 +12,20 @@
 | `cmp-desktop/` | 13 | [`cmp-desktop/`](tree/cmp-desktop.md) |
 | `cmp-web/` | 26 | [`cmp-web/`](tree/cmp-web.md) |
 | `cmp-shared/` | 8 | [`cmp-shared/`](tree/cmp-shared.md) |
-| `cmp-navigation/` | 61 | [`cmp-navigation/`](tree/cmp-navigation.md) |
+| `cmp-navigation/` | 62 | [`cmp-navigation/`](tree/cmp-navigation.md) |
 
 ## Features
 
 | Area | Files | Page |
 |---|---:|---|
-| `feature/` | 743 | [`feature/`](tree/feature.md) |
+| `feature/` | 753 | [`feature/`](tree/feature.md) |
 
 ## Core layers
 
 | Area | Files | Page |
 |---|---:|---|
-| `core/` | 479 | [`core/`](tree/core.md) |
-| `core-base/` | 600 | [`core-base/`](tree/core-base.md) |
+| `core/` | 498 | [`core/`](tree/core.md) |
+| `core-base/` | 601 | [`core-base/`](tree/core-base.md) |
 
 ## Codegen
 
@@ -56,7 +56,7 @@
 
 | Area | Files | Page |
 |---|---:|---|
-| `scripts/` | 580 | [`scripts/`](tree/scripts.md) |
+| `scripts/` | 584 | [`scripts/`](tree/scripts.md) |
 | `tests/` | 30 | [`tests/`](tree/tests.md) |
 
 ## No page, and why

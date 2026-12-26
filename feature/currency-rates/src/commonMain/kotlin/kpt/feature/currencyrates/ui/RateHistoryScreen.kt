@@ -12,8 +12,6 @@ package kpt.feature.currencyrates.ui
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -42,6 +40,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kpt.core.base.designsystem.component.AppCard
+import kpt.core.base.designsystem.layout.KptFlowRow
 import kpt.core.base.store.freshness.FreshnessBand
 import kpt.core.base.store.freshness.FreshnessSignal
 import kpt.core.base.ui.freshness.FreshnessIndicator
@@ -63,7 +62,7 @@ import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
 
 /** Historical FX chart for a pair, over a selectable window. */
-@OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RateHistoryScreen(
     onBackClick: () -> Unit,
@@ -250,7 +249,7 @@ internal fun RateHistoryControls(
                 stringResource(Res.string.screens_currencyrates_history_currency_label),
                 style = MaterialTheme.typography.labelMedium,
             )
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(sp.sm)) {
+            KptFlowRow(horizontalArrangement = Arrangement.spacedBy(sp.sm), rowSpacing = sp.sm) {
                 currencies.forEach { code ->
                     FilterChip(
                         selected = selectedCurrency == code,
@@ -263,7 +262,7 @@ internal fun RateHistoryControls(
                 stringResource(Res.string.screens_currencyrates_history_period_label),
                 style = MaterialTheme.typography.labelMedium,
             )
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(sp.sm)) {
+            KptFlowRow(horizontalArrangement = Arrangement.spacedBy(sp.sm), rowSpacing = sp.sm) {
                 periods.forEach { days ->
                     FilterChip(
                         selected = selectedPeriod == days,

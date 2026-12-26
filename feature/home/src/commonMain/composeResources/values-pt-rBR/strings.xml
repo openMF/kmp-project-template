@@ -58,4 +58,11 @@
     <string name="screens_home_tool_crypto_subtitle">Preços de cripto ao vivo e lista de acompanhamento</string>
     <string name="screens_home_money_zero">$0.00</string>
     <string name="screens_home_rates_fred_key_missing">Chave de API do FRED não configurada</string>
+    <string name="screens_home_net_worth_label">Patrimônio líquido</string>
+    <string name="screens_home_net_worth_empty">Adicione contas para ver seu patrimônio líquido.</string>
+    <string name="screens_home_net_worth_delta_up">+$%1$s desde a última atualização</string>
+    <string name="screens_home_net_worth_delta_down">−$%1$s desde a última atualização</string>
+    <string name="screens_home_net_worth_assets_label">Ativos</string>
+    <string name="screens_home_net_worth_liabilities_label">Passivos</string>
+    <string name="screens_home_net_worth_accounts_label">Contas</string>
 </resources>

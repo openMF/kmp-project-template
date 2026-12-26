@@ -42,4 +42,11 @@
     <string name="screens_bills_list_mark_paid_cd">Tandai lunas</string>
     <string name="screens_bills_list_paid_button">Lunas</string>
     <string name="screens_bills_list_reminders_disabled">Pengingat dinonaktifkan</string>
+    <string name="screens_bills_list_select_cd">Pilih tagihan</string>
+    <string name="screens_bills_list_select_bill_cd">Pilih %1$s</string>
+    <string name="screens_bills_list_selected_count">%1$d dipilih</string>
+    <string name="screens_bills_list_cancel_selection">Batal</string>
+    <string name="screens_bills_list_mark_selected_paid">Tandai lunas</string>
+    <string name="screens_bills_list_batch_paid_all">%1$d tagihan ditandai lunas</string>
+    <string name="screens_bills_list_batch_paid_partial">%1$d dari %2$d ditandai lunas</string>
 </resources>

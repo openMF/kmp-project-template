@@ -2,11 +2,11 @@
 
 > **Layer:** core — fork-owned; a codegen target
 > **Corpus surface:** `CORE_DATASTORE.md`
-> **Measured:** 12 Kotlin files, 4 test files
+> **Measured:** 13 Kotlin files, 4 test files
 
 ## Principal types
 
-`AppLockStore`, `AppReviewPromptState`, `AppReviewPromptStore`, `ForkPreferencesRepository`, `ForkPreferencesRepositoryImpl`, `SettingsAppLockStore`, `SettingsAppReviewPromptStore`, `UserPreferencesRepository`, `UserPreferencesRepositoryImpl`
+`AppLockStore`, `AppReviewPromptState`, `AppReviewPromptStore`, `DemoAccountStore`, `ForkPreferencesRepository`, `ForkPreferencesRepositoryImpl`, `SettingsAppLockStore`, `SettingsAppReviewPromptStore`, `SettingsDemoAccountStore`, `UserPreferencesRepository`, `UserPreferencesRepositoryImpl`
 
 <!-- scaffold:end -->
 
@@ -23,11 +23,72 @@ KMPPT-102 hash: on start the repository deletes any `passcode` left in the secur
 who had one sets it again. Signing out (`clearUserData`) removes the credential when the vault is
 open, keeping the data key.
 
-<!-- api-docs:begin module=core/datastore sha=712a5f8f861339db27346f36c1d4470f85d00296 -->
+<!-- api-docs:begin module=core/datastore sha=94859cc771f8017aae792ba5fc7e0de36d0f0b18 -->
 ## API reference
 
-_Generated from `core/datastore` at tree `712a5f8f8613` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/datastore` at tree `94859cc771f8` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
+
+### `core/datastore/src/commonMain/kotlin/kpt/core/datastore/account/DemoAccountStore.kt`
+
+```kotlin
+interface DemoAccountStore
+```
+Which DEMO account the toolkit is "signed in" as — the template's stand-in for a session. The template has no login, yet `owner-scoped-store` needs a signed-in owner to partition by.
+
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/owner/DemoCurrentOwnerProviders.kt:34</code></summary>
+
+```kotlin
+ */
+@DataProvider
+fun provideCurrentOwner(demoAccounts: DemoAccountStore): CurrentOwner = CurrentOwner {
+    demoAccounts.accountId.map { id ->
+        StoreReadResponse.Data(OwnerScope(id.toLong()), StoreReadResponseOrigin.SourceOfTruth)
+    }
+}
+```
+
+</details>
+
+- `val accountId: StateFlow<Int>` — The selected demo account id; `DEFAULT_DEMO_ACCOUNT_ID` until the user picks another.
+- `fun select(id: Int)` — Switch the demo account. Must be one of `DEMO_ACCOUNT_IDS`.
+
+```kotlin
+val DEMO_ACCOUNT_IDS: IntRange = 1..3
+```
+jsonplaceholder ships ten users; three are enough to show the partition moving.
+
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/owner/impl/DemoAccountRepositoryImpl.kt:23</code></summary>
+
+```kotlin
+    private val store: DemoAccountStore,
+) : DemoAccountRepository {
+    override val accountIds: IntRange = DEMO_ACCOUNT_IDS
+    override val accountId: StateFlow<Int> = store.accountId
+    override fun select(id: Int) = store.select(id)
+}
+```
+
+</details>
+
+```kotlin
+class SettingsDemoAccountStore(private val settings: Settings) : DemoAccountStore
+```
+`Settings`-backed, like the other non-secret preferences.
+
+<details><summary>Used in the template — <code>core/datastore/src/commonMain/kotlin/kpt/core/datastore/di/DatastoreModule.kt:54</code></summary>
+
+```kotlin
+    // The demo "signed-in" account the owner-scoped stores partition by (Profile tab picks it).
+    single<DemoAccountStore> {
+        SettingsDemoAccountStore(settings = get<Settings>(named("plain")))
+    }
+
+    // Sync state persister — Settings-backed (same store as user prefs).
+    // Read by Synchronizer at sync start; written on snapshot/changeList completion.
+```
+
+</details>
 
 ### `core/datastore/src/commonMain/kotlin/kpt/core/datastore/applock/AppLockStore.kt`
 
@@ -36,16 +97,16 @@ interface AppLockStore
 ```
 The app lock's NON-SECRET device prefs: the auto-lock timer and the passcode length.
 
-<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/applock/AppLockController.kt:68</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/applock/AppLockController.kt:107</code></summary>
 
 ```kotlin
-class AppLockController(
-    private val vault: SecureVault,
+    private val auth: SecureAuthManager,
+    private val wiper: SecureWiper,
     private val store: AppLockStore,
     private val policy: SecurityPolicy,
-    /** The platform's biometric method, for the unlock label and icon (resolved by core/platform). */
-    val method: BiometricMethod,
-    private val biometricAvailable: () -> Boolean,
+    private val biometric: BiometricHooks,
+) {
+    private var wipeNoticePending = false
 ```
 
 </details>
@@ -100,7 +161,7 @@ interface AppReviewPromptStore
 ```
 Persisted state behind the in-app review prompt — when it was last shown and whether the user already responded.
 
-<details><summary>Used in the template — <code>core/datastore/src/commonMain/kotlin/kpt/core/datastore/di/DatastoreModule.kt:46</code></summary>
+<details><summary>Used in the template — <code>core/datastore/src/commonMain/kotlin/kpt/core/datastore/di/DatastoreModule.kt:48</code></summary>
 
 ```kotlin
     // Review-prompt counters — Settings-backed, DEVICE-scoped (survives sign-out, unlike user prefs).
@@ -109,7 +170,7 @@ Persisted state behind the in-app review prompt — when it was last shown and w
         SettingsAppReviewPromptStore(plainSettings = get<Settings>(named("plain")))
     }
 
-    // Sync state persister — Settings-backed (same store as user prefs).
+    // The demo "signed-in" account the owner-scoped stores partition by (Profile tab picks it).
 ```
 
 </details>
@@ -122,7 +183,7 @@ class SettingsAppReviewPromptStore(
 ```
 `Settings`-backed `AppReviewPromptStore`, using the same plain store as user preferences.
 
-<details><summary>Used in the template — <code>core/datastore/src/commonMain/kotlin/kpt/core/datastore/di/DatastoreModule.kt:47</code></summary>
+<details><summary>Used in the template — <code>core/datastore/src/commonMain/kotlin/kpt/core/datastore/di/DatastoreModule.kt:49</code></summary>
 
 ```kotlin
     // Read once per launch by the app shell, which asks AppReviewConfig whether they justify a prompt.
@@ -130,8 +191,8 @@ class SettingsAppReviewPromptStore(
         SettingsAppReviewPromptStore(plainSettings = get<Settings>(named("plain")))
     }
 
-    // Sync state persister — Settings-backed (same store as user prefs).
-    // Read by Synchronizer at sync start; written on snapshot/changeList completion.
+    // The demo "signed-in" account the owner-scoped stores partition by (Profile tab picks it).
+    single<DemoAccountStore> {
 ```
 
 </details>
@@ -217,16 +278,16 @@ interface UserPreferencesRepository
 ```
 Repository interface for managing user preferences with reactive capabilities. This interface provides reactive access to user preferences including theme settings, dark mode configuration, and dynamic color preferences.
 
-<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/di/RepositoryModule.kt:52</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/devtools/impl/SandboxFineractSession.kt:28</code></summary>
 
 ```kotlin
-    // Binds the read PORT declared by core/store — core/store cannot depend on core/datastore,
-    // so this module (which owns UserPreferencesRepository) supplies the preferences flow.
-    single<UserDataSource> { UserDataSource { get<UserPreferencesRepository>().userData } }
-    // Framework FetchedAtRepository — durable lastFetchedAt persistence backing
-    // DataFreshnessIndicator timestamps. Room-only by design (no in-memory fallback).
+class SandboxFineractSession(
+    private val api: FineractApi,
+    private val preferences: UserPreferencesRepository,
+) : FineractSandbox {
 
-    // Framework DraftDao — backing store for SubmitOutbox / DraftSubmitHandler
+    override suspend fun signIn(username: String, password: String): FineractSignIn = runCatching {
+        val auth = api.authenticate(mapOf("username" to username, "password" to password))
 ```
 
 </details>
@@ -254,7 +315,7 @@ class UserPreferencesRepositoryImpl(
 ```
 Splits user data storage between plain (UI preferences) and secure (credentials/auth state) Settings backends.
 
-<details><summary>Used in the template — <code>core/datastore/src/commonMain/kotlin/kpt/core/datastore/di/DatastoreModule.kt:36</code></summary>
+<details><summary>Used in the template — <code>core/datastore/src/commonMain/kotlin/kpt/core/datastore/di/DatastoreModule.kt:38</code></summary>
 
 ```kotlin
 
@@ -270,5 +331,5 @@ Splits user data storage between plain (UI preferences) and secure (credentials/
 
 ---
 
-_9 type(s), 22 function(s)/property(ies); 31 carry KDoc at source; 2 authored example(s); 8 live call site(s)._
+_11 type(s), 25 function(s)/property(ies); 36 carry KDoc at source; 2 authored example(s); 11 live call site(s)._
 <!-- api-docs:end -->

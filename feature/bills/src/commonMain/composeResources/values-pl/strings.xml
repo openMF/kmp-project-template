@@ -42,4 +42,11 @@
     <string name="screens_bills_list_mark_paid_cd">Oznacz jako opłacony</string>
     <string name="screens_bills_list_paid_button">Opłacony</string>
     <string name="screens_bills_list_reminders_disabled">Przypomnienia wyłączone</string>
+    <string name="screens_bills_list_select_cd">Wybierz rachunki</string>
+    <string name="screens_bills_list_select_bill_cd">Wybierz %1$s</string>
+    <string name="screens_bills_list_selected_count">Wybrano: %1$d</string>
+    <string name="screens_bills_list_cancel_selection">Anuluj</string>
+    <string name="screens_bills_list_mark_selected_paid">Oznacz jako opłacone</string>
+    <string name="screens_bills_list_batch_paid_all">Oznaczono %1$d rachunków jako opłacone</string>
+    <string name="screens_bills_list_batch_paid_partial">Oznaczono %1$d z %2$d jako opłacone</string>
 </resources>

@@ -81,7 +81,7 @@ actual class BiometricAuthenticator actual constructor() : BiometricKeyBinding {
                     .build(),
             )
             generator.generateKey()
-        }
+        }.onFailure { } // key generation is best-effort; a Keystore failure just means no enrollment anchor
     }
 
     /** True when Android invalidated the enrollment key — a biometric was added since [rememberEnrollment]. */

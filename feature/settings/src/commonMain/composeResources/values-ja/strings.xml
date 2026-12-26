@@ -14,6 +14,7 @@
     <string name="feature_settings_title">設定</string>
     <string name="feature_settings_loading">読み込み中…</string>
     <string name="feature_settings_privacy_policy">プライバシーポリシー</string>
+    <string name="feature_settings_privacy_system_settings">システム設定を開く</string>
     <string name="feature_settings_licenses">ライセンス</string>
     <string name="feature_settings_brand_guidelines">ブランドガイドライン</string>
     <string name="feature_settings_feedback">フィードバック</string>
@@ -75,4 +76,7 @@
     <!-- App lock (KMPPT-106) -->
     <string name="feature_settings_app_lock_row">アプリのロック</string>
     <string name="feature_settings_app_lock_row_description">パスコードと生体認証によるロック解除</string>
+    <string name="feature_settings_privacy_integrity_title">端末セキュリティのお知らせ</string>
+    <string name="feature_settings_privacy_device_compromised">この端末はルート化または脱獄されている可能性があります。このアプリ以外のソフトウェアが、ここに保存された内容を読み取れる場合があります。</string>
+    <string name="feature_settings_privacy_debugger_attached">このアプリにデバッガが接続されています。入力した内容がデバッガから見える可能性があります。</string>
 </resources>

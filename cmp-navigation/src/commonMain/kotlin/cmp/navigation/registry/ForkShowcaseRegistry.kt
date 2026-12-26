@@ -15,6 +15,7 @@ import kpt.core.base.security.isReleaseBuild
 import kpt.feature.cloudtodo.navigation.CloudTodoRoute
 import kpt.feature.cloudtodo.navigation.cloudTodoGraph
 import kpt.feature.settings.DevMenuEntry
+import kpt.feature.settings.navigateToDeveloperTools
 import kpt.feature.settings.navigateToSyncAndDrafts
 import kpt.feature.showcase.stategallery.StateGalleryRoute
 import kpt.feature.showcase.stategallery.stateGalleryGraph
@@ -38,6 +39,11 @@ object ForkShowcaseRegistry {
      */
     val devSettingsEntries: (NavController) -> List<DevMenuEntry> = { navController ->
         buildList {
+            // Template-owned (not demo): the Developer tools screen in feature/settings — raw-SQL database
+            // maintenance + the Fineract sandbox auth-header proof. Survives `--clean`; hidden on release.
+            if (!isReleaseBuild()) {
+                add(DevMenuEntry("Developer tools") { navController.navigateToDeveloperTools() })
+            }
             // demo:begin
             if (!isReleaseBuild()) {
                 add(DevMenuEntry("Transition Gallery") { navController.navigate(TransitionGalleryRoute) })

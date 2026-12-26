@@ -11,4 +11,7 @@
 <resources>
     <string name="screens_profile_local_title">Profilo locale</string>
     <string name="screens_profile_local_message">%1$s funziona interamente sul dispositivo. Nessun account richiesto.</string>
+    <string name="screens_profile_demo_account_title">Account demo</string>
+    <string name="screens_profile_demo_account_hint">Gli store per proprietario leggono solo questo account. La demo di sincronizzazione cloud elenca i suoi elementi.</string>
+    <string name="screens_profile_demo_account_chip">Account %1$d</string>
 </resources>

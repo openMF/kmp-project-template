@@ -40,10 +40,10 @@ the same names remain for test code and the screen-wrapper internals — a ViewM
 [`cross-cutting/store-architecture.md`](../../cross-cutting/store-architecture.md) §3; the worked
 screens: [`core/store-implementation.md`](../core/store-implementation.md).
 
-<!-- api-docs:begin module=core-base/store sha=45a6f96716e6028d54b0a5d9bd2e0757cf13d251 -->
+<!-- api-docs:begin module=core-base/store sha=ce8ebfca09b9a767d04500eca918eab7847cb5a4 -->
 ## API reference
 
-_Generated from `core-base/store` at tree `45a6f96716e6` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/store` at tree `ce8ebfca09b9` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is
@@ -98,6 +98,20 @@ enum class StoreScope
 ```
 Whose records a `@StoreProvider` serves — the records-scoping facet that makes owner-partitioning the default, out-of-box behaviour for owned-record stores rather than a per-store hand-wiring.
 
+<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/cloudtodo/impl/CloudTodoStore.kt:68</code></summary>
+
+```kotlin
+ * per-owner partition is the point, and `cloud_todos` (the detail SoT) carries no owner column.
+ */
+@StoreProvider(id = "cloudTodoList", scope = StoreScope.Owner)
+@CacheKey(name = "LIST", key = "cloudTodo:list")
+fun provideCloudTodoListStore(api: JsonPlaceholderApi): Store<OwnerScope, List<CloudTodo>> =
+    StoreFactory.createMemoryStore(
+        fetcher = Fetcher.of { scope: OwnerScope -> api.getTodos(scope.ownerId?.toInt()).map { it.toDomain() } },
+```
+
+</details>
+
 ```kotlin
 annotation class CacheKey(
 ```
@@ -124,16 +138,16 @@ data class CombinedState<R, W>(
 ```
 Snapshot pairing the read-side `ScreenState` with the write-side `SubmitState` — the single value a screen needs to render every read-write cycle (form preload, submission progress, post-submit outcome, offline outbox indicator).
 
-<details><summary>Used in the template — <code>core-base/store/src/commonMain/kotlin/kpt/core/base/store/combine/ScreenWithMutationStream.kt:65</code></summary>
+<details><summary>Used in the template — <code>feature/watchlist/src/commonMain/kotlin/kpt/feature/watchlist/ui/WatchlistViewModel.kt:53</code></summary>
 
 ```kotlin
-     * on each subscription.
-     */
-    val state: StateFlow<CombinedState<R, W>>
+
+    /** The list AND its in-flight removal — the one value the screen renders. */
+    val combined: StateFlow<CombinedState<List<WatchlistItem>, String>> = stream.state
+
+    private val requested = MutableStateFlow<String?>(null)
 
     /**
-     * Trigger a network refresh of the read pipeline. No-op if read-policy is
-     * [kpt.core.base.store.screen.FetchPolicy.CACHE_ONLY]. Mirrors
 ```
 
 </details>
@@ -172,16 +186,16 @@ ScreenContent(state = combined.read) { data ->
 
 </details>
 
-<details><summary>Used in the template — <code>core-base/store/src/commonMain/kotlin/kpt/core/base/store/combine/internal/ScreenWithMutationStreamImpl.kt:58</code></summary>
+<details><summary>Used in the template — <code>feature/watchlist/src/commonMain/kotlin/kpt/feature/watchlist/ui/WatchlistViewModel.kt:41</code></summary>
 
 ```kotlin
-    scope: CoroutineScope,
-    private val onRefresh: () -> Unit,
-) : ScreenWithMutationStream<R, W> {
+) : BaseViewModel<Unit, Nothing, WatchlistAction>(Unit) {
 
-    override val state: StateFlow<CombinedState<R, W>> = combine(
-        readStream,
-        submitHandler.state,
+    private val stream: ScreenWithMutationStream<List<WatchlistItem>, String> =
+        StoreFactory.createScreenWithMutation(
+            readStream = repository.watchlistStream(viewModelScope),
+            submitHandler = viewModelScope.submitHandler(),
+            submitBlock = { coinId ->
 ```
 
 </details>
@@ -507,16 +521,16 @@ object StoreFactory
 ```
 Factory for creating `Store` and `MutableStore` instances with sensible defaults.
 
-<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/alerts/impl/AlertsStore.kt:43</code></summary>
+<details><summary>Used in the template — <code>feature/watchlist/src/commonMain/kotlin/kpt/feature/watchlist/ui/WatchlistViewModel.kt:42</code></summary>
 
 ```kotlin
-@StoreProvider(id = "alerts")
-@CacheKey(name = "LIST", key = "alerts")
-fun provideAlertsStore(dao: AlertDao): Store<Unit, List<PriceAlert>> = StoreFactory.createOfflineStore(
-    sourceOfTruth = SourceOfTruth.of(
-        // Emit the DOMAIN model — the entity→domain map lives in the SourceOfTruth (read-path contract).
-        reader = { _: Unit ->
-            dao.observeAll().map { rows -> rows.map(AlertEntity::toPriceAlert) }
+
+    private val stream: ScreenWithMutationStream<List<WatchlistItem>, String> =
+        StoreFactory.createScreenWithMutation(
+            readStream = repository.watchlistStream(viewModelScope),
+            submitHandler = viewModelScope.submitHandler(),
+            submitBlock = { coinId ->
+                repository.remove(coinId)
 ```
 
 </details>
@@ -530,6 +544,7 @@ fun provideAlertsStore(dao: AlertDao): Store<Unit, List<PriceAlert>> = StoreFact
 - `fun <Key : Any, Network : Any, Local : Any, Output : Any> createMutableStore(` — Creates a `MutableStore` that supports reads, writes, and offline sync. Uses a `Converter` to transform between network, local, and output types.
 - `fun <Key : Any, R : Any, W : Any> createScreenWithMutation(` — Creates a `ScreenWithMutationStream` — a fused read + write + sync seam for screens that both display data and submit mutations against the same domain object (edit forms, settings panels, in-place record updates).
 - `val readStream = store.asScreenStream(`
+- `fun <R : Any, W : Any> createScreenWithMutation(` — `createScreenWithMutation` over an ALREADY-BUILT read pipeline — the form a screen needs when its read side is not a Store5 store: an `OFFLINE_LOCAL_ONLY` repository stream (`repository.watchlistStream(scope)`), a `combineScreenStates` fan-in, or any `ScreenDataStream` a repository hands out. The write half and the fused `CombinedState` are identical to the Store overload; only the read source differs, and `ScreenWithMutationStream.refresh` forwards to `ScreenDataStream.refresh`. Showcase: `feature/watchlist` — the coin list and the in-flight removal travel in one `CombinedState<List<WatchlistItem>, String>`, so the screen has no second state holder.
 
 ### `core-base/store/src/commonMain/kotlin/kpt/core/base/store/infra/StoreRegistry.kt`
 
@@ -574,7 +589,7 @@ class RoomBookkeeper<Key : Any>(
 ```
 Room-backed `Bookkeeper` that persists sync-failure tracking across process restarts. Use this with `org.mobilenativefoundation.store.store5.MutableStore` to enable reliable offline-first writes that retry on connectivity restore.
 
-<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/cloudtodo/CloudTodoDataProviders.kt:34</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/cloudtodo/CloudTodoDataProviders.kt:45</code></summary>
 
 ```kotlin
 @DataProvider
@@ -582,7 +597,7 @@ fun provideCloudTodoBookkeeper(dao: BookkeeperDao): Bookkeeper<CloudTodoKey> =
     RoomBookkeeper(dao = dao, keySerializer = { "$CLOUD_TODO_KEY_PREFIX${it.id}" })
 
 /**
- * Eager: drains the cloud-todo write backlog on the offline -> online edge.
+ * A SECOND bookkeeper, for pending DELETE tombstones, under its own prefix and qualifier.
  *
 ```
 
@@ -698,16 +713,15 @@ interface MutationGateway
 ```
 The single WRITE door for every mutation in the app.
 
-<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/cloudtodo/impl/CloudTodoRepositoryImpl.kt:44</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/cloudtodo/impl/CloudTodoRepositoryImpl.kt:54</code></summary>
 
 ```kotlin
     @FromStore(AppStoreIds.CloudTodo) private val readStore: Store<CloudTodoKey, CloudTodo>,
     @FromStore(AppStoreIds.CloudTodoMutable) private val writeStore: MutableStore<CloudTodoKey, CloudTodo>,
     private val gateway: MutationGateway,
+    private val deleteSync: DeleteSync<CloudTodoKey>,
+    @FromStore(AppStoreIds.CloudTodoList) private val listStore: Store<Unit, List<CloudTodo>>,
 ) : CloudTodoRepository {
-
-    override fun todoStream(id: Int, scope: CoroutineScope): ScreenDataStream<CloudTodo> =
-        readStore.asScreenStream(
 ```
 
 </details>
@@ -722,13 +736,15 @@ sealed interface MutationPolicy
 ```
 How a mutation reaches the network relative to the local write. Two policies only — "optimistic" already means queue-and-retry; there is no separate queue-only mode.
 
-<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/cloudtodo/impl/CloudTodoRepositoryImpl.kt:75</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/cloudtodo/impl/CloudTodoRepositoryImpl.kt:94</code></summary>
 
 ```kotlin
             key = CloudTodoKey(todo.id),
             value = todo.copy(completed = true),
             policy = MutationPolicy.OnlineRequired,
         )
+
+    override suspend fun delete(todo: CloudTodo): Boolean = deleteSync.delete(CloudTodoKey(todo.id))
 }
 ```
 
@@ -739,7 +755,7 @@ sealed interface MutationResult<out T>
 ```
 The exhaustive outcome of a mutation. The caller (ViewModel) must handle every arm, so an offline write or a conflict can never be silently swallowed.
 
-<details><summary>Used in the template — <code>feature/cloudtodo/src/commonMain/kotlin/kpt/feature/cloudtodo/ui/CloudTodoViewModel.kt:88</code></summary>
+<details><summary>Used in the template — <code>feature/cloudtodo/src/commonMain/kotlin/kpt/feature/cloudtodo/ui/CloudTodoViewModel.kt:113</code></summary>
 
 ```kotlin
  * result arm must not compile until it has somewhere to render.
@@ -758,7 +774,7 @@ enum class BlockReason
 ```
 Why an `MutationPolicy.OnlineRequired` mutation was `MutationResult.Blocked`.
 
-<details><summary>Used in the template — <code>feature/cloudtodo/src/commonMain/kotlin/kpt/feature/cloudtodo/ui/CloudTodoScreen.kt:245</code></summary>
+<details><summary>Used in the template — <code>feature/cloudtodo/src/commonMain/kotlin/kpt/feature/cloudtodo/ui/CloudTodoScreen.kt:316</code></summary>
 
 ```kotlin
     MutationOutcome.AppliedQueued -> stringResource(Res.string.screens_cloudtodo_outcome_applied_queued_body)
@@ -898,16 +914,16 @@ class DeleteSync<K : Any>(
 ```
 The network-DELETE-with-sync primitive Store5 lacks (its `Updater` is write-only).
 
-<details><summary>Used in the template — <code>core-base/store/src/commonMain/kotlin/kpt/core/base/store/mutation/DefaultMutationGateway.kt:81</code></summary>
+<details><summary>Used in the template — <code>feature/cloudtodo/src/commonTest/kotlin/kpt/feature/cloudtodo/ui/CloudTodoViewModelTest.kt:167</code></summary>
 
 ```kotlin
-                // DeleteSync primitive (behaviour unit-tested in DeleteSyncTest); clearing the row is the
-                // only op that can throw here.
-                val deleteSync = DeleteSync(
-                    clearLocal = { store.clear(it) },
-                    deleteEndpoint = deleteEndpoint,
-                    bookkeeper = bookkeeper,
-                    isOnline = isOnline,
+        dispatcher.scheduler.advanceUntilIdle()
+
+        assertEquals(listOf(todo), repo.deleted, "the delete must reach the repository's DeleteSync")
+        assertEquals(MutationOutcome.DeletedSynced, viewModel.lastOutcome.value)
+    }
+
+    @Test
 ```
 
 </details>
@@ -1189,12 +1205,13 @@ data class OwnerScope(
 ```
 WHOSE records a scoped store should read — the key of an owner-partitioned `Store<OwnerScope, T>`. `ownerId` `null` means UNSCOPED: a principal entitled to the whole set (an office-level or admin user).
 
-<details><summary>Used in the template — <code>core-base/store/src/commonMain/kotlin/kpt/core/base/store/scope/CurrentOwner.kt:35</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/owner/DemoCurrentOwnerProviders.kt:36</code></summary>
 
 ```kotlin
-fun interface CurrentOwner {
-    /** The signed-in owner, re-emitted on every change. See the fail-closed contract above. */
-    fun scope(): Flow<StoreReadResponse<OwnerScope>>
+fun provideCurrentOwner(demoAccounts: DemoAccountStore): CurrentOwner = CurrentOwner {
+    demoAccounts.accountId.map { id ->
+        StoreReadResponse.Data(OwnerScope(id.toLong()), StoreReadResponseOrigin.SourceOfTruth)
+    }
 }
 ```
 
@@ -1207,16 +1224,16 @@ class OwnerScopedStore<T : Any>(
 ```
 Presents an owner-partitioned `Store` as an unscoped `Store<Unit, T>`, injecting the signed-in owner from `CurrentOwner` as the inner store's key.
 
-<details><summary>Used in the template — <code>core-base/store/src/commonTest/kotlin/kpt/core/base/store/scope/OwnerScopedStoreTest.kt:76</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonTest/kotlin/kpt/core/data/cloudtodo/CloudTodoRepositoryTest.kt:101</code></summary>
 
 ```kotlin
-    fun aResolvedOfficerReadsOnlyTheirOwnRows() = runTest {
-        val inner = FakeOwnerStore(mapOf(5L to "officer-5 clients"))
-        val store = OwnerScopedStore(ownerEmitting(data(OwnerScope(5L))), inner)
-
-        store.stream(StoreReadRequest.cached(Unit, refresh = false)).test {
-            firstData("officer-5 clients")(awaitItem())
-            cancelAndIgnoreRemainingEvents()
+            ),
+            // In production store-ksp performs exactly this wrapping from `scope = Owner`.
+            listStore = OwnerScopedStore(
+                owner = CurrentOwner {
+                    flowOf(StoreReadResponse.Data(OwnerScope(ownerId), StoreReadResponseOrigin.SourceOfTruth))
+                },
+                byOwner = provideCloudTodoListStore(api),
 ```
 
 </details>
@@ -1831,16 +1848,16 @@ class BatchSubmitHandler<P>(
 ```
 Orchestrator for submitting a list of payloads via a single per-payload `submitBlock`. Modes: - `BatchSubmitMode.AllOrNothing` — abort on first failure; remaining payloads are not attempted.
 
-<details><summary>Used in the template — <code>core-base/store/src/commonTest/kotlin/kpt/core/base/store/submit/BatchSubmitHandlerTest.kt:32</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListViewModel.kt:72</code></summary>
 
 ```kotlin
-    @Test
-    fun `AllOrNothing all payloads succeed produces full success result`() = runTest {
-        val handler = BatchSubmitHandler<Int>(BatchSubmitMode.AllOrNothing)
-        val attempted = mutableListOf<Int>()
 
-        val result = handler.submitBatch(listOf(1, 2, 3)) { _, payload, _ ->
-            attempted += payload
+    /** One handler for the whole screen — a batch is a sequence of independent per-bill writes. */
+    private val batchSubmit = BatchSubmitHandler<String>(mode = BatchSubmitMode.Independent)
+
+    override fun handleAction(action: BillRemindersAction) {
+        when (action) {
+            is BillRemindersAction.MarkPaid -> viewModelScope.launch { markPaid(action.billId) }
 ```
 
 </details>
@@ -1857,16 +1874,16 @@ sealed interface BatchSubmitMode
 ```
 Semantics for `BatchSubmitHandler.submitBatch` when one or more payloads fail. - `AllOrNothing` — fail-fast: the first failure aborts the remaining submissions and the resulting `BatchResult` records only the payloads attempted so far.
 
-<details><summary>Used in the template — <code>core-base/store/src/commonMain/kotlin/kpt/core/base/store/submit/BatchSubmitHandler.kt:40</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListViewModel.kt:72</code></summary>
 
 ```kotlin
- */
-class BatchSubmitHandler<P>(
-    private val mode: BatchSubmitMode = BatchSubmitMode.AllOrNothing,
-) {
 
-    /**
-     * Submit each payload in [payloads] via [submitBlock], applying the configured [mode].
+    /** One handler for the whole screen — a batch is a sequence of independent per-bill writes. */
+    private val batchSubmit = BatchSubmitHandler<String>(mode = BatchSubmitMode.Independent)
+
+    override fun handleAction(action: BillRemindersAction) {
+        when (action) {
+            is BillRemindersAction.MarkPaid -> viewModelScope.launch { markPaid(action.billId) }
 ```
 
 </details>
@@ -1974,16 +1991,16 @@ object IdempotencyKey
 ```
 Idempotency-key generator for client-side de-duplication of retried submissions. The contract: a caller generates one key per logical user intent (e.g.
 
-<details><summary>Used in the template — <code>core-base/store/src/commonMain/kotlin/kpt/core/base/store/submit/BatchSubmitHandler.kt:59</code></summary>
+<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/cloudtodo/impl/CloudTodoIdempotency.kt:33</code></summary>
 
 ```kotlin
-    suspend fun submitBatch(
-        payloads: List<P>,
-        idempotencyKey: String = IdempotencyKey.generate(),
-        submitBlock: suspend (index: Int, payload: P, key: String) -> Unit,
-    ): BatchResult = when (mode) {
-        BatchSubmitMode.AllOrNothing -> submitAllOrNothing(payloads, idempotencyKey, submitBlock)
-        BatchSubmitMode.Independent -> submitIndependent(payloads, idempotencyKey, submitBlock)
+    /** The key for [key]'s current intent: the one still in flight, or a fresh one. */
+    suspend fun keyFor(key: CloudTodoKey): String = mutex.withLock {
+        inFlight.getOrPut(key) { IdempotencyKey.generate() }
+    }
+
+    /** The write landed: the next write for [key] is a new intent. */
+    suspend fun clear(key: CloudTodoKey) {
 ```
 
 </details>
@@ -2132,15 +2149,16 @@ sealed interface RetryOnNetworkStatus
 ```
 Policy controlling when `OfflineSubmitSyncer` retries pending outbox entries. Default (`OnlineOnly`) preserves the pre-2026-05-27 behavior — retry only when fully online. Forks whose API is reachable behind a captive portal (e.g.
 
-<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/cloudtodo/impl/CloudTodoSyncOrchestrator.kt:62</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/cloudtodo/CloudTodoDataProviders.kt:77</code></summary>
 
 ```kotlin
-    private val loadLocal: suspend (CloudTodoKey) -> CloudTodo?,
-    private val writeBlock: suspend (CloudTodo) -> Unit,
-    private val retryOnStatus: RetryOnNetworkStatus = RetryOnNetworkStatus.OnlineOnly,
-    private val retryPolicy: RetryPolicy = RetryPolicy(),
-    private val onReplayError: (Throwable) -> Unit = {},
-) {
+    deleteEndpoint = { key -> api.deleteTodo(key.id) },
+    bookkeeper = deleteBookkeeper,
+    isOnline = { RetryOnNetworkStatus.OnlineOnly.shouldRetry(networkMonitor.networkStatus.first()) },
+    now = { Clock.System.now().toEpochMilliseconds() },
+)
+
+/**
 ```
 
 </details>
@@ -2152,16 +2170,15 @@ data class RetryPolicy(
 ```
 Exponential-backoff-with-jitter retry policy for outbox-style retries. Pure data — no scheduler, no side effects. Consumers compute the next delay via `delayFor` and apply it themselves (e.g. `delay(policy.delayFor(attempt))`).
 
-<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/cloudtodo/impl/CloudTodoSyncOrchestrator.kt:63</code></summary>
+<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/cloudtodo/impl/CloudTodoSyncOrchestrator.kt:67</code></summary>
 
 ```kotlin
     private val writeBlock: suspend (CloudTodo) -> Unit,
     private val retryOnStatus: RetryOnNetworkStatus = RetryOnNetworkStatus.OnlineOnly,
     private val retryPolicy: RetryPolicy = RetryPolicy(),
     private val onReplayError: (Throwable) -> Unit = {},
+    private val retryDelete: (suspend (CloudTodoKey) -> Boolean)? = null,
 ) {
-
-    /**
 ```
 
 </details>
@@ -2408,16 +2425,16 @@ data class FormDraft(
 ```
 A form submission that did not reach the server, kept so it can be RESUMED in its form or REPLAYED by an `OfflineSubmitSyncer` — one row type for every form, in `framework_submit_drafts`.
 
-<details><summary>Used in the template — <code>core-base/store/src/commonMain/kotlin/kpt/core/base/store/submit/draft/FormDraftRepository.kt:44</code></summary>
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/EditLoanViewModel.kt:171</code></summary>
 
 ```kotlin
-     * taps Retry in Sync & Drafts.
-     */
-    suspend fun save(slot: String, draft: FormDraft, failure: String? = null)
-
-    /**
-     * Keep [draft] in its slot as a resume-only DRAFT — the user chose "Save & exit" on a form they
-     * had not finished. Unlike [save] with `failure = null` it is NOT queued for the syncer (there is
+        if (loanId != null) return
+        val form = _formState.value
+        val draft = FormDraft(
+            form = FORM_KEY,
+            title = form.name.trim().ifBlank { untitledTitle },
+            payload = FormDraftJson.encode(Loan.serializer(), formSnapshot()),
+            state = FormDraftJson.encode(LoanFormState.serializer(), form),
 ```
 
 </details>
@@ -2432,16 +2449,16 @@ object FormDraftJson
 ```
 The one JSON configuration drafts are written and read with.
 
-<details><summary>Used in the template — <code>core-base/store/src/commonMain/kotlin/kpt/core/base/store/submit/draft/FormDraftRepository.kt:112</code></summary>
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/EditLoanViewModel.kt:174</code></summary>
 
 ```kotlin
-                formKey = draft.form,
-                uniqueKey = slot,
-                payloadJson = FormDraftJson.encode(FormDraft.serializer(), draft),
-                status = status.name,
-                createdAtMs = now,
-                updatedAtMs = now,
-                errorMessage = failure,
+            form = FORM_KEY,
+            title = form.name.trim().ifBlank { untitledTitle },
+            payload = FormDraftJson.encode(Loan.serializer(), formSnapshot()),
+            state = FormDraftJson.encode(LoanFormState.serializer(), form),
+        )
+        formDrafts.saveResumeOnly(slot = formDraftSlot(ownerId = null), draft = draft)
+    }
 ```
 
 </details>
@@ -2458,16 +2475,16 @@ interface FormDraftRepository
 ```
 Drafts of a set of forms — one slot per form per owner (`formDraftSlot`). A draft is written when a submit does not land, and is either REPLAYED (offline ones, on reconnect) or RESUMED in its form.
 
-<details><summary>Used in the template — <code>core-base/store/src/commonMain/kotlin/kpt/core/base/store/submit/draft/FormDraftSlot.kt:33</code></summary>
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/EditLoanViewModel.kt:75</code></summary>
 
 ```kotlin
- */
-class FormDraftSlot<S, P>(
-    private val drafts: FormDraftRepository,
-    private val scope: CoroutineScope,
-    /** The form's key — also the outbox `formKey`. */
-    val form: String,
-    private val ownerId: Long?,
+    private val repository: LoanRepository,
+    outbox: SubmitOutbox<Loan>,
+    drafts: FormDraftRepository,
+    private val tracker: LoansAnalyticsTracker,
+    /**
+     * The loan being edited, or null when adding. Also the draft's unique key, so an edit draft never collides with
+     * the add slot.
 ```
 
 </details>
@@ -2483,16 +2500,16 @@ data class SavedFormDraft(
 ```
 A stored `FormDraft` with its outbox bookkeeping — what a form offers and Sync & Drafts lists.
 
-<details><summary>Used in the template — <code>core-base/store/src/commonMain/kotlin/kpt/core/base/store/submit/draft/FormDraftSlot.kt:48</code></summary>
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/EditLoanViewModel.kt:120</code></summary>
 
 ```kotlin
+     * by the three-case prompt. Null in edit mode and once resumed or discarded this visit.
+     */
+    val savedForm: StateFlow<SavedFormDraft?> = (draftSlot?.offered ?: flowOf(null))
+        .map { draft -> draft?.takeIf { it.status in RESUMABLE_STATUSES } }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
-    /** The draft to offer on this form, or null. */
-    val offered: StateFlow<SavedFormDraft?> =
-        combine(drafts.observe(form, slot), handled) { draft, done -> draft.takeUnless { done } }
-            .stateIn(scope, SharingStarted.Eagerly, null)
-
-    /** The offered draft's snapshot, and the banner goes. Null when there is nothing to resume. */
+    init {
 ```
 
 </details>
@@ -2502,16 +2519,12 @@ class RoomFormDraftRepository(
 ```
 Over the DAO rather than `RoomSubmitOutbox`: a form must see its FAILED draft too (the outbox's observers are PENDING-only), and a save must replace the slot whatever its status (the outbox upserts only a PENDING row, so saving over a FAILED one would leave two).
 
-<details><summary>Used in the template — <code>core-base/store/src/commonTest/kotlin/kpt/core/base/store/submit/draft/RoomFormDraftRepositoryTest.kt:27</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/draft/FormDraftDataProviders.kt:28</code></summary>
 
 ```kotlin
-
-    private val dao = FakeDraftDao()
-    private val drafts = RoomFormDraftRepository(dao, listOf("create.group"))
-    private val slot = formDraftSlot(null)
-
-    private fun draft(name: String) = FormDraft(
-        form = "create.group",
+@DataProvider
+fun provideFormDraftRepository(dao: DraftDao): FormDraftRepository =
+    RoomFormDraftRepository(dao = dao, forms = emptyList())
 ```
 
 </details>
@@ -2522,6 +2535,20 @@ Over the DAO rather than `RoomSubmitOutbox`: a form must see its FAILED draft to
 class FormDraftSlot<S, P>(
 ```
 One form's draft slot — what a ViewModel holds so drafts cost it a few lines. `S` is the form's own snapshot type (what `resume` gives back), `P` the payload its submit sends.
+
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/EditLoanViewModel.kt:102</code></summary>
+
+```kotlin
+     * per-loan drafts are the outbox's.
+     */
+    private val draftSlot: FormDraftSlot<LoanFormState, Loan>? = if (loanId == null) {
+        FormDraftSlot(
+            drafts = drafts,
+            scope = viewModelScope,
+            form = FORM_KEY,
+```
+
+</details>
 
 ```kotlin
 val MutationResult<*>.isOffline: Boolean
@@ -2540,5 +2567,5 @@ Why a write did not land, for a FAILED draft. `reasonOf` extracts the server's o
 
 ---
 
-_78 type(s), 141 function(s)/property(ies); 204 carry KDoc at source; 25 authored example(s); 86 live call site(s)._
+_78 type(s), 142 function(s)/property(ies); 205 carry KDoc at source; 25 authored example(s); 88 live call site(s)._
 <!-- api-docs:end -->

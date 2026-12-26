@@ -60,11 +60,11 @@ interface CrashReporter
 ```
 Fork-customization seam for crash + non-fatal-error reporting. The toolkit ships `ConsoleCrashReporter` which writes everything to stdout — sufficient for local development but not for shipped builds.
 
-<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/cloudtodo/CloudTodoDataProviders.kt:54</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/cloudtodo/CloudTodoDataProviders.kt:101</code></summary>
 
 ```kotlin
-    todoDao: CloudTodoDao,
     repository: CloudTodoRepository,
+    deleteSync: DeleteSync<CloudTodoKey>,
     crashReporter: CrashReporter?,
 ): CloudTodoSyncOrchestrator = CloudTodoSyncOrchestrator(
     scope = scope,

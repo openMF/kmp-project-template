@@ -25,7 +25,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -35,22 +34,27 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
 import kpt.core.base.designsystem.component.HeroCard
 import kpt.core.base.store.submit.SubmitState
 import kpt.core.base.ui.draft.DraftResolutionPrompt
+import kpt.core.base.ui.submit.FormDraftBanner
 import kpt.core.base.ui.submit.MutationScreenContent
+import kpt.core.base.ui.submit.SubmitButton
 import kpt.core.designsystem.component.AmountDisplay
 import kpt.core.model.banking.LoanKind
 import kpt.feature.loans.generated.resources.Res
@@ -64,6 +68,7 @@ import kpt.feature.loans.generated.resources.screens_loans_addedit_draft_resume_
 import kpt.feature.loans.generated.resources.screens_loans_addedit_draft_resume_resume
 import kpt.feature.loans.generated.resources.screens_loans_addedit_draft_resume_start_fresh
 import kpt.feature.loans.generated.resources.screens_loans_addedit_draft_resume_title
+import kpt.feature.loans.generated.resources.screens_loans_addedit_draft_untitled
 import kpt.feature.loans.generated.resources.screens_loans_addedit_kind_cd
 import kpt.feature.loans.generated.resources.screens_loans_addedit_kind_label
 import kpt.feature.loans.generated.resources.screens_loans_addedit_monthly_emi_label
@@ -73,6 +78,7 @@ import kpt.feature.loans.generated.resources.screens_loans_addedit_next_due_date
 import kpt.feature.loans.generated.resources.screens_loans_addedit_principal_label
 import kpt.feature.loans.generated.resources.screens_loans_addedit_principal_remaining_label
 import kpt.feature.loans.generated.resources.screens_loans_addedit_retry_button
+import kpt.feature.loans.generated.resources.screens_loans_addedit_save_exit
 import kpt.feature.loans.generated.resources.screens_loans_addedit_status_failed
 import kpt.feature.loans.generated.resources.screens_loans_addedit_status_failed_unknown
 import kpt.feature.loans.generated.resources.screens_loans_addedit_status_offline
@@ -93,6 +99,12 @@ import org.koin.core.parameter.parametersOf
  * `loanId == null` → add a brand-new loan. `loanId != null` → edit. The same VM handles both
  * via `EditLoanViewModel(loanId)` + Koin parametersOf, and the same DraftSubmitHandler shape
  * applies: success → "Saved ✓", offline → "Saved offline — will sync when online."
+ *
+ * Add mode is also the **form-draft-resume showcase**: the top bar's "Save & exit" keeps an
+ * unfinished form as a resume-only draft, and a [FormDraftBanner] above the fields offers it back
+ * (Resume / Discard) the next time the add form opens, or explains why a server-refused draft sits
+ * there. The banner is the form-slot half; the [DraftResolutionPrompt] above stays the outbox half
+ * (PENDING offline drafts), so the two never show together.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -114,7 +126,10 @@ fun AddOrEditLoanScreen(
 ) {
     val form by viewModel.formState.collectAsStateWithLifecycle()
     val ui by viewModel.uiState.collectAsStateWithLifecycle()
+    val savedForm by viewModel.savedForm.collectAsStateWithLifecycle()
     val submit = ui.submit
+    val scope = rememberCoroutineScope()
+    val untitledTitle = stringResource(Res.string.screens_loans_addedit_draft_untitled)
 
     // Three-case resume: on entry, if a saved draft exists for this loan, let the user choose to
     // resume it, discard it, or start fresh (the draft stays recoverable in Settings → Sync & Drafts).
@@ -155,6 +170,24 @@ fun AddOrEditLoanScreen(
                         )
                     }
                 },
+                actions = {
+                    if (loanId == null) {
+                        // Await the write before popping: a launch in viewModelScope would be
+                        // cancelled with the ViewModel the moment the screen leaves.
+                        TextButton(
+                            onClick = {
+                                scope.launch {
+                                    viewModel.saveAndExit(untitledTitle)
+                                    onBackClick()
+                                }
+                            },
+                            enabled = form.isDirty && submit !is SubmitState.Submitting,
+                            modifier = Modifier.testTag(TestTags.AddOrEditLoan.SAVE_EXIT),
+                        ) {
+                            Text(stringResource(Res.string.screens_loans_addedit_save_exit))
+                        }
+                    }
+                },
             )
         },
     ) { padding ->
@@ -187,61 +220,18 @@ fun AddOrEditLoanScreen(
                     .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                OutlinedTextField(
-                    value = form.name,
-                    onValueChange = viewModel::onNameChange,
-                    label = { Text(stringResource(Res.string.screens_loans_addedit_name_label)) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                    enabled = submit !is SubmitState.Submitting,
-                )
+                savedForm?.let { draft ->
+                    FormDraftBanner(
+                        failureReason = draft.errorMessage,
+                        onResume = viewModel::onResumeSavedForm,
+                        onDiscard = viewModel::onDiscardSavedForm,
+                        resumeOnly = draft.errorMessage == null,
+                    )
+                }
 
-                LoanKindDropdown(
-                    value = form.kind,
-                    onChange = viewModel::onKindChange,
-                    enabled = submit !is SubmitState.Submitting,
-                )
-
-                DoubleField(
-                    label = stringResource(Res.string.screens_loans_addedit_principal_label),
-                    value = form.principal,
-                    onChange = viewModel::onPrincipalChange,
-                    enabled = submit !is SubmitState.Submitting,
-                )
-                DoubleField(
-                    label = stringResource(Res.string.screens_loans_addedit_principal_remaining_label),
-                    value = form.principalRemaining,
-                    onChange = viewModel::onPrincipalRemainingChange,
-                    enabled = submit !is SubmitState.Submitting,
-                )
-                DoubleField(
-                    label = stringResource(Res.string.screens_loans_addedit_annual_rate_label),
-                    value = form.annualRatePercent,
-                    onChange = viewModel::onAnnualRatePercentChange,
-                    enabled = submit !is SubmitState.Submitting,
-                )
-                IntField(
-                    label = stringResource(Res.string.screens_loans_addedit_tenure_label),
-                    value = form.tenureMonths,
-                    onChange = viewModel::onTenureMonthsChange,
-                    enabled = submit !is SubmitState.Submitting,
-                )
-                IntField(
-                    label = stringResource(Res.string.screens_loans_addedit_months_remaining_label),
-                    value = form.monthsRemaining,
-                    onChange = viewModel::onMonthsRemainingChange,
-                    enabled = submit !is SubmitState.Submitting,
-                )
-                DateField(
-                    label = stringResource(Res.string.screens_loans_addedit_next_due_date_label),
-                    value = form.nextDueDate,
-                    onChange = viewModel::onNextDueDateChange,
-                    enabled = submit !is SubmitState.Submitting,
-                )
-                DoubleField(
-                    label = stringResource(Res.string.screens_loans_addedit_total_paid_label),
-                    value = form.totalPaid,
-                    onChange = viewModel::onTotalPaidChange,
+                LoanFormFields(
+                    form = form,
+                    viewModel = viewModel,
                     enabled = submit !is SubmitState.Submitting,
                 )
 
@@ -250,14 +240,14 @@ fun AddOrEditLoanScreen(
                     totalInterest = form.previewTotalInterest,
                 )
 
-                Button(
+                // Submit-button showcase: enabled + in-flight progress come from SubmitState; the
+                // form only contributes its own validity gate.
+                SubmitButton(
+                    state = submit,
+                    enabled = form.isValid,
                     onClick = viewModel::onSubmit,
-                    modifier = Modifier.fillMaxWidth(),
-                    enabled = form.isValid && submit !is SubmitState.Submitting,
+                    modifier = Modifier.fillMaxWidth().testTag(TestTags.AddOrEditLoan.SUBMIT),
                 ) {
-                    if (submit is SubmitState.Submitting) {
-                        CircularProgressIndicator(modifier = Modifier.padding(end = 8.dp))
-                    }
                     Text(
                         stringResource(
                             if (loanId == null) {
@@ -271,6 +261,64 @@ fun AddOrEditLoanScreen(
             }
         }
     }
+}
+
+/** The nine loan fields, in the order the form shows them — one place, so the screen stays readable. */
+@Composable
+internal fun LoanFormFields(form: LoanFormState, viewModel: EditLoanViewModel, enabled: Boolean) = Column(
+    verticalArrangement = Arrangement.spacedBy(12.dp),
+) {
+    OutlinedTextField(
+        value = form.name,
+        onValueChange = viewModel::onNameChange,
+        label = { Text(stringResource(Res.string.screens_loans_addedit_name_label)) },
+        singleLine = true,
+        modifier = Modifier.fillMaxWidth(),
+        enabled = enabled,
+    )
+    LoanKindDropdown(value = form.kind, onChange = viewModel::onKindChange, enabled = enabled)
+    DoubleField(
+        label = stringResource(Res.string.screens_loans_addedit_principal_label),
+        value = form.principal,
+        onChange = viewModel::onPrincipalChange,
+        enabled = enabled,
+    )
+    DoubleField(
+        label = stringResource(Res.string.screens_loans_addedit_principal_remaining_label),
+        value = form.principalRemaining,
+        onChange = viewModel::onPrincipalRemainingChange,
+        enabled = enabled,
+    )
+    DoubleField(
+        label = stringResource(Res.string.screens_loans_addedit_annual_rate_label),
+        value = form.annualRatePercent,
+        onChange = viewModel::onAnnualRatePercentChange,
+        enabled = enabled,
+    )
+    IntField(
+        label = stringResource(Res.string.screens_loans_addedit_tenure_label),
+        value = form.tenureMonths,
+        onChange = viewModel::onTenureMonthsChange,
+        enabled = enabled,
+    )
+    IntField(
+        label = stringResource(Res.string.screens_loans_addedit_months_remaining_label),
+        value = form.monthsRemaining,
+        onChange = viewModel::onMonthsRemainingChange,
+        enabled = enabled,
+    )
+    DateField(
+        label = stringResource(Res.string.screens_loans_addedit_next_due_date_label),
+        value = form.nextDueDate,
+        onChange = viewModel::onNextDueDateChange,
+        enabled = enabled,
+    )
+    DoubleField(
+        label = stringResource(Res.string.screens_loans_addedit_total_paid_label),
+        value = form.totalPaid,
+        onChange = viewModel::onTotalPaidChange,
+        enabled = enabled,
+    )
 }
 
 @Composable

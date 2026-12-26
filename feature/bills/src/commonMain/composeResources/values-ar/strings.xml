@@ -42,4 +42,11 @@
     <string name="screens_bills_list_mark_paid_cd">وضع علامة مدفوعة</string>
     <string name="screens_bills_list_paid_button">مدفوعة</string>
     <string name="screens_bills_list_reminders_disabled">التذكيرات معطّلة</string>
+    <string name="screens_bills_list_select_cd">تحديد الفواتير</string>
+    <string name="screens_bills_list_select_bill_cd">تحديد %1$s</string>
+    <string name="screens_bills_list_selected_count">تم تحديد %1$d</string>
+    <string name="screens_bills_list_cancel_selection">إلغاء</string>
+    <string name="screens_bills_list_mark_selected_paid">وضع علامة مدفوعة</string>
+    <string name="screens_bills_list_batch_paid_all">تم وضع علامة مدفوعة على %1$d فواتير</string>
+    <string name="screens_bills_list_batch_paid_partial">تم وضع علامة مدفوعة على %1$d من %2$d</string>
 </resources>

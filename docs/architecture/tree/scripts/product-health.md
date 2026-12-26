@@ -1,7 +1,7 @@
 # `scripts/product-health/`
 
 > Part of [`scripts/`](../scripts.md)  
-> **Measured:** 518 tracked files — 186× `.kt`, 106× `.sh`, 76× `.md`, 55× `.yaml`, 12× `.gitkeep`
+> **Measured:** 522 tracked files — 186× `.kt`, 110× `.sh`, 76× `.md`, 55× `.yaml`, 12× `.gitkeep`
 
 ### Scripts
 
@@ -12,6 +12,7 @@
 | `cache-key-call-sites.sh` | no production call site spells a cacheKey string literal. |
 | `capability-coverage.sh` | core/CAPABILITIES.yaml stays TRUE: every capability the template claims |
 | `compose-strings-apostrophe.sh` | no Android-style `\'` escape in Compose Multiplatform strings. |
+| `core-base-utilization.sh` | every public core-base symbol has a CONSUMER, or an owner for the gap. |
 | `core-module-deps.sh` | every core/<mod> build file full-copies, and its fork deps live in a seam. |
 | `core-package-ownership.sh` | declared-package modules stay consistent with the contract. |
 | `demo-strip-coherence.sh` | the POST-`--clean` tree must be coherent, not just the template's. |
@@ -36,9 +37,8 @@
 | `ruby-toolchain-coherence.sh` | ONE Ruby version, declared once, reachable everywhere. |
 | `secrets-alias-namespace.sh` | DIRECTIONAL guard on the vault-facing secrets files |
 | `secrets-needs-generated.sh` | deployment/**/secrets-needs.yaml agree with secrets/LAYOUT.yaml. |
-| `secrets-no-clobber-tracked.sh` | `/secrets pull` (BuildSecrets#materialize!) must NEVER |
 
-_…and 76 more._
+_…and 80 more._
 
 <!-- tree-scaffold:end -->
 ## Significance

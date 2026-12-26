@@ -13,4 +13,8 @@
     <string name="screens_watchlist_back_cd">Kembali</string>
     <string name="screens_watchlist_remove_cd">Hapus dari daftar pantau</string>
     <string name="screens_watchlist_empty">Daftar pantau Anda kosong</string>
+    <string name="screens_watchlist_remove_failed">Tidak dapat menghapus %1$s</string>
+    <string name="screens_watchlist_remove_retry">Coba lagi</string>
+    <string name="screens_watchlist_remove_dismiss">Tutup</string>
+    <string name="screens_watchlist_removing_cd">Menghapus %1$s</string>
 </resources>

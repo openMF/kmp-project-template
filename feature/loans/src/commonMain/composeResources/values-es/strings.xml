@@ -38,8 +38,11 @@
     <string name="screens_loans_addedit_draft_resume_resume">Reanudar edición</string>
     <string name="screens_loans_addedit_draft_resume_discard">Descartar borrador</string>
     <string name="screens_loans_addedit_draft_resume_start_fresh">Empezar de nuevo</string>
+    <string name="screens_loans_addedit_save_exit">Guardar y salir</string>
+    <string name="screens_loans_addedit_draft_untitled">Préstamo nuevo</string>
     <string name="screens_loans_detail_title">Detalles del préstamo</string>
     <string name="screens_loans_detail_back_cd">Atrás</string>
+    <string name="screens_loans_detail_share_cd">Compartir este préstamo</string>
     <string name="screens_loans_detail_delete_dialog_title">¿Eliminar préstamo?</string>
     <string name="screens_loans_detail_delete_dialog_message">Se eliminarán este préstamo y su historial de seguimiento.</string>
     <string name="screens_loans_detail_delete_confirm">Eliminar</string>
@@ -60,6 +63,7 @@
     <string name="screens_loans_detail_schedule_button">Calendario</string>
     <string name="screens_loans_detail_delete_button">Eliminar</string>
     <string name="screens_loans_list_title">Préstamos personales</string>
+    <string name="screens_loans_list_select_prompt">Selecciona un préstamo para ver sus detalles</string>
     <string name="screens_loans_list_back_cd">Atrás</string>
     <string name="screens_loans_list_new_fab_text">Nuevo préstamo</string>
     <string name="screens_loans_list_delete_dialog_title">¿Eliminar préstamo?</string>

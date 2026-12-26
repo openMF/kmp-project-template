@@ -2,13 +2,13 @@
 
 > **Layer:** core-base — framework-shared; generators CONSUME, never write
 > **Corpus surface:** `CORE_BASE_UI.md`
-> **Measured:** 85 Kotlin files, 16 test files
+> **Measured:** 87 Kotlin files, 18 test files
 
 **Defines annotations:** `@FeatureDestination`
 
 ## Principal types
 
-`AppInfo`, `BackgroundEvent`, `BaseMutationViewModel`, `BaseViewModel`, `DashboardProgressState`, `DefaultLottieAnimations`, `DisplayState`, `DraftPickerItem`, `FeatureDestination`, `FormDraftTestTags`, `FreshnessTint`, `FreshnessVisual`, `KptFadeThrough`, `KptSharedAxis`  …and 18 more
+`AppInfo`, `BackgroundEvent`, `BaseMutationViewModel`, `BaseViewModel`, `DashboardProgressState`, `DefaultLottieAnimations`, `DisplayState`, `DraftPickerItem`, `FeatureDestination`, `FormDraftTestTags`, `FreshnessTint`, `FreshnessVisual`, `KptFadeThrough`, `KptSharedAxis`  …and 19 more
 
 <!-- scaffold:end -->
 
@@ -33,10 +33,10 @@ copied after it, where the platform lets the app check:
 `copyText` now only clears its own clip on Android (it used to erase a newer copy), and on the web it
 writes `navigator.clipboard` (it did nothing before).
 
-<!-- api-docs:begin module=core-base/ui sha=04261329a0320085d4a0c65956e9913803428e00 -->
+<!-- api-docs:begin module=core-base/ui sha=3aa52ce64629ed72bca1fcca417d76166f6360e0 -->
 ## API reference
 
-_Generated from `core-base/ui` at tree `04261329a032` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/ui` at tree `3aa52ce64629` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is
@@ -51,7 +51,7 @@ object AppInfo
 ```
 The SINGLE common-code accessor for the app's user-facing display name.
 
-<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/LockColumns.kt:96</code></summary>
+<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/LockColumns.kt:98</code></summary>
 
 ```kotlin
     val start = width != WindowWidth.Compact
@@ -232,7 +232,7 @@ fun DashboardProgressBar(
 ```
 Top-of-dashboard **freshness** strip: shows *when* the data was last loaded — "Updated 5m ago" — NOT a "2 of 4 loaded" count.
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:196</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:198</code></summary>
 
 ```kotlin
         // It shows a subtle "Loading…" bar until the first card has data and hides once
@@ -253,7 +253,7 @@ data class DashboardProgressState(
 ```
 Aggregate progress snapshot for a multi-card dashboard.
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:202</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:204</code></summary>
 
 ```kotlin
                 rates,
@@ -274,7 +274,7 @@ fun <T> IndependentCardLayout(
 ```
 Renders a vertical stack of cards where each card carries its OWN `ScreenState` — so a slow card can still spin while a fast one shows content, and a single failed fetch only ruins one card instead of blanking the whole dashboard.
 
-<details><summary>Used in the template — <code>feature/macro/src/commonMain/kotlin/kpt/feature/macro/ui/CountryMacroScreen.kt:203</code></summary>
+<details><summary>Used in the template — <code>feature/macro/src/commonMain/kotlin/kpt/feature/macro/ui/CountryMacroScreen.kt:208</code></summary>
 
 ```kotlin
             )
@@ -303,7 +303,7 @@ IndependentCardLayout(
 
 </details>
 
-<details><summary>Used in the template — <code>feature/macro/src/commonMain/kotlin/kpt/feature/macro/ui/CountryMacroScreen.kt:203</code></summary>
+<details><summary>Used in the template — <code>feature/macro/src/commonMain/kotlin/kpt/feature/macro/ui/CountryMacroScreen.kt:208</code></summary>
 
 ```kotlin
             )
@@ -387,7 +387,7 @@ fun <E> EventsEffect(
 ```
 Convenience method for observing event flow from `BaseViewModel`. By default, events will only be consumed when the associated screen is resumed, to avoid bugs like duplicate navigation calls.
 
-<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListScreen.kt:87</code></summary>
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListScreen.kt:239</code></summary>
 
 ```kotlin
     // (Compose resources need platform resources an Android host test does not have).
@@ -406,7 +406,7 @@ fun <E> EventsEffect(
 ```
 Convenience method for observing event flow from `BaseViewModel`. By default, events will only be consumed when the associated screen is resumed, to avoid bugs like duplicate navigation calls.
 
-<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListScreen.kt:87</code></summary>
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/PersonalLoansListScreen.kt:239</code></summary>
 
 ```kotlin
     // (Compose resources need platform resources an Android host test does not have).
@@ -798,15 +798,16 @@ fun DataFreshnessIndicator(
 ```
 Compact updating banner shown above content when a background refresh is in flight.
 
-<details><summary>Used in the template — <code>core-base/store/src/commonTest/kotlin/kpt/core/base/store/paging/PagingScreenStreamOfflineTest.kt:188</code></summary>
+<details><summary>Used in the template — <code>feature/rates/src/commonMain/kotlin/kpt/feature/rates/ui/InterestRatesScreen.kt:138</code></summary>
 
 ```kotlin
-        assertNotNull(
-            contentState.fetchedAt,
-            "Successful page load must set fetchedAt so DataFreshnessIndicator shows the timestamp.",
-        )
-    }
-}
+            // shows a single "Refreshing · Last updated Xm ago" strip instead of four stacked ones.
+            Box(modifier = Modifier.testTag(TestTags.Rates.REFRESHING_BANNER)) {
+                DataFreshnessIndicator(signal = aggregateFreshness)
+            }
+            // Each row is its own stream: one failed series renders its own error + retry while the
+            // others keep their content.
+            RateRowCard(
 ```
 
 </details>
@@ -886,16 +887,16 @@ RefreshableScreenContent(stream = viewModel.rates) { rates, _ -> RatesList(rates
 
 </details>
 
-<details><summary>Used in the template — <code>core-base/ui/src/commonTest/kotlin/kpt/core/base/ui/screen/RefreshableScreenContentUiTest.kt:45</code></summary>
+<details><summary>Used in the template — <code>feature/currency-rates/src/commonMain/kotlin/kpt/feature/currencyrates/ui/CurrencyRatesScreen.kt:126</code></summary>
 
 ```kotlin
-    fun aCallersEmptySlotIsRendered() = runComposeUiTest {
-        setContent {
+            // FreshnessSignal.isRefreshing while the cached rates stay on screen, so the
+            // toolbar FreshnessIndicator (tap → retry) and the gesture never double-render.
             RefreshableScreenContent(
-                state = ScreenState.Empty,
-                onRefresh = {},
-                empty = { Text("none yet", modifier = Modifier.testTag(CUSTOM)) },
-                content = content,
+                stream = viewModel.rates,
+                onRefresh = viewModel::onRefresh,
+                modifier = Modifier
+                    .fillMaxSize()
 ```
 
 </details>
@@ -913,16 +914,16 @@ RefreshableScreenContent(state = uiState, onRefresh = viewModel::onRefresh) { da
 
 </details>
 
-<details><summary>Used in the template — <code>core-base/ui/src/commonTest/kotlin/kpt/core/base/ui/screen/RefreshableScreenContentUiTest.kt:45</code></summary>
+<details><summary>Used in the template — <code>feature/currency-rates/src/commonMain/kotlin/kpt/feature/currencyrates/ui/CurrencyRatesScreen.kt:126</code></summary>
 
 ```kotlin
-    fun aCallersEmptySlotIsRendered() = runComposeUiTest {
-        setContent {
+            // FreshnessSignal.isRefreshing while the cached rates stay on screen, so the
+            // toolbar FreshnessIndicator (tap → retry) and the gesture never double-render.
             RefreshableScreenContent(
-                state = ScreenState.Empty,
-                onRefresh = {},
-                empty = { Text("none yet", modifier = Modifier.testTag(CUSTOM)) },
-                content = content,
+                stream = viewModel.rates,
+                onRefresh = viewModel::onRefresh,
+                modifier = Modifier
+                    .fillMaxSize()
 ```
 
 </details>
@@ -1014,7 +1015,7 @@ fun DefaultEmptyContent(
 ```
 The framework's empty rendering — for a successful read that returned nothing. Distinct from error on purpose: "no results" is a valid outcome, and showing a retry affordance for it invites the user to retry something that already worked.
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:571</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:596</code></summary>
 
 ```kotlin
                 // No FRED key is a setup gap, not a failure: a retry button here could never succeed.
@@ -1052,7 +1053,7 @@ fun DefaultErrorContent(
 ```
 The framework's error rendering, with the retry affordance wired to the screen's stream.
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:579</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:604</code></summary>
 
 ```kotlin
                     )
@@ -1118,16 +1119,16 @@ data class ScreenStateEmpty(
 ```
 Configuration for the empty state.
 
-<details><summary>Used in the template — <code>core/store/src/commonMain/kotlin/kpt/core/store/config/KptScreenStateDefaults.kt:99</code></summary>
+<details><summary>Used in the template — <code>feature/macro/src/commonMain/kotlin/kpt/feature/macro/ui/CountryMacroScreen.kt:224</code></summary>
 
 ```kotlin
-        ScreenStateDefaults(
-            loading = ScreenStateLoading.Skeleton(rowCount = 5),
-            empty = ScreenStateEmpty(
-                visual = ScreenStateVisual.Lottie(spec = DefaultLottieAnimations.empty),
-                title = emptyTitle,
-                message = emptyMessage,
-            ),
+                    Box(modifier = Modifier.testTag(TestTags.CountryMacro.EMPTY_PREFIX + index)) {
+                        DefaultEmptyContent(
+                            config = ScreenStateEmpty(
+                                message = stringResource(Res.string.screens_macro_card_empty),
+                                cta = ScreenStateCta(
+                                    label = stringResource(Res.string.screens_macro_card_empty_cta),
+                                    onClick = onPickCountry,
 ```
 
 </details>
@@ -1214,15 +1215,16 @@ data class ScreenStateCta(
 ```
 A primary call-to-action shown alongside an empty/error state.
 
-<details><summary>Used in the template — <code>core-base/ui/src/commonTest/kotlin/kpt/core/base/ui/screen/ScreenStateDefaultsTest.kt:98</code></summary>
+<details><summary>Used in the template — <code>feature/macro/src/commonMain/kotlin/kpt/feature/macro/ui/CountryMacroScreen.kt:226</code></summary>
 
 ```kotlin
-    @Test
-    fun screenStateEmpty_ctaIsNullByDefaultButCarriesData() {
-        val cta = ScreenStateCta(label = "Add new") { /* no-op */ }
-        val cfg = ScreenStateEmpty(cta = cta)
-        assertEquals("Add new", cfg.cta?.label)
-    }
+                            config = ScreenStateEmpty(
+                                message = stringResource(Res.string.screens_macro_card_empty),
+                                cta = ScreenStateCta(
+                                    label = stringResource(Res.string.screens_macro_card_empty_cta),
+                                    onClick = onPickCountry,
+                                ),
+                            ),
 ```
 
 </details>
@@ -1251,7 +1253,7 @@ sealed interface ScreenStateVisual
 ```
 Visual element for empty/error/no-network states. Sealed: extend by adding a new variant here and a branch in `ScreenStateVisualRenderer`.
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:574</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:599</code></summary>
 
 ```kotlin
                         modifier = Modifier.testTag(TestTags.Home.RATES_FRED_KEY_MISSING),
@@ -1278,7 +1280,7 @@ CompositionLocalProvider(LocalScreenStateDefaults provides myDefaults) { App() }
 
 </details>
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:573</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:598</code></summary>
 
 ```kotlin
                     DefaultEmptyContent(
@@ -1406,6 +1408,20 @@ fun FormDraftBanner(
 ```
 "You have a saved draft" with Resume / Discard — shown when a create form opens on a slot that holds one.
 
+<details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/ui/AddOrEditLoanScreen.kt:224</code></summary>
+
+```kotlin
+            ) {
+                savedForm?.let { draft ->
+                    FormDraftBanner(
+                        failureReason = draft.errorMessage,
+                        onResume = viewModel::onResumeSavedForm,
+                        onDiscard = viewModel::onDiscardSavedForm,
+                        resumeOnly = draft.errorMessage == null,
+```
+
+</details>
+
 ```kotlin
 fun FormDraftFailure(
 ```
@@ -1415,6 +1431,20 @@ Under a create that did not land: what went wrong, the server's own reason, and 
 object FormDraftTestTags
 ```
 Test tags for `FormDraftBanner` and `FormDraftFailure`.
+
+<details><summary>Used in the template — <code>feature/loans/src/commonTest/kotlin/kpt/feature/loans/ui/AddOrEditLoanScreenUiTest.kt:143</code></summary>
+
+```kotlin
+        }
+
+        onNodeWithTag(FormDraftTestTags.BANNER).assertIsDisplayed()
+        onNodeWithTag(TestTags.AddOrEditLoan.SAVE_EXIT).assertIsNotEnabled()
+
+        vm.onResumeSavedForm()
+        waitForIdle()
+```
+
+</details>
 
 - `const val SAVE = "form-draft:save"` — The "Save draft" button under a failed create.
 - `const val SAVED = "form-draft:saved"` — The "Draft saved" confirmation that replaces it.
@@ -1586,14 +1616,28 @@ fun <T, R> MutationScreenContent(
 ```kotlin
 fun <R> SubmitButton(
 ```
-Submit button that auto-disables while a submission is in-flight. Wraps `KptButton` and derives `enabled` from `SubmitState` so callers never have to wire `enabled = !submitState.isSubmitting` manually.
+The one submit button: its enabled flag and its in-flight progress are driven by `SubmitState`, so a form never hand-wires `enabled = !submitState.isSubmitting` or drops a spinner into a `Button` content lambda. Wraps `KptButton`.
 
 <details><summary>Example</summary>
 
 ```kotlin
-SubmitButton(state = submitState, onClick = viewModel::onSubmit) {
+SubmitButton(state = submitState, enabled = form.isValid, onClick = viewModel::onSubmit) {
     Text("Save")
 }
+```
+
+</details>
+
+<details><summary>Used in the template — <code>feature/alerts/src/commonMain/kotlin/kpt/feature/alerts/ui/AlertCreateScreen.kt:189</code></summary>
+
+```kotlin
+                // Submit-button showcase: enabled + in-flight progress come from SubmitState; the
+                // form only contributes its own validity gate.
+                SubmitButton(
+                    state = submitState,
+                    enabled = form.canSubmit,
+                    onClick = onSubmit,
+                    modifier = Modifier.fillMaxWidth().testTag(TestTags.AlertCreate.SUBMIT),
 ```
 
 </details>
@@ -1601,7 +1645,42 @@ SubmitButton(state = submitState, onClick = viewModel::onSubmit) {
 ```kotlin
 fun SubmitButton(
 ```
-Boolean-driven overload for callers that already compute the enabled flag externally (e.g., `screenState.canInteract(submitState)`).
+Boolean-driven overload for callers that already compute the enabled flag externally (e.g., `screenState.canInteract(submitState)`). Carries no progress indicator, since it has no state to derive one from.
+
+<details><summary>Used in the template — <code>feature/alerts/src/commonMain/kotlin/kpt/feature/alerts/ui/AlertCreateScreen.kt:189</code></summary>
+
+```kotlin
+                // Submit-button showcase: enabled + in-flight progress come from SubmitState; the
+                // form only contributes its own validity gate.
+                SubmitButton(
+                    state = submitState,
+                    enabled = form.canSubmit,
+                    onClick = onSubmit,
+                    modifier = Modifier.fillMaxWidth().testTag(TestTags.AlertCreate.SUBMIT),
+```
+
+</details>
+
+```kotlin
+object SubmitButtonTestTags
+```
+Test tags the stateful `SubmitButton` applies, for Compose UI tests and Maestro flows.
+
+<details><summary>Used in the template — <code>feature/alerts/src/commonTest/kotlin/kpt/feature/alerts/ui/AlertCreateScreenUiTest.kt:73</code></summary>
+
+```kotlin
+        }
+        onNodeWithTag(TestTags.AlertCreate.SUBMIT).assertIsNotEnabled()
+        onNodeWithTag(SubmitButtonTestTags.PROGRESS, useUnmergedTree = true).assertExists()
+    }
+
+    @androidx.compose.runtime.Composable
+    private fun content(form: AlertFormState, submit: SubmitState<PriceAlert>) {
+```
+
+</details>
+
+- `const val PROGRESS: String = "submit_button_progress"` — The in-flight progress indicator shown while the state is `SubmitState.Submitting`.
 
 ### `core-base/ui/src/commonMain/kotlin/kpt/core/base/ui/submit/SubmitProgressOverlay.kt`
 
@@ -1783,10 +1862,65 @@ val LocalAnimatedVisibilityScope = compositionLocalOf<AnimatedVisibilityScope?> 
 ```
 CompositionLocal that provides access to an `AnimatedVisibilityScope` within the composition. Default value is null, requiring an explicit provider upstream in the composition.
 
+<details><summary>Used in the template — <code>core-base/ui/src/commonMain/kotlin/kpt/core/base/ui/nav/NavGraphBuilderExtensions.kt:187</code></summary>
+
+```kotlin
+@Composable
+internal fun AnimatedContentScope.withVisibilityScope(content: @Composable () -> Unit) {
+    CompositionLocalProvider(LocalAnimatedVisibilityScope provides this) {
+        content()
+    }
+}
+```
+
+</details>
+
 ```kotlin
 val LocalSharedTransitionScope = compositionLocalOf<SharedTransitionScope?> { null }
 ```
-CompositionLocal that provides access to a `SharedTransitionScope` within the composition. Used for creating shared element transitions between composables. Default value is null, requiring an explicit provider upstream in the composition.
+CompositionLocal that provides access to a `SharedTransitionScope` within the composition. Used for creating shared element transitions between composables.
+
+```kotlin
+fun KptSharedTransitionLayout(
+```
+A `SharedTransitionLayout` that publishes its scope as `LocalSharedTransitionScope`, so any screen inside the `NavHost` it wraps can share an element with another screen through `sharedElementModifier` alone — no scope plumbing through screen signatures. ```kotlin KptSharedTransitionLayout(modifier = Modifier.fillMaxSize()) { NavHost(navController, startDestination = …) { … } } ```
+
+<details><summary>Example</summary>
+
+```kotlin
+KptSharedTransitionLayout(modifier = Modifier.fillMaxSize()) {
+    NavHost(navController, startDestination = …) { … }
+}
+```
+
+</details>
+
+<details><summary>Used in the template — <code>core-base/ui/src/commonTest/kotlin/kpt/core/base/ui/util/SharedElementExtUiTest.kt:48</code></summary>
+
+```kotlin
+        var produced: Modifier? = null
+        setContent {
+            KptSharedTransitionLayout {
+                AnimatedVisibility(visible = true) {
+                    CompositionLocalProvider(LocalAnimatedVisibilityScope provides this) {
+                        val m = sharedElementModifier("k")
+                        produced = m
+```
+
+</details>
+
+```kotlin
+fun sharedElementModifier(key: String): Modifier
+```
+The modifier that marks a composable as the shared element `key` — the same key on a list row's title and on the detail screen's title makes the title travel between the two during the navigation transition.
+
+<details><summary>Example</summary>
+
+```kotlin
+Text(loan.name, modifier = Modifier.weight(1f).then(sharedElementModifier("loan-name-${loan.id}")))
+```
+
+</details>
 
 ### `core-base/ui/src/commonMain/kotlin/kpt/core/base/ui/util/StringExt.kt`
 
@@ -1853,7 +1987,7 @@ object RootTransitionProviders
 ```
 Contains standard "transition providers" that may be used to specify the `EnterTransition` and `ExitTransition` used when building a root `NavHost`, which requires a non-null value.
 
-<details><summary>Used in the template — <code>core-base/ui/src/commonMain/kotlin/kpt/core/base/ui/nav/NavGraphBuilderExtensions.kt:53</code></summary>
+<details><summary>Used in the template — <code>core-base/ui/src/commonMain/kotlin/kpt/core/base/ui/nav/NavGraphBuilderExtensions.kt:55</code></summary>
 
 ```kotlin
         typeMap = typeMap,
@@ -2035,5 +2169,5 @@ How a `BaseMutationViewModel` handles its submit — the single knob that replac
 
 ---
 
-_27 type(s), 153 function(s)/property(ies); 175 carry KDoc at source; 32 authored example(s); 61 live call site(s)._
+_28 type(s), 156 function(s)/property(ies); 179 carry KDoc at source; 34 authored example(s); 68 live call site(s)._
 <!-- api-docs:end -->

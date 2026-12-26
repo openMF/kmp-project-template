@@ -30,10 +30,10 @@ It is also a **fork seam**. `HomeDashboard` is public rather than internal becau
 package so `--clean` removes it together with that default. A fork replaces the body without touching
 the shell.
 
-<!-- api-docs:begin module=feature/home sha=0c1e40b9cbf4c90ff58d8e03da80a39d234f5ec1 -->
+<!-- api-docs:begin module=feature/home sha=8b43851e07dc605088a767d4333de539c9490d88 -->
 ## API reference
 
-_Generated from `feature/home` at tree `0c1e40b9cbf4` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/home` at tree `8b43851e07dc` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published
@@ -91,7 +91,7 @@ class HomeViewModel(
 ```
 **Home dashboard ViewModel — the DASHBOARD FAN-OUT read shape.** Four independent cards, four independent streams, each EXPOSED as-is: one card can be Loading while another shows Content, and the dashboard collects each stream's state for its card and its freshness for the card's indicator. Nothing is copied into a `HomeUiState` — there is none; `S = Unit` — so no card's state can lag the stream that produced it. Sources split by character: - `exchangeRate` and the two FRED rate streams behind `rates` are network-backed `ScreenDataStream`s with their own Loading/Error/Content + freshness. The two rate streams are folded into ONE stream with `combineScreenStreams` (Content only when both are; freshness is the worse of the two; `retry()` fans out to both). - `loans` derives the summary from the loans Store's stream with `mapContent`. - `bills` is a purely local reactive `Flow` (a filtered DAO projection, not the bills Store's full-list read) lifted with `asLocalScreenDataStream` — Loading first, Content per emission, `Empty` when nothing is due.
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:162</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:164</code></summary>
 
 ```kotlin
     onNavigateToCrypto: () -> Unit,
@@ -110,7 +110,7 @@ data class LoansSummary(
 ```
 Compact projection of the user's loan portfolio for the home dashboard. Only the dashboard's summary surface needs these aggregates; the full list lives on the Loans screen.
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:302</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:327</code></summary>
 
 ```kotlin
  */
@@ -129,7 +129,7 @@ data class RatesQuickView(
 ```
 Compact projection of the two headline rate series for the home dashboard.
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:548</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:573</code></summary>
 
 ```kotlin
 @Composable
@@ -148,7 +148,7 @@ sealed interface HomeAction
 ```
 What the dashboard can be asked to do.
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:222</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:224</code></summary>
 
 ```kotlin
             state = rates,
@@ -192,9 +192,10 @@ Test-tag registry for the home / bottom-nav dashboard. Consumed by: - `HomeScree
 
 - `const val SCREEN: String = "home.screen"` — Root `Scaffold` surface of `HomeScreen` — always rendered regardless of dashboard loading state. Stable target for Compose UI tests.
 - `const val DASHBOARD_SCROLL: String = "home_dashboard_scroll"` — The vertically-scrollable dashboard `Column`.
+- `const val TOOLS_GRID: String = "home_tools_grid"` — The responsive `KptGrid` of tool tiles under the Tools header (1 / 2 / 3 per row by window width).
 - `const val RATES_FRED_KEY_MISSING: String = "home_rates_fred_key_missing"` — The rates card's setup notice when the build has no FRED key — shown instead of a retryable error.
 
 ---
 
-_7 type(s), 7 function(s)/property(ies); 14 carry KDoc at source; 0 authored example(s); 6 live call site(s)._
+_7 type(s), 8 function(s)/property(ies); 15 carry KDoc at source; 0 authored example(s); 6 live call site(s)._
 <!-- api-docs:end -->

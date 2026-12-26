@@ -11,4 +11,7 @@
 <resources>
     <string name="screens_profile_local_title">Локальний профіль</string>
     <string name="screens_profile_local_message">%1$s працює повністю на пристрої. Обліковий запис не потрібен.</string>
+    <string name="screens_profile_demo_account_title">Демо-акаунт</string>
+    <string name="screens_profile_demo_account_hint">Сховища, обмежені власником, читають лише цей акаунт. Демо хмарної синхронізації показує його елементи.</string>
+    <string name="screens_profile_demo_account_chip">Акаунт %1$d</string>
 </resources>

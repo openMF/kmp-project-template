@@ -17,6 +17,7 @@ import kpt.core.designsystem.theme.KptTheme
 import kpt.feature.home.demo.HomeDashboard
 import kpt.feature.home.demo.ui.EmptyBillReminderRepository
 import kpt.feature.home.demo.ui.EmptyLoanRepository
+import kpt.feature.home.demo.ui.FakeAccountRepository
 import kpt.feature.home.demo.ui.FakeDashboardCurrencyRepository
 import kpt.feature.home.demo.ui.HomeViewModel
 import kpt.feature.home.demo.ui.LoadingEconomicRatesRepository
@@ -44,6 +45,7 @@ class HomeScreenUiTest {
             billReminderRepository = EmptyBillReminderRepository,
             economicRatesRepository = LoadingEconomicRatesRepository,
             currencyRepository = FakeDashboardCurrencyRepository(),
+            accountRepository = FakeAccountRepository(),
         )
         setContent {
             KptTheme {
@@ -53,6 +55,7 @@ class HomeScreenUiTest {
                     // production where cmp-navigation's ForkBackboneRegistry.homeBody supplies it.
                     homeBody = {
                         HomeDashboard(
+                            onNavigateToAccounts = {},
                             onNavigateToLoans = {},
                             onNavigateToBills = {},
                             onNavigateToRates = {},
@@ -72,5 +75,7 @@ class HomeScreenUiTest {
             }
         }
         onNodeWithTag(TestTags.Home.SCREEN).assertIsDisplayed()
+        // Grid-layouts showcase: the tool tiles lay out in the responsive KptGrid (below the fold).
+        onNodeWithTag(TestTags.Home.TOOLS_GRID).assertExists()
     }
 }

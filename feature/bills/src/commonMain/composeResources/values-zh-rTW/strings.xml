@@ -42,4 +42,11 @@
     <string name="screens_bills_list_mark_paid_cd">標記為已付</string>
     <string name="screens_bills_list_paid_button">已付</string>
     <string name="screens_bills_list_reminders_disabled">提醒已關閉</string>
+    <string name="screens_bills_list_select_cd">選擇帳單</string>
+    <string name="screens_bills_list_select_bill_cd">選擇 %1$s</string>
+    <string name="screens_bills_list_selected_count">已選擇 %1$d 項</string>
+    <string name="screens_bills_list_cancel_selection">取消</string>
+    <string name="screens_bills_list_mark_selected_paid">標記為已付</string>
+    <string name="screens_bills_list_batch_paid_all">已將 %1$d 筆帳單標記為已付</string>
+    <string name="screens_bills_list_batch_paid_partial">已將 %2$d 筆中的 %1$d 筆標記為已付</string>
 </resources>

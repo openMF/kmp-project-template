@@ -14,6 +14,7 @@
     <string name="feature_settings_title">Paramètres</string>
     <string name="feature_settings_loading">Chargement…</string>
     <string name="feature_settings_privacy_policy">Politique de confidentialité</string>
+    <string name="feature_settings_privacy_system_settings">Ouvrir les réglages du système</string>
     <string name="feature_settings_licenses">Licences</string>
     <string name="feature_settings_brand_guidelines">Directives de marque</string>
     <string name="feature_settings_feedback">Commentaires</string>
@@ -75,4 +76,7 @@
     <!-- App lock (KMPPT-106) -->
     <string name="feature_settings_app_lock_row">Verrouillage de l'app</string>
     <string name="feature_settings_app_lock_row_description">Code et déverrouillage biométrique</string>
+    <string name="feature_settings_privacy_integrity_title">Avis de sécurité de l'appareil</string>
+    <string name="feature_settings_privacy_device_compromised">Cet appareil semble rooté ou jailbreaké. Un logiciel extérieur à cette application pourrait lire ce qu'elle stocke ici.</string>
+    <string name="feature_settings_privacy_debugger_attached">Un débogueur est attaché à cette application. Tout ce que vous saisissez peut lui être visible.</string>
 </resources>

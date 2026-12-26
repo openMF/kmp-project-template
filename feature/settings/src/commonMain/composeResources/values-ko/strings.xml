@@ -14,6 +14,7 @@
     <string name="feature_settings_title">설정</string>
     <string name="feature_settings_loading">불러오는 중…</string>
     <string name="feature_settings_privacy_policy">개인정보 처리방침</string>
+    <string name="feature_settings_privacy_system_settings">시스템 설정 열기</string>
     <string name="feature_settings_licenses">라이선스</string>
     <string name="feature_settings_brand_guidelines">브랜드 가이드라인</string>
     <string name="feature_settings_feedback">피드백</string>
@@ -75,4 +76,7 @@
     <!-- App lock (KMPPT-106) -->
     <string name="feature_settings_app_lock_row">앱 잠금</string>
     <string name="feature_settings_app_lock_row_description">비밀번호 및 생체 인식 잠금 해제</string>
+    <string name="feature_settings_privacy_integrity_title">기기 보안 알림</string>
+    <string name="feature_settings_privacy_device_compromised">이 기기는 루팅 또는 탈옥된 것으로 보입니다. 이 앱 외부의 소프트웨어가 여기에 저장된 내용을 읽을 수 있습니다.</string>
+    <string name="feature_settings_privacy_debugger_attached">이 앱에 디버거가 연결되어 있습니다. 입력하는 모든 내용이 디버거에 노출될 수 있습니다.</string>
 </resources>

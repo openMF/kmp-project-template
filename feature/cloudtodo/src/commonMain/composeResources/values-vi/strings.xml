@@ -36,4 +36,11 @@
     <string name="screens_cloudtodo_conflicts_empty_text">Không có xung đột chưa giải quyết.</string>
     <string name="screens_cloudtodo_conflict_accept_server_text">Giữ phiên bản máy chủ</string>
     <string name="screens_cloudtodo_conflict_retry_local_text">Thử lại phiên bản của tôi</string>
+    <string name="screens_cloudtodo_delete_text">Xóa (cục bộ trước)</string>
+    <string name="screens_cloudtodo_outcome_deleted_synced_title">Đã xóa · đã đồng bộ</string>
+    <string name="screens_cloudtodo_outcome_deleted_synced_body">Biến mất ngay khỏi mọi lượt đọc cục bộ; máy chủ đã xác nhận xóa. jsonplaceholder không lưu lại, nên tải lại sẽ đưa dòng demo trở về.</string>
+    <string name="screens_cloudtodo_outcome_deleted_queued_title">Đã xóa · đang chờ</string>
+    <string name="screens_cloudtodo_outcome_deleted_queued_body">Biến mất ngay khỏi mọi lượt đọc cục bộ; lệnh xóa trên mạng được ghi nhận và thử lại khi có kết nối.</string>
+    <string name="screens_cloudtodo_outcome_reload_text">Tải lại từ máy chủ</string>
+    <string name="screens_cloudtodo_my_todos_title">Việc của tôi (theo chủ sở hữu)</string>
 </resources>

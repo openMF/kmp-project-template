@@ -111,7 +111,7 @@ stops two descriptions of one thing from drifting apart._
 
 The app's actual screens. Every module here is **one user-facing capability** — its ViewModel, its
 Compose screens, its navigation graph and its Koin module — and nothing else depends on it. That
-one-way dependency is what makes a feature removable: `scripts/remove-demo.sh` strips the demo
+one-way dependency is what makes a feature removable: `scripts/remove-showcase.sh` strips the demo
 features by deleting these directories and the aggregate regenerates without them.
 
 **Why the modules look repetitive.** Each shipped feature is also the canonical demo of one framework

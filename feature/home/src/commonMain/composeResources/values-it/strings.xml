@@ -60,8 +60,8 @@
     <string name="screens_home_rates_fred_key_missing">Chiave API FRED non configurata</string>
     <string name="screens_home_net_worth_label">Patrimonio netto</string>
     <string name="screens_home_net_worth_empty">Aggiungi conti per vedere il tuo patrimonio netto.</string>
-    <string name="screens_home_net_worth_delta_up">+$%1$s dall\'ultimo aggiornamento</string>
-    <string name="screens_home_net_worth_delta_down">−$%1$s dall\'ultimo aggiornamento</string>
+    <string name="screens_home_net_worth_delta_up">+$%1$s dall'ultimo aggiornamento</string>
+    <string name="screens_home_net_worth_delta_down">−$%1$s dall'ultimo aggiornamento</string>
     <string name="screens_home_net_worth_assets_label">Attività</string>
     <string name="screens_home_net_worth_liabilities_label">Passività</string>
     <string name="screens_home_net_worth_accounts_label">Conti</string>

@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 #
-# remove-demo.sh — strip the kmp-project-template demo showcase, leaving a clean fork.
+# remove-showcase.sh — strip the kmp-project-template demo showcase, leaving a clean fork.
 #
 # Invoked by `scripts/white-label/fork-init.sh --clean`. Convention (showcase-framework-separation epic):
 #   • demo domain code lives under **/demo/** packages,
-#   • demo feature modules are include()d inside a `// demo:begin … // demo:end` block
+#   • demo feature modules are include()d inside a `// showcase:begin … // showcase:end` block
 #     in settings.gradle.kts,
 #   • demo entries in central files (@Database, Koin modules, store registry) are wrapped
-#     in `// demo:begin … // demo:end` markers.
+#     in `// showcase:begin … // showcase:end` markers.
 #
 # Removal = strip every marked block + delete every **/demo/** package + delete the demo
 # feature modules + reset the DB schema to a fresh-fork baseline + swap the demo-coupled
@@ -15,12 +15,12 @@
 #
 # NOTE: feature-name regex accepts [A-Za-z0-9_-]+ (Kotlin-idiomatic include(":feature:PascalCase")
 # + digit-suffixed feature dirs are legal). Regression-tested by
-# tests/fixtures/remove-demo-regex-canary/{red,green}/.
+# tests/fixtures/remove-showcase-regex-canary/{red,green}/.
 #
 # Usage:
-#   remove-demo.sh                 # DRY RUN (default) — report what would change, touch nothing
-#   remove-demo.sh --apply         # actually perform the removal
-#   remove-demo.sh --apply --all   # explicit; --all is the only supported scope today
+#   remove-showcase.sh                 # DRY RUN (default) — report what would change, touch nothing
+#   remove-showcase.sh --apply         # actually perform the removal
+#   remove-showcase.sh --apply --all   # explicit; --all is the only supported scope today
 #
 set -euo pipefail
 
@@ -34,7 +34,7 @@ for arg in "$@"; do
     --dry-run) APPLY=0 ;;
     --no-format) FORMAT=0 ;;         # skip closing spotlessApply (fast iteration)
     --no-regen)  REGEN=0 ;;          # skip the post-strip syncForkConfig (gradle-free callers only)
-    *) echo "remove-demo.sh: unknown arg '$arg'" >&2; exit 2 ;;
+    *) echo "remove-showcase.sh: unknown arg '$arg'" >&2; exit 2 ;;
   esac
 done
 
@@ -46,14 +46,14 @@ MODE=$([ "$APPLY" -eq 1 ] && echo apply || echo dry-run)
 say() { if [ "$APPLY" -eq 1 ]; then echo "  $*"; else echo "  [dry-run] would $*"; fi; }
 
 # ── 1. Demo feature names (parsed from the settings demo-block BEFORE it is stripped) ──
-DEMO_FEATURES=$(awk '/demo:begin/{s=1;next} /demo:end/{s=0} s' settings.gradle.kts \
+DEMO_FEATURES=$(awk '/showcase:begin/{s=1;next} /showcase:end/{s=0} s' settings.gradle.kts \
                   | grep -oE 'feature:[A-Za-z0-9_-]+' | sed 's/feature://' || true)
 
 # ── 1b. TEMPLATE-owned ACCESS-POINT ids (declared, not inferred) ──────────────────────────────────
 #     Every access point carries `owner: fork|template|demo`. Only `demo` is the showcase
 #     ships it and a clean fork must not: the entry AND its `kpt/core/network/<id>/` package go.
 #
-#     This used to be inferred by awk-ing between `# demo:begin`/`# demo:end` in app.yaml, which is
+#     This used to be inferred by awk-ing between `# showcase:begin`/`# showcase:end` in app.yaml, which is
 #     positional and could not express `supabase_data` — its point sat OUTSIDE the fence while its
 #     `api:` sat inside, so the facade survived the strip and needed a second, separate parser. One
 #     declared field per entry replaces both parsers and cannot drift from what it describes.
@@ -74,14 +74,16 @@ DEMO_POINTS=$(awk '
 # the record is the whole point, because `/kmp-project-template-sync` then cannot tell a package the
 # customizer removed on purpose from one that went missing, and "restore it" is right in exactly one
 # of those cases. The rows stay; only their status changes.
-MARKED_FILES=$(grep -rl 'demo:begin' --include='*.kt' --include='*.kts' --include='*.yaml' . 2>/dev/null \
+MARKED_FILES=$(grep -rl 'showcase:begin' --include='*.kt' --include='*.kts' --include='*.yaml' . 2>/dev/null \
   | grep -v '/build/' | grep -v '/product-health/tests/' \
   | grep -v '/module-packages\.yaml$' || true)
 
 # ── 2a. The fork's database lineage — decided BEFORE anything is stripped ─────────────
 #     A ledger recording a migration unit that is neither a declared framework unit
-#     (core/database/migration-units.yaml) nor a `demo-*` unit belongs to a fork that has shipped its
-#     own schema: it has installed users on that version. For such a fork the strip must not touch the
+#     (core/database/migration-units.yaml) nor a showcase unit (`demo-*` legacy, `showcase-*` current)
+#     belongs to a fork that has shipped its own schema: it has installed users on that version. The
+#     `showcase-` prefix is the signal the migration is removable template history even though its CODE
+#     lives in a domain package (core/*/money), not a `demo/` package. For such a fork the strip must not touch the
 #     database lineage at all. It used to: the fence strip (step 3) cut the demo-fenced rows out of the
 #     fork's own ledger, and the package sweep (4b2) deleted the @Entity packages behind tables the
 #     shipped schema still holds — mbs/reels-downloader v15 lost 158 files and syncForkConfig then
@@ -95,7 +97,7 @@ SHIPPED_TABLES=""
 if [ -f "$LEDGER" ]; then
   FORK_UNITS=$(grep -oE 'unit:[[:space:]]*[A-Za-z0-9_-]+' "$LEDGER" | sed 's/.*unit:[[:space:]]*//' \
     | while read -r u; do
-        case "$u" in demo-*) continue ;; esac
+        case "$u" in demo-*|showcase-*) continue ;; esac
         grep -qE "id:[[:space:]]*${u}([[:space:],}]|\$)" core/database/migration-units.yaml 2>/dev/null || echo "$u"
       done | paste -sd' ' - || true)
 fi
@@ -106,11 +108,11 @@ if [ -n "$FORK_UNITS" ]; then
     | sed 's/.*"\([^"]*\)"$/\1/' | sort -u | paste -sd' ' - || true)
 fi
 
-echo "remove-demo ($MODE): demo features = ${DEMO_FEATURES//$'\n'/ }"
-echo "remove-demo ($MODE): demo access points = ${DEMO_POINTS//$'\n'/ }"
+echo "remove-showcase ($MODE): demo features = ${DEMO_FEATURES//$'\n'/ }"
+echo "remove-showcase ($MODE): demo access points = ${DEMO_POINTS//$'\n'/ }"
 
 # ── 2b. Per-module package + file declarations — READ BEFORE THE FENCE STRIP ───────────
-#     These live inside `# demo:begin … # demo:end` fences in app-profile, and step 3 below deletes
+#     These live inside `# showcase:begin … # showcase:end` fences in app-profile, and step 3 below deletes
 #     fenced blocks. Reading them afterwards therefore finds NOTHING: in --apply the module-package
 #     sweep silently deleted zero packages while still printing its heading, so a "clean" fork kept
 #     every demo store and entity. (Dry-run looked correct precisely because it mutates nothing.)
@@ -134,7 +136,7 @@ TEMPLATE_MODULE_PKGS=$(for f in core/*/module-packages.yaml; do
 done)
 
 # EVERY declared row (id + owner), captured for the SAME reason TEMPLATE_MODULE_PKGS is: the demo
-# rows live inside a `# demo:begin/end` fence that the fence strip removes, so reading these files
+# rows live inside a `# showcase:begin/end` fence that the fence strip removes, so reading these files
 # after it runs finds only the kept packages and the ledger would report zero removals.
 ALL_MODULE_PKGS=$(for f in core/*/module-packages.yaml; do
   [ -f "$f" ] || continue
@@ -164,17 +166,17 @@ TEMPLATE_MODULE_FILES=$(for pair in database:database data:data model:model core
   ' app-profile/app.yaml 2>/dev/null || true
 done)
 
-# ── 3. Strip every `// demo:begin … // demo:end` block ────────────────────────────────
+# ── 3. Strip every `// showcase:begin … // showcase:end` block ────────────────────────────────
 # A demo-fenced secrets/LAYOUT.yaml row has a committed secrets/sample/<rel> fake; read the rels before
 # the fence goes, or the fork keeps an orphan sample for a secret it no longer declares.
-DEMO_SAMPLES=$(awk '/demo:begin/{s=1} /demo:end/{s=0} s && /^[[:space:]]*rel:/{sub(/.*rel:[[:space:]]*/,""); sub(/[[:space:]].*$/,""); print}' \
+DEMO_SAMPLES=$(awk '/showcase:begin/{s=1} /showcase:end/{s=0} s && /^[[:space:]]*rel:/{sub(/.*rel:[[:space:]]*/,""); sub(/[[:space:]].*$/,""); print}' \
   secrets/LAYOUT.yaml 2>/dev/null || true)
 echo "strip marked blocks:"
 while IFS= read -r f; do
   [ -z "$f" ] && continue
   say "strip demo blocks in ${f#./}"
   if [ "$APPLY" -eq 1 ]; then
-    awk '/demo:begin/{skip=1} /demo:end/{skip=0; next} !skip' "$f" > "$f.tmp" && mv "$f.tmp" "$f"
+    awk '/showcase:begin/{skip=1} /showcase:end/{skip=0; next} !skip' "$f" > "$f.tmp" && mv "$f.tmp" "$f"
   fi
 done <<< "$MARKED_FILES"
 while IFS= read -r rel; do
@@ -324,7 +326,7 @@ if [ "$APPLY" -eq 1 ]; then
   # Anchored at line start so the `#   owner: demo …` prose in app.yaml's own contract comment is
   # not counted — an unanchored match would make this assertion unsatisfiable.
   left=$(awk '/^[[:space:]]*owner:[[:space:]]*demo/{c++} END{print c+0}' app-profile/app.yaml)
-  [ "$left" = "0" ] || { echo "remove-demo: FAILED to drop demo access points ($left left)" >&2; exit 1; }
+  [ "$left" = "0" ] || { echo "remove-showcase: FAILED to drop demo access points ($left left)" >&2; exit 1; }
 fi
 
 # ── 5. Delete demo feature modules ────────────────────────────────────────────────────
@@ -365,7 +367,7 @@ elif [ -f "$LEDGER" ]; then
                -e "s/^baseline_units:.*/baseline_units: [${units}]/" "$LEDGER"
     rm -f "$LEDGER.bak"
     grep -q '^version: 1$' "$LEDGER" \
-      || { echo "remove-demo: FAILED to reset $LEDGER version" >&2; exit 1; }
+      || { echo "remove-showcase: FAILED to reset $LEDGER version" >&2; exit 1; }
   fi
 fi
 
@@ -454,7 +456,7 @@ if [ -d "$SCHEMAS" ] && [ -z "$FORK_UNITS" ]; then
     find "$SCHEMAS" -name '*.json' -delete
     left=$(find "$SCHEMAS" -name '*.json' 2>/dev/null | wc -l | tr -d ' ')
     [ "$left" = "0" ] \
-      || { echo "remove-demo: FAILED to drop exported schemas under $SCHEMAS ($left left)" >&2; exit 1; }
+      || { echo "remove-showcase: FAILED to drop exported schemas under $SCHEMAS ($left left)" >&2; exit 1; }
   fi
 fi
 
@@ -474,7 +476,7 @@ if [ "$APPLY" -eq 1 ] && [ "$REGEN" -eq 1 ]; then
   if ./gradlew syncForkConfig --quiet --console=plain; then
     echo "  ✓ generated surfaces re-derived"
   else
-    echo "remove-demo: FAILED to re-derive generated surfaces (./gradlew syncForkConfig)." >&2
+    echo "remove-showcase: FAILED to re-derive generated surfaces (./gradlew syncForkConfig)." >&2
     echo "  The tree still declares demo endpoints in AppAccessPoints/AppUrlTypes and will not be" >&2
     echo "  coherent. Re-run './gradlew syncForkConfig' manually, or pass --no-regen if intentional." >&2
     exit 1
@@ -486,7 +488,7 @@ fi
 # ── 7. Formatter pass to drop the now-unused demo imports left by the block strip ─────
 #     The app shell (home dashboard + nav) needs NO swap: the demo dashboard lives under
 #     feature/home/demo/ (deleted in step 4) and the framework HomeScreen shell + nav files
-#     carry `// demo:begin … // demo:end` blocks (stripped in step 3). The stripped shell —
+#     carry `// showcase:begin … // showcase:end` blocks (stripped in step 3). The stripped shell —
 #     top bar + settings entry point + empty home body — compiles as-is for the fork to fill.
 if [ "$APPLY" -eq 1 ] && [ "$FORMAT" -eq 1 ]; then
   say "run ./gradlew spotlessApply (drops now-unused imports left by the strip)"
@@ -495,4 +497,4 @@ else
   say "spotless SKIPPED (--no-format or dry-run)"
 fi
 
-echo "remove-demo: done ($MODE)."
+echo "remove-showcase: done ($MODE)."

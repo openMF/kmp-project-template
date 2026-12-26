@@ -142,7 +142,7 @@ include(":feature:profile")
 include(":feature:settings")
 include(":feature:onboarding")
 include(":feature:applock")
-// demo:begin — customizer --clean removes these demo feature modules (dirs + these includes)
+// showcase:begin — customizer --clean removes these demo feature modules (dirs + these includes)
 include(":feature:showcase")
 include(":feature:currency-rates")
 include(":feature:emi-calculator")
@@ -158,7 +158,7 @@ include(":feature:watchlist")
 include(":feature:add-to-watchlist")
 include(":feature:alerts")
 include(":feature:cloudtodo")
-// demo:end
+// showcase:end
 
 include(":core-base:firebase")
 include(":core-base:common")

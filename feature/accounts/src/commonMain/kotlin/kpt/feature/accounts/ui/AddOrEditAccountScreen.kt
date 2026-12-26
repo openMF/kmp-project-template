@@ -23,7 +23,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -48,6 +47,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kpt.core.base.store.submit.SubmitState
+import kpt.core.base.ui.submit.SubmitButton
 import kpt.core.designsystem.theme.spacing
 import kpt.core.model.money.AccountKind
 import kpt.feature.accounts.generated.resources.Res
@@ -81,7 +81,6 @@ fun AddOrEditAccountScreen(
 ) {
     val sp = MaterialTheme.spacing.md
     val submitState by viewModel.saveSubmit.state.collectAsStateWithLifecycle()
-    val isSubmitting = submitState is SubmitState.Submitting
 
     LaunchedEffect(submitState) {
         if (submitState is SubmitState.Submitted<*>) onSaved()
@@ -163,9 +162,10 @@ fun AddOrEditAccountScreen(
                         .fillMaxWidth()
                         .testTag(TestTags.AddOrEditAccount.BALANCE),
                 )
-                Button(
+                SubmitButton(
+                    state = submitState,
                     onClick = viewModel::save,
-                    enabled = viewModel.canSave && !isSubmitting,
+                    enabled = viewModel.canSave,
                     modifier = Modifier
                         .fillMaxWidth()
                         .testTag(TestTags.AddOrEditAccount.SAVE),

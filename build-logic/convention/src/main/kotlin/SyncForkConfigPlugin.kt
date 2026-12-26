@@ -1775,7 +1775,7 @@ abstract class SyncForkConfigTask : DefaultTask() {
      * `kpt/core/network/<id>/{api,dto}`.
      *
      * Endpoint code used to live in DOMAIN packages under `demo/` (`demo/economic` held BOTH the fred
-     * and worldbank APIs), which tied it to the demo lifecycle: `remove-demo.sh` deletes every
+     * and worldbank APIs), which tied it to the demo lifecycle: `remove-showcase.sh` deletes every
      * a `demo` package, so a fork's endpoint code could not live beside the template's, and a
      * cleaned fork had nowhere structural to put an API at all. Naming the package for the ACCESS
      * POINT makes the layout a pure projection of app-profile — declare an endpoint, get a package,

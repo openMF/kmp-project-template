@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# demo-strip-fork-lineage-canary — a fork that SHIPPED a schema with the demo tables keeps them.
+# showcase-strip-fork-lineage-canary — a fork that SHIPPED a schema with the demo tables keeps them.
 #
 # A fork whose migration ledger records its own unit (not a framework unit, not demo-*) has installed
 # users on that version. Stripping the demo there used to delete the @Entity packages behind tables
 # the shipped schema still holds, plus the migration specs, and cut the demo-fenced rows out of the
 # fork's own ledger — syncForkConfig then re-appended framework units as new migrations and re-ran
 # them on every installed database (mbs/reels-downloader v15, 2026-11-04). This builds that fork in a
-# sandbox and asserts remove-demo.sh --apply leaves the database lineage alone.
+# sandbox and asserts remove-showcase.sh --apply leaves the database lineage alone.
 set -uo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$HERE/../../../.." && pwd)"
 . "$ROOT/scripts/product-health/lib.sh"
-echo "── demo strip vs a fork's shipped database lineage (remove-demo.sh) ──"
+echo "── demo strip vs a fork's shipped database lineage (remove-showcase.sh) ──"
 if wl_demos_stripped "$ROOT"; then
   echo "   ⊘ skip — this checkout's demo is already stripped; verified on the template"
   exit 0
@@ -25,20 +25,20 @@ bad() { echo "   ❌ $1"; rc=1; }
 
 SB="$(mktemp -d)"; trap 'rm -rf "$SB"' EXIT
 mkdir -p "$SB/scripts" "$SB/app-profile" "$SB/feature" "$SB/$DB" "$SB/$SCHEMA_REL"
-cp "$ROOT/scripts/remove-demo.sh" "$SB/scripts/"
+cp "$ROOT/scripts/remove-showcase.sh" "$SB/scripts/"
 cp "$ROOT/core/database/module-packages.yaml" "$ROOT/core/database/migration-units.yaml" "$SB/core/database/"
 cp -R "$ROOT/$DB/alerts" "$SB/$DB/"
 [ -d "$ROOT/$DB/migrations" ] && cp -R "$ROOT/$DB/migrations" "$SB/$DB/"
 grep -q '@Entity(tableName' -r "$SB/$DB/alerts" || bad "fixture is vacuous — the alerts package carries no @Entity"
 # The fork's ledger: the template's, one version further, with a fork-owned unit and a demo fence.
 { sed 's/^version:.*/version: 14/' "$ROOT/$LEDGER_REL"
-  printf '  # demo:begin\n  - { from: 13, to: 14, unit: fork-app-tables }\n  # demo:end\n'; } > "$SB/$LEDGER_REL"
+  printf '  # showcase:begin\n  - { from: 13, to: 14, unit: fork-app-tables }\n  # showcase:end\n'; } > "$SB/$LEDGER_REL"
 printf '{"database":{"version":14,"entities":[{"tableName":"alerts"}]}}\n' > "$SB/$SCHEMA_REL/14.json"
 printf 'network:\n  access_points: []\norg:\n  name: x\n' > "$SB/app-profile/app.yaml"
-printf '// demo:begin\ninclude(":feature:probe")\n// demo:end\n' > "$SB/settings.gradle.kts"
+printf '// showcase:begin\ninclude(":feature:probe")\n// showcase:end\n' > "$SB/settings.gradle.kts"
 ledger_before="$(shasum "$SB/$LEDGER_REL" | cut -d' ' -f1)"
 
-( cd "$SB" && bash scripts/remove-demo.sh --apply --all --no-format --no-regen ) >/dev/null 2>&1 \
+( cd "$SB" && bash scripts/remove-showcase.sh --apply --all --no-format --no-regen ) >/dev/null 2>&1 \
   && ok "strip completed (exit 0)" || bad "strip FAILED — the assertions below measure a partial strip"
 
 [ -d "$SB/$DB/alerts" ] \

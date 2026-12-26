@@ -23,7 +23,7 @@
 // commonMain source set; it exists by the time this script is applied (after the `kotlin { }` block).
 
 dependencies {
-    // demo:begin — default demo feature set. customizer --clean empties this block for a clean fork;
+    // showcase:begin — default demo feature set. customizer --clean empties this block for a clean fork;
     // a fork replaces these with its own `"commonMainImplementation"(project(":feature:<name>"))` lines.
     "commonMainImplementation"(project(":feature:currency-rates"))
     "commonMainImplementation"(project(":feature:emi-calculator"))
@@ -40,5 +40,5 @@ dependencies {
     "commonMainImplementation"(project(":feature:watchlist"))
     "commonMainImplementation"(project(":feature:add-to-watchlist"))
     "commonMainImplementation"(project(":feature:cloudtodo"))
-    // demo:end
+    // showcase:end
 }

@@ -15,7 +15,7 @@
 | `core-base-utilization.sh` | every public core-base symbol has a CONSUMER, or an owner for the gap. |
 | `core-module-deps.sh` | every core/<mod> build file full-copies, and its fork deps live in a seam. |
 | `core-package-ownership.sh` | declared-package modules stay consistent with the contract. |
-| `demo-strip-coherence.sh` | the POST-`--clean` tree must be coherent, not just the template's. |
+| `showcase-strip-coherence.sh` | the POST-`--clean` tree must be coherent, not just the template's. |
 | `deployment-template-owned.sh` | syncForkConfig never writes fork identity into deployment/. |
 | `deployment-whitelabel.sh` | the white-label boundary between the fork-owned deployment SoT |
 | `feature-layer-boundary.sh` | a feature module consumes capabilities, it never re-implements them. |

@@ -64,4 +64,11 @@ interface AccountRepository {
      * current balance. [recordedAtMs] defaults to now at the call site.
      */
     suspend fun recordBalance(accountId: String, amount: Double, recordedAtMs: Long)
+
+    /**
+     * Move an account's current balance by [delta] (signed: positive raises it, negative lowers it)
+     * without recording a history snapshot. The cross-feature seam the F2 ledger uses when a linked
+     * transaction is added, edited or removed. No-op when [accountId] is absent.
+     */
+    suspend fun adjustBalance(accountId: String, delta: Double, atMs: Long)
 }

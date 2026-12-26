@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# remove-demo-access-points-canary — step 4d deletes the DEMO points and KEEPS template + fork.
+# remove-showcase-access-points-canary — step 4d deletes the DEMO points and KEEPS template + fork.
 #
 # It shipped inverted: the awk dropped `owner: template` while the set feeding step 4c was named
 # TEMPLATE_POINTS but collected `o == "demo"`. So 4c deleted the demo PACKAGES and 4d deleted the
@@ -25,8 +25,8 @@ prog="$(awk "
   in4d && /awk '/  { body = 1; next }
   body && /^  ' /   { exit }
   body             { print }
-" "$ROOT/scripts/remove-demo.sh")"
-[ -n "$prog" ] || { echo "  ✗ could not extract step 4d awk from remove-demo.sh"; exit 1; }
+" "$ROOT/scripts/remove-showcase.sh")"
+[ -n "$prog" ] || { echo "  ✗ could not extract step 4d awk from remove-showcase.sh"; exit 1; }
 
 out="$(mktemp)"; trap 'rm -f "$out"' EXIT
 awk "$prog" "$DIR/app.yaml" > "$out"

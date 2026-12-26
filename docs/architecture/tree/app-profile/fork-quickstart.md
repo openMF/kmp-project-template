@@ -291,19 +291,19 @@ flowing in via [`sync-dirs`](../scripts/white-label/template-sync.md) without ev
   `kpt.core.<module>.demo.<domain>` (e.g. `kpt.core.data.demo.banking`). The
   `**/demo/**` glob is what `--clean` deletes and what `sync-dirs` excludes.
   Framework code **never** references a `demo/` package outside a demo-marked block.
-- **Demo edits in shared/central files are wrapped in `// demo:begin … // demo:end`
+- **Demo edits in shared/central files are wrapped in `// showcase:begin … // showcase:end`
   markers** — in the `@Database`, the Koin modules, the store registry,
   `settings.gradle.kts`, and the home/nav shell. `--clean` strips these blocks and
   leaves the surrounding framework code valid and compiling.
 - **Demo feature modules are `include(...)`d inside the `settings.gradle.kts`
   demo-marked block** — `--clean` deletes both the module directories and their includes.
 
-A CI gate — `scripts/verify-demo-convention.sh`, wired into the **Quality Gate**
+A CI gate — `scripts/verify-showcase-convention.sh`, wired into the **Quality Gate**
 workflow — fails the build on any drift from these rules, so the `--clean` removal
 stays safe as the codebase evolves. Run it locally any time:
 
 ```bash
-bash scripts/verify-demo-convention.sh
+bash scripts/verify-showcase-convention.sh
 ```
 
 ---

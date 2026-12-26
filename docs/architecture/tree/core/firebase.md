@@ -353,7 +353,7 @@ A reminder scheduled from `LoanReminderUseCase`, where no tracker is in scope.
 ```kotlin
 class LoansAnalyticsTracker(
 ```
-`loans` feature tracker — DEMO-SHOWCASE. It is the template's worked example of the per-feature layout: shipped and synced like template code, and deleted by `remove-demo.sh --clean` along with the `feature/loans` module it tracks.
+`loans` feature tracker — DEMO-SHOWCASE. It is the template's worked example of the per-feature layout: shipped and synced like template code, and deleted by `remove-showcase.sh --clean` along with the `feature/loans` module it tracks.
 
 <details><summary>Used in the template — <code>feature/loans/src/commonMain/kotlin/kpt/feature/loans/di/LoansModule.kt:43</code></summary>
 

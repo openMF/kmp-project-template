@@ -21,17 +21,17 @@
 # `from`/`to` edge is a contract with every installed device, and renumbering strands them.
 
 # Effective Room schema version. Owned outright by this fork — the template does not contribute to it.
-version: 14
+version: 15
 
 # Units already folded into this fork's INITIAL schema. A fresh fork is created with the framework
 # tables in their current shape, so it needs no migration for them — it records them here instead.
-# `remove-demo.sh` sets this to every declared unit id when it resets a clean fork to v1.
+# `remove-showcase.sh` sets this to every declared unit id when it resets a clean fork to v1.
 baseline_units: []
 
 # The applied sequence. `unit:` ties a row to its declaration; `from`/`to` are this fork's numbering.
 migrations:
-  # demo:begin — the template showcase's own history. A fresh fork has no installed users to migrate,
-  # so remove-demo.sh drops these AND resets `version` to 1: they move together or Room sees an edge
+  # showcase:begin — the template showcase's own history. A fresh fork has no installed users to migrate,
+  # so remove-showcase.sh drops these AND resets `version` to 1: they move together or Room sees an edge
   # past the database's own version.
   - { from: 3,  to: 4,  unit: framework-fetched-at }
   - { from: 4,  to: 5,  unit: framework-submit-drafts }
@@ -44,5 +44,9 @@ migrations:
   - { from: 11, to: 12, unit: framework-write-conflicts }
   - { from: 12, to: 13, unit: drafts-attempt-count }
   # F1 Money Toolkit — Accounts & net worth: additive CREATE TABLE for money_accounts + money_balance_snapshots.
-  - { from: 13, to: 14, unit: demo-money-accounts }
-  # demo:end
+  # `showcase-` prefix = removable template history (dropped by remove-showcase.sh); the CODE lives in
+  # domain packages (core/*/money), not a `demo/` package. See remove-showcase.sh §2a lineage rule.
+  - { from: 13, to: 14, unit: showcase-money-accounts }
+  # F2 Money Toolkit — Transactions & budgets: additive CREATE TABLE for money_transactions + money_budgets.
+  - { from: 14, to: 15, unit: showcase-money-ledger }
+  # showcase:end

@@ -397,7 +397,7 @@ capabilities:
     symbol: ForkPreferencesRepository
     docs: core/datastore/CONSUMPTION.md
     status: seam
-    reason: "fork-owned; the template ships it empty with the recipe in its KDoc — a demo preference here would be deleted by remove-demo and stranded on a fork's disk"
+    reason: "fork-owned; the template ships it empty with the recipe in its KDoc — a demo preference here would be deleted by remove-showcase and stranded on a fork's disk"
 
   - id: device-scoped-state
     need: "State that belongs to the DEVICE, not the user (app-lock attempts, review prompt timing)"

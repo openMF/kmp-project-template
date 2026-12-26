@@ -17,7 +17,7 @@ import org.koin.dsl.module
 /**
  * THE FORK'S network DI seam. Empty on the neutral template — this is yours to fill.
  *
- * It lives outside any per-endpoint package on purpose, so `scripts/remove-demo.sh` leaves it
+ * It lives outside any per-endpoint package on purpose, so `scripts/remove-showcase.sh` leaves it
  * standing: a fork that runs the customizer (which strips the demo BY DEFAULT — "forking = starting
  * clean") keeps this file and can wire network DI immediately.
  *
@@ -108,13 +108,13 @@ val ForkNetworkModule = module {
         }
     }
 
-    // demo:begin — FRED's key is a request-time @Query param, not client setup, so it cannot be
+    // showcase:begin — FRED's key is a request-time @Query param, not client setup, so it cannot be
     // derived from the access-point declaration the way a base URL or a publishable key can. Fenced, so
-    // `remove-demo.sh` drops it together with the `fred` package and its access point.
+    // `remove-showcase.sh` drops it together with the `fred` package and its access point.
     single<kpt.core.network.fred.config.FredApiConfig> {
         kpt.core.network.fred.config.FredApiConfig(
             apiKey = BuildKonfig.FRED_API_KEY.takeIf { it.isNotBlank() },
         )
     }
-    // demo:end
+    // showcase:end
 }

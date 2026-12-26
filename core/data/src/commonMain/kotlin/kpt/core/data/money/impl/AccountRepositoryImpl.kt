@@ -114,6 +114,12 @@ internal class AccountRepositoryImpl(
         accountsWriteStore.clear(id)
     }
 
+    override suspend fun adjustBalance(accountId: String, delta: Double, atMs: Long) {
+        // Cross-feature seam (F2 ledger): shift the stored balance by a signed delta, no snapshot.
+        val current = accountDao.getById(accountId) ?: return
+        accountDao.updateBalance(id = accountId, amount = current.currentBalance + delta, updatedAtMs = atMs)
+    }
+
     override suspend fun recordBalance(accountId: String, amount: Double, recordedAtMs: Long) {
         // Append an immutable history row, then update the account's current balance.
         balanceSnapshotDao.insert(

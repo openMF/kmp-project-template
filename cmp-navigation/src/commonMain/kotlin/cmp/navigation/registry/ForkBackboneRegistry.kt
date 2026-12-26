@@ -69,7 +69,7 @@ object ForkBackboneRegistry {
      * strips the fenced block below, leaving `{ }` — an empty backbone body for the fork to fill.
      */
     val homeBody: @Composable (NavController) -> Unit = { navController ->
-        // demo:begin — default demo dashboard body. Replace with your fork's home content.
+        // showcase:begin — default demo dashboard body. Replace with your fork's home content.
         HomeDashboard(
             onNavigateToAccounts = { navController.navigateToAccounts() },
             onNavigateToLoans = { navController.navigateToLoans() },
@@ -85,7 +85,7 @@ object ForkBackboneRegistry {
             onNavigateToLoanCalcWizard = { navController.navigateToLoanCalcWizard() },
             onNavigateToCrypto = { navController.navigateToCrypto() },
         )
-        // demo:end
+        // showcase:end
     }
 
     /**
@@ -96,7 +96,7 @@ object ForkBackboneRegistry {
      * strips the fenced block, leaving `{ }` for the fork to fill (mirrors `homeBody`). WS01 / AC7.
      */
     val settingsBody: @Composable (NavController) -> Unit = { navController ->
-        // demo:begin — default demo settings body. Replace with your fork's settings content.
+        // showcase:begin — default demo settings body. Replace with your fork's settings content.
         val reviewManager = koinInject<AppReviewManager>()
         val promptStore = koinInject<AppReviewPromptStore>()
         val scope = rememberCoroutineScope()
@@ -129,7 +129,7 @@ object ForkBackboneRegistry {
                 null
             },
         )
-        // demo:end
+        // showcase:end
     }
 
     /**
@@ -139,9 +139,9 @@ object ForkBackboneRegistry {
      * `homeBody`). WS01 / AC7.
      */
     val profileBody: @Composable (NavController) -> Unit = { _ ->
-        // demo:begin — default demo profile body. Replace with your fork's profile content.
+        // showcase:begin — default demo profile body. Replace with your fork's profile content.
         ProfileDemoBody()
-        // demo:end
+        // showcase:end
     }
 
     /**

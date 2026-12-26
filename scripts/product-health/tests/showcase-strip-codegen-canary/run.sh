@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
-# run.sh — the generated API bindings must SURVIVE `remove-demo.sh` and be left coherent.
+# run.sh — the generated API bindings must SURVIVE `remove-showcase.sh` and be left coherent.
 #
 # GeneratedApiBindings.kt is derived from the FORK's app-profile, so it is not demo content — but it
-# used to live under `core/network/.../demo/di/`, and remove-demo.sh deletes every `**/demo/**`
+# used to live under `core/network/.../demo/di/`, and remove-showcase.sh deletes every `**/demo/**`
 # package outright. That combination was silently destructive: `fork-init.sh` strips the demo BY
 # DEFAULT ("forking = starting clean"), so a fork lost the generated file, and the generator's
 # `if (!dir.isDirectory) return` guard then made every later syncForkConfig a NO-OP. A fork could
 # declare an endpoint forever and never get a binding, with nothing reporting it.
 #
 # Moving the file to `di/` fixed that but created the opposite hazard: it survived while the demo API
-# classes it bound were deleted, so remove-demo.sh had to reset it to its empty-module form. Neither
+# classes it bound were deleted, so remove-showcase.sh had to reset it to its empty-module form. Neither
 # hazard exists any more: the binding is declared by `@ApiBinding` ON the API class and generated
 # into build/, so deleting an endpoint package deletes its declaration and there is no committed
-# output to strand. remove-demo.sh still strips the fenced demo access points from app-profile, so a
+# output to strand. remove-showcase.sh still strips the fenced demo access points from app-profile, so a
 # cleaned fork stops DECLARING endpoints it no longer has.
 #
 # `AppDatabase.kt` USED to carry the same hazard, and no longer can. Its entities/DAOs/converters
@@ -37,7 +37,7 @@ ROOT="$(cd "$HERE/../../../.." && pwd)"
 # shellcheck source=../../lib.sh
 . "$ROOT/scripts/product-health/lib.sh"
 if wl_demos_stripped "$ROOT"; then
-  echo "── demo strip vs generated bindings (remove-demo.sh) ──"
+  echo "── demo strip vs generated bindings (remove-showcase.sh) ──"
   echo "   ⊘ skip — this checkout's demo is already stripped; the strip is verified on the template"
   exit 0
 fi
@@ -52,7 +52,7 @@ bad() { echo "   ❌ $1"; rc=1; }
 
 SB="$(mktemp -d)"; trap 'rm -rf "$SB"' EXIT
 mkdir -p "$SB/scripts" "$SB/app-profile" "$SB/feature" "$SB/$NET_PKGS"
-cp "$ROOT/scripts/remove-demo.sh" "$SB/scripts/"
+cp "$ROOT/scripts/remove-showcase.sh" "$SB/scripts/"
 # Package lifecycle now lives in core/<module>/module-packages.yaml, which the sweep reads directly.
 # Without these the sweep finds nothing to delete and the canary would assert against a strip that
 # examined an empty list — a vacuous green of exactly the kind CI-1 exists to prevent.
@@ -79,10 +79,10 @@ cp "$ROOT/$SCHEMA_REL"/*.json "$SB/$SCHEMA_REL/" 2>/dev/null || true
 # app.yaml needs BOTH the network block and the database block for this fixture.
 sed -n '/^network:/,/^org:/p' "$ROOT/app-profile/app.yaml"  > "$SB/app-profile/app.yaml"
 sed -n '/^database:/,/^org:/p' "$ROOT/app-profile/app.yaml" >> "$SB/app-profile/app.yaml"
-printf '// demo:begin\ninclude(":feature:probe")\n// demo:end\n' > "$SB/settings.gradle.kts"
+printf '// showcase:begin\ninclude(":feature:probe")\n// showcase:end\n' > "$SB/settings.gradle.kts"
 
 # A declared `owner: template` module package must actually be DELETED by --apply. The declarations
-# live inside `# demo:begin … # demo:end` fences, and the fence strip runs BEFORE the package sweep,
+# live inside `# showcase:begin … # showcase:end` fences, and the fence strip runs BEFORE the package sweep,
 # so reading them at sweep time found nothing: --apply printed its heading, deleted ZERO packages and
 # exited 0, leaving every demo store and entity in a supposedly clean fork. Dry-run looked right
 # precisely because it mutates nothing, which is why this needs an --apply assertion.
@@ -90,7 +90,7 @@ PKG_PROBE="core/database/src/commonMain/kotlin/kpt/core/database/alerts"
 mkdir -p "$SB/$PKG_PROBE"
 printf 'package kpt.core.database.alerts\n' > "$SB/$PKG_PROBE/Probe.kt"
 
-echo "── demo strip vs generated bindings (remove-demo.sh) ──"
+echo "── demo strip vs generated bindings (remove-showcase.sh) ──"
 before_pts="$(grep -cE '^    - id:' "$SB/app-profile/app.yaml")"
 before_bind="$(grep -rl '@ApiBinding' "$SB/$NET_PKGS" 2>/dev/null | wc -l | tr -d ' ')"
 before_ent="$(grep -rl '@DbEntity' "$SB/$DB_PKGS" 2>/dev/null | wc -l | tr -d ' ')"
@@ -103,7 +103,7 @@ before_schema="$(find "$SB/$SCHEMA_REL" -name '*.json' 2>/dev/null | wc -l | tr 
 # it cannot re-derive. Its exit code is checked — it was not, and every green this canary reported
 # after the regen step was added came from a strip that had exited 1 partway through. The assertions
 # still held only because steps 1-4 run BEFORE the regen step, which is luck, not verification.
-if ( cd "$SB" && bash scripts/remove-demo.sh --apply --all --no-format --no-regen ) >/dev/null 2>&1; then
+if ( cd "$SB" && bash scripts/remove-showcase.sh --apply --all --no-format --no-regen ) >/dev/null 2>&1; then
   ok "strip completed (exit 0)"
 else
   bad "strip FAILED — every assertion below is measuring a partially-stripped tree"
@@ -172,14 +172,16 @@ infra_e="$(grep -cE '^  - kpt\.core\.base\.database' "$SB/$INFRA_SCHEMA_REL" 2>/
 
 ver="$(grep -oE '^version:[[:space:]]*[0-9]+' "$SB/$LEDGER_REL" 2>/dev/null | grep -oE '[0-9]+')"
 # The sandbox ledger is the running repo's own. A FORK whose ledger records its own migration units
-# (neither a declared framework unit nor demo-*) has installed users on that version, and remove-demo.sh
-# deliberately KEEPS its ledger + schema JSONs (FORK_UNITS). Asserting the fresh-fork reset there failed
-# every such fork for doing the right thing — so assert the branch the ledger actually calls for.
+# (neither a declared framework unit nor a showcase unit: `demo-*` legacy / `showcase-*` current) has
+# installed users on that version, and remove-showcase.sh deliberately KEEPS its ledger + schema JSONs
+# (FORK_UNITS). This classifier MIRRORS remove-showcase.sh §2a — keep the two in lockstep. Asserting the
+# fresh-fork reset there failed every such fork for doing the right thing — so assert the branch the
+# ledger actually calls for.
 fork_units=""
 if [ -f "$ROOT/$LEDGER_REL" ]; then
   fork_units="$(grep -oE 'unit:[[:space:]]*[A-Za-z0-9_-]+' "$ROOT/$LEDGER_REL" | sed 's/.*unit:[[:space:]]*//' \
     | while read -r u; do
-        case "$u" in demo-*) continue ;; esac
+        case "$u" in demo-*|showcase-*) continue ;; esac
         grep -qE "id:[[:space:]]*${u}([[:space:],}]|\$)" "$ROOT/core/database/migration-units.yaml" 2>/dev/null || echo "$u"
       done | paste -sd' ' - || true)"
 fi

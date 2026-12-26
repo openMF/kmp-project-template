@@ -60,7 +60,7 @@ accounts: none                             # none | optional | required
 # play:      Play Data safety data-type and purpose ids (see data-safety.csv)
 # apple:     App Store privacy data types
 categories:
-  # demo:begin — the showcase's own data; remove-demo.sh strips it with the demo features
+  # showcase:begin — the showcase's own data; remove-showcase.sh strips it with the demo features
   - id: user-entries
     name: Loans, bills and reminders you enter
     examples: loan amounts, interest rates, due dates, bill names and reminder times
@@ -70,7 +70,7 @@ categories:
     basis: not_applicable
     retention: Until you delete it, clear the app's data or uninstall the app
 
-  # demo:end
+  # showcase:end
 
   - id: preferences
     name: Settings and preferences
@@ -140,7 +140,7 @@ services:
     sends: No personal data; the service sees your IP address
     privacy_url: https://supabase.com/privacy
     location: United States
-  # demo:begin — public APIs the demo features call; remove-demo.sh strips these with their access points
+  # showcase:begin — public APIs the demo features call; remove-showcase.sh strips these with their access points
   - id: frankfurter
     access_point: frankfurter
     name: Frankfurter (frankfurter.dev)
@@ -177,7 +177,7 @@ services:
     used_for: Demo data for the offline-edit showcase
     sends: No personal data (edits are demo values and are not stored by the service); the service sees your IP address
     privacy_url: https://jsonplaceholder.typicode.com
-  # demo:end
+  # showcase:end
   - id: firebase
     name: Google Firebase
     used_for: Usage analytics and crash reports, only if you switch them on

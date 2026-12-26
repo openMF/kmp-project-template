@@ -25,10 +25,10 @@
 scripts/
 ├── ruby-exec.sh                    the ONE way this repo reaches Ruby/Bundler
 ├── customization-surface.sh        reader + validator for customization-surface.yaml
-├── remove-demo.sh                  strip the demo showcase, leaving a clean fork
+├── remove-showcase.sh                  strip the demo showcase, leaving a clean fork
 ├── deployment-manifest-validate.sh validate the deploy-target ownership split
 ├── configure-release-environments.sh  create + protect the GitHub Environments releases bind to
-├── verify-demo-convention.sh       static gate for the demo⇄framework separation convention
+├── verify-showcase-convention.sh       static gate for the demo⇄framework separation convention
 ├── verify-2-4-0.sh                 per-target main+test compile matrix for Kotlin 2.4.0
 │
 ├── white-label/    the white-label lifecycle (see white-label/README.md)
@@ -159,10 +159,10 @@ from sync.
 | Script | Purpose |
 |---|---|
 | `customization-surface.sh` | reader + validator for `customization-surface.yaml` — `resolve <path>` prints a path's owner; `--verify` fails on a rule matching zero real paths |
-| `remove-demo.sh` | strip the demo showcase, leaving a clean fork |
+| `remove-showcase.sh` | strip the demo showcase, leaving a clean fork |
 | `deployment-manifest-validate.sh` | validate the deploy-target ownership split (E1 / D-1) |
 | `configure-release-environments.sh` | create + protect the GitHub Environments the release pipeline binds to, so store stages pause for manual approval. Run once per dispatching repo |
-| `verify-demo-convention.sh` | static gate for the demo⇄framework separation convention |
+| `verify-showcase-convention.sh` | static gate for the demo⇄framework separation convention |
 | `verify-2-4-0.sh` | per-target main+test compile matrix for the Kotlin 2.4.0 upgrade |
 | `_shared/fork-props.sh` | the ONE bash reader of `gradle/fork.properties` |
 
@@ -205,7 +205,7 @@ TEMPLATE_SELF_BUILD=1 bash scripts/product-health/product-health.sh
 scripts/ios/verify_ios_deployment.sh
 
 # strip the demo showcase
-scripts/remove-demo.sh --apply
+scripts/remove-showcase.sh --apply
 ```
 
 ---

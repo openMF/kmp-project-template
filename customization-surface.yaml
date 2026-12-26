@@ -58,7 +58,7 @@ rules:
   # rule below claims 280 strings.xml across the 14 DEMO feature modules (loans, bills, rates, …),
   # while everything else in those same modules — their Kotlin, their build.gradle.kts — resolves
   # `fork`. One module, two answers, and the strings half was never reachable anyway: demo modules are
-  # NOT in SYNC_DIRS (only the home/profile/settings BACKBONE is) and `remove-demo.sh --clean` deletes
+  # NOT in SYNC_DIRS (only the home/profile/settings BACKBONE is) and `remove-showcase.sh --clean` deletes
   # them outright. So the contract promised to sync 280 files the engine cannot fetch and the
   # customizer will delete.
   #
@@ -357,7 +357,7 @@ rules:
   - glob: "core/store/**/di/KptStoreModule.kt"
     owner: template
   # core/store demo showcases — the DISTINCT `demo-showcase` class: template-SHIPPED, demo-only,
-  # updatable on sync, and deleted by `remove-demo.sh --clean` per their `owner: template` row in
+  # updatable on sync, and deleted by `remove-showcase.sh --clean` per their `owner: template` row in
   # app-profile/app.yaml#core_store.packages[]. Listed explicitly because the packages moved out of
   # `demo/` (an earlier revision removed globs like `core/store/economic/**` as dead — they matched
   # nothing while the stores sat under demo/; the move makes them live again, and demo-showcase is
@@ -406,7 +406,7 @@ rules:
   # the API types into `build/generated/ksp/`. It was `owner: fork` while syncForkConfig wrote it
   # into committed source, because it was generated from the FORK's app-profile and a sync would
   # otherwise have blind-copied the template's bindings over a fork's. (It deliberately did NOT live
-  # under demo/: remove-demo.sh deletes every `**/demo/**` package, which silently killed the codegen
+  # under demo/: remove-showcase.sh deletes every `**/demo/**` package, which silently killed the codegen
   # for any cleaned fork.)
   - glob: "**/demo/**"
     owner: demo-showcase
@@ -420,7 +420,7 @@ rules:
   - glob: "**/core/datastore/**/ForkPreferencesRepositoryImpl.kt"
     owner: fork
   # Fork DI seams — `di/Fork<X>Module.kt` is the "yours to fill" per-layer seam (network, store,
-  # data, database). WLS-1..4 keep it alive through `remove-demo.sh`; ownership is what keeps it alive
+  # data, database). WLS-1..4 keep it alive through `remove-showcase.sh`; ownership is what keeps it alive
   # through a SYNC. As owner:template the template's EMPTY seam blind-copies over a fork's filled-in
   # one on every sync — the same silent-loss class as AndroidManifest, and it defeats the entire point
   # of the seam. Symmetric with `cmp-shared/**/ForkWorkerDeclarations.kt` above. Enforced by WLS-5
@@ -710,7 +710,7 @@ rules:
   # CROSS-CUTTING halves, `config/analytics/` and `config/crashlytics/` — session, navigation,
   # network, sync, crash breadcrumbs — neither of which knows about any feature.
   # A FEATURE's tracking is its own top-level package (`loans/`), a sibling of `config/` rather than
-  # anything inside it, so `remove-demo.sh` strips a feature as one plain directory and `config/`
+  # anything inside it, so `remove-showcase.sh` strips a feature as one plain directory and `config/`
   # never contains demo code. A fork's own feature package is undeclared and falls to the module
   # catch-all below (`fork`), so adding `payments/` needs no rule and no row. `loans/` is the
   # template's showcase of that layout, hence demo-showcase: shipped, synced, deleted by `--clean`.
@@ -852,7 +852,7 @@ rules:
   - glob: "core/model/**/kpt/core/model/user/**"
     owner: template
   # The showcase's models — the DISTINCT `demo-showcase` class: template-SHIPPED, updated on sync,
-  # and deleted by `remove-demo.sh` per their `owner: template` row in app-profile#model.packages[].
+  # and deleted by `remove-showcase.sh` per their `owner: template` row in app-profile#model.packages[].
   # Listed per package because they no longer live under `demo/`: the module moved onto the same
   # declared-package model as core/store and core/database, so a directory name is no longer what
   # decides the lifecycle. Without these rows they would fall to the `core/**` blanket and resolve

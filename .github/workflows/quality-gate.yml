@@ -28,7 +28,7 @@ jobs:
       # Pure bash + grep + find — no Java/Gradle. Fails on any demo⇄framework
       # separation drift so `scripts/white-label/customize.sh --clean` stays a safe, source-valid removal.
       - name: Verify demo⇄framework separation convention
-        run: bash scripts/verify-demo-convention.sh
+        run: bash scripts/verify-showcase-convention.sh
       # Product health — reads gradle/fork.properties (the project-level single source of truth) and
       # runs every scripts/product-health/checks/*.sh: fork-identity (FAILs a fork still on the template's
       # openMF/Mifos signing+org identity — Apple 90288) + appid-consistency (FAILs if fork.properties

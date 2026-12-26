@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# checks/demo-strip-coherence.sh — the POST-`--clean` tree must be coherent, not just the template's.
+# checks/showcase-strip-coherence.sh — the POST-`--clean` tree must be coherent, not just the template's.
 #
 # Every other gate in this repo audits the tree as the TEMPLATE ships it. None of them audits the
-# tree a fork actually gets, which is the tree AFTER `scripts/remove-demo.sh --apply` (fork-init.sh
+# tree a fork actually gets, which is the tree AFTER `scripts/remove-showcase.sh --apply` (fork-init.sh
 # strips the demo BY DEFAULT — "forking = starting clean"). That blind spot is not theoretical: the
 # E1/C7 relocation moved AppDatabase's demo entities/DAOs/migrations out of `demo:`-fenced blocks and
 # into app-profile-driven `gen-*` codegen regions, which left a cleaned fork holding entities that
@@ -14,7 +14,7 @@
 #   DSC-1  the strip completes (non-zero exit is itself the failure)
 #   DSC-2  no surviving source references a deleted `**/demo/**` package
 #   DSC-3  no surviving source references a deleted demo FEATURE module
-#   DSC-4  no `demo:begin` fence survives outside test fixtures (the strip missed a file)
+#   DSC-4  no `showcase:begin` fence survives outside test fixtures (the strip missed a file)
 #   DSC-6  no surviving import names a `kpt.core.network.<pkg>` package that no longer exists —
 #          endpoint code lives in a package per ACCESS POINT now, and the strip deletes the packages
 #          of `owner: template` points. DSC-2 only knows the `demo` naming, so it is blind to this:
@@ -22,7 +22,7 @@
 #          would have broken :core:network:commonTest on every cleaned fork.
 #   DSC-5  every syncForkConfig-generated surface agrees with the STRIPPED app-profile — the strip
 #          removes DECLARATIONS, and the generated output is committed source that must be re-derived
-#          from what survives. fork-init.sh runs syncForkConfig BEFORE remove-demo (wrong side), so a
+#          from what survives. fork-init.sh runs syncForkConfig BEFORE remove-showcase (wrong side), so a
 #          cleaned fork shipped AppAccessPoints/AppUrlTypes listing 5 endpoints app.yaml no longer had.
 #
 # Static only — no Gradle. A dangling reference to a deleted class is an unresolved-reference compile
@@ -30,13 +30,13 @@
 #
 # exit 0 PASS / 1 FAIL.
 set -uo pipefail
-: "${HEALTH_ROOT:?demo-strip-coherence: HEALTH_ROOT not set (run via product-health.sh)}"
-STRIP="${DSC_STRIP:-$HEALTH_ROOT/scripts/remove-demo.sh}"
+: "${HEALTH_ROOT:?showcase-strip-coherence: HEALTH_ROOT not set (run via product-health.sh)}"
+STRIP="${DSC_STRIP:-$HEALTH_ROOT/scripts/remove-showcase.sh}"
 rc=0
 ok()  { echo "   ✅ $1"; }
 bad() { echo "   ❌ $1"; rc=1; }
 
-[ -f "$STRIP" ] || { echo "no scripts/remove-demo.sh — nothing to audit (ok)"; exit 0; }
+[ -f "$STRIP" ] || { echo "no scripts/remove-showcase.sh — nothing to audit (ok)"; exit 0; }
 command -v git >/dev/null 2>&1 || { echo "git unavailable — cannot sandbox the tree"; exit 1; }
 
 SB="$(mktemp -d)"; trap 'rm -rf "$SB"' EXIT
@@ -48,18 +48,18 @@ SB="$(mktemp -d)"; trap 'rm -rf "$SB"' EXIT
 # (a Supabase test outside its endpoint package) because the whole restructure was uncommitted.
 # build/ output and untracked scratch are still excluded: a fork receives tracked files.
 ( cd "$HEALTH_ROOT" && git ls-files -z 2>/dev/null | tar --null -T - -cf - 2>/dev/null ) | tar -x -C "$SB" 2>/dev/null
-[ -f "$SB/scripts/remove-demo.sh" ] || { echo "⚠️  could not sandbox tracked tree (shallow/empty repo?) — skipped"; exit 0; }
+[ -f "$SB/scripts/remove-showcase.sh" ] || { echo "⚠️  could not sandbox tracked tree (shallow/empty repo?) — skipped"; exit 0; }
 # Audit the WORKING-TREE strip script, not HEAD's — that is what the next fork will run.
-cp "$STRIP" "$SB/scripts/remove-demo.sh"
+cp "$STRIP" "$SB/scripts/remove-showcase.sh"
 
 # Demo feature names come from the settings fence, before it is stripped.
-DEMO_FEATURES="$(awk '/demo:begin/{s=1;next} /demo:end/{s=0} s' "$SB/settings.gradle.kts" 2>/dev/null \
+DEMO_FEATURES="$(awk '/showcase:begin/{s=1;next} /showcase:end/{s=0} s' "$SB/settings.gradle.kts" 2>/dev/null \
   | grep -oE 'feature:[A-Za-z0-9_-]+' | sed 's/feature://' || true)"
 
-echo "── post-strip coherence (remove-demo.sh --apply) ──"
+echo "── post-strip coherence (remove-showcase.sh --apply) ──"
 # --no-regen keeps this check gradle-free and seconds-long; DSC-5 then asserts the coherence the
 # regen is responsible for, so skipping it here cannot hide the defect it exists to catch.
-if ( cd "$SB" && bash scripts/remove-demo.sh --apply --all --no-format --no-regen ) >/dev/null 2>&1; then
+if ( cd "$SB" && bash scripts/remove-showcase.sh --apply --all --no-format --no-regen ) >/dev/null 2>&1; then
   ok "DSC-1 strip completed"
 else
   bad "DSC-1 strip FAILED — a cleaned fork cannot even be produced"; exit 1
@@ -110,7 +110,7 @@ if [ -n "$DEMO_FEATURES" ]; then
 fi
 
 # DSC-4 — a surviving fence means the strip skipped a file it was supposed to process.
-fences="$(grep -rl 'demo:begin' "$SB" --include='*.kt' --include='*.kts' --include='*.yaml' 2>/dev/null \
+fences="$(grep -rl 'showcase:begin' "$SB" --include='*.kt' --include='*.kts' --include='*.yaml' 2>/dev/null \
   | grep -v '/build/' | grep -v '/product-health/tests/' | grep -v '/module-packages\.yaml$' | sed "s#^$SB/##" || true)"
 if [ -z "$fences" ]; then
   ok "DSC-4 no demo fence survives outside test fixtures"
@@ -149,7 +149,7 @@ fi
 
 # DSC-5 — the strip must OWN post-strip regeneration; without it the generated surfaces keep the
 # demo entries app-profile no longer declares (NAP-1/NAP-3 red on every cleaned fork).
-if grep -q 'syncForkConfig' "$SB/scripts/remove-demo.sh"; then
+if grep -q 'syncForkConfig' "$SB/scripts/remove-showcase.sh"; then
   ok "DSC-5 the strip re-derives generated surfaces from the stripped app-profile"
 else
   bad "DSC-5 the strip never re-derives generated surfaces — AppAccessPoints/AppUrlTypes will keep"
@@ -157,5 +157,5 @@ else
   echo "        the strip, which is the wrong side of it)"
 fi
 
-[ "$rc" = "0" ] || { echo "     → a fork gets THIS tree; fix remove-demo.sh (or the codegen it must undo)."; exit 1; }
+[ "$rc" = "0" ] || { echo "     → a fork gets THIS tree; fix remove-showcase.sh (or the codegen it must undo)."; exit 1; }
 echo "post-strip coherence: cleaned fork has no dangling demo reference and no surviving fence"

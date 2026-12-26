@@ -20,7 +20,7 @@ import org.jetbrains.compose.resources.StringResource
 /**
  * The B7 Interest Rates tab — the template's showcase of `@FeatureTab`: a feature declares its own
  * bottom-nav tab HERE and `:cmp-navigation:generateFeatureTabs` folds it into `ForkTabRegistry.extraTabs`;
- * no file in the app shell is edited. `remove-demo.sh` deletes this module and the tab goes with it.
+ * no file in the app shell is edited. `remove-showcase.sh` deletes this module and the tab goes with it.
  *
  * [inlineTab] is `false`: tapping it pushes [RatesGraphRoute] on the OUTER graph (full-screen, bar
  * hidden, back returns to the previous tab). That is the variant that needs NO inner-NavHost

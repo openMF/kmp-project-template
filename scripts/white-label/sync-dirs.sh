@@ -332,24 +332,24 @@ migrate_base() {
 # A sync restores whatever the template ships, so two things must be redone after EVERY sync, or the
 # fork does not build (measured 2026-11-03 on mifos-x-field-officer-app: template demo code back in
 # sync/DataSyncWorker.kt, and the template's sample access points over the fork's generated ones):
-#   1. the demo strip — `scripts/remove-demo.sh --apply`, ONLY when the fork stripped its demo, which
+#   1. the demo strip — `scripts/remove-showcase.sh --apply`, ONLY when the fork stripped its demo, which
 #      it records as `status: removed` rows in its own app-profile/package-ledger.yaml (a fork that
 #      keeps the demo is left alone); it keeps the fork's database lineage
 #   2. `./gradlew syncForkConfig` — every app-profile projection (access points, BuildKonfig fields,
 #      identity, icons) regenerated from the fork's app-profile/
 # Either failing stops the sync before it commits: the tree would not be the fork's.
 # Under --only the strip is SKIPPED: it sweeps the whole fork, not the synced items, and it runs the fork's
-# own scripts/remove-demo.sh — stale unless `scripts` was synced. On one fork, `--only deployment`
+# own scripts/remove-showcase.sh — stale unless `scripts` was synced. On one fork, `--only deployment`
 # (2026-11-14) ran a pre-lineage-guard copy and deleted 153 files, incl. the entities and migration spec of
 # tables its live v15 database still held. A full sync (or --post-sync) re-applies the strip.
 post_sync_fork_steps() {
     if [ -n "$ONLY_ITEMS" ]; then
         print_warning "--only: demo strip skipped (it sweeps the whole fork); a full sync re-applies it"
     elif [ -f app-profile/package-ledger.yaml ] && grep -q 'status: removed' app-profile/package-ledger.yaml \
-       && [ -f scripts/remove-demo.sh ]; then
+       && [ -f scripts/remove-showcase.sh ]; then
         print_step "Re-applying the fork's demo strip (app-profile/package-ledger.yaml records it)"
-        bash scripts/remove-demo.sh --apply --no-format --no-regen >/dev/null \
-            || handle_error "remove-demo.sh failed after the sync — the tree still carries template demo code"
+        bash scripts/remove-showcase.sh --apply --no-format --no-regen >/dev/null \
+            || handle_error "remove-showcase.sh failed after the sync — the tree still carries template demo code"
         # The strip cuts demo blocks but leaves the imports they used; --no-format skips the slow Gradle
         # spotlessApply, so restore the formatting here with the fast conform tool. Its rc also carries
         # Detekt findings, which are the hooks' and CI's to report, not this step's.

@@ -14,7 +14,7 @@ schema_version: "1.0"
 #
 # ── SECTIONS ─────────────────────────────────────────────────────────────────
 #   demo:      template SHOWCASE modules. `include()`d inside the demo begin/end marker fence
-#              in settings.gradle.kts, so `scripts/remove-demo.sh` deletes the whole directory. The
+#              in settings.gradle.kts, so `scripts/remove-showcase.sh` deletes the whole directory. The
 #              ROW SURVIVES with `status: removed` — that record is what lets
 #              `/kmp-project-template-sync` tell "stripped on purpose" from "went missing".
 #   template:  template-authored code a clean fork keeps AND a sync full-copies. Nothing in this
@@ -24,7 +24,7 @@ schema_version: "1.0"
 #
 # ── FIELDS ───────────────────────────────────────────────────────────────────
 #   id:        the directory under `feature/<id>/`.
-#   status:    DERIVED FROM DISK, never hand-maintained. `remove-demo.sh --apply` rewrites it.
+#   status:    DERIVED FROM DISK, never hand-maintained. `remove-showcase.sh --apply` rewrites it.
 #                exists | removed (a demo row the customizer deleted) | missing (real drift)
 #
 # ── HOW TO UPDATE ────────────────────────────────────────────────────────────
@@ -38,7 +38,7 @@ schema_version: "1.0"
 directory: feature
 
 
-# Deleted wholesale by `remove-demo.sh`; the row survives with `status: removed`.
+# Deleted wholesale by `remove-showcase.sh`; the row survives with `status: removed`.
 demo:
   - { id: add-to-watchlist, status: exists }
   - { id: alerts,           status: exists }

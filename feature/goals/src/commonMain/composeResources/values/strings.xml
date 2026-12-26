@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright 2026 Mifos Initiative
+  ~
+  ~ This Source Code Form is subject to the terms of the Mozilla Public
+  ~ License, v. 2.0. If a copy of the MPL was not distributed with this
+  ~ file, You can obtain one at https://mozilla.org/MPL/2.0/.
+  ~
+  ~ See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+  -->
+<resources>
+    <!-- Goals list (Money Toolkit F3). -->
+    <string name="screens_goals_list_title">Savings goals</string>
+    <string name="screens_goals_list_back_cd">Back</string>
+    <string name="screens_goals_list_new_fab_text">Add goal</string>
+    <string name="screens_goals_list_total_saved_label">Total saved</string>
+    <string name="screens_goals_list_reached">Reached</string>
+    <!-- %1$s = projected completion month, e.g. "Jun 2027". -->
+    <string name="screens_goals_list_on_track">On track · %1$s</string>
+
+    <!-- Goal detail. -->
+    <string name="screens_goals_detail_back_cd">Back</string>
+    <string name="screens_goals_detail_edit_cd">Edit goal</string>
+    <string name="screens_goals_detail_delete_cd">Delete goal</string>
+    <string name="screens_goals_detail_contributions_title">Contributions</string>
+    <string name="screens_goals_detail_add_contribution">Add contribution</string>
+    <!-- %1$s = the target amount, e.g. "$10,000". -->
+    <string name="screens_goals_detail_of_target">of %1$s</string>
+    <!-- %1$s = projected completion month, e.g. "Jun 2027". -->
+    <string name="screens_goals_detail_projected">Projected %1$s</string>
+    <string name="screens_goals_detail_delete_title">Delete goal?</string>
+    <string name="screens_goals_detail_delete_message">This removes the goal and all its contributions. This can\'t be undone.</string>
+    <string name="screens_goals_detail_delete_confirm">Delete</string>
+    <string name="screens_goals_detail_delete_cancel">Cancel</string>
+
+    <!-- Add / edit goal. -->
+    <string name="screens_goals_form_add_title">Add goal</string>
+    <string name="screens_goals_form_edit_title">Edit goal</string>
+    <string name="screens_goals_form_cancel_cd">Cancel</string>
+    <string name="screens_goals_form_name_label">Goal name</string>
+    <string name="screens_goals_form_target_label">Target amount</string>
+    <string name="screens_goals_form_date_label">Target date (optional)</string>
+    <string name="screens_goals_form_save">Save</string>
+
+    <!-- Add contribution. -->
+    <string name="screens_goals_contribution_title">Add contribution</string>
+    <string name="screens_goals_contribution_cancel_cd">Cancel</string>
+    <string name="screens_goals_contribution_amount_label">Amount</string>
+    <string name="screens_goals_contribution_account_label">From account (optional)</string>
+    <string name="screens_goals_contribution_account_none">None</string>
+    <string name="screens_goals_contribution_save">Add</string>
+</resources>

@@ -74,6 +74,7 @@ object ForkBackboneRegistry {
         HomeDashboard(
             onNavigateToAccounts = { navController.navigateToAccounts() },
             onNavigateToTransactions = { navController.navigateToTransactions() },
+            onNavigateToGoals = { navController.navigateToGoals() },
             onNavigateToLoans = { navController.navigateToLoans() },
             onNavigateToBills = { navController.navigateToBills() },
             onNavigateToRates = { navController.navigateToRates() },

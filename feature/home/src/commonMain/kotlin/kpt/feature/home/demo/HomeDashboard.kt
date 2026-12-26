@@ -36,6 +36,7 @@ import androidx.compose.material.icons.automirrored.filled.TrendingUp
 import androidx.compose.material.icons.filled.Calculate
 import androidx.compose.material.icons.filled.Compare
 import androidx.compose.material.icons.filled.CurrencyExchange
+import androidx.compose.material.icons.filled.Flag
 import androidx.compose.material.icons.filled.Key
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.Public
@@ -134,6 +135,8 @@ import kpt.feature.home.generated.resources.screens_home_tool_currency_subtitle
 import kpt.feature.home.generated.resources.screens_home_tool_currency_title
 import kpt.feature.home.generated.resources.screens_home_tool_emi_subtitle
 import kpt.feature.home.generated.resources.screens_home_tool_emi_title
+import kpt.feature.home.generated.resources.screens_home_tool_goals_subtitle
+import kpt.feature.home.generated.resources.screens_home_tool_goals_title
 import kpt.feature.home.generated.resources.screens_home_tool_history_subtitle
 import kpt.feature.home.generated.resources.screens_home_tool_history_title
 import kpt.feature.home.generated.resources.screens_home_tool_macro_subtitle
@@ -163,6 +166,7 @@ import org.koin.compose.viewmodel.koinViewModel as retainedKoinViewModel
 fun HomeDashboard(
     onNavigateToAccounts: () -> Unit,
     onNavigateToTransactions: () -> Unit,
+    onNavigateToGoals: () -> Unit,
     onNavigateToLoans: () -> Unit,
     onNavigateToBills: () -> Unit,
     onNavigateToRates: () -> Unit,
@@ -274,6 +278,13 @@ fun HomeDashboard(
                 subtitle = stringResource(Res.string.screens_home_tool_transactions_subtitle),
                 icon = Icons.AutoMirrored.Default.ReceiptLong,
                 onClick = onNavigateToTransactions,
+                modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
+            )
+            FeatureRow(
+                title = stringResource(Res.string.screens_home_tool_goals_title),
+                subtitle = stringResource(Res.string.screens_home_tool_goals_subtitle),
+                icon = Icons.Default.Flag,
+                onClick = onNavigateToGoals,
                 modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
             )
             FeatureRow(

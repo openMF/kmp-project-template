@@ -110,6 +110,11 @@ kotlin {
             implementation(projects.core.datastore)
         }
 
+        commonTest.dependencies {
+            implementation(libs.kotlin.test)
+            implementation(libs.kotlinx.coroutines.test)
+        }
+
         desktopMain.dependencies {
             // Desktop specific dependencies (one artifact carries every desktop OS runtime; packaging drops the rest)
             implementation(libs.jb.compose.desktop)

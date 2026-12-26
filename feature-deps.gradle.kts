@@ -30,6 +30,7 @@ dependencies {
     "commonMainImplementation"(project(":feature:bills"))
     "commonMainImplementation"(project(":feature:loans"))
     "commonMainImplementation"(project(":feature:accounts"))
+    "commonMainImplementation"(project(":feature:transactions"))
     "commonMainImplementation"(project(":feature:amortization"))
     "commonMainImplementation"(project(":feature:rates"))
     "commonMainImplementation"(project(":feature:calculators"))

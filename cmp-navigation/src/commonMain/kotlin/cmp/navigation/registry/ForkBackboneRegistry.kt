@@ -45,6 +45,7 @@ import kpt.feature.settings.navigateToSyncAndDrafts
 import kpt.feature.settings.notificationDestination
 import kpt.feature.settings.settingsDestination
 import kpt.feature.settings.syncAndDraftsDestination
+import kpt.feature.transactions.navigation.navigateToTransactions
 import org.koin.compose.koinInject
 
 /**
@@ -72,6 +73,7 @@ object ForkBackboneRegistry {
         // showcase:begin — default demo dashboard body. Replace with your fork's home content.
         HomeDashboard(
             onNavigateToAccounts = { navController.navigateToAccounts() },
+            onNavigateToTransactions = { navController.navigateToTransactions() },
             onNavigateToLoans = { navController.navigateToLoans() },
             onNavigateToBills = { navController.navigateToBills() },
             onNavigateToRates = { navController.navigateToRates() },

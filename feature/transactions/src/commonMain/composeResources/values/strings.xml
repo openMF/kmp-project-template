@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Transaction categories -->
+    <string name="screens_transactions_category_food">Food</string>
+    <string name="screens_transactions_category_groceries">Groceries</string>
+    <string name="screens_transactions_category_transport">Transport</string>
+    <string name="screens_transactions_category_shopping">Shopping</string>
+    <string name="screens_transactions_category_bills">Bills</string>
+    <string name="screens_transactions_category_entertainment">Entertainment</string>
+    <string name="screens_transactions_category_health">Health</string>
+    <string name="screens_transactions_category_salary">Salary</string>
+    <string name="screens_transactions_category_other">Other</string>
+
+    <!-- Transactions list -->
+    <string name="screens_transactions_list_title">Transactions</string>
+    <string name="screens_transactions_list_back_cd">Back</string>
+    <string name="screens_transactions_list_budgets_action">Budgets</string>
+    <string name="screens_transactions_list_new_fab_text">Add transaction</string>
+    <string name="screens_transactions_list_net_label">Net this month</string>
+    <string name="screens_transactions_list_income_label">Income</string>
+    <string name="screens_transactions_list_expense_label">Expense</string>
+    <string name="screens_transactions_list_filter_all">All</string>
+    <string name="screens_transactions_list_filter_income">Income</string>
+    <string name="screens_transactions_list_filter_expense">Expense</string>
+
+    <!-- Transaction detail -->
+    <string name="screens_transactions_detail_title">Transaction</string>
+    <string name="screens_transactions_detail_back_cd">Back</string>
+    <string name="screens_transactions_detail_edit_cd">Edit transaction</string>
+    <string name="screens_transactions_detail_delete_cd">Delete transaction</string>
+    <string name="screens_transactions_detail_account_label">Account</string>
+    <string name="screens_transactions_detail_date_label">Date</string>
+    <string name="screens_transactions_detail_note_label">Note</string>
+    <string name="screens_transactions_detail_no_account">No account linked</string>
+    <string name="screens_transactions_detail_type_income">Income</string>
+    <string name="screens_transactions_detail_type_expense">Expense</string>
+    <string name="screens_transactions_detail_delete_title">Delete transaction?</string>
+    <string name="screens_transactions_detail_delete_message">This removes the transaction and reverts the linked account balance.</string>
+    <string name="screens_transactions_detail_delete_confirm">Delete</string>
+    <string name="screens_transactions_detail_delete_cancel">Cancel</string>
+
+    <!-- Add / edit transaction form -->
+    <string name="screens_transactions_form_add_title">Add transaction</string>
+    <string name="screens_transactions_form_edit_title">Edit transaction</string>
+    <string name="screens_transactions_form_cancel_cd">Cancel</string>
+    <string name="screens_transactions_form_type_income">Income</string>
+    <string name="screens_transactions_form_type_expense">Expense</string>
+    <string name="screens_transactions_form_amount_label">Amount</string>
+    <string name="screens_transactions_form_category_label">Category</string>
+    <string name="screens_transactions_form_account_label">Account (optional)</string>
+    <string name="screens_transactions_form_account_none">None</string>
+    <string name="screens_transactions_form_note_label">Note (optional)</string>
+    <string name="screens_transactions_form_save">Save</string>
+
+    <!-- Budgets overview -->
+    <string name="screens_budgets_title">Budgets</string>
+    <string name="screens_budgets_back_cd">Back</string>
+    <string name="screens_budgets_new_fab_text">Set budget</string>
+    <string name="screens_budgets_spent_label">Spent this month</string>
+    <string name="screens_budgets_summary_remaining">%1$s left</string>
+    <string name="screens_budgets_remaining">%1$s left</string>
+    <string name="screens_budgets_over_by">%1$s over</string>
+    <string name="screens_budgets_no_budget">No budget set</string>
+    <string name="screens_budgets_set_limit_hint">Tap to set a limit</string>
+
+    <!-- Budget edit form -->
+    <string name="screens_budget_form_add_title">Set budget</string>
+    <string name="screens_budget_form_edit_title">Edit budget</string>
+    <string name="screens_budget_form_cancel_cd">Cancel</string>
+    <string name="screens_budget_form_category_label">Category</string>
+    <string name="screens_budget_form_amount_label">Monthly limit</string>
+    <string name="screens_budget_form_save">Save</string>
+</resources>

@@ -138,6 +138,8 @@ import kpt.feature.home.generated.resources.screens_home_tool_history_subtitle
 import kpt.feature.home.generated.resources.screens_home_tool_history_title
 import kpt.feature.home.generated.resources.screens_home_tool_macro_subtitle
 import kpt.feature.home.generated.resources.screens_home_tool_macro_title
+import kpt.feature.home.generated.resources.screens_home_tool_transactions_subtitle
+import kpt.feature.home.generated.resources.screens_home_tool_transactions_title
 import kpt.feature.home.generated.resources.screens_home_tool_wizard_subtitle
 import kpt.feature.home.generated.resources.screens_home_tool_wizard_title
 import kpt.feature.home.generated.resources.screens_home_total_outstanding_label
@@ -160,6 +162,7 @@ import org.koin.compose.viewmodel.koinViewModel as retainedKoinViewModel
 @Composable
 fun HomeDashboard(
     onNavigateToAccounts: () -> Unit,
+    onNavigateToTransactions: () -> Unit,
     onNavigateToLoans: () -> Unit,
     onNavigateToBills: () -> Unit,
     onNavigateToRates: () -> Unit,
@@ -266,6 +269,13 @@ fun HomeDashboard(
             modifier = Modifier.testTag(TestTags.Home.TOOLS_GRID),
             configuration = GridConfiguration(spacing = sp.md, horizontalPadding = 0.dp),
         ) {
+            FeatureRow(
+                title = stringResource(Res.string.screens_home_tool_transactions_title),
+                subtitle = stringResource(Res.string.screens_home_tool_transactions_subtitle),
+                icon = Icons.AutoMirrored.Default.ReceiptLong,
+                onClick = onNavigateToTransactions,
+                modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
+            )
             FeatureRow(
                 title = stringResource(Res.string.screens_home_tool_emi_title),
                 subtitle = stringResource(Res.string.screens_home_tool_emi_subtitle),

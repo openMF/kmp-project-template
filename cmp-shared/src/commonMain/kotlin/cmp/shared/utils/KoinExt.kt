@@ -26,6 +26,7 @@ import kpt.core.base.security.declareReleaseBuild
 import kpt.core.base.security.isReleaseBuild
 import kpt.core.base.sync.infra.WorkerBootstrap
 import kpt.core.base.sync.infra.initSyncNotifier
+import org.koin.core.context.loadKoinModules
 import org.koin.core.context.startKoin
 import org.koin.dsl.KoinAppDeclaration
 import org.koin.dsl.koinApplication
@@ -53,8 +54,16 @@ fun initKoin(isRelease: Boolean = isReleaseBuild(), config: KoinAppDeclaration? 
     ReleaseLogPolicy.apply(isRelease)
     startKoin {
         config?.invoke(this)
-        modules(KoinModules.allModules)
     }
+    // Register the app's modules WITHOUT eager-creating the `createdAtStart` singles. `startKoin`
+    // eager-creates whatever modules it is handed, and the `@DataProvider(createdAtStart = true)` submit
+    // syncers open the encrypted DB (via DatabaseKeyProvider) — so passing the modules to `startKoin` is
+    // exactly what crashed a locked app-lock vault at startup, before the lock screen could even show.
+    // `loadKoinModules` defaults `createEagerInstances = false`, so the singles are REGISTERED now and
+    // CREATED later, once the vault is ready (see [initDatabaseDependentStartup]). The `androidContext` /
+    // `androidLogger` the caller sets inside `config` carry no `createdAtStart`, so `startKoin` above
+    // eager-creates nothing.
+    loadKoinModules(KoinModules.allModules)
 
     // Privacy consent first: analytics starts OFF (core-base) and only the user's stored choice may turn it
     // on. commonMain, so every platform follows the same consent. Reads preferences, NOT the encrypted

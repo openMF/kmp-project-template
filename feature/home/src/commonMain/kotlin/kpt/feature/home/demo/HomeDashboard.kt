@@ -39,6 +39,7 @@ import androidx.compose.material.icons.filled.Compare
 import androidx.compose.material.icons.filled.CreditCard
 import androidx.compose.material.icons.filled.CurrencyExchange
 import androidx.compose.material.icons.filled.Flag
+import androidx.compose.material.icons.filled.Insights
 import androidx.compose.material.icons.filled.Key
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.Public
@@ -145,6 +146,8 @@ import kpt.feature.home.generated.resources.screens_home_tool_goals_subtitle
 import kpt.feature.home.generated.resources.screens_home_tool_goals_title
 import kpt.feature.home.generated.resources.screens_home_tool_history_subtitle
 import kpt.feature.home.generated.resources.screens_home_tool_history_title
+import kpt.feature.home.generated.resources.screens_home_tool_insights_subtitle
+import kpt.feature.home.generated.resources.screens_home_tool_insights_title
 import kpt.feature.home.generated.resources.screens_home_tool_investments_subtitle
 import kpt.feature.home.generated.resources.screens_home_tool_investments_title
 import kpt.feature.home.generated.resources.screens_home_tool_macro_subtitle
@@ -303,6 +306,8 @@ data class ToolsNav(
     val onNavigateToSubscriptions: () -> Unit,
     /** Opens Investments & watchlist (F6). */
     val onNavigateToInvestments: () -> Unit,
+    /** Opens Insights & reports (F7). */
+    val onNavigateToInsights: () -> Unit,
     /** Opens the EMI calculator. */
     val onNavigateToEmi: () -> Unit,
     /** Opens the affordability calculator. */
@@ -365,6 +370,13 @@ private fun ToolsGrid(
             subtitle = stringResource(Res.string.screens_home_tool_investments_subtitle),
             icon = Icons.Default.ShowChart,
             onClick = nav.onNavigateToInvestments,
+            modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
+        )
+        FeatureRow(
+            title = stringResource(Res.string.screens_home_tool_insights_title),
+            subtitle = stringResource(Res.string.screens_home_tool_insights_subtitle),
+            icon = Icons.Default.Insights,
+            onClick = nav.onNavigateToInsights,
             modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
         )
         FeatureRow(

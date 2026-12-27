@@ -35,6 +35,7 @@ import kpt.feature.emicalculator.navigation.navigateToEmiCalculator
 import kpt.feature.goals.navigation.navigateToGoals
 import kpt.feature.home.demo.HomeDashboard
 import kpt.feature.home.demo.ToolsNav
+import kpt.feature.insights.navigation.navigateToInsights
 import kpt.feature.investments.navigation.navigateToInvestments
 import kpt.feature.loans.navigation.navigateToLoans
 import kpt.feature.macro.navigation.navigateToMacroGraph
@@ -88,6 +89,7 @@ object ForkBackboneRegistry {
                 onNavigateToDebts = { navController.navigateToDebts() },
                 onNavigateToSubscriptions = { navController.navigateToSubscriptions() },
                 onNavigateToInvestments = { navController.navigateToInvestments() },
+                onNavigateToInsights = { navController.navigateToInsights() },
                 onNavigateToEmi = { navController.navigateToEmiCalculator() },
                 onNavigateToAffordability = { navController.navigateToAffordability() },
                 onNavigateToAmortization = { navController.navigateToAmortization() },

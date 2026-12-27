@@ -81,6 +81,8 @@
     <string name="screens_home_tool_subscriptions_subtitle">Recurring costs, due dates, monthly total</string>
     <string name="screens_home_tool_investments_title">Investments</string>
     <string name="screens_home_tool_investments_subtitle">Holdings, gain/loss, live prices, watchlist</string>
+    <string name="screens_home_tool_insights_title">Insights &amp; reports</string>
+    <string name="screens_home_tool_insights_subtitle">Spending trends, categories, cash flow, export</string>
     <string name="screens_home_tool_emi_title">EMI Calculator</string>
     <string name="screens_home_tool_emi_subtitle">Monthly payment for any loan</string>
     <string name="screens_home_tool_affordability_title">Affordability</string>

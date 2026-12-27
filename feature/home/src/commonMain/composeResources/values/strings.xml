@@ -85,6 +85,8 @@
     <string name="screens_home_tool_insights_subtitle">Spending trends, categories, cash flow, export</string>
     <string name="screens_home_tool_household_title">Household</string>
     <string name="screens_home_tool_household_subtitle">Shared expenses, members, cloud sync</string>
+    <string name="screens_home_tool_security_title">Security &amp; documents</string>
+    <string name="screens_home_tool_security_subtitle">App lock, privacy, encrypted document vault</string>
     <string name="screens_home_tool_emi_title">EMI Calculator</string>
     <string name="screens_home_tool_emi_subtitle">Monthly payment for any loan</string>
     <string name="screens_home_tool_affordability_title">Affordability</string>

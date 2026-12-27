@@ -42,6 +42,7 @@ import kpt.feature.loans.navigation.navigateToLoans
 import kpt.feature.macro.navigation.navigateToMacroGraph
 import kpt.feature.profile.demo.ProfileDemoBody
 import kpt.feature.rates.navigation.navigateToRates
+import kpt.feature.security.navigation.navigateToSecurityCenter
 import kpt.feature.settings.demo.SettingsBody
 import kpt.feature.settings.developerToolsDestination
 import kpt.feature.settings.licensesDestination
@@ -92,6 +93,7 @@ object ForkBackboneRegistry {
                 onNavigateToInvestments = { navController.navigateToInvestments() },
                 onNavigateToInsights = { navController.navigateToInsights() },
                 onNavigateToHousehold = { navController.navigateToHousehold() },
+                onNavigateToSecurityCenter = { navController.navigateToSecurityCenter() },
                 onNavigateToEmi = { navController.navigateToEmiCalculator() },
                 onNavigateToAffordability = { navController.navigateToAffordability() },
                 onNavigateToAmortization = { navController.navigateToAmortization() },

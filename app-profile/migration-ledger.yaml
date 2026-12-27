@@ -21,7 +21,7 @@
 # `from`/`to` edge is a contract with every installed device, and renumbering strands them.
 
 # Effective Room schema version. Owned outright by this fork — the template does not contribute to it.
-version: 20
+version: 21
 
 # Units already folded into this fork's INITIAL schema. A fresh fork is created with the framework
 # tables in their current shape, so it needs no migration for them — it records them here instead.
@@ -60,4 +60,6 @@ migrations:
   # F7 added no tables (read-only analytics projection over F1–F6) — no migration hop.
   # F8 Money Toolkit — Household & cloud sync: additive CREATE TABLE for money_households + money_household_members + money_shared_expenses.
   - { from: 19, to: 20, unit: showcase-money-household }
+  # F9 Money Toolkit — Security & documents: additive CREATE TABLE for money_vault_documents + money_security_settings.
+  - { from: 20, to: 21, unit: showcase-money-security }
   # showcase:end

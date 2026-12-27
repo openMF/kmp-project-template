@@ -45,6 +45,7 @@ import androidx.compose.material.icons.filled.Key
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.Savings
+import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.ShowChart
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.Icon
@@ -155,6 +156,8 @@ import kpt.feature.home.generated.resources.screens_home_tool_investments_subtit
 import kpt.feature.home.generated.resources.screens_home_tool_investments_title
 import kpt.feature.home.generated.resources.screens_home_tool_macro_subtitle
 import kpt.feature.home.generated.resources.screens_home_tool_macro_title
+import kpt.feature.home.generated.resources.screens_home_tool_security_subtitle
+import kpt.feature.home.generated.resources.screens_home_tool_security_title
 import kpt.feature.home.generated.resources.screens_home_tool_subscriptions_subtitle
 import kpt.feature.home.generated.resources.screens_home_tool_subscriptions_title
 import kpt.feature.home.generated.resources.screens_home_tool_transactions_subtitle
@@ -313,6 +316,8 @@ data class ToolsNav(
     val onNavigateToInsights: () -> Unit,
     /** Opens Household & cloud sync (F8). */
     val onNavigateToHousehold: () -> Unit,
+    /** Opens Security & documents (F9). */
+    val onNavigateToSecurityCenter: () -> Unit,
     /** Opens the EMI calculator. */
     val onNavigateToEmi: () -> Unit,
     /** Opens the affordability calculator. */
@@ -389,6 +394,13 @@ private fun ToolsGrid(
             subtitle = stringResource(Res.string.screens_home_tool_household_subtitle),
             icon = Icons.Default.Groups,
             onClick = nav.onNavigateToHousehold,
+            modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
+        )
+        FeatureRow(
+            title = stringResource(Res.string.screens_home_tool_security_title),
+            subtitle = stringResource(Res.string.screens_home_tool_security_subtitle),
+            icon = Icons.Default.Shield,
+            onClick = nav.onNavigateToSecurityCenter,
             modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
         )
         FeatureRow(

@@ -34,6 +34,8 @@ import kpt.feature.debts.navigation.navigateToDebts
 import kpt.feature.emicalculator.navigation.navigateToEmiCalculator
 import kpt.feature.goals.navigation.navigateToGoals
 import kpt.feature.home.demo.HomeDashboard
+import kpt.feature.home.demo.ToolsNav
+import kpt.feature.investments.navigation.navigateToInvestments
 import kpt.feature.loans.navigation.navigateToLoans
 import kpt.feature.macro.navigation.navigateToMacroGraph
 import kpt.feature.profile.demo.ProfileDemoBody
@@ -76,22 +78,26 @@ object ForkBackboneRegistry {
         // showcase:begin — default demo dashboard body. Replace with your fork's home content.
         HomeDashboard(
             onNavigateToAccounts = { navController.navigateToAccounts() },
-            onNavigateToTransactions = { navController.navigateToTransactions() },
-            onNavigateToGoals = { navController.navigateToGoals() },
-            onNavigateToDebts = { navController.navigateToDebts() },
-            onNavigateToSubscriptions = { navController.navigateToSubscriptions() },
             onNavigateToLoans = { navController.navigateToLoans() },
             onNavigateToBills = { navController.navigateToBills() },
             onNavigateToRates = { navController.navigateToRates() },
             onNavigateToExchangeRates = { navController.navigateToCurrencyRates() },
-            onNavigateToRateHistory = { navController.navigateToRateHistory() },
-            onNavigateToMacro = { navController.navigateToMacroGraph() },
-            onNavigateToEmi = { navController.navigateToEmiCalculator() },
-            onNavigateToAffordability = { navController.navigateToAffordability() },
-            onNavigateToAmortization = { navController.navigateToAmortization() },
-            onNavigateToLoanComparison = { navController.navigateToLoanComparison() },
-            onNavigateToLoanCalcWizard = { navController.navigateToLoanCalcWizard() },
-            onNavigateToCrypto = { navController.navigateToCrypto() },
+            toolsNav = ToolsNav(
+                onNavigateToTransactions = { navController.navigateToTransactions() },
+                onNavigateToGoals = { navController.navigateToGoals() },
+                onNavigateToDebts = { navController.navigateToDebts() },
+                onNavigateToSubscriptions = { navController.navigateToSubscriptions() },
+                onNavigateToInvestments = { navController.navigateToInvestments() },
+                onNavigateToEmi = { navController.navigateToEmiCalculator() },
+                onNavigateToAffordability = { navController.navigateToAffordability() },
+                onNavigateToAmortization = { navController.navigateToAmortization() },
+                onNavigateToLoanComparison = { navController.navigateToLoanComparison() },
+                onNavigateToLoanCalcWizard = { navController.navigateToLoanCalcWizard() },
+                onNavigateToExchangeRates = { navController.navigateToCurrencyRates() },
+                onNavigateToRateHistory = { navController.navigateToRateHistory() },
+                onNavigateToMacro = { navController.navigateToMacroGraph() },
+                onNavigateToCrypto = { navController.navigateToCrypto() },
+            ),
         )
         // showcase:end
     }

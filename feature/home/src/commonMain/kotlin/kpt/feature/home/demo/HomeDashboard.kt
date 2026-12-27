@@ -43,6 +43,7 @@ import androidx.compose.material.icons.filled.Key
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.Savings
+import androidx.compose.material.icons.filled.ShowChart
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -144,6 +145,8 @@ import kpt.feature.home.generated.resources.screens_home_tool_goals_subtitle
 import kpt.feature.home.generated.resources.screens_home_tool_goals_title
 import kpt.feature.home.generated.resources.screens_home_tool_history_subtitle
 import kpt.feature.home.generated.resources.screens_home_tool_history_title
+import kpt.feature.home.generated.resources.screens_home_tool_investments_subtitle
+import kpt.feature.home.generated.resources.screens_home_tool_investments_title
 import kpt.feature.home.generated.resources.screens_home_tool_macro_subtitle
 import kpt.feature.home.generated.resources.screens_home_tool_macro_title
 import kpt.feature.home.generated.resources.screens_home_tool_subscriptions_subtitle
@@ -172,22 +175,11 @@ import org.koin.compose.viewmodel.koinViewModel as retainedKoinViewModel
 @Composable
 fun HomeDashboard(
     onNavigateToAccounts: () -> Unit,
-    onNavigateToTransactions: () -> Unit,
-    onNavigateToGoals: () -> Unit,
-    onNavigateToDebts: () -> Unit,
-    onNavigateToSubscriptions: () -> Unit,
     onNavigateToLoans: () -> Unit,
     onNavigateToBills: () -> Unit,
     onNavigateToRates: () -> Unit,
     onNavigateToExchangeRates: () -> Unit,
-    onNavigateToRateHistory: () -> Unit,
-    onNavigateToMacro: () -> Unit,
-    onNavigateToEmi: () -> Unit,
-    onNavigateToAffordability: () -> Unit,
-    onNavigateToAmortization: () -> Unit,
-    onNavigateToLoanComparison: () -> Unit,
-    onNavigateToLoanCalcWizard: () -> Unit,
-    onNavigateToCrypto: () -> Unit,
+    toolsNav: ToolsNav,
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = retainedKoinViewModel(),
 ) {
@@ -275,22 +267,7 @@ fun HomeDashboard(
             title = stringResource(Res.string.screens_home_section_tools),
             supporting = stringResource(Res.string.screens_home_section_tools_subtitle),
         )
-        ToolsGrid(
-            spacing = sp.md,
-            onNavigateToTransactions = onNavigateToTransactions,
-            onNavigateToGoals = onNavigateToGoals,
-            onNavigateToDebts = onNavigateToDebts,
-            onNavigateToSubscriptions = onNavigateToSubscriptions,
-            onNavigateToEmi = onNavigateToEmi,
-            onNavigateToAffordability = onNavigateToAffordability,
-            onNavigateToAmortization = onNavigateToAmortization,
-            onNavigateToLoanComparison = onNavigateToLoanComparison,
-            onNavigateToLoanCalcWizard = onNavigateToLoanCalcWizard,
-            onNavigateToExchangeRates = onNavigateToExchangeRates,
-            onNavigateToRateHistory = onNavigateToRateHistory,
-            onNavigateToMacro = onNavigateToMacro,
-            onNavigateToCrypto = onNavigateToCrypto,
-        )
+        ToolsGrid(spacing = sp.md, nav = toolsNav)
 
         Spacer(Modifier.height(sp.lg))
     }
@@ -309,22 +286,47 @@ private const val TOOL_TILE_SPAN = 4
  * expanded); every tile claims [TOOL_TILE_SPAN] columns, so the list of tools becomes 1 → 2 → 3 tiles
  * per row with no per-width branching here.
  */
+/**
+ * Navigation callbacks for the Money-Toolkit tool tiles, grouped so [HomeDashboard] stays well
+ * under the parameter-count limit as tools grow. A data class, so it is exempt from
+ * `LongParameterList` — a new tool adds a field here + a tile in [ToolsGrid], never a new
+ * [HomeDashboard] parameter.
+ */
+data class ToolsNav(
+    /** Opens Transactions & budgets (F2). */
+    val onNavigateToTransactions: () -> Unit,
+    /** Opens Savings goals (F3). */
+    val onNavigateToGoals: () -> Unit,
+    /** Opens Debts & payoff (F4). */
+    val onNavigateToDebts: () -> Unit,
+    /** Opens Bills & subscriptions (F5). */
+    val onNavigateToSubscriptions: () -> Unit,
+    /** Opens Investments & watchlist (F6). */
+    val onNavigateToInvestments: () -> Unit,
+    /** Opens the EMI calculator. */
+    val onNavigateToEmi: () -> Unit,
+    /** Opens the affordability calculator. */
+    val onNavigateToAffordability: () -> Unit,
+    /** Opens the amortization schedule. */
+    val onNavigateToAmortization: () -> Unit,
+    /** Opens the loan-comparison wizard. */
+    val onNavigateToLoanComparison: () -> Unit,
+    /** Opens the loan-calculator wizard. */
+    val onNavigateToLoanCalcWizard: () -> Unit,
+    /** Opens currency exchange rates. */
+    val onNavigateToExchangeRates: () -> Unit,
+    /** Opens rate history. */
+    val onNavigateToRateHistory: () -> Unit,
+    /** Opens country macro indicators. */
+    val onNavigateToMacro: () -> Unit,
+    /** Opens the crypto market. */
+    val onNavigateToCrypto: () -> Unit,
+)
+
 @Composable
 private fun ToolsGrid(
     spacing: Dp,
-    onNavigateToTransactions: () -> Unit,
-    onNavigateToGoals: () -> Unit,
-    onNavigateToDebts: () -> Unit,
-    onNavigateToSubscriptions: () -> Unit,
-    onNavigateToEmi: () -> Unit,
-    onNavigateToAffordability: () -> Unit,
-    onNavigateToAmortization: () -> Unit,
-    onNavigateToLoanComparison: () -> Unit,
-    onNavigateToLoanCalcWizard: () -> Unit,
-    onNavigateToExchangeRates: () -> Unit,
-    onNavigateToRateHistory: () -> Unit,
-    onNavigateToMacro: () -> Unit,
-    onNavigateToCrypto: () -> Unit,
+    nav: ToolsNav,
 ) {
     KptGrid(
         modifier = Modifier.testTag(TestTags.Home.TOOLS_GRID),
@@ -334,91 +336,98 @@ private fun ToolsGrid(
             title = stringResource(Res.string.screens_home_tool_transactions_title),
             subtitle = stringResource(Res.string.screens_home_tool_transactions_subtitle),
             icon = Icons.AutoMirrored.Default.ReceiptLong,
-            onClick = onNavigateToTransactions,
+            onClick = nav.onNavigateToTransactions,
             modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
         )
         FeatureRow(
             title = stringResource(Res.string.screens_home_tool_goals_title),
             subtitle = stringResource(Res.string.screens_home_tool_goals_subtitle),
             icon = Icons.Default.Flag,
-            onClick = onNavigateToGoals,
+            onClick = nav.onNavigateToGoals,
             modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
         )
         FeatureRow(
             title = stringResource(Res.string.screens_home_tool_debts_title),
             subtitle = stringResource(Res.string.screens_home_tool_debts_subtitle),
             icon = Icons.Default.CreditCard,
-            onClick = onNavigateToDebts,
+            onClick = nav.onNavigateToDebts,
             modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
         )
         FeatureRow(
             title = stringResource(Res.string.screens_home_tool_subscriptions_title),
             subtitle = stringResource(Res.string.screens_home_tool_subscriptions_subtitle),
             icon = Icons.Default.Autorenew,
-            onClick = onNavigateToSubscriptions,
+            onClick = nav.onNavigateToSubscriptions,
+            modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
+        )
+        FeatureRow(
+            title = stringResource(Res.string.screens_home_tool_investments_title),
+            subtitle = stringResource(Res.string.screens_home_tool_investments_subtitle),
+            icon = Icons.Default.ShowChart,
+            onClick = nav.onNavigateToInvestments,
             modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
         )
         FeatureRow(
             title = stringResource(Res.string.screens_home_tool_emi_title),
             subtitle = stringResource(Res.string.screens_home_tool_emi_subtitle),
             icon = Icons.Default.Calculate,
-            onClick = onNavigateToEmi,
+            onClick = nav.onNavigateToEmi,
             modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
         )
         FeatureRow(
             title = stringResource(Res.string.screens_home_tool_affordability_title),
             subtitle = stringResource(Res.string.screens_home_tool_affordability_subtitle),
             icon = Icons.Default.Savings,
-            onClick = onNavigateToAffordability,
+            onClick = nav.onNavigateToAffordability,
             modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
         )
         FeatureRow(
             title = stringResource(Res.string.screens_home_tool_amortization_title),
             subtitle = stringResource(Res.string.screens_home_tool_amortization_subtitle),
             icon = Icons.AutoMirrored.Default.TrendingUp,
-            onClick = onNavigateToAmortization,
+            onClick = nav.onNavigateToAmortization,
             modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
         )
         FeatureRow(
             title = stringResource(Res.string.screens_home_tool_compare_title),
             subtitle = stringResource(Res.string.screens_home_tool_compare_subtitle),
             icon = Icons.Default.Compare,
-            onClick = onNavigateToLoanComparison,
+            onClick = nav.onNavigateToLoanComparison,
             modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
         )
         FeatureRow(
             title = stringResource(Res.string.screens_home_tool_wizard_title),
             subtitle = stringResource(Res.string.screens_home_tool_wizard_subtitle),
             icon = Icons.Default.Tune,
-            onClick = onNavigateToLoanCalcWizard,
+            onClick = nav.onNavigateToLoanCalcWizard,
             modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
         )
         FeatureRow(
             title = stringResource(Res.string.screens_home_tool_currency_title),
             subtitle = stringResource(Res.string.screens_home_tool_currency_subtitle),
             icon = Icons.Default.CurrencyExchange,
-            onClick = onNavigateToExchangeRates,
+            onClick = nav.onNavigateToExchangeRates,
             modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
         )
         FeatureRow(
             title = stringResource(Res.string.screens_home_tool_history_title),
             subtitle = stringResource(Res.string.screens_home_tool_history_subtitle),
             icon = Icons.AutoMirrored.Default.ReceiptLong,
-            onClick = onNavigateToRateHistory,
+            onClick = nav.onNavigateToRateHistory,
             modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
         )
         FeatureRow(
             title = stringResource(Res.string.screens_home_tool_macro_title),
             subtitle = stringResource(Res.string.screens_home_tool_macro_subtitle),
             icon = Icons.Default.Public,
-            onClick = onNavigateToMacro,
+            onClick = nav.onNavigateToMacro,
             modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
         )
         FeatureRow(
             title = stringResource(Res.string.screens_home_tool_crypto_title),
             subtitle = stringResource(Res.string.screens_home_tool_crypto_subtitle),
             icon = Icons.AutoMirrored.Default.TrendingUp,
-            onClick = onNavigateToCrypto,
+            onClick = nav.onNavigateToCrypto,
             modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
         )
     }

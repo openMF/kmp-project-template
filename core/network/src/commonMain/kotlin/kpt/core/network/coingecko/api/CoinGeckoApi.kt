@@ -15,6 +15,7 @@ import de.jensklingenberg.ktorfit.http.Query
 import kpt.core.base.network.annotation.ApiBinding
 import kpt.core.network.coingecko.dto.CoinDetailDto
 import kpt.core.network.coingecko.dto.CoinMarketDto
+import kpt.core.network.coingecko.dto.SimplePriceEntryDto
 
 /** CoinGecko public API v3. Base URL: [BASE_URL]. */
 @ApiBinding("coingecko")
@@ -52,4 +53,19 @@ interface CoinGeckoApi {
         @Query("community_data") communityData: Boolean = false,
         @Query("developer_data") developerData: Boolean = false,
     ): CoinDetailDto
+
+    /**
+     * Simple spot prices for a set of coins (F6 Investments price feed). The response is a map keyed
+     * by coin id: `{"bitcoin": {"usd": 123.0, "usd_24h_change": 1.5}}`.
+     *
+     * @param ids comma-separated CoinGecko coin ids, e.g. `bitcoin,ethereum`.
+     * @param vsCurrencies quote currency.
+     * @param include24hChange ask CoinGecko to include the 24h change field.
+     */
+    @GET("api/v3/simple/price")
+    suspend fun getSimplePrices(
+        @Query("ids") ids: String,
+        @Query("vs_currencies") vsCurrencies: String = "usd",
+        @Query("include_24hr_change") include24hChange: Boolean = true,
+    ): Map<String, SimplePriceEntryDto>
 }

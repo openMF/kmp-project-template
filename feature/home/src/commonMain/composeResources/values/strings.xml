@@ -79,6 +79,8 @@
     <string name="screens_home_tool_debts_subtitle">Track balances, plan avalanche or snowball</string>
     <string name="screens_home_tool_subscriptions_title">Bills &amp; subscriptions</string>
     <string name="screens_home_tool_subscriptions_subtitle">Recurring costs, due dates, monthly total</string>
+    <string name="screens_home_tool_investments_title">Investments</string>
+    <string name="screens_home_tool_investments_subtitle">Holdings, gain/loss, live prices, watchlist</string>
     <string name="screens_home_tool_emi_title">EMI Calculator</string>
     <string name="screens_home_tool_emi_subtitle">Monthly payment for any loan</string>
     <string name="screens_home_tool_affordability_title">Affordability</string>

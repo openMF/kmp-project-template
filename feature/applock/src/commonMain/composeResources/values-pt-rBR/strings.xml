@@ -1,62 +1,61 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Copyright 2026 Mifos Initiative
+    Copyright 2026 Mifos Initiative
 
-  This Source Code Form is subject to the terms of the Mozilla Public
-  License, v. 2.0. If a copy of the MPL was not distributed with this
-  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
-  See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
 -->
-<!-- feature appLock (D3, MIFOSAC-859) — idea-layer/_strings/strings.yaml screens.appLock.* -->
 <resources>
-    <string name="feature_applock_welcome" translate="pending">Welcome back, %1$s</string>
-    <string name="feature_applock_welcome_no_name" translate="pending">Welcome back</string>
-    <string name="feature_applock_account_line" translate="pending">%1$s · %2$s</string>
-    <string name="feature_applock_unlock_with" translate="pending">Unlock with %1$s</string>
-    <string name="feature_applock_method_fingerprint" translate="pending">fingerprint</string>
-    <string name="feature_applock_method_face_id" translate="pending">Face ID</string>
-    <string name="feature_applock_method_touch_id" translate="pending">Touch ID</string>
-    <string name="feature_applock_method_windows_hello" translate="pending">Windows Hello</string>
-    <string name="feature_applock_method_passkey" translate="pending">your passkey</string>
-    <string name="feature_applock_use_passcode" translate="pending">Use passcode instead</string>
-    <string name="feature_applock_not_you" translate="pending">Not %1$s?</string>
-    <string name="feature_applock_switch_account" translate="pending">Sign in with another account</string>
-    <string name="feature_applock_create_title" translate="pending">Create a passcode</string>
-    <string name="feature_applock_create_body" translate="pending">You'll use it to unlock the app on this device.</string>
-    <string name="feature_applock_confirm_title" translate="pending">Enter it again</string>
-    <string name="feature_applock_confirm_body" translate="pending">Enter the same %1$d digits to confirm.</string>
-    <string name="feature_applock_mismatch" translate="pending">Passcodes don't match. Try again.</string>
-    <string name="feature_applock_locked_out" translate="pending">Too many attempts. Try again in %1$s. %2$d more wrong passcodes erase everything stored on this device.</string>
-    <string name="feature_applock_data_wiped" translate="pending">Too many wrong passcodes: everything stored on this device was erased. Set a new passcode to start again.</string>
-    <string name="feature_applock_forgot" translate="pending">Forgot passcode?</string>
-    <string name="feature_applock_keyboard_hint" translate="pending">You can also type the digits on your keyboard</string>
-    <string name="feature_applock_current_title" translate="pending">Enter your current passcode</string>
-    <string name="feature_applock_change_title" translate="pending">Change passcode</string>
-    <string name="feature_applock_biometric_title" translate="pending">Unlock with %1$s?</string>
-    <string name="feature_applock_biometric_body" translate="pending">Faster than typing your passcode. The passcode still works, and you can turn this off in Settings.</string>
-    <string name="feature_applock_turn_on" translate="pending">Turn on</string>
-    <string name="feature_applock_not_now" translate="pending">Not now</string>
-    <string name="feature_applock_biometric_changed" translate="pending">Your device's fingerprint or face settings changed. Enter your passcode to continue.</string>
-    <string name="feature_applock_prompt_reason" translate="pending">Unlock %1$s</string>
-    <string name="feature_applock_security_title" translate="pending">Security</string>
-    <string name="feature_applock_autolock_header" translate="pending">Lock the app</string>
-    <string name="feature_applock_autolock_immediately" translate="pending">Immediately</string>
-    <string name="feature_applock_autolock_5s" translate="pending">After 5 seconds</string>
-    <string name="feature_applock_autolock_30s" translate="pending">After 30 seconds</string>
-    <string name="feature_applock_autolock_1m" translate="pending">After 1 minute</string>
-    <string name="feature_applock_autolock_5m" translate="pending">After 5 minutes</string>
-    <string name="feature_applock_policy_note" translate="pending">Your organization sets the longest time allowed, so longer options aren't available.</string>
-    <string name="feature_applock_biometric_switch" translate="pending">Unlock with fingerprint or face</string>
-    <string name="feature_applock_change_passcode" translate="pending">Change passcode</string>
-    <string name="feature_applock_cd_back" translate="pending">Back</string>
-    <string name="feature_applock_cd_backspace" translate="pending">Backspace</string>
-    <string name="feature_applock_cd_dots" translate="pending">%1$d of %2$d digits entered</string>
-    <string name="feature_applock_length" translate="pending">%1$d digits</string>
-    <string name="feature_applock_cd_length" translate="pending">Passcode length</string>
-    <string name="feature_applock_cd_keypad" translate="pending">Passcode keypad</string>
-    <plurals name="feature_applock_wrong_attempts" translate="pending">
-        <item quantity="one">Wrong passcode. %1$d attempts left.</item>
-        <item quantity="other">Wrong passcode. %1$d attempts left.</item>
+    <string name="feature_applock_welcome">Bem-vindo de volta, %1$s</string>
+    <string name="feature_applock_welcome_no_name">Bem-vindo de volta</string>
+    <string name="feature_applock_account_line">%1$s · %2$s</string>
+    <string name="feature_applock_unlock_with">Desbloquear com %1$s</string>
+    <string name="feature_applock_method_fingerprint">impressão digital</string>
+    <string name="feature_applock_method_face_id">Face ID</string>
+    <string name="feature_applock_method_touch_id">Touch ID</string>
+    <string name="feature_applock_method_windows_hello">Windows Hello</string>
+    <string name="feature_applock_method_passkey">sua chave de acesso</string>
+    <string name="feature_applock_use_passcode">Usar código em vez disso</string>
+    <string name="feature_applock_not_you">Não é %1$s?</string>
+    <string name="feature_applock_switch_account">Entrar com outra conta</string>
+    <string name="feature_applock_create_title">Crie um código</string>
+    <string name="feature_applock_create_body">Você o usará para desbloquear o app neste dispositivo.</string>
+    <string name="feature_applock_confirm_title">Digite novamente</string>
+    <string name="feature_applock_confirm_body">Digite os mesmos %1$d dígitos para confirmar.</string>
+    <string name="feature_applock_mismatch">Os códigos não coincidem. Tente de novo.</string>
+    <string name="feature_applock_locked_out">Tentativas demais. Tente de novo em %1$s. Mais %2$d códigos errados apagam tudo o que está guardado neste dispositivo.</string>
+    <string name="feature_applock_data_wiped">Códigos errados demais: tudo o que estava guardado neste dispositivo foi apagado. Defina um novo código para começar de novo.</string>
+    <string name="feature_applock_forgot">Esqueceu o código?</string>
+    <string name="feature_applock_keyboard_hint">Você também pode digitar os dígitos no teclado</string>
+    <string name="feature_applock_current_title">Digite seu código atual</string>
+    <string name="feature_applock_change_title">Alterar código</string>
+    <string name="feature_applock_biometric_title">Desbloquear com %1$s?</string>
+    <string name="feature_applock_biometric_body">Mais rápido do que digitar o código. O código continua funcionando e você pode desativar isso nas Configurações.</string>
+    <string name="feature_applock_turn_on">Ativar</string>
+    <string name="feature_applock_not_now">Agora não</string>
+    <string name="feature_applock_biometric_changed">As configurações de impressão digital ou rosto do seu dispositivo mudaram. Digite seu código para continuar.</string>
+    <string name="feature_applock_prompt_reason">Desbloquear %1$s</string>
+    <string name="feature_applock_security_title">Segurança</string>
+    <string name="feature_applock_autolock_header">Bloquear o app</string>
+    <string name="feature_applock_autolock_immediately">Imediatamente</string>
+    <string name="feature_applock_autolock_5s">Após 5 segundos</string>
+    <string name="feature_applock_autolock_30s">Após 30 segundos</string>
+    <string name="feature_applock_autolock_1m">Após 1 minuto</string>
+    <string name="feature_applock_autolock_5m">Após 5 minutos</string>
+    <string name="feature_applock_policy_note">Sua organização define o tempo máximo permitido, então opções mais longas não estão disponíveis.</string>
+    <string name="feature_applock_biometric_switch">Desbloquear com impressão digital ou rosto</string>
+    <string name="feature_applock_change_passcode">Alterar código</string>
+    <string name="feature_applock_cd_back">Voltar</string>
+    <string name="feature_applock_cd_backspace">Backspace</string>
+    <string name="feature_applock_cd_dots">%1$d de %2$d dígitos inseridos</string>
+    <string name="feature_applock_length">%1$d dígitos</string>
+    <string name="feature_applock_cd_length">Comprimento do código</string>
+    <string name="feature_applock_cd_keypad">Teclado do código</string>
+    <plurals name="feature_applock_wrong_attempts">
+        <item quantity="one">Código errado. %1$d tentativa restante.</item>
+        <item quantity="other">Código errado. %1$d tentativas restantes.</item>
     </plurals>
 </resources>

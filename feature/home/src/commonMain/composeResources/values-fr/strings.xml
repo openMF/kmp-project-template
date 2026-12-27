@@ -65,20 +65,20 @@
     <string name="screens_home_net_worth_assets_label">Actifs</string>
     <string name="screens_home_net_worth_liabilities_label">Passifs</string>
     <string name="screens_home_net_worth_accounts_label">Comptes</string>
-    <string name="screens_home_tool_transactions_title" translate="pending">Transactions</string>
-    <string name="screens_home_tool_transactions_subtitle" translate="pending">Log income and expenses, track budgets</string>
-    <string name="screens_home_tool_goals_title" translate="pending">Savings goals</string>
-    <string name="screens_home_tool_goals_subtitle" translate="pending">Save toward targets, track progress</string>
-    <string name="screens_home_tool_debts_title" translate="pending">Debts &amp; payoff</string>
-    <string name="screens_home_tool_debts_subtitle" translate="pending">Track balances, plan avalanche or snowball</string>
-    <string name="screens_home_tool_subscriptions_title" translate="pending">Bills &amp; subscriptions</string>
-    <string name="screens_home_tool_subscriptions_subtitle" translate="pending">Recurring costs, due dates, monthly total</string>
-    <string name="screens_home_tool_investments_title" translate="pending">Investments</string>
-    <string name="screens_home_tool_investments_subtitle" translate="pending">Holdings, gain/loss, live prices, watchlist</string>
-    <string name="screens_home_tool_insights_title" translate="pending">Insights &amp; reports</string>
-    <string name="screens_home_tool_insights_subtitle" translate="pending">Spending trends, categories, cash flow, export</string>
-    <string name="screens_home_tool_household_title" translate="pending">Household</string>
-    <string name="screens_home_tool_household_subtitle" translate="pending">Shared expenses, members, cloud sync</string>
-    <string name="screens_home_tool_security_title" translate="pending">Security &amp; documents</string>
-    <string name="screens_home_tool_security_subtitle" translate="pending">App lock, privacy, encrypted document vault</string>
+    <string name="screens_home_tool_transactions_title">Transactions</string>
+    <string name="screens_home_tool_transactions_subtitle">Enregistrez revenus et dépenses, suivez les budgets</string>
+    <string name="screens_home_tool_goals_title">Objectifs d\'épargne</string>
+    <string name="screens_home_tool_goals_subtitle">Épargnez vers des objectifs, suivez la progression</string>
+    <string name="screens_home_tool_debts_title">Dettes et remboursement</string>
+    <string name="screens_home_tool_debts_subtitle">Suivez les soldes, planifiez avalanche ou boule de neige</string>
+    <string name="screens_home_tool_subscriptions_title">Factures et abonnements</string>
+    <string name="screens_home_tool_subscriptions_subtitle">Coûts récurrents, échéances, total mensuel</string>
+    <string name="screens_home_tool_investments_title">Investissements</string>
+    <string name="screens_home_tool_investments_subtitle">Positions, gains/pertes, cours en direct, liste de suivi</string>
+    <string name="screens_home_tool_insights_title">Analyses et rapports</string>
+    <string name="screens_home_tool_insights_subtitle">Tendances de dépenses, catégories, flux de trésorerie, export</string>
+    <string name="screens_home_tool_household_title">Foyer</string>
+    <string name="screens_home_tool_household_subtitle">Dépenses partagées, membres, synchronisation cloud</string>
+    <string name="screens_home_tool_security_title">Sécurité et documents</string>
+    <string name="screens_home_tool_security_subtitle">Verrouillage de l\'app, confidentialité, coffre de documents chiffré</string>
 </resources>

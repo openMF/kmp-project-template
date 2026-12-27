@@ -79,29 +79,29 @@
     <string name="feature_settings_privacy_integrity_title">تنبيه أمان الجهاز</string>
     <string name="feature_settings_privacy_device_compromised">يبدو أن هذا الجهاز يعمل بصلاحيات الروت أو الجيلبريك. قد تتمكن برامج خارج هذا التطبيق من قراءة ما يخزّنه هنا.</string>
     <string name="feature_settings_privacy_debugger_attached">هناك مصحّح أخطاء متصل بهذا التطبيق. قد يكون كل ما تدخله مرئيًا له.</string>
-    <string name="feature_settings_devtools_title" translate="pending">Developer tools</string>
-    <string name="feature_settings_devtools_db_section" translate="pending">Local database</string>
-    <string name="feature_settings_devtools_db_integrity" translate="pending">Integrity</string>
-    <string name="feature_settings_devtools_db_integrity_ok" translate="pending">OK</string>
-    <string name="feature_settings_devtools_db_integrity_bad" translate="pending">Problems found</string>
-    <string name="feature_settings_devtools_db_size" translate="pending">Size on disk</string>
-    <string name="feature_settings_devtools_db_size_kb" translate="pending">%1$d KB</string>
-    <string name="feature_settings_devtools_db_schema" translate="pending">Schema version</string>
-    <string name="feature_settings_devtools_db_inspect" translate="pending">Check</string>
-    <string name="feature_settings_devtools_db_optimize" translate="pending">Optimize</string>
-    <string name="feature_settings_devtools_sandbox_section" translate="pending">Fineract sandbox</string>
-    <string name="feature_settings_devtools_sandbox_intro" translate="pending">Sign in to the public sandbox. The key it returns becomes the Authorization header on every call that follows.</string>
-    <string name="feature_settings_devtools_sandbox_username" translate="pending">Username</string>
-    <string name="feature_settings_devtools_sandbox_password" translate="pending">Password</string>
-    <string name="feature_settings_devtools_sandbox_sign_in" translate="pending">Sign in</string>
-    <string name="feature_settings_devtools_sandbox_sign_out" translate="pending">Sign out</string>
-    <string name="feature_settings_devtools_sandbox_signed_in" translate="pending">Signed in as %1$s · %2$d offices</string>
-    <string name="feature_settings_devtools_sandbox_office" translate="pending">Office: %1$s</string>
-    <string name="feature_settings_devtools_working" translate="pending">Working…</string>
-    <string name="feature_settings_devtools_server_section" translate="pending">Server</string>
-    <string name="feature_settings_devtools_server_intro" translate="pending">Point the app at a different backend. The change takes effect on the next request, no rebuild.</string>
-    <string name="feature_settings_devtools_server_active" translate="pending">Active</string>
-    <string name="feature_settings_devtools_server_use" translate="pending">Use</string>
-    <string name="feature_settings_devtools_server_reset" translate="pending">Reset to default</string>
-    <string name="feature_settings_sync_drafts_open" translate="pending">Open</string>
+    <string name="feature_settings_devtools_title">أدوات المطوّر</string>
+    <string name="feature_settings_devtools_db_section">قاعدة البيانات المحلية</string>
+    <string name="feature_settings_devtools_db_integrity">السلامة</string>
+    <string name="feature_settings_devtools_db_integrity_ok">سليمة</string>
+    <string name="feature_settings_devtools_db_integrity_bad">تم العثور على مشكلات</string>
+    <string name="feature_settings_devtools_db_size">الحجم على القرص</string>
+    <string name="feature_settings_devtools_db_size_kb">%1$d كيلوبايت</string>
+    <string name="feature_settings_devtools_db_schema">إصدار المخطط</string>
+    <string name="feature_settings_devtools_db_inspect">فحص</string>
+    <string name="feature_settings_devtools_db_optimize">تحسين</string>
+    <string name="feature_settings_devtools_sandbox_section">بيئة اختبار Fineract</string>
+    <string name="feature_settings_devtools_sandbox_intro">سجّل الدخول إلى بيئة الاختبار العامة. يصبح المفتاح المُعاد ترويسة Authorization في كل استدعاء لاحق.</string>
+    <string name="feature_settings_devtools_sandbox_username">اسم المستخدم</string>
+    <string name="feature_settings_devtools_sandbox_password">كلمة المرور</string>
+    <string name="feature_settings_devtools_sandbox_sign_in">تسجيل الدخول</string>
+    <string name="feature_settings_devtools_sandbox_sign_out">تسجيل الخروج</string>
+    <string name="feature_settings_devtools_sandbox_signed_in">مسجّل الدخول باسم %1$s · %2$d مكاتب</string>
+    <string name="feature_settings_devtools_sandbox_office">المكتب: %1$s</string>
+    <string name="feature_settings_devtools_working">جارٍ العمل…</string>
+    <string name="feature_settings_devtools_server_section">الخادم</string>
+    <string name="feature_settings_devtools_server_intro">وجّه التطبيق إلى خادم خلفي آخر. يسري التغيير في الطلب التالي، دون إعادة بناء.</string>
+    <string name="feature_settings_devtools_server_active">نشط</string>
+    <string name="feature_settings_devtools_server_use">استخدام</string>
+    <string name="feature_settings_devtools_server_reset">إعادة التعيين إلى الافتراضي</string>
+    <string name="feature_settings_sync_drafts_open">فتح</string>
 </resources>

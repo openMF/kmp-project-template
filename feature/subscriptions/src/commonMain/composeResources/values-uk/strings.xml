@@ -1,53 +1,53 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  ~ Copyright 2026 Mifos Initiative
-  ~
-  ~ This Source Code Form is subject to the terms of the Mozilla Public
-  ~ License, v. 2.0. If a copy of the MPL was not distributed with this
-  ~ file, You can obtain one at https://mozilla.org/MPL/2.0/.
-  ~
-  ~ See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
-  -->
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
 <resources>
-    <string name="screens_subscriptions_kind_bill" translate="pending">Bill</string>
-    <string name="screens_subscriptions_kind_subscription" translate="pending">Subscription</string>
-    <string name="screens_subscriptions_cadence_weekly" translate="pending">Weekly</string>
-    <string name="screens_subscriptions_cadence_monthly" translate="pending">Monthly</string>
-    <string name="screens_subscriptions_cadence_yearly" translate="pending">Yearly</string>
-    <string name="screens_subscriptions_group_overdue" translate="pending">Overdue</string>
-    <string name="screens_subscriptions_group_due_soon" translate="pending">Due soon</string>
-    <string name="screens_subscriptions_group_upcoming" translate="pending">Upcoming</string>
-    <string name="screens_subscriptions_card_next_due" translate="pending">Next due %1$s</string>
-    <string name="screens_subscriptions_list_title" translate="pending">Bills &amp; subscriptions</string>
-    <string name="screens_subscriptions_list_back_cd" translate="pending">Back</string>
-    <string name="screens_subscriptions_list_new_fab_text" translate="pending">Add</string>
-    <string name="screens_subscriptions_list_month_label" translate="pending">Monthly cost</string>
-    <string name="screens_subscriptions_list_count" translate="pending">%1$d items</string>
-    <string name="screens_subscriptions_detail_back_cd" translate="pending">Back</string>
-    <string name="screens_subscriptions_detail_edit_cd" translate="pending">Edit</string>
-    <string name="screens_subscriptions_detail_delete_cd" translate="pending">Delete</string>
-    <string name="screens_subscriptions_detail_mark_paid" translate="pending">Mark paid</string>
-    <string name="screens_subscriptions_detail_payments_title" translate="pending">Payments</string>
-    <string name="screens_subscriptions_detail_next_due" translate="pending">Next due %1$s</string>
-    <string name="screens_subscriptions_detail_category" translate="pending">Category: %1$s</string>
-    <string name="screens_subscriptions_detail_delete_title" translate="pending">Delete item?</string>
-    <string name="screens_subscriptions_detail_delete_message" translate="pending">This removes the item and all its payments. This can\'t be undone.</string>
-    <string name="screens_subscriptions_detail_delete_confirm" translate="pending">Delete</string>
-    <string name="screens_subscriptions_detail_delete_cancel" translate="pending">Cancel</string>
-    <string name="screens_subscriptions_form_add_title" translate="pending">Add item</string>
-    <string name="screens_subscriptions_form_edit_title" translate="pending">Edit item</string>
-    <string name="screens_subscriptions_form_cancel_cd" translate="pending">Cancel</string>
-    <string name="screens_subscriptions_form_name_label" translate="pending">Name</string>
-    <string name="screens_subscriptions_form_kind_label" translate="pending">Type</string>
-    <string name="screens_subscriptions_form_amount_label" translate="pending">Amount</string>
-    <string name="screens_subscriptions_form_cadence_label" translate="pending">Cadence</string>
-    <string name="screens_subscriptions_form_due_label" translate="pending">Next due date (YYYY-MM-DD, optional)</string>
-    <string name="screens_subscriptions_form_category_label" translate="pending">Category (optional)</string>
-    <string name="screens_subscriptions_form_save" translate="pending">Save</string>
-    <string name="screens_subscriptions_pay_title" translate="pending">Mark paid</string>
-    <string name="screens_subscriptions_pay_cancel_cd" translate="pending">Cancel</string>
-    <string name="screens_subscriptions_pay_amount_label" translate="pending">Amount</string>
-    <string name="screens_subscriptions_pay_account_label" translate="pending">From account (optional)</string>
-    <string name="screens_subscriptions_pay_account_none" translate="pending">None</string>
-    <string name="screens_subscriptions_pay_save" translate="pending">Mark paid</string>
+    <string name="screens_subscriptions_kind_bill">Рахунок</string>
+    <string name="screens_subscriptions_kind_subscription">Підписка</string>
+    <string name="screens_subscriptions_cadence_weekly">Щотижня</string>
+    <string name="screens_subscriptions_cadence_monthly">Щомісяця</string>
+    <string name="screens_subscriptions_cadence_yearly">Щороку</string>
+    <string name="screens_subscriptions_group_overdue">Прострочені</string>
+    <string name="screens_subscriptions_group_due_soon">Скоро до сплати</string>
+    <string name="screens_subscriptions_group_upcoming">Майбутні</string>
+    <string name="screens_subscriptions_card_next_due">Наступний платіж %1$s</string>
+    <string name="screens_subscriptions_list_title">Рахунки та підписки</string>
+    <string name="screens_subscriptions_list_back_cd">Назад</string>
+    <string name="screens_subscriptions_list_new_fab_text">Додати</string>
+    <string name="screens_subscriptions_list_month_label">Щомісячна вартість</string>
+    <string name="screens_subscriptions_list_count">%1$d елементів</string>
+    <string name="screens_subscriptions_detail_back_cd">Назад</string>
+    <string name="screens_subscriptions_detail_edit_cd">Редагувати</string>
+    <string name="screens_subscriptions_detail_delete_cd">Видалити</string>
+    <string name="screens_subscriptions_detail_mark_paid">Позначити оплаченим</string>
+    <string name="screens_subscriptions_detail_payments_title">Платежі</string>
+    <string name="screens_subscriptions_detail_next_due">Наступний платіж %1$s</string>
+    <string name="screens_subscriptions_detail_category">Категорія: %1$s</string>
+    <string name="screens_subscriptions_detail_delete_title">Видалити елемент?</string>
+    <string name="screens_subscriptions_detail_delete_message">Це видалить елемент і всі його платежі. Скасувати неможливо.</string>
+    <string name="screens_subscriptions_detail_delete_confirm">Видалити</string>
+    <string name="screens_subscriptions_detail_delete_cancel">Скасувати</string>
+    <string name="screens_subscriptions_form_add_title">Додати елемент</string>
+    <string name="screens_subscriptions_form_edit_title">Редагувати елемент</string>
+    <string name="screens_subscriptions_form_cancel_cd">Скасувати</string>
+    <string name="screens_subscriptions_form_name_label">Назва</string>
+    <string name="screens_subscriptions_form_kind_label">Тип</string>
+    <string name="screens_subscriptions_form_amount_label">Сума</string>
+    <string name="screens_subscriptions_form_cadence_label">Періодичність</string>
+    <string name="screens_subscriptions_form_due_label">Наступна дата платежу (РРРР-ММ-ДД, необов’язково)</string>
+    <string name="screens_subscriptions_form_category_label">Категорія (необов’язково)</string>
+    <string name="screens_subscriptions_form_save">Зберегти</string>
+    <string name="screens_subscriptions_pay_title">Позначити оплаченим</string>
+    <string name="screens_subscriptions_pay_cancel_cd">Скасувати</string>
+    <string name="screens_subscriptions_pay_amount_label">Сума</string>
+    <string name="screens_subscriptions_pay_account_label">З рахунку (необов’язково)</string>
+    <string name="screens_subscriptions_pay_account_none">Немає</string>
+    <string name="screens_subscriptions_pay_save">Позначити оплаченим</string>
 </resources>

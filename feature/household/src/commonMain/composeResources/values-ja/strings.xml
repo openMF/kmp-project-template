@@ -9,49 +9,49 @@
     See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
 -->
 <resources>
-    <string name="screens_household_home_title" translate="pending">Household</string>
-    <string name="screens_household_home_back_cd" translate="pending">Back</string>
-    <string name="screens_household_home_fab" translate="pending">Add shared expense</string>
-    <string name="screens_household_invite" translate="pending">Invite member</string>
-    <string name="screens_household_home_create" translate="pending">Create household</string>
-    <string name="screens_household_home_empty_title" translate="pending">No household yet</string>
-    <string name="screens_household_home_empty_subtitle" translate="pending">Create a shared space to split expenses with others.</string>
-    <string name="screens_household_balances_title" translate="pending">Who owes whom</string>
-    <string name="screens_household_activity_title" translate="pending">Recent activity</string>
-    <string name="screens_household_activity_empty" translate="pending">No shared expenses yet.</string>
-    <string name="screens_household_paid_by" translate="pending">Paid by %1$s</string>
-    <string name="screens_household_sync_synced" translate="pending">Synced</string>
-    <string name="screens_household_sync_pending" translate="pending">%1$d pending</string>
-    <string name="screens_household_sync_conflict" translate="pending">%1$d conflict</string>
-    <string name="screens_household_sync_off" translate="pending">Sync off</string>
-    <string name="screens_household_role_owner" translate="pending">Owner</string>
-    <string name="screens_household_role_member" translate="pending">Member</string>
-    <string name="screens_household_expense_title" translate="pending">Add shared expense</string>
-    <string name="screens_household_expense_cancel_cd" translate="pending">Cancel</string>
-    <string name="screens_household_expense_amount" translate="pending">Amount</string>
-    <string name="screens_household_expense_description" translate="pending">Description</string>
-    <string name="screens_household_expense_paidby" translate="pending">Paid by</string>
-    <string name="screens_household_expense_split" translate="pending">Split</string>
-    <string name="screens_household_split_equal" translate="pending">Split equally</string>
-    <string name="screens_household_split_others" translate="pending">They owe me</string>
-    <string name="screens_household_expense_save" translate="pending">Add</string>
-    <string name="screens_household_member_invite_title" translate="pending">Invite member</string>
-    <string name="screens_household_member_invite_back_cd" translate="pending">Back</string>
-    <string name="screens_household_invite_code_label" translate="pending">Invite code</string>
-    <string name="screens_household_invite_share" translate="pending">Share</string>
-    <string name="screens_household_invite_howto" translate="pending">Open the app, choose Join household, and enter this code.</string>
-    <string name="screens_household_invite_add_member" translate="pending">Add a member</string>
-    <string name="screens_household_invite_new_member" translate="pending">Member %1$d</string>
-    <string name="screens_household_invite_share_message" translate="pending">Join my household on the Money Toolkit — use code %1$s</string>
-    <string name="screens_household_members_list_title" translate="pending">Members</string>
-    <string name="screens_household_sync_title" translate="pending">Cloud sync</string>
-    <string name="screens_household_sync_cancel_cd" translate="pending">Cancel</string>
-    <string name="screens_household_sync_toggle" translate="pending">Cloud sync</string>
-    <string name="screens_household_sync_status" translate="pending">Last synced %1$s · %2$d pending</string>
-    <string name="screens_household_sync_never" translate="pending">Not synced yet</string>
-    <string name="screens_household_sync_now" translate="pending">Sync now</string>
-    <string name="screens_household_conflicts_title" translate="pending">Conflicts</string>
-    <string name="screens_household_conflict_mine" translate="pending">Keep mine (%1$s)</string>
-    <string name="screens_household_conflict_theirs" translate="pending">Keep theirs (%1$s)</string>
-    <string name="screens_household_sync_done" translate="pending">Done</string>
+    <string name="screens_household_home_title">世帯</string>
+    <string name="screens_household_home_back_cd">戻る</string>
+    <string name="screens_household_home_fab">共有支出を追加</string>
+    <string name="screens_household_invite">メンバーを招待</string>
+    <string name="screens_household_home_create">世帯を作成</string>
+    <string name="screens_household_home_empty_title">まだ世帯がありません</string>
+    <string name="screens_household_home_empty_subtitle">共有スペースを作成して、支出を他の人と分担しましょう。</string>
+    <string name="screens_household_balances_title">誰が誰に借りているか</string>
+    <string name="screens_household_activity_title">最近のアクティビティ</string>
+    <string name="screens_household_activity_empty">まだ共有支出がありません。</string>
+    <string name="screens_household_paid_by">%1$s が支払い</string>
+    <string name="screens_household_sync_synced">同期済み</string>
+    <string name="screens_household_sync_pending">%1$d 件保留中</string>
+    <string name="screens_household_sync_conflict">%1$d 件の競合</string>
+    <string name="screens_household_sync_off">同期オフ</string>
+    <string name="screens_household_role_owner">オーナー</string>
+    <string name="screens_household_role_member">メンバー</string>
+    <string name="screens_household_expense_title">共有支出を追加</string>
+    <string name="screens_household_expense_cancel_cd">キャンセル</string>
+    <string name="screens_household_expense_amount">金額</string>
+    <string name="screens_household_expense_description">説明</string>
+    <string name="screens_household_expense_paidby">支払者</string>
+    <string name="screens_household_expense_split">分割</string>
+    <string name="screens_household_split_equal">均等に分割</string>
+    <string name="screens_household_split_others">相手が私に借りている</string>
+    <string name="screens_household_expense_save">追加</string>
+    <string name="screens_household_member_invite_title">メンバーを招待</string>
+    <string name="screens_household_member_invite_back_cd">戻る</string>
+    <string name="screens_household_invite_code_label">招待コード</string>
+    <string name="screens_household_invite_share">共有</string>
+    <string name="screens_household_invite_howto">アプリを開き、世帯に参加を選んで、このコードを入力してください。</string>
+    <string name="screens_household_invite_add_member">メンバーを追加</string>
+    <string name="screens_household_invite_new_member">メンバー %1$d</string>
+    <string name="screens_household_invite_share_message">Money Toolkit で私の世帯に参加 — コード %1$s</string>
+    <string name="screens_household_members_list_title">メンバー</string>
+    <string name="screens_household_sync_title">クラウド同期</string>
+    <string name="screens_household_sync_cancel_cd">キャンセル</string>
+    <string name="screens_household_sync_toggle">クラウド同期</string>
+    <string name="screens_household_sync_status">最終同期 %1$s · %2$d 件保留中</string>
+    <string name="screens_household_sync_never">まだ同期していません</string>
+    <string name="screens_household_sync_now">今すぐ同期</string>
+    <string name="screens_household_conflicts_title">競合</string>
+    <string name="screens_household_conflict_mine">自分のを残す (%1$s)</string>
+    <string name="screens_household_conflict_theirs">相手のを残す (%1$s)</string>
+    <string name="screens_household_sync_done">完了</string>
 </resources>

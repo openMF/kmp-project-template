@@ -65,20 +65,20 @@
     <string name="screens_home_net_worth_assets_label">资产</string>
     <string name="screens_home_net_worth_liabilities_label">负债</string>
     <string name="screens_home_net_worth_accounts_label">账户</string>
-    <string name="screens_home_tool_transactions_title" translate="pending">Transactions</string>
-    <string name="screens_home_tool_transactions_subtitle" translate="pending">Log income and expenses, track budgets</string>
-    <string name="screens_home_tool_goals_title" translate="pending">Savings goals</string>
-    <string name="screens_home_tool_goals_subtitle" translate="pending">Save toward targets, track progress</string>
-    <string name="screens_home_tool_debts_title" translate="pending">Debts &amp; payoff</string>
-    <string name="screens_home_tool_debts_subtitle" translate="pending">Track balances, plan avalanche or snowball</string>
-    <string name="screens_home_tool_subscriptions_title" translate="pending">Bills &amp; subscriptions</string>
-    <string name="screens_home_tool_subscriptions_subtitle" translate="pending">Recurring costs, due dates, monthly total</string>
-    <string name="screens_home_tool_investments_title" translate="pending">Investments</string>
-    <string name="screens_home_tool_investments_subtitle" translate="pending">Holdings, gain/loss, live prices, watchlist</string>
-    <string name="screens_home_tool_insights_title" translate="pending">Insights &amp; reports</string>
-    <string name="screens_home_tool_insights_subtitle" translate="pending">Spending trends, categories, cash flow, export</string>
-    <string name="screens_home_tool_household_title" translate="pending">Household</string>
-    <string name="screens_home_tool_household_subtitle" translate="pending">Shared expenses, members, cloud sync</string>
-    <string name="screens_home_tool_security_title" translate="pending">Security &amp; documents</string>
-    <string name="screens_home_tool_security_subtitle" translate="pending">App lock, privacy, encrypted document vault</string>
+    <string name="screens_home_tool_transactions_title">交易</string>
+    <string name="screens_home_tool_transactions_subtitle">记录收支，跟踪预算</string>
+    <string name="screens_home_tool_goals_title">储蓄目标</string>
+    <string name="screens_home_tool_goals_subtitle">朝目标储蓄，跟踪进度</string>
+    <string name="screens_home_tool_debts_title">债务与还清</string>
+    <string name="screens_home_tool_debts_subtitle">跟踪余额，规划雪崩法或滚雪球法</string>
+    <string name="screens_home_tool_subscriptions_title">账单与订阅</string>
+    <string name="screens_home_tool_subscriptions_subtitle">经常性费用、到期日、每月合计</string>
+    <string name="screens_home_tool_investments_title">投资</string>
+    <string name="screens_home_tool_investments_subtitle">持仓、盈亏、实时价格、自选列表</string>
+    <string name="screens_home_tool_insights_title">洞察与报告</string>
+    <string name="screens_home_tool_insights_subtitle">支出趋势、类别、现金流、导出</string>
+    <string name="screens_home_tool_household_title">家庭</string>
+    <string name="screens_home_tool_household_subtitle">共享支出、成员、云同步</string>
+    <string name="screens_home_tool_security_title">安全与文档</string>
+    <string name="screens_home_tool_security_subtitle">应用锁、隐私、加密文档保险库</string>
 </resources>

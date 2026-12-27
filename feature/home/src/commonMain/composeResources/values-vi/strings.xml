@@ -65,20 +65,20 @@
     <string name="screens_home_net_worth_assets_label">Tài sản</string>
     <string name="screens_home_net_worth_liabilities_label">Nợ phải trả</string>
     <string name="screens_home_net_worth_accounts_label">Tài khoản</string>
-    <string name="screens_home_tool_transactions_title" translate="pending">Transactions</string>
-    <string name="screens_home_tool_transactions_subtitle" translate="pending">Log income and expenses, track budgets</string>
-    <string name="screens_home_tool_goals_title" translate="pending">Savings goals</string>
-    <string name="screens_home_tool_goals_subtitle" translate="pending">Save toward targets, track progress</string>
-    <string name="screens_home_tool_debts_title" translate="pending">Debts &amp; payoff</string>
-    <string name="screens_home_tool_debts_subtitle" translate="pending">Track balances, plan avalanche or snowball</string>
-    <string name="screens_home_tool_subscriptions_title" translate="pending">Bills &amp; subscriptions</string>
-    <string name="screens_home_tool_subscriptions_subtitle" translate="pending">Recurring costs, due dates, monthly total</string>
-    <string name="screens_home_tool_investments_title" translate="pending">Investments</string>
-    <string name="screens_home_tool_investments_subtitle" translate="pending">Holdings, gain/loss, live prices, watchlist</string>
-    <string name="screens_home_tool_insights_title" translate="pending">Insights &amp; reports</string>
-    <string name="screens_home_tool_insights_subtitle" translate="pending">Spending trends, categories, cash flow, export</string>
-    <string name="screens_home_tool_household_title" translate="pending">Household</string>
-    <string name="screens_home_tool_household_subtitle" translate="pending">Shared expenses, members, cloud sync</string>
-    <string name="screens_home_tool_security_title" translate="pending">Security &amp; documents</string>
-    <string name="screens_home_tool_security_subtitle" translate="pending">App lock, privacy, encrypted document vault</string>
+    <string name="screens_home_tool_transactions_title">Giao dịch</string>
+    <string name="screens_home_tool_transactions_subtitle">Ghi thu nhập và chi tiêu, theo dõi ngân sách</string>
+    <string name="screens_home_tool_goals_title">Mục tiêu tiết kiệm</string>
+    <string name="screens_home_tool_goals_subtitle">Tiết kiệm hướng tới mục tiêu, theo dõi tiến độ</string>
+    <string name="screens_home_tool_debts_title">Nợ &amp; trả nợ</string>
+    <string name="screens_home_tool_debts_subtitle">Theo dõi số dư, lập kế hoạch thác nước hoặc quả cầu tuyết</string>
+    <string name="screens_home_tool_subscriptions_title">Hóa đơn &amp; gói đăng ký</string>
+    <string name="screens_home_tool_subscriptions_subtitle">Chi phí định kỳ, ngày đến hạn, tổng hằng tháng</string>
+    <string name="screens_home_tool_investments_title">Đầu tư</string>
+    <string name="screens_home_tool_investments_subtitle">Khoản nắm giữ, lãi/lỗ, giá trực tiếp, danh sách theo dõi</string>
+    <string name="screens_home_tool_insights_title">Thông tin chi tiết &amp; báo cáo</string>
+    <string name="screens_home_tool_insights_subtitle">Xu hướng chi tiêu, danh mục, dòng tiền, xuất</string>
+    <string name="screens_home_tool_household_title">Hộ gia đình</string>
+    <string name="screens_home_tool_household_subtitle">Chi phí chung, thành viên, đồng bộ đám mây</string>
+    <string name="screens_home_tool_security_title">Bảo mật &amp; tài liệu</string>
+    <string name="screens_home_tool_security_subtitle">Khóa ứng dụng, quyền riêng tư, kho tài liệu mã hóa</string>
 </resources>

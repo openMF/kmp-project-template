@@ -1,62 +1,65 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Copyright 2026 Mifos Initiative
+    Copyright 2026 Mifos Initiative
 
-  This Source Code Form is subject to the terms of the Mozilla Public
-  License, v. 2.0. If a copy of the MPL was not distributed with this
-  file, You can obtain one at https://mozilla.org/MPL/2.0/.
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
-  See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
 -->
-<!-- feature appLock (D3, MIFOSAC-859) — idea-layer/_strings/strings.yaml screens.appLock.* -->
 <resources>
-    <string name="feature_applock_welcome" translate="pending">Welcome back, %1$s</string>
-    <string name="feature_applock_welcome_no_name" translate="pending">Welcome back</string>
-    <string name="feature_applock_account_line" translate="pending">%1$s · %2$s</string>
-    <string name="feature_applock_unlock_with" translate="pending">Unlock with %1$s</string>
-    <string name="feature_applock_method_fingerprint" translate="pending">fingerprint</string>
-    <string name="feature_applock_method_face_id" translate="pending">Face ID</string>
-    <string name="feature_applock_method_touch_id" translate="pending">Touch ID</string>
-    <string name="feature_applock_method_windows_hello" translate="pending">Windows Hello</string>
-    <string name="feature_applock_method_passkey" translate="pending">your passkey</string>
-    <string name="feature_applock_use_passcode" translate="pending">Use passcode instead</string>
-    <string name="feature_applock_not_you" translate="pending">Not %1$s?</string>
-    <string name="feature_applock_switch_account" translate="pending">Sign in with another account</string>
-    <string name="feature_applock_create_title" translate="pending">Create a passcode</string>
-    <string name="feature_applock_create_body" translate="pending">You'll use it to unlock the app on this device.</string>
-    <string name="feature_applock_confirm_title" translate="pending">Enter it again</string>
-    <string name="feature_applock_confirm_body" translate="pending">Enter the same %1$d digits to confirm.</string>
-    <string name="feature_applock_mismatch" translate="pending">Passcodes don't match. Try again.</string>
-    <string name="feature_applock_locked_out" translate="pending">Too many attempts. Try again in %1$s. %2$d more wrong passcodes erase everything stored on this device.</string>
-    <string name="feature_applock_data_wiped" translate="pending">Too many wrong passcodes: everything stored on this device was erased. Set a new passcode to start again.</string>
-    <string name="feature_applock_forgot" translate="pending">Forgot passcode?</string>
-    <string name="feature_applock_keyboard_hint" translate="pending">You can also type the digits on your keyboard</string>
-    <string name="feature_applock_current_title" translate="pending">Enter your current passcode</string>
-    <string name="feature_applock_change_title" translate="pending">Change passcode</string>
-    <string name="feature_applock_biometric_title" translate="pending">Unlock with %1$s?</string>
-    <string name="feature_applock_biometric_body" translate="pending">Faster than typing your passcode. The passcode still works, and you can turn this off in Settings.</string>
-    <string name="feature_applock_turn_on" translate="pending">Turn on</string>
-    <string name="feature_applock_not_now" translate="pending">Not now</string>
-    <string name="feature_applock_biometric_changed" translate="pending">Your device's fingerprint or face settings changed. Enter your passcode to continue.</string>
-    <string name="feature_applock_prompt_reason" translate="pending">Unlock %1$s</string>
-    <string name="feature_applock_security_title" translate="pending">Security</string>
-    <string name="feature_applock_autolock_header" translate="pending">Lock the app</string>
-    <string name="feature_applock_autolock_immediately" translate="pending">Immediately</string>
-    <string name="feature_applock_autolock_5s" translate="pending">After 5 seconds</string>
-    <string name="feature_applock_autolock_30s" translate="pending">After 30 seconds</string>
-    <string name="feature_applock_autolock_1m" translate="pending">After 1 minute</string>
-    <string name="feature_applock_autolock_5m" translate="pending">After 5 minutes</string>
-    <string name="feature_applock_policy_note" translate="pending">Your organization sets the longest time allowed, so longer options aren't available.</string>
-    <string name="feature_applock_biometric_switch" translate="pending">Unlock with fingerprint or face</string>
-    <string name="feature_applock_change_passcode" translate="pending">Change passcode</string>
-    <string name="feature_applock_cd_back" translate="pending">Back</string>
-    <string name="feature_applock_cd_backspace" translate="pending">Backspace</string>
-    <string name="feature_applock_cd_dots" translate="pending">%1$d of %2$d digits entered</string>
-    <string name="feature_applock_length" translate="pending">%1$d digits</string>
-    <string name="feature_applock_cd_length" translate="pending">Passcode length</string>
-    <string name="feature_applock_cd_keypad" translate="pending">Passcode keypad</string>
-    <plurals name="feature_applock_wrong_attempts" translate="pending">
-        <item quantity="one">Wrong passcode. %1$d attempts left.</item>
-        <item quantity="other">Wrong passcode. %1$d attempts left.</item>
+    <string name="feature_applock_welcome">مرحبًا بعودتك، %1$s</string>
+    <string name="feature_applock_welcome_no_name">مرحبًا بعودتك</string>
+    <string name="feature_applock_account_line">%1$s · %2$s</string>
+    <string name="feature_applock_unlock_with">فتح القفل بـ %1$s</string>
+    <string name="feature_applock_method_fingerprint">بصمة الإصبع</string>
+    <string name="feature_applock_method_face_id">Face ID</string>
+    <string name="feature_applock_method_touch_id">Touch ID</string>
+    <string name="feature_applock_method_windows_hello">Windows Hello</string>
+    <string name="feature_applock_method_passkey">مفتاح المرور الخاص بك</string>
+    <string name="feature_applock_use_passcode">استخدم رمز المرور بدلاً من ذلك</string>
+    <string name="feature_applock_not_you">لست %1$s؟</string>
+    <string name="feature_applock_switch_account">تسجيل الدخول بحساب آخر</string>
+    <string name="feature_applock_create_title">أنشئ رمز مرور</string>
+    <string name="feature_applock_create_body">ستستخدمه لفتح قفل التطبيق على هذا الجهاز.</string>
+    <string name="feature_applock_confirm_title">أدخله مرة أخرى</string>
+    <string name="feature_applock_confirm_body">أدخل نفس الأرقام الـ %1$d للتأكيد.</string>
+    <string name="feature_applock_mismatch">رموز المرور غير متطابقة. حاول مرة أخرى.</string>
+    <string name="feature_applock_locked_out">محاولات كثيرة جدًا. حاول مرة أخرى خلال %1$s. %2$d رموز خاطئة إضافية ستمحو كل ما هو مخزَّن على هذا الجهاز.</string>
+    <string name="feature_applock_data_wiped">رموز خاطئة كثيرة جدًا: مُحي كل ما كان مخزَّنًا على هذا الجهاز. عيّن رمز مرور جديدًا للبدء من جديد.</string>
+    <string name="feature_applock_forgot">نسيت رمز المرور؟</string>
+    <string name="feature_applock_keyboard_hint">يمكنك أيضًا كتابة الأرقام على لوحة المفاتيح</string>
+    <string name="feature_applock_current_title">أدخل رمز المرور الحالي</string>
+    <string name="feature_applock_change_title">تغيير رمز المرور</string>
+    <string name="feature_applock_biometric_title">فتح القفل بـ %1$s؟</string>
+    <string name="feature_applock_biometric_body">أسرع من كتابة رمز المرور. يظل رمز المرور يعمل، ويمكنك إيقاف هذا من الإعدادات.</string>
+    <string name="feature_applock_turn_on">تشغيل</string>
+    <string name="feature_applock_not_now">ليس الآن</string>
+    <string name="feature_applock_biometric_changed">تغيّرت إعدادات بصمة الإصبع أو الوجه لجهازك. أدخل رمز المرور للمتابعة.</string>
+    <string name="feature_applock_prompt_reason">فتح قفل %1$s</string>
+    <string name="feature_applock_security_title">الأمان</string>
+    <string name="feature_applock_autolock_header">قفل التطبيق</string>
+    <string name="feature_applock_autolock_immediately">فورًا</string>
+    <string name="feature_applock_autolock_5s">بعد 5 ثوانٍ</string>
+    <string name="feature_applock_autolock_30s">بعد 30 ثانية</string>
+    <string name="feature_applock_autolock_1m">بعد دقيقة واحدة</string>
+    <string name="feature_applock_autolock_5m">بعد 5 دقائق</string>
+    <string name="feature_applock_policy_note">تحدد مؤسستك أطول مدة مسموح بها، لذا الخيارات الأطول غير متاحة.</string>
+    <string name="feature_applock_biometric_switch">فتح القفل ببصمة الإصبع أو الوجه</string>
+    <string name="feature_applock_change_passcode">تغيير رمز المرور</string>
+    <string name="feature_applock_cd_back">رجوع</string>
+    <string name="feature_applock_cd_backspace">مسح للخلف</string>
+    <string name="feature_applock_cd_dots">تم إدخال %1$d من %2$d أرقام</string>
+    <string name="feature_applock_length">%1$d أرقام</string>
+    <string name="feature_applock_cd_length">طول رمز المرور</string>
+    <string name="feature_applock_cd_keypad">لوحة أرقام رمز المرور</string>
+    <plurals name="feature_applock_wrong_attempts">
+        <item quantity="zero">رمز خاطئ. تبقّى %1$d محاولة.</item>
+        <item quantity="one">رمز خاطئ. تبقّت %1$d محاولة.</item>
+        <item quantity="two">رمز خاطئ. تبقّت %1$d محاولتان.</item>
+        <item quantity="few">رمز خاطئ. تبقّت %1$d محاولات.</item>
+        <item quantity="many">رمز خاطئ. تبقّت %1$d محاولة.</item>
+        <item quantity="other">رمز خاطئ. تبقّى %1$d محاولة.</item>
     </plurals>
 </resources>

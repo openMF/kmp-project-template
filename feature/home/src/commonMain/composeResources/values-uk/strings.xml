@@ -65,20 +65,20 @@
     <string name="screens_home_net_worth_assets_label">Активи</string>
     <string name="screens_home_net_worth_liabilities_label">Зобов’язання</string>
     <string name="screens_home_net_worth_accounts_label">Рахунки</string>
-    <string name="screens_home_tool_transactions_title" translate="pending">Transactions</string>
-    <string name="screens_home_tool_transactions_subtitle" translate="pending">Log income and expenses, track budgets</string>
-    <string name="screens_home_tool_goals_title" translate="pending">Savings goals</string>
-    <string name="screens_home_tool_goals_subtitle" translate="pending">Save toward targets, track progress</string>
-    <string name="screens_home_tool_debts_title" translate="pending">Debts &amp; payoff</string>
-    <string name="screens_home_tool_debts_subtitle" translate="pending">Track balances, plan avalanche or snowball</string>
-    <string name="screens_home_tool_subscriptions_title" translate="pending">Bills &amp; subscriptions</string>
-    <string name="screens_home_tool_subscriptions_subtitle" translate="pending">Recurring costs, due dates, monthly total</string>
-    <string name="screens_home_tool_investments_title" translate="pending">Investments</string>
-    <string name="screens_home_tool_investments_subtitle" translate="pending">Holdings, gain/loss, live prices, watchlist</string>
-    <string name="screens_home_tool_insights_title" translate="pending">Insights &amp; reports</string>
-    <string name="screens_home_tool_insights_subtitle" translate="pending">Spending trends, categories, cash flow, export</string>
-    <string name="screens_home_tool_household_title" translate="pending">Household</string>
-    <string name="screens_home_tool_household_subtitle" translate="pending">Shared expenses, members, cloud sync</string>
-    <string name="screens_home_tool_security_title" translate="pending">Security &amp; documents</string>
-    <string name="screens_home_tool_security_subtitle" translate="pending">App lock, privacy, encrypted document vault</string>
+    <string name="screens_home_tool_transactions_title">Транзакції</string>
+    <string name="screens_home_tool_transactions_subtitle">Записуйте доходи й витрати, стежте за бюджетами</string>
+    <string name="screens_home_tool_goals_title">Цілі заощаджень</string>
+    <string name="screens_home_tool_goals_subtitle">Заощаджуйте на цілі, стежте за прогресом</string>
+    <string name="screens_home_tool_debts_title">Борги та погашення</string>
+    <string name="screens_home_tool_debts_subtitle">Стежте за залишками, плануйте лавину або снігову кулю</string>
+    <string name="screens_home_tool_subscriptions_title">Рахунки та підписки</string>
+    <string name="screens_home_tool_subscriptions_subtitle">Регулярні витрати, терміни, місячний підсумок</string>
+    <string name="screens_home_tool_investments_title">Інвестиції</string>
+    <string name="screens_home_tool_investments_subtitle">Активи, прибуток/збиток, живі ціни, список спостереження</string>
+    <string name="screens_home_tool_insights_title">Аналітика та звіти</string>
+    <string name="screens_home_tool_insights_subtitle">Тренди витрат, категорії, грошовий потік, експорт</string>
+    <string name="screens_home_tool_household_title">Домогосподарство</string>
+    <string name="screens_home_tool_household_subtitle">Спільні витрати, учасники, хмарна синхронізація</string>
+    <string name="screens_home_tool_security_title">Безпека та документи</string>
+    <string name="screens_home_tool_security_subtitle">Блокування застосунку, приватність, зашифроване сховище документів</string>
 </resources>

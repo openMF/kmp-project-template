@@ -1,62 +1,71 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
 <resources>
-    <string name="screens_transactions_category_food" translate="pending">Food</string>
-    <string name="screens_transactions_category_groceries" translate="pending">Groceries</string>
-    <string name="screens_transactions_category_transport" translate="pending">Transport</string>
-    <string name="screens_transactions_category_shopping" translate="pending">Shopping</string>
-    <string name="screens_transactions_category_bills" translate="pending">Bills</string>
-    <string name="screens_transactions_category_entertainment" translate="pending">Entertainment</string>
-    <string name="screens_transactions_category_health" translate="pending">Health</string>
-    <string name="screens_transactions_category_salary" translate="pending">Salary</string>
-    <string name="screens_transactions_category_other" translate="pending">Other</string>
-    <string name="screens_transactions_list_title" translate="pending">Transactions</string>
-    <string name="screens_transactions_list_back_cd" translate="pending">Back</string>
-    <string name="screens_transactions_list_budgets_action" translate="pending">Budgets</string>
-    <string name="screens_transactions_list_new_fab_text" translate="pending">Add transaction</string>
-    <string name="screens_transactions_list_net_label" translate="pending">Net this month</string>
-    <string name="screens_transactions_list_income_label" translate="pending">Income</string>
-    <string name="screens_transactions_list_expense_label" translate="pending">Expense</string>
-    <string name="screens_transactions_list_filter_all" translate="pending">All</string>
-    <string name="screens_transactions_list_filter_income" translate="pending">Income</string>
-    <string name="screens_transactions_list_filter_expense" translate="pending">Expense</string>
-    <string name="screens_transactions_detail_title" translate="pending">Transaction</string>
-    <string name="screens_transactions_detail_back_cd" translate="pending">Back</string>
-    <string name="screens_transactions_detail_edit_cd" translate="pending">Edit transaction</string>
-    <string name="screens_transactions_detail_delete_cd" translate="pending">Delete transaction</string>
-    <string name="screens_transactions_detail_account_label" translate="pending">Account</string>
-    <string name="screens_transactions_detail_date_label" translate="pending">Date</string>
-    <string name="screens_transactions_detail_note_label" translate="pending">Note</string>
-    <string name="screens_transactions_detail_no_account" translate="pending">No account linked</string>
-    <string name="screens_transactions_detail_type_income" translate="pending">Income</string>
-    <string name="screens_transactions_detail_type_expense" translate="pending">Expense</string>
-    <string name="screens_transactions_detail_delete_title" translate="pending">Delete transaction?</string>
-    <string name="screens_transactions_detail_delete_message" translate="pending">This removes the transaction and reverts the linked account balance.</string>
-    <string name="screens_transactions_detail_delete_confirm" translate="pending">Delete</string>
-    <string name="screens_transactions_detail_delete_cancel" translate="pending">Cancel</string>
-    <string name="screens_transactions_form_add_title" translate="pending">Add transaction</string>
-    <string name="screens_transactions_form_edit_title" translate="pending">Edit transaction</string>
-    <string name="screens_transactions_form_cancel_cd" translate="pending">Cancel</string>
-    <string name="screens_transactions_form_type_income" translate="pending">Income</string>
-    <string name="screens_transactions_form_type_expense" translate="pending">Expense</string>
-    <string name="screens_transactions_form_amount_label" translate="pending">Amount</string>
-    <string name="screens_transactions_form_category_label" translate="pending">Category</string>
-    <string name="screens_transactions_form_account_label" translate="pending">Account (optional)</string>
-    <string name="screens_transactions_form_account_none" translate="pending">None</string>
-    <string name="screens_transactions_form_note_label" translate="pending">Note (optional)</string>
-    <string name="screens_transactions_form_save" translate="pending">Save</string>
-    <string name="screens_budgets_title" translate="pending">Budgets</string>
-    <string name="screens_budgets_back_cd" translate="pending">Back</string>
-    <string name="screens_budgets_new_fab_text" translate="pending">Set budget</string>
-    <string name="screens_budgets_spent_label" translate="pending">Spent this month</string>
-    <string name="screens_budgets_summary_remaining" translate="pending">%1$s left</string>
-    <string name="screens_budgets_remaining" translate="pending">%1$s left</string>
-    <string name="screens_budgets_over_by" translate="pending">%1$s over</string>
-    <string name="screens_budgets_no_budget" translate="pending">No budget set</string>
-    <string name="screens_budgets_set_limit_hint" translate="pending">Tap to set a limit</string>
-    <string name="screens_budget_form_add_title" translate="pending">Set budget</string>
-    <string name="screens_budget_form_edit_title" translate="pending">Edit budget</string>
-    <string name="screens_budget_form_cancel_cd" translate="pending">Cancel</string>
-    <string name="screens_budget_form_category_label" translate="pending">Category</string>
-    <string name="screens_budget_form_amount_label" translate="pending">Monthly limit</string>
-    <string name="screens_budget_form_save" translate="pending">Save</string>
+    <string name="screens_transactions_category_food">餐飲</string>
+    <string name="screens_transactions_category_groceries">生鮮雜貨</string>
+    <string name="screens_transactions_category_transport">交通</string>
+    <string name="screens_transactions_category_shopping">購物</string>
+    <string name="screens_transactions_category_bills">帳單</string>
+    <string name="screens_transactions_category_entertainment">娛樂</string>
+    <string name="screens_transactions_category_health">健康</string>
+    <string name="screens_transactions_category_salary">薪資</string>
+    <string name="screens_transactions_category_other">其他</string>
+    <string name="screens_transactions_list_title">交易</string>
+    <string name="screens_transactions_list_back_cd">返回</string>
+    <string name="screens_transactions_list_budgets_action">預算</string>
+    <string name="screens_transactions_list_new_fab_text">新增交易</string>
+    <string name="screens_transactions_list_net_label">本月淨額</string>
+    <string name="screens_transactions_list_income_label">收入</string>
+    <string name="screens_transactions_list_expense_label">支出</string>
+    <string name="screens_transactions_list_filter_all">全部</string>
+    <string name="screens_transactions_list_filter_income">收入</string>
+    <string name="screens_transactions_list_filter_expense">支出</string>
+    <string name="screens_transactions_detail_title">交易</string>
+    <string name="screens_transactions_detail_back_cd">返回</string>
+    <string name="screens_transactions_detail_edit_cd">編輯交易</string>
+    <string name="screens_transactions_detail_delete_cd">刪除交易</string>
+    <string name="screens_transactions_detail_account_label">帳戶</string>
+    <string name="screens_transactions_detail_date_label">日期</string>
+    <string name="screens_transactions_detail_note_label">備註</string>
+    <string name="screens_transactions_detail_no_account">未連結帳戶</string>
+    <string name="screens_transactions_detail_type_income">收入</string>
+    <string name="screens_transactions_detail_type_expense">支出</string>
+    <string name="screens_transactions_detail_delete_title">刪除交易？</string>
+    <string name="screens_transactions_detail_delete_message">這將刪除該交易並還原所連結帳戶的餘額。</string>
+    <string name="screens_transactions_detail_delete_confirm">刪除</string>
+    <string name="screens_transactions_detail_delete_cancel">取消</string>
+    <string name="screens_transactions_form_add_title">新增交易</string>
+    <string name="screens_transactions_form_edit_title">編輯交易</string>
+    <string name="screens_transactions_form_cancel_cd">取消</string>
+    <string name="screens_transactions_form_type_income">收入</string>
+    <string name="screens_transactions_form_type_expense">支出</string>
+    <string name="screens_transactions_form_amount_label">金額</string>
+    <string name="screens_transactions_form_category_label">類別</string>
+    <string name="screens_transactions_form_account_label">帳戶（選填）</string>
+    <string name="screens_transactions_form_account_none">無</string>
+    <string name="screens_transactions_form_note_label">備註（選填）</string>
+    <string name="screens_transactions_form_save">儲存</string>
+    <string name="screens_budgets_title">預算</string>
+    <string name="screens_budgets_back_cd">返回</string>
+    <string name="screens_budgets_new_fab_text">設定預算</string>
+    <string name="screens_budgets_spent_label">本月支出</string>
+    <string name="screens_budgets_summary_remaining">剩餘 %1$s</string>
+    <string name="screens_budgets_remaining">剩餘 %1$s</string>
+    <string name="screens_budgets_over_by">超出 %1$s</string>
+    <string name="screens_budgets_no_budget">未設定預算</string>
+    <string name="screens_budgets_set_limit_hint">點按以設定上限</string>
+    <string name="screens_budget_form_add_title">設定預算</string>
+    <string name="screens_budget_form_edit_title">編輯預算</string>
+    <string name="screens_budget_form_cancel_cd">取消</string>
+    <string name="screens_budget_form_category_label">類別</string>
+    <string name="screens_budget_form_amount_label">每月上限</string>
+    <string name="screens_budget_form_save">儲存</string>
 </resources>

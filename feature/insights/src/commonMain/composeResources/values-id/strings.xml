@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_insights_period_this_month">Bulan ini</string>
+    <string name="screens_insights_period_3m">3B</string>
+    <string name="screens_insights_period_6m">6B</string>
+    <string name="screens_insights_period_year">Tahun</string>
+    <string name="screens_insights_overview_title">Wawasan</string>
+    <string name="screens_insights_overview_back_cd">Kembali</string>
+    <string name="screens_insights_hero_income">Pemasukan</string>
+    <string name="screens_insights_hero_expense">Pengeluaran</string>
+    <string name="screens_insights_hero_net">Bersih</string>
+    <string name="screens_insights_spending_trend_title">Tren pengeluaran</string>
+    <string name="screens_insights_categories_title">Kategori teratas</string>
+    <string name="screens_insights_categories_subtitle">Lihat rincian lengkap</string>
+    <string name="screens_insights_networth_title">Kekayaan bersih</string>
+    <string name="screens_insights_networth_subtitle">Lihat arus kas dari waktu ke waktu</string>
+    <string name="screens_insights_export">Ekspor laporan</string>
+    <string name="screens_insights_overview_empty">Belum ada aktivitas — tambahkan transaksi untuk melihat wawasan.</string>
+    <string name="screens_insights_category_title">Pengeluaran per kategori</string>
+    <string name="screens_insights_category_back_cd">Kembali</string>
+    <string name="screens_insights_category_total_label">Total pengeluaran</string>
+    <string name="screens_insights_category_empty">Tidak ada pengeluaran pada periode ini.</string>
+    <string name="screens_insights_cashflow_title">Arus kas</string>
+    <string name="screens_insights_cashflow_back_cd">Kembali</string>
+    <string name="screens_insights_cashflow_income">Pemasukan</string>
+    <string name="screens_insights_cashflow_expense">Pengeluaran</string>
+    <string name="screens_insights_cashflow_net">Bersih</string>
+    <string name="screens_insights_cashflow_empty">Tidak ada data arus kas untuk periode ini.</string>
+    <string name="screens_insights_report_title">Ekspor laporan</string>
+    <string name="screens_insights_report_cancel_cd">Batal</string>
+    <string name="screens_insights_report_period_label">Periode</string>
+    <string name="screens_insights_report_sections_label">Sertakan bagian</string>
+    <string name="screens_insights_report_section_summary">Ringkasan</string>
+    <string name="screens_insights_report_section_categories">Kategori teratas</string>
+    <string name="screens_insights_report_section_cashflow">Arus kas</string>
+    <string name="screens_insights_report_section_networth">Kekayaan bersih</string>
+    <string name="screens_insights_report_preview_title">Pratinjau</string>
+    <string name="screens_insights_report_export">Ekspor &amp; bagikan</string>
+    <string name="screens_insights_report_empty">Belum ada data untuk diekspor.</string>
+</resources>

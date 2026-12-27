@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="screens_transactions_category_food" translate="pending">Food</string>
+    <string name="screens_transactions_category_groceries" translate="pending">Groceries</string>
+    <string name="screens_transactions_category_transport" translate="pending">Transport</string>
+    <string name="screens_transactions_category_shopping" translate="pending">Shopping</string>
+    <string name="screens_transactions_category_bills" translate="pending">Bills</string>
+    <string name="screens_transactions_category_entertainment" translate="pending">Entertainment</string>
+    <string name="screens_transactions_category_health" translate="pending">Health</string>
+    <string name="screens_transactions_category_salary" translate="pending">Salary</string>
+    <string name="screens_transactions_category_other" translate="pending">Other</string>
+    <string name="screens_transactions_list_title" translate="pending">Transactions</string>
+    <string name="screens_transactions_list_back_cd" translate="pending">Back</string>
+    <string name="screens_transactions_list_budgets_action" translate="pending">Budgets</string>
+    <string name="screens_transactions_list_new_fab_text" translate="pending">Add transaction</string>
+    <string name="screens_transactions_list_net_label" translate="pending">Net this month</string>
+    <string name="screens_transactions_list_income_label" translate="pending">Income</string>
+    <string name="screens_transactions_list_expense_label" translate="pending">Expense</string>
+    <string name="screens_transactions_list_filter_all" translate="pending">All</string>
+    <string name="screens_transactions_list_filter_income" translate="pending">Income</string>
+    <string name="screens_transactions_list_filter_expense" translate="pending">Expense</string>
+    <string name="screens_transactions_detail_title" translate="pending">Transaction</string>
+    <string name="screens_transactions_detail_back_cd" translate="pending">Back</string>
+    <string name="screens_transactions_detail_edit_cd" translate="pending">Edit transaction</string>
+    <string name="screens_transactions_detail_delete_cd" translate="pending">Delete transaction</string>
+    <string name="screens_transactions_detail_account_label" translate="pending">Account</string>
+    <string name="screens_transactions_detail_date_label" translate="pending">Date</string>
+    <string name="screens_transactions_detail_note_label" translate="pending">Note</string>
+    <string name="screens_transactions_detail_no_account" translate="pending">No account linked</string>
+    <string name="screens_transactions_detail_type_income" translate="pending">Income</string>
+    <string name="screens_transactions_detail_type_expense" translate="pending">Expense</string>
+    <string name="screens_transactions_detail_delete_title" translate="pending">Delete transaction?</string>
+    <string name="screens_transactions_detail_delete_message" translate="pending">This removes the transaction and reverts the linked account balance.</string>
+    <string name="screens_transactions_detail_delete_confirm" translate="pending">Delete</string>
+    <string name="screens_transactions_detail_delete_cancel" translate="pending">Cancel</string>
+    <string name="screens_transactions_form_add_title" translate="pending">Add transaction</string>
+    <string name="screens_transactions_form_edit_title" translate="pending">Edit transaction</string>
+    <string name="screens_transactions_form_cancel_cd" translate="pending">Cancel</string>
+    <string name="screens_transactions_form_type_income" translate="pending">Income</string>
+    <string name="screens_transactions_form_type_expense" translate="pending">Expense</string>
+    <string name="screens_transactions_form_amount_label" translate="pending">Amount</string>
+    <string name="screens_transactions_form_category_label" translate="pending">Category</string>
+    <string name="screens_transactions_form_account_label" translate="pending">Account (optional)</string>
+    <string name="screens_transactions_form_account_none" translate="pending">None</string>
+    <string name="screens_transactions_form_note_label" translate="pending">Note (optional)</string>
+    <string name="screens_transactions_form_save" translate="pending">Save</string>
+    <string name="screens_budgets_title" translate="pending">Budgets</string>
+    <string name="screens_budgets_back_cd" translate="pending">Back</string>
+    <string name="screens_budgets_new_fab_text" translate="pending">Set budget</string>
+    <string name="screens_budgets_spent_label" translate="pending">Spent this month</string>
+    <string name="screens_budgets_summary_remaining" translate="pending">%1$s left</string>
+    <string name="screens_budgets_remaining" translate="pending">%1$s left</string>
+    <string name="screens_budgets_over_by" translate="pending">%1$s over</string>
+    <string name="screens_budgets_no_budget" translate="pending">No budget set</string>
+    <string name="screens_budgets_set_limit_hint" translate="pending">Tap to set a limit</string>
+    <string name="screens_budget_form_add_title" translate="pending">Set budget</string>
+    <string name="screens_budget_form_edit_title" translate="pending">Edit budget</string>
+    <string name="screens_budget_form_cancel_cd" translate="pending">Cancel</string>
+    <string name="screens_budget_form_category_label" translate="pending">Category</string>
+    <string name="screens_budget_form_amount_label" translate="pending">Monthly limit</string>
+    <string name="screens_budget_form_save" translate="pending">Save</string>
+</resources>

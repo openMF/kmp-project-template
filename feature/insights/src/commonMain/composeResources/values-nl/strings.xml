@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_insights_period_this_month">Deze maand</string>
+    <string name="screens_insights_period_3m">3M</string>
+    <string name="screens_insights_period_6m">6M</string>
+    <string name="screens_insights_period_year">Jaar</string>
+    <string name="screens_insights_overview_title">Inzichten</string>
+    <string name="screens_insights_overview_back_cd">Terug</string>
+    <string name="screens_insights_hero_income">Inkomsten</string>
+    <string name="screens_insights_hero_expense">Uitgaven</string>
+    <string name="screens_insights_hero_net">Netto</string>
+    <string name="screens_insights_spending_trend_title">Uitgaventrend</string>
+    <string name="screens_insights_categories_title">Topcategorieën</string>
+    <string name="screens_insights_categories_subtitle">Bekijk de volledige verdeling</string>
+    <string name="screens_insights_networth_title">Nettowaarde</string>
+    <string name="screens_insights_networth_subtitle">Bekijk de kasstroom in de tijd</string>
+    <string name="screens_insights_export">Rapport exporteren</string>
+    <string name="screens_insights_overview_empty">Nog geen activiteit — voeg transacties toe om inzichten te zien.</string>
+    <string name="screens_insights_category_title">Uitgaven per categorie</string>
+    <string name="screens_insights_category_back_cd">Terug</string>
+    <string name="screens_insights_category_total_label">Totaal uitgegeven</string>
+    <string name="screens_insights_category_empty">Geen uitgaven in deze periode.</string>
+    <string name="screens_insights_cashflow_title">Kasstroom</string>
+    <string name="screens_insights_cashflow_back_cd">Terug</string>
+    <string name="screens_insights_cashflow_income">Inkomsten</string>
+    <string name="screens_insights_cashflow_expense">Uitgaven</string>
+    <string name="screens_insights_cashflow_net">Netto</string>
+    <string name="screens_insights_cashflow_empty">Geen kasstroomgegevens voor deze periode.</string>
+    <string name="screens_insights_report_title">Rapport exporteren</string>
+    <string name="screens_insights_report_cancel_cd">Annuleren</string>
+    <string name="screens_insights_report_period_label">Periode</string>
+    <string name="screens_insights_report_sections_label">Secties opnemen</string>
+    <string name="screens_insights_report_section_summary">Samenvatting</string>
+    <string name="screens_insights_report_section_categories">Topcategorieën</string>
+    <string name="screens_insights_report_section_cashflow">Kasstroom</string>
+    <string name="screens_insights_report_section_networth">Nettowaarde</string>
+    <string name="screens_insights_report_preview_title">Voorbeeld</string>
+    <string name="screens_insights_report_export">Exporteren en delen</string>
+    <string name="screens_insights_report_empty">Nog geen gegevens om te exporteren.</string>
+</resources>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_debts_kind_loan">สินเชื่อ</string>
+    <string name="screens_debts_kind_credit_card">บัตรเครดิต</string>
+    <string name="screens_debts_list_title">หนี้สิน</string>
+    <string name="screens_debts_list_back_cd">ย้อนกลับ</string>
+    <string name="screens_debts_list_new_fab_text">เพิ่มหนี้</string>
+    <string name="screens_debts_list_total_owed_label">ยอดค้างทั้งหมด</string>
+    <string name="screens_debts_list_strategy_avalanche">อะวาแลนช์</string>
+    <string name="screens_debts_list_strategy_snowball">สโนว์บอล</string>
+    <string name="screens_debts_list_percent_paid">ชำระแล้ว %1$d%%</string>
+    <string name="screens_debts_detail_back_cd">ย้อนกลับ</string>
+    <string name="screens_debts_detail_edit_cd">แก้ไขหนี้</string>
+    <string name="screens_debts_detail_delete_cd">ลบหนี้</string>
+    <string name="screens_debts_detail_payments_title">การชำระเงิน</string>
+    <string name="screens_debts_detail_add_payment">บันทึกการชำระเงิน</string>
+    <string name="screens_debts_detail_balance_remaining">ยอดคงเหลือ</string>
+    <string name="screens_debts_detail_percent_paid">ชำระแล้ว %1$d%%</string>
+    <string name="screens_debts_detail_projected">คาดว่าจะชำระหมด %1$s</string>
+    <string name="screens_debts_detail_delete_title">ลบหนี้?</string>
+    <string name="screens_debts_detail_delete_message">การดำเนินการนี้จะลบหนี้และการชำระเงินทั้งหมด ไม่สามารถเลิกทำได้</string>
+    <string name="screens_debts_detail_delete_confirm">ลบ</string>
+    <string name="screens_debts_detail_delete_cancel">ยกเลิก</string>
+    <string name="screens_debts_form_add_title">เพิ่มหนี้</string>
+    <string name="screens_debts_form_edit_title">แก้ไขหนี้</string>
+    <string name="screens_debts_form_cancel_cd">ยกเลิก</string>
+    <string name="screens_debts_form_name_label">ชื่อหนี้</string>
+    <string name="screens_debts_form_kind_label">ประเภท</string>
+    <string name="screens_debts_form_balance_label">ยอดคงเหลือปัจจุบัน</string>
+    <string name="screens_debts_form_apr_label">อัตราต่อปี %</string>
+    <string name="screens_debts_form_min_label">ยอดชำระขั้นต่ำ</string>
+    <string name="screens_debts_form_due_day_label">วันครบกำหนด (ไม่บังคับ)</string>
+    <string name="screens_debts_form_save">บันทึก</string>
+    <string name="screens_debts_payment_title">บันทึกการชำระเงิน</string>
+    <string name="screens_debts_payment_cancel_cd">ยกเลิก</string>
+    <string name="screens_debts_payment_amount_label">จำนวน</string>
+    <string name="screens_debts_payment_account_label">จากบัญชี (ไม่บังคับ)</string>
+    <string name="screens_debts_payment_account_none">ไม่มี</string>
+    <string name="screens_debts_payment_save">เพิ่ม</string>
+</resources>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_vault_type_statement">Sao kê</string>
+    <string name="screens_vault_type_receipt">Biên lai</string>
+    <string name="screens_vault_type_other">Khác</string>
+    <string name="screens_security_home_title">Bảo mật</string>
+    <string name="screens_security_home_back_cd">Quay lại</string>
+    <string name="screens_security_app_lock_title">Khóa ứng dụng</string>
+    <string name="screens_security_app_lock_subtitle">Mật mã &amp; mở khóa sinh trắc học</string>
+    <string name="screens_security_analytics">Chia sẻ phân tích ẩn danh</string>
+    <string name="screens_security_vault_title">Kho tài liệu</string>
+    <string name="screens_security_vault_subtitle">%1$d tài liệu · %2$s</string>
+    <string name="screens_security_data_title">Dữ liệu của bạn</string>
+    <string name="screens_security_export">Xuất dữ liệu của tôi</string>
+    <string name="screens_security_wipe">Xóa tất cả dữ liệu</string>
+    <string name="screens_security_wipe_dialog_title">Xóa tất cả dữ liệu?</string>
+    <string name="screens_security_wipe_dialog_message">Thao tác này sẽ xóa vĩnh viễn mọi tài liệu và cài đặt bảo mật trên thiết bị này. Không thể hoàn tác.</string>
+    <string name="screens_security_wipe_confirm">Xóa</string>
+    <string name="screens_security_wipe_cancel">Hủy</string>
+    <string name="screens_vault_title">Kho tài liệu</string>
+    <string name="screens_vault_back_cd">Quay lại</string>
+    <string name="screens_vault_fab">Thêm tài liệu</string>
+    <string name="screens_vault_empty">Chưa có tài liệu nào. Thêm tài liệu đầu tiên của bạn.</string>
+    <string name="screens_document_title_screen">Thêm tài liệu</string>
+    <string name="screens_document_cancel_cd">Hủy</string>
+    <string name="screens_document_pick">Chọn tệp hoặc ảnh</string>
+    <string name="screens_document_picked">Đã chọn · %1$s</string>
+    <string name="screens_document_title_label">Tiêu đề</string>
+    <string name="screens_document_type_label">Loại</string>
+    <string name="screens_document_save">Lưu</string>
+</resources>

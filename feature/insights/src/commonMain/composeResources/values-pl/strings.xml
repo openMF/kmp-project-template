@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_insights_period_this_month">Ten miesiąc</string>
+    <string name="screens_insights_period_3m">3M</string>
+    <string name="screens_insights_period_6m">6M</string>
+    <string name="screens_insights_period_year">Rok</string>
+    <string name="screens_insights_overview_title">Analizy</string>
+    <string name="screens_insights_overview_back_cd">Wstecz</string>
+    <string name="screens_insights_hero_income">Przychody</string>
+    <string name="screens_insights_hero_expense">Wydatki</string>
+    <string name="screens_insights_hero_net">Netto</string>
+    <string name="screens_insights_spending_trend_title">Trend wydatków</string>
+    <string name="screens_insights_categories_title">Główne kategorie</string>
+    <string name="screens_insights_categories_subtitle">Zobacz pełny podział</string>
+    <string name="screens_insights_networth_title">Wartość netto</string>
+    <string name="screens_insights_networth_subtitle">Zobacz przepływy pieniężne w czasie</string>
+    <string name="screens_insights_export">Eksportuj raport</string>
+    <string name="screens_insights_overview_empty">Brak aktywności — dodaj transakcje, aby zobaczyć analizy.</string>
+    <string name="screens_insights_category_title">Wydatki według kategorii</string>
+    <string name="screens_insights_category_back_cd">Wstecz</string>
+    <string name="screens_insights_category_total_label">Łącznie wydano</string>
+    <string name="screens_insights_category_empty">Brak wydatków w tym okresie.</string>
+    <string name="screens_insights_cashflow_title">Przepływy pieniężne</string>
+    <string name="screens_insights_cashflow_back_cd">Wstecz</string>
+    <string name="screens_insights_cashflow_income">Przychody</string>
+    <string name="screens_insights_cashflow_expense">Wydatki</string>
+    <string name="screens_insights_cashflow_net">Netto</string>
+    <string name="screens_insights_cashflow_empty">Brak danych o przepływach dla tego okresu.</string>
+    <string name="screens_insights_report_title">Eksportuj raport</string>
+    <string name="screens_insights_report_cancel_cd">Anuluj</string>
+    <string name="screens_insights_report_period_label">Okres</string>
+    <string name="screens_insights_report_sections_label">Uwzględnij sekcje</string>
+    <string name="screens_insights_report_section_summary">Podsumowanie</string>
+    <string name="screens_insights_report_section_categories">Główne kategorie</string>
+    <string name="screens_insights_report_section_cashflow">Przepływy pieniężne</string>
+    <string name="screens_insights_report_section_networth">Wartość netto</string>
+    <string name="screens_insights_report_preview_title">Podgląd</string>
+    <string name="screens_insights_report_export">Eksportuj i udostępnij</string>
+    <string name="screens_insights_report_empty">Brak danych do eksportu.</string>
+</resources>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_debts_kind_loan">Khoản vay</string>
+    <string name="screens_debts_kind_credit_card">Thẻ tín dụng</string>
+    <string name="screens_debts_list_title">Nợ</string>
+    <string name="screens_debts_list_back_cd">Quay lại</string>
+    <string name="screens_debts_list_new_fab_text">Thêm khoản nợ</string>
+    <string name="screens_debts_list_total_owed_label">Tổng nợ</string>
+    <string name="screens_debts_list_strategy_avalanche">Thác nước</string>
+    <string name="screens_debts_list_strategy_snowball">Quả cầu tuyết</string>
+    <string name="screens_debts_list_percent_paid">Đã trả %1$d%%</string>
+    <string name="screens_debts_detail_back_cd">Quay lại</string>
+    <string name="screens_debts_detail_edit_cd">Sửa khoản nợ</string>
+    <string name="screens_debts_detail_delete_cd">Xóa khoản nợ</string>
+    <string name="screens_debts_detail_payments_title">Thanh toán</string>
+    <string name="screens_debts_detail_add_payment">Ghi thanh toán</string>
+    <string name="screens_debts_detail_balance_remaining">số dư còn lại</string>
+    <string name="screens_debts_detail_percent_paid">Đã trả %1$d%%</string>
+    <string name="screens_debts_detail_projected">Dự kiến trả hết %1$s</string>
+    <string name="screens_debts_detail_delete_title">Xóa khoản nợ?</string>
+    <string name="screens_debts_detail_delete_message">Thao tác này xóa khoản nợ và tất cả thanh toán của nó. Không thể hoàn tác.</string>
+    <string name="screens_debts_detail_delete_confirm">Xóa</string>
+    <string name="screens_debts_detail_delete_cancel">Hủy</string>
+    <string name="screens_debts_form_add_title">Thêm khoản nợ</string>
+    <string name="screens_debts_form_edit_title">Sửa khoản nợ</string>
+    <string name="screens_debts_form_cancel_cd">Hủy</string>
+    <string name="screens_debts_form_name_label">Tên khoản nợ</string>
+    <string name="screens_debts_form_kind_label">Loại</string>
+    <string name="screens_debts_form_balance_label">Số dư hiện tại</string>
+    <string name="screens_debts_form_apr_label">Lãi suất năm %</string>
+    <string name="screens_debts_form_min_label">Thanh toán tối thiểu</string>
+    <string name="screens_debts_form_due_day_label">Ngày đến hạn (tùy chọn)</string>
+    <string name="screens_debts_form_save">Lưu</string>
+    <string name="screens_debts_payment_title">Ghi thanh toán</string>
+    <string name="screens_debts_payment_cancel_cd">Hủy</string>
+    <string name="screens_debts_payment_amount_label">Số tiền</string>
+    <string name="screens_debts_payment_account_label">Từ tài khoản (tùy chọn)</string>
+    <string name="screens_debts_payment_account_none">Không có</string>
+    <string name="screens_debts_payment_save">Thêm</string>
+</resources>

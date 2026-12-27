@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_insights_period_this_month">今月</string>
+    <string name="screens_insights_period_3m">3か月</string>
+    <string name="screens_insights_period_6m">6か月</string>
+    <string name="screens_insights_period_year">年</string>
+    <string name="screens_insights_overview_title">インサイト</string>
+    <string name="screens_insights_overview_back_cd">戻る</string>
+    <string name="screens_insights_hero_income">収入</string>
+    <string name="screens_insights_hero_expense">支出</string>
+    <string name="screens_insights_hero_net">純額</string>
+    <string name="screens_insights_spending_trend_title">支出の傾向</string>
+    <string name="screens_insights_categories_title">上位カテゴリ</string>
+    <string name="screens_insights_categories_subtitle">詳しい内訳を見る</string>
+    <string name="screens_insights_networth_title">純資産</string>
+    <string name="screens_insights_networth_subtitle">期間ごとのキャッシュフローを見る</string>
+    <string name="screens_insights_export">レポートを書き出す</string>
+    <string name="screens_insights_overview_empty">まだアクティビティがありません — 取引を追加するとインサイトが表示されます。</string>
+    <string name="screens_insights_category_title">カテゴリ別の支出</string>
+    <string name="screens_insights_category_back_cd">戻る</string>
+    <string name="screens_insights_category_total_label">支出合計</string>
+    <string name="screens_insights_category_empty">この期間に支出はありません。</string>
+    <string name="screens_insights_cashflow_title">キャッシュフロー</string>
+    <string name="screens_insights_cashflow_back_cd">戻る</string>
+    <string name="screens_insights_cashflow_income">収入</string>
+    <string name="screens_insights_cashflow_expense">支出</string>
+    <string name="screens_insights_cashflow_net">純額</string>
+    <string name="screens_insights_cashflow_empty">この期間のキャッシュフローデータはありません。</string>
+    <string name="screens_insights_report_title">レポートを書き出す</string>
+    <string name="screens_insights_report_cancel_cd">キャンセル</string>
+    <string name="screens_insights_report_period_label">期間</string>
+    <string name="screens_insights_report_sections_label">セクションを含める</string>
+    <string name="screens_insights_report_section_summary">サマリー</string>
+    <string name="screens_insights_report_section_categories">上位カテゴリ</string>
+    <string name="screens_insights_report_section_cashflow">キャッシュフロー</string>
+    <string name="screens_insights_report_section_networth">純資産</string>
+    <string name="screens_insights_report_preview_title">プレビュー</string>
+    <string name="screens_insights_report_export">書き出して共有</string>
+    <string name="screens_insights_report_empty">まだ書き出すデータがありません。</string>
+</resources>

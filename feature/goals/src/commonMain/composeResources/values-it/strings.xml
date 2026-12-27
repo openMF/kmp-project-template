@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_goals_list_title">Obiettivi di risparmio</string>
+    <string name="screens_goals_list_back_cd">Indietro</string>
+    <string name="screens_goals_list_new_fab_text">Aggiungi obiettivo</string>
+    <string name="screens_goals_list_total_saved_label">Totale risparmiato</string>
+    <string name="screens_goals_list_reached">Raggiunto</string>
+    <string name="screens_goals_list_on_track">In linea · %1$s</string>
+    <string name="screens_goals_detail_back_cd">Indietro</string>
+    <string name="screens_goals_detail_edit_cd">Modifica obiettivo</string>
+    <string name="screens_goals_detail_delete_cd">Elimina obiettivo</string>
+    <string name="screens_goals_detail_contributions_title">Versamenti</string>
+    <string name="screens_goals_detail_add_contribution">Aggiungi versamento</string>
+    <string name="screens_goals_detail_of_target">di %1$s</string>
+    <string name="screens_goals_detail_projected">Previsto %1$s</string>
+    <string name="screens_goals_detail_delete_title">Eliminare l\'obiettivo?</string>
+    <string name="screens_goals_detail_delete_message">Questa azione rimuove l\'obiettivo e tutti i suoi versamenti. Non può essere annullata.</string>
+    <string name="screens_goals_detail_delete_confirm">Elimina</string>
+    <string name="screens_goals_detail_delete_cancel">Annulla</string>
+    <string name="screens_goals_form_add_title">Aggiungi obiettivo</string>
+    <string name="screens_goals_form_edit_title">Modifica obiettivo</string>
+    <string name="screens_goals_form_cancel_cd">Annulla</string>
+    <string name="screens_goals_form_name_label">Nome obiettivo</string>
+    <string name="screens_goals_form_target_label">Importo obiettivo</string>
+    <string name="screens_goals_form_date_label">Data obiettivo (facoltativa)</string>
+    <string name="screens_goals_form_save">Salva</string>
+    <string name="screens_goals_contribution_title">Aggiungi versamento</string>
+    <string name="screens_goals_contribution_cancel_cd">Annulla</string>
+    <string name="screens_goals_contribution_amount_label">Importo</string>
+    <string name="screens_goals_contribution_account_label">Dal conto (facoltativo)</string>
+    <string name="screens_goals_contribution_account_none">Nessuno</string>
+    <string name="screens_goals_contribution_save">Aggiungi</string>
+</resources>

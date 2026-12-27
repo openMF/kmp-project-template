@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_vault_type_statement">ใบแจ้งยอด</string>
+    <string name="screens_vault_type_receipt">ใบเสร็จ</string>
+    <string name="screens_vault_type_other">อื่น ๆ</string>
+    <string name="screens_security_home_title">ความปลอดภัย</string>
+    <string name="screens_security_home_back_cd">ย้อนกลับ</string>
+    <string name="screens_security_app_lock_title">ล็อกแอป</string>
+    <string name="screens_security_app_lock_subtitle">รหัสผ่านและการปลดล็อกด้วยไบโอเมตริก</string>
+    <string name="screens_security_analytics">แชร์ข้อมูลวิเคราะห์แบบไม่ระบุตัวตน</string>
+    <string name="screens_security_vault_title">ตู้เก็บเอกสาร</string>
+    <string name="screens_security_vault_subtitle">%1$d เอกสาร · %2$s</string>
+    <string name="screens_security_data_title">ข้อมูลของคุณ</string>
+    <string name="screens_security_export">ส่งออกข้อมูลของฉัน</string>
+    <string name="screens_security_wipe">ลบข้อมูลทั้งหมด</string>
+    <string name="screens_security_wipe_dialog_title">ลบข้อมูลทั้งหมด?</string>
+    <string name="screens_security_wipe_dialog_message">การดำเนินการนี้จะลบเอกสารและการตั้งค่าความปลอดภัยทั้งหมดในอุปกรณ์นี้อย่างถาวร ไม่สามารถเลิกทำได้</string>
+    <string name="screens_security_wipe_confirm">ลบ</string>
+    <string name="screens_security_wipe_cancel">ยกเลิก</string>
+    <string name="screens_vault_title">ตู้เก็บเอกสาร</string>
+    <string name="screens_vault_back_cd">ย้อนกลับ</string>
+    <string name="screens_vault_fab">เพิ่มเอกสาร</string>
+    <string name="screens_vault_empty">ยังไม่มีเอกสาร เพิ่มเอกสารแรกของคุณ</string>
+    <string name="screens_document_title_screen">เพิ่มเอกสาร</string>
+    <string name="screens_document_cancel_cd">ยกเลิก</string>
+    <string name="screens_document_pick">เลือกไฟล์หรือรูปภาพ</string>
+    <string name="screens_document_picked">เลือกแล้ว · %1$s</string>
+    <string name="screens_document_title_label">ชื่อ</string>
+    <string name="screens_document_type_label">ประเภท</string>
+    <string name="screens_document_save">บันทึก</string>
+</resources>

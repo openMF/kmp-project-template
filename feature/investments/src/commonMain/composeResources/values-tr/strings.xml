@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_investments_card_qty">Adet %1$s</string>
+    <string name="screens_investments_card_no_price">—</string>
+    <string name="screens_investments_list_title">Yatırımlar</string>
+    <string name="screens_investments_list_back_cd">Geri</string>
+    <string name="screens_investments_list_new_fab_text">Varlık ekle</string>
+    <string name="screens_investments_list_total_label">Portföy değeri</string>
+    <string name="screens_investments_list_today">Bugün %1$s</string>
+    <string name="screens_investments_list_stale">%1$s itibarıyla fiyatlar</string>
+    <string name="screens_investments_list_empty_cta">Henüz varlık yok. Portföyünü başlatmak için "Varlık ekle"ye dokun.</string>
+    <string name="screens_investments_list_watchlist_title">İzleme listesi</string>
+    <string name="screens_investments_list_add_watch">Ekle</string>
+    <string name="screens_investments_detail_back_cd">Geri</string>
+    <string name="screens_investments_detail_edit_cd">Varlığı düzenle</string>
+    <string name="screens_investments_detail_delete_cd">Varlığı sil</string>
+    <string name="screens_investments_detail_market_value">Piyasa değeri</string>
+    <string name="screens_investments_detail_price">%1$s bugün %2$s</string>
+    <string name="screens_investments_detail_quantity">Adet</string>
+    <string name="screens_investments_detail_cost_basis">Maliyet / birim</string>
+    <string name="screens_investments_detail_delete_title">Varlık silinsin mi?</string>
+    <string name="screens_investments_detail_delete_message">Bu, varlığı portföyünden kaldırır. Geri alınamaz.</string>
+    <string name="screens_investments_detail_delete_confirm">Sil</string>
+    <string name="screens_investments_detail_delete_cancel">İptal</string>
+    <string name="screens_investments_form_add_title">Varlık ekle</string>
+    <string name="screens_investments_form_edit_title">Varlığı düzenle</string>
+    <string name="screens_investments_form_cancel_cd">İptal</string>
+    <string name="screens_investments_form_symbol_label">Sembol (örn. bitcoin)</string>
+    <string name="screens_investments_form_quantity_label">Adet</string>
+    <string name="screens_investments_form_cost_label">Birim başına maliyet</string>
+    <string name="screens_investments_form_save">Kaydet</string>
+    <string name="screens_investments_watch_title">İzleme listesine ekle</string>
+    <string name="screens_investments_watch_cancel_cd">İptal</string>
+    <string name="screens_investments_watch_symbol_label">Sembol ara (örn. ethereum)</string>
+    <string name="screens_investments_watch_save">İzleme listesine ekle</string>
+</resources>

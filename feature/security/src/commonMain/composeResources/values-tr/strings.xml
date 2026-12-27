@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_vault_type_statement">Ekstre</string>
+    <string name="screens_vault_type_receipt">Makbuz</string>
+    <string name="screens_vault_type_other">Diğer</string>
+    <string name="screens_security_home_title">Güvenlik</string>
+    <string name="screens_security_home_back_cd">Geri</string>
+    <string name="screens_security_app_lock_title">Uygulama kilidi</string>
+    <string name="screens_security_app_lock_subtitle">Parola ve biyometrik kilit açma</string>
+    <string name="screens_security_analytics">Anonim istatistikleri paylaş</string>
+    <string name="screens_security_vault_title">Belge kasası</string>
+    <string name="screens_security_vault_subtitle">%1$d belge · %2$s</string>
+    <string name="screens_security_data_title">Verileriniz</string>
+    <string name="screens_security_export">Verilerimi dışa aktar</string>
+    <string name="screens_security_wipe">Tüm verileri sil</string>
+    <string name="screens_security_wipe_dialog_title">Tüm veriler silinsin mi?</string>
+    <string name="screens_security_wipe_dialog_message">Bu işlem, bu cihazdaki tüm belgeleri ve güvenlik ayarlarını kalıcı olarak siler. Geri alınamaz.</string>
+    <string name="screens_security_wipe_confirm">Sil</string>
+    <string name="screens_security_wipe_cancel">İptal</string>
+    <string name="screens_vault_title">Belge kasası</string>
+    <string name="screens_vault_back_cd">Geri</string>
+    <string name="screens_vault_fab">Belge ekle</string>
+    <string name="screens_vault_empty">Henüz belge yok. İlk belgenizi ekleyin.</string>
+    <string name="screens_document_title_screen">Belge ekle</string>
+    <string name="screens_document_cancel_cd">İptal</string>
+    <string name="screens_document_pick">Dosya veya fotoğraf seç</string>
+    <string name="screens_document_picked">Seçildi · %1$s</string>
+    <string name="screens_document_title_label">Başlık</string>
+    <string name="screens_document_type_label">Tür</string>
+    <string name="screens_document_save">Kaydet</string>
+</resources>

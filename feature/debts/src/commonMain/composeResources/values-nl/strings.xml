@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_debts_kind_loan">Lening</string>
+    <string name="screens_debts_kind_credit_card">Creditcard</string>
+    <string name="screens_debts_list_title">Schulden</string>
+    <string name="screens_debts_list_back_cd">Terug</string>
+    <string name="screens_debts_list_new_fab_text">Schuld toevoegen</string>
+    <string name="screens_debts_list_total_owed_label">Totaal verschuldigd</string>
+    <string name="screens_debts_list_strategy_avalanche">Lawine</string>
+    <string name="screens_debts_list_strategy_snowball">Sneeuwbal</string>
+    <string name="screens_debts_list_percent_paid">%1$d%% betaald</string>
+    <string name="screens_debts_detail_back_cd">Terug</string>
+    <string name="screens_debts_detail_edit_cd">Schuld bewerken</string>
+    <string name="screens_debts_detail_delete_cd">Schuld verwijderen</string>
+    <string name="screens_debts_detail_payments_title">Betalingen</string>
+    <string name="screens_debts_detail_add_payment">Betaling vastleggen</string>
+    <string name="screens_debts_detail_balance_remaining">resterend saldo</string>
+    <string name="screens_debts_detail_percent_paid">%1$d%% betaald</string>
+    <string name="screens_debts_detail_projected">Verwacht afbetaald %1$s</string>
+    <string name="screens_debts_detail_delete_title">Schuld verwijderen?</string>
+    <string name="screens_debts_detail_delete_message">Hiermee worden de schuld en alle betalingen verwijderd. Dit kan niet ongedaan worden gemaakt.</string>
+    <string name="screens_debts_detail_delete_confirm">Verwijderen</string>
+    <string name="screens_debts_detail_delete_cancel">Annuleren</string>
+    <string name="screens_debts_form_add_title">Schuld toevoegen</string>
+    <string name="screens_debts_form_edit_title">Schuld bewerken</string>
+    <string name="screens_debts_form_cancel_cd">Annuleren</string>
+    <string name="screens_debts_form_name_label">Naam van schuld</string>
+    <string name="screens_debts_form_kind_label">Type</string>
+    <string name="screens_debts_form_balance_label">Huidig saldo</string>
+    <string name="screens_debts_form_apr_label">JKP %</string>
+    <string name="screens_debts_form_min_label">Minimale betaling</string>
+    <string name="screens_debts_form_due_day_label">Vervaldag (optioneel)</string>
+    <string name="screens_debts_form_save">Opslaan</string>
+    <string name="screens_debts_payment_title">Betaling vastleggen</string>
+    <string name="screens_debts_payment_cancel_cd">Annuleren</string>
+    <string name="screens_debts_payment_amount_label">Bedrag</string>
+    <string name="screens_debts_payment_account_label">Vanaf rekening (optioneel)</string>
+    <string name="screens_debts_payment_account_none">Geen</string>
+    <string name="screens_debts_payment_save">Toevoegen</string>
+</resources>

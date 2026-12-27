@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_vault_type_statement">Wyciąg</string>
+    <string name="screens_vault_type_receipt">Paragon</string>
+    <string name="screens_vault_type_other">Inne</string>
+    <string name="screens_security_home_title">Bezpieczeństwo</string>
+    <string name="screens_security_home_back_cd">Wstecz</string>
+    <string name="screens_security_app_lock_title">Blokada aplikacji</string>
+    <string name="screens_security_app_lock_subtitle">Kod i odblokowanie biometryczne</string>
+    <string name="screens_security_analytics">Udostępniaj anonimowe statystyki</string>
+    <string name="screens_security_vault_title">Sejf na dokumenty</string>
+    <string name="screens_security_vault_subtitle">Dokumenty: %1$d · %2$s</string>
+    <string name="screens_security_data_title">Twoje dane</string>
+    <string name="screens_security_export">Eksportuj moje dane</string>
+    <string name="screens_security_wipe">Usuń wszystkie dane</string>
+    <string name="screens_security_wipe_dialog_title">Usunąć wszystkie dane?</string>
+    <string name="screens_security_wipe_dialog_message">Spowoduje to trwałe usunięcie wszystkich dokumentów i ustawień zabezpieczeń na tym urządzeniu. Nie można tego cofnąć.</string>
+    <string name="screens_security_wipe_confirm">Usuń</string>
+    <string name="screens_security_wipe_cancel">Anuluj</string>
+    <string name="screens_vault_title">Sejf na dokumenty</string>
+    <string name="screens_vault_back_cd">Wstecz</string>
+    <string name="screens_vault_fab">Dodaj dokument</string>
+    <string name="screens_vault_empty">Brak dokumentów. Dodaj swój pierwszy dokument.</string>
+    <string name="screens_document_title_screen">Dodaj dokument</string>
+    <string name="screens_document_cancel_cd">Anuluj</string>
+    <string name="screens_document_pick">Wybierz plik lub zdjęcie</string>
+    <string name="screens_document_picked">Wybrano · %1$s</string>
+    <string name="screens_document_title_label">Tytuł</string>
+    <string name="screens_document_type_label">Typ</string>
+    <string name="screens_document_save">Zapisz</string>
+</resources>

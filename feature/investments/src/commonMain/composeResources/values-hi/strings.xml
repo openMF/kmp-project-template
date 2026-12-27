@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_investments_card_qty">मात्रा %1$s</string>
+    <string name="screens_investments_card_no_price">—</string>
+    <string name="screens_investments_list_title">निवेश</string>
+    <string name="screens_investments_list_back_cd">वापस</string>
+    <string name="screens_investments_list_new_fab_text">होल्डिंग जोड़ें</string>
+    <string name="screens_investments_list_total_label">पोर्टफोलियो मूल्य</string>
+    <string name="screens_investments_list_today">आज %1$s</string>
+    <string name="screens_investments_list_stale">%1$s तक के भाव</string>
+    <string name="screens_investments_list_empty_cta">अभी कोई होल्डिंग नहीं. अपना पोर्टफोलियो शुरू करने के लिए "होल्डिंग जोड़ें" पर टैप करें.</string>
+    <string name="screens_investments_list_watchlist_title">वॉचलिस्ट</string>
+    <string name="screens_investments_list_add_watch">जोड़ें</string>
+    <string name="screens_investments_detail_back_cd">वापस</string>
+    <string name="screens_investments_detail_edit_cd">होल्डिंग संपादित करें</string>
+    <string name="screens_investments_detail_delete_cd">होल्डिंग हटाएँ</string>
+    <string name="screens_investments_detail_market_value">बाज़ार मूल्य</string>
+    <string name="screens_investments_detail_price">%1$s आज %2$s</string>
+    <string name="screens_investments_detail_quantity">मात्रा</string>
+    <string name="screens_investments_detail_cost_basis">लागत / इकाई</string>
+    <string name="screens_investments_detail_delete_title">होल्डिंग हटाएँ?</string>
+    <string name="screens_investments_detail_delete_message">इससे होल्डिंग आपके पोर्टफोलियो से हट जाती है. इसे पूर्ववत नहीं किया जा सकता.</string>
+    <string name="screens_investments_detail_delete_confirm">हटाएँ</string>
+    <string name="screens_investments_detail_delete_cancel">रद्द करें</string>
+    <string name="screens_investments_form_add_title">होल्डिंग जोड़ें</string>
+    <string name="screens_investments_form_edit_title">होल्डिंग संपादित करें</string>
+    <string name="screens_investments_form_cancel_cd">रद्द करें</string>
+    <string name="screens_investments_form_symbol_label">प्रतीक (जैसे bitcoin)</string>
+    <string name="screens_investments_form_quantity_label">मात्रा</string>
+    <string name="screens_investments_form_cost_label">प्रति इकाई लागत</string>
+    <string name="screens_investments_form_save">सहेजें</string>
+    <string name="screens_investments_watch_title">वॉचलिस्ट में जोड़ें</string>
+    <string name="screens_investments_watch_cancel_cd">रद्द करें</string>
+    <string name="screens_investments_watch_symbol_label">प्रतीक खोजें (जैसे ethereum)</string>
+    <string name="screens_investments_watch_save">वॉचलिस्ट में जोड़ें</string>
+</resources>

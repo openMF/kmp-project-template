@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_insights_period_this_month">이번 달</string>
+    <string name="screens_insights_period_3m">3개월</string>
+    <string name="screens_insights_period_6m">6개월</string>
+    <string name="screens_insights_period_year">연간</string>
+    <string name="screens_insights_overview_title">인사이트</string>
+    <string name="screens_insights_overview_back_cd">뒤로</string>
+    <string name="screens_insights_hero_income">수입</string>
+    <string name="screens_insights_hero_expense">지출</string>
+    <string name="screens_insights_hero_net">순액</string>
+    <string name="screens_insights_spending_trend_title">지출 추세</string>
+    <string name="screens_insights_categories_title">상위 카테고리</string>
+    <string name="screens_insights_categories_subtitle">전체 내역 보기</string>
+    <string name="screens_insights_networth_title">순자산</string>
+    <string name="screens_insights_networth_subtitle">기간별 현금 흐름 보기</string>
+    <string name="screens_insights_export">보고서 내보내기</string>
+    <string name="screens_insights_overview_empty">아직 활동이 없습니다 — 거래를 추가하면 인사이트가 표시됩니다.</string>
+    <string name="screens_insights_category_title">카테고리별 지출</string>
+    <string name="screens_insights_category_back_cd">뒤로</string>
+    <string name="screens_insights_category_total_label">총 지출</string>
+    <string name="screens_insights_category_empty">이 기간에 지출이 없습니다.</string>
+    <string name="screens_insights_cashflow_title">현금 흐름</string>
+    <string name="screens_insights_cashflow_back_cd">뒤로</string>
+    <string name="screens_insights_cashflow_income">수입</string>
+    <string name="screens_insights_cashflow_expense">지출</string>
+    <string name="screens_insights_cashflow_net">순액</string>
+    <string name="screens_insights_cashflow_empty">이 기간의 현금 흐름 데이터가 없습니다.</string>
+    <string name="screens_insights_report_title">보고서 내보내기</string>
+    <string name="screens_insights_report_cancel_cd">취소</string>
+    <string name="screens_insights_report_period_label">기간</string>
+    <string name="screens_insights_report_sections_label">섹션 포함</string>
+    <string name="screens_insights_report_section_summary">요약</string>
+    <string name="screens_insights_report_section_categories">상위 카테고리</string>
+    <string name="screens_insights_report_section_cashflow">현금 흐름</string>
+    <string name="screens_insights_report_section_networth">순자산</string>
+    <string name="screens_insights_report_preview_title">미리보기</string>
+    <string name="screens_insights_report_export">내보내고 공유</string>
+    <string name="screens_insights_report_empty">아직 내보낼 데이터가 없습니다.</string>
+</resources>

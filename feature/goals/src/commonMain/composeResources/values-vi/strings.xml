@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_goals_list_title">Mục tiêu tiết kiệm</string>
+    <string name="screens_goals_list_back_cd">Quay lại</string>
+    <string name="screens_goals_list_new_fab_text">Thêm mục tiêu</string>
+    <string name="screens_goals_list_total_saved_label">Tổng đã tiết kiệm</string>
+    <string name="screens_goals_list_reached">Đã đạt</string>
+    <string name="screens_goals_list_on_track">Đúng tiến độ · %1$s</string>
+    <string name="screens_goals_detail_back_cd">Quay lại</string>
+    <string name="screens_goals_detail_edit_cd">Sửa mục tiêu</string>
+    <string name="screens_goals_detail_delete_cd">Xóa mục tiêu</string>
+    <string name="screens_goals_detail_contributions_title">Đóng góp</string>
+    <string name="screens_goals_detail_add_contribution">Thêm đóng góp</string>
+    <string name="screens_goals_detail_of_target">trên %1$s</string>
+    <string name="screens_goals_detail_projected">Dự kiến %1$s</string>
+    <string name="screens_goals_detail_delete_title">Xóa mục tiêu?</string>
+    <string name="screens_goals_detail_delete_message">Thao tác này xóa mục tiêu và tất cả đóng góp của nó. Không thể hoàn tác.</string>
+    <string name="screens_goals_detail_delete_confirm">Xóa</string>
+    <string name="screens_goals_detail_delete_cancel">Hủy</string>
+    <string name="screens_goals_form_add_title">Thêm mục tiêu</string>
+    <string name="screens_goals_form_edit_title">Sửa mục tiêu</string>
+    <string name="screens_goals_form_cancel_cd">Hủy</string>
+    <string name="screens_goals_form_name_label">Tên mục tiêu</string>
+    <string name="screens_goals_form_target_label">Số tiền mục tiêu</string>
+    <string name="screens_goals_form_date_label">Ngày mục tiêu (tùy chọn)</string>
+    <string name="screens_goals_form_save">Lưu</string>
+    <string name="screens_goals_contribution_title">Thêm đóng góp</string>
+    <string name="screens_goals_contribution_cancel_cd">Hủy</string>
+    <string name="screens_goals_contribution_amount_label">Số tiền</string>
+    <string name="screens_goals_contribution_account_label">Từ tài khoản (tùy chọn)</string>
+    <string name="screens_goals_contribution_account_none">Không có</string>
+    <string name="screens_goals_contribution_save">Thêm</string>
+</resources>

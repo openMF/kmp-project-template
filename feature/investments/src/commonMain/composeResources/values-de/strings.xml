@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_investments_card_qty">Anz. %1$s</string>
+    <string name="screens_investments_card_no_price">—</string>
+    <string name="screens_investments_list_title">Investments</string>
+    <string name="screens_investments_list_back_cd">Zurück</string>
+    <string name="screens_investments_list_new_fab_text">Position hinzufügen</string>
+    <string name="screens_investments_list_total_label">Portfoliowert</string>
+    <string name="screens_investments_list_today">Heute %1$s</string>
+    <string name="screens_investments_list_stale">Kurse vom %1$s</string>
+    <string name="screens_investments_list_empty_cta">Noch keine Positionen. Tippe auf „Position hinzufügen“, um dein Portfolio zu starten.</string>
+    <string name="screens_investments_list_watchlist_title">Beobachtungsliste</string>
+    <string name="screens_investments_list_add_watch">Hinzufügen</string>
+    <string name="screens_investments_detail_back_cd">Zurück</string>
+    <string name="screens_investments_detail_edit_cd">Position bearbeiten</string>
+    <string name="screens_investments_detail_delete_cd">Position löschen</string>
+    <string name="screens_investments_detail_market_value">Marktwert</string>
+    <string name="screens_investments_detail_price">%1$s heute %2$s</string>
+    <string name="screens_investments_detail_quantity">Menge</string>
+    <string name="screens_investments_detail_cost_basis">Kosten / Einheit</string>
+    <string name="screens_investments_detail_delete_title">Position löschen?</string>
+    <string name="screens_investments_detail_delete_message">Dadurch wird die Position aus deinem Portfolio entfernt. Dies kann nicht rückgängig gemacht werden.</string>
+    <string name="screens_investments_detail_delete_confirm">Löschen</string>
+    <string name="screens_investments_detail_delete_cancel">Abbrechen</string>
+    <string name="screens_investments_form_add_title">Position hinzufügen</string>
+    <string name="screens_investments_form_edit_title">Position bearbeiten</string>
+    <string name="screens_investments_form_cancel_cd">Abbrechen</string>
+    <string name="screens_investments_form_symbol_label">Symbol (z. B. bitcoin)</string>
+    <string name="screens_investments_form_quantity_label">Menge</string>
+    <string name="screens_investments_form_cost_label">Kosten pro Einheit</string>
+    <string name="screens_investments_form_save">Speichern</string>
+    <string name="screens_investments_watch_title">Zur Beobachtungsliste</string>
+    <string name="screens_investments_watch_cancel_cd">Abbrechen</string>
+    <string name="screens_investments_watch_symbol_label">Symbol suchen (z. B. ethereum)</string>
+    <string name="screens_investments_watch_save">Zur Beobachtungsliste</string>
+</resources>

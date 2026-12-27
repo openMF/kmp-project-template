@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_debts_kind_loan">贷款</string>
+    <string name="screens_debts_kind_credit_card">信用卡</string>
+    <string name="screens_debts_list_title">债务</string>
+    <string name="screens_debts_list_back_cd">返回</string>
+    <string name="screens_debts_list_new_fab_text">添加债务</string>
+    <string name="screens_debts_list_total_owed_label">欠款总额</string>
+    <string name="screens_debts_list_strategy_avalanche">雪崩法</string>
+    <string name="screens_debts_list_strategy_snowball">滚雪球法</string>
+    <string name="screens_debts_list_percent_paid">已还 %1$d%%</string>
+    <string name="screens_debts_detail_back_cd">返回</string>
+    <string name="screens_debts_detail_edit_cd">编辑债务</string>
+    <string name="screens_debts_detail_delete_cd">删除债务</string>
+    <string name="screens_debts_detail_payments_title">还款</string>
+    <string name="screens_debts_detail_add_payment">记录还款</string>
+    <string name="screens_debts_detail_balance_remaining">剩余余额</string>
+    <string name="screens_debts_detail_percent_paid">已还 %1$d%%</string>
+    <string name="screens_debts_detail_projected">预计还清 %1$s</string>
+    <string name="screens_debts_detail_delete_title">删除债务？</string>
+    <string name="screens_debts_detail_delete_message">这将删除该债务及其所有还款记录。此操作无法撤销。</string>
+    <string name="screens_debts_detail_delete_confirm">删除</string>
+    <string name="screens_debts_detail_delete_cancel">取消</string>
+    <string name="screens_debts_form_add_title">添加债务</string>
+    <string name="screens_debts_form_edit_title">编辑债务</string>
+    <string name="screens_debts_form_cancel_cd">取消</string>
+    <string name="screens_debts_form_name_label">债务名称</string>
+    <string name="screens_debts_form_kind_label">类型</string>
+    <string name="screens_debts_form_balance_label">当前余额</string>
+    <string name="screens_debts_form_apr_label">年化利率 %</string>
+    <string name="screens_debts_form_min_label">最低还款</string>
+    <string name="screens_debts_form_due_day_label">还款日（可选）</string>
+    <string name="screens_debts_form_save">保存</string>
+    <string name="screens_debts_payment_title">记录还款</string>
+    <string name="screens_debts_payment_cancel_cd">取消</string>
+    <string name="screens_debts_payment_amount_label">金额</string>
+    <string name="screens_debts_payment_account_label">从账户（可选）</string>
+    <string name="screens_debts_payment_account_none">无</string>
+    <string name="screens_debts_payment_save">添加</string>
+</resources>

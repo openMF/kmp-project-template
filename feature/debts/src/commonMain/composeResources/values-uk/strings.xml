@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_debts_kind_loan">Кредит</string>
+    <string name="screens_debts_kind_credit_card">Кредитна картка</string>
+    <string name="screens_debts_list_title">Борги</string>
+    <string name="screens_debts_list_back_cd">Назад</string>
+    <string name="screens_debts_list_new_fab_text">Додати борг</string>
+    <string name="screens_debts_list_total_owed_label">Загальний борг</string>
+    <string name="screens_debts_list_strategy_avalanche">Лавина</string>
+    <string name="screens_debts_list_strategy_snowball">Снігова куля</string>
+    <string name="screens_debts_list_percent_paid">%1$d%% сплачено</string>
+    <string name="screens_debts_detail_back_cd">Назад</string>
+    <string name="screens_debts_detail_edit_cd">Редагувати борг</string>
+    <string name="screens_debts_detail_delete_cd">Видалити борг</string>
+    <string name="screens_debts_detail_payments_title">Платежі</string>
+    <string name="screens_debts_detail_add_payment">Записати платіж</string>
+    <string name="screens_debts_detail_balance_remaining">залишок боргу</string>
+    <string name="screens_debts_detail_percent_paid">%1$d%% сплачено</string>
+    <string name="screens_debts_detail_projected">Прогноз погашення %1$s</string>
+    <string name="screens_debts_detail_delete_title">Видалити борг?</string>
+    <string name="screens_debts_detail_delete_message">Це видалить борг і всі його платежі. Скасувати неможливо.</string>
+    <string name="screens_debts_detail_delete_confirm">Видалити</string>
+    <string name="screens_debts_detail_delete_cancel">Скасувати</string>
+    <string name="screens_debts_form_add_title">Додати борг</string>
+    <string name="screens_debts_form_edit_title">Редагувати борг</string>
+    <string name="screens_debts_form_cancel_cd">Скасувати</string>
+    <string name="screens_debts_form_name_label">Назва боргу</string>
+    <string name="screens_debts_form_kind_label">Тип</string>
+    <string name="screens_debts_form_balance_label">Поточний залишок</string>
+    <string name="screens_debts_form_apr_label">Річна ставка %</string>
+    <string name="screens_debts_form_min_label">Мінімальний платіж</string>
+    <string name="screens_debts_form_due_day_label">День платежу (необов’язково)</string>
+    <string name="screens_debts_form_save">Зберегти</string>
+    <string name="screens_debts_payment_title">Записати платіж</string>
+    <string name="screens_debts_payment_cancel_cd">Скасувати</string>
+    <string name="screens_debts_payment_amount_label">Сума</string>
+    <string name="screens_debts_payment_account_label">З рахунку (необов’язково)</string>
+    <string name="screens_debts_payment_account_none">Немає</string>
+    <string name="screens_debts_payment_save">Додати</string>
+</resources>

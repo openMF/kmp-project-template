@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_vault_type_statement">كشف حساب</string>
+    <string name="screens_vault_type_receipt">إيصال</string>
+    <string name="screens_vault_type_other">أخرى</string>
+    <string name="screens_security_home_title">الأمان</string>
+    <string name="screens_security_home_back_cd">رجوع</string>
+    <string name="screens_security_app_lock_title">قفل التطبيق</string>
+    <string name="screens_security_app_lock_subtitle">رمز المرور وإلغاء القفل البيومتري</string>
+    <string name="screens_security_analytics">مشاركة تحليلات مجهولة</string>
+    <string name="screens_security_vault_title">خزنة المستندات</string>
+    <string name="screens_security_vault_subtitle">%1$d مستندات · %2$s</string>
+    <string name="screens_security_data_title">بياناتك</string>
+    <string name="screens_security_export">تصدير بياناتي</string>
+    <string name="screens_security_wipe">مسح كل البيانات</string>
+    <string name="screens_security_wipe_dialog_title">مسح كل البيانات؟</string>
+    <string name="screens_security_wipe_dialog_message">سيؤدي هذا إلى حذف جميع المستندات وإعدادات الأمان على هذا الجهاز نهائيًا. لا يمكن التراجع عن ذلك.</string>
+    <string name="screens_security_wipe_confirm">مسح</string>
+    <string name="screens_security_wipe_cancel">إلغاء</string>
+    <string name="screens_vault_title">خزنة المستندات</string>
+    <string name="screens_vault_back_cd">رجوع</string>
+    <string name="screens_vault_fab">إضافة مستند</string>
+    <string name="screens_vault_empty">لا توجد مستندات بعد. أضف أول مستند لك.</string>
+    <string name="screens_document_title_screen">إضافة مستند</string>
+    <string name="screens_document_cancel_cd">إلغاء</string>
+    <string name="screens_document_pick">اختيار ملف أو صورة</string>
+    <string name="screens_document_picked">محدد · %1$s</string>
+    <string name="screens_document_title_label">العنوان</string>
+    <string name="screens_document_type_label">النوع</string>
+    <string name="screens_document_save">حفظ</string>
+</resources>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_insights_period_this_month">هذا الشهر</string>
+    <string name="screens_insights_period_3m">٣ أشهر</string>
+    <string name="screens_insights_period_6m">٦ أشهر</string>
+    <string name="screens_insights_period_year">سنة</string>
+    <string name="screens_insights_overview_title">رؤى</string>
+    <string name="screens_insights_overview_back_cd">رجوع</string>
+    <string name="screens_insights_hero_income">الدخل</string>
+    <string name="screens_insights_hero_expense">المصروف</string>
+    <string name="screens_insights_hero_net">الصافي</string>
+    <string name="screens_insights_spending_trend_title">اتجاه الإنفاق</string>
+    <string name="screens_insights_categories_title">أهم الفئات</string>
+    <string name="screens_insights_categories_subtitle">عرض التفصيل الكامل</string>
+    <string name="screens_insights_networth_title">صافي الثروة</string>
+    <string name="screens_insights_networth_subtitle">عرض التدفق النقدي عبر الزمن</string>
+    <string name="screens_insights_export">تصدير التقرير</string>
+    <string name="screens_insights_overview_empty">لا يوجد نشاط بعد — أضف معاملات لعرض الرؤى.</string>
+    <string name="screens_insights_category_title">الإنفاق حسب الفئة</string>
+    <string name="screens_insights_category_back_cd">رجوع</string>
+    <string name="screens_insights_category_total_label">إجمالي المُنفَق</string>
+    <string name="screens_insights_category_empty">لا إنفاق في هذه الفترة.</string>
+    <string name="screens_insights_cashflow_title">التدفق النقدي</string>
+    <string name="screens_insights_cashflow_back_cd">رجوع</string>
+    <string name="screens_insights_cashflow_income">الدخل</string>
+    <string name="screens_insights_cashflow_expense">المصروف</string>
+    <string name="screens_insights_cashflow_net">الصافي</string>
+    <string name="screens_insights_cashflow_empty">لا توجد بيانات تدفق نقدي لهذه الفترة.</string>
+    <string name="screens_insights_report_title">تصدير التقرير</string>
+    <string name="screens_insights_report_cancel_cd">إلغاء</string>
+    <string name="screens_insights_report_period_label">الفترة</string>
+    <string name="screens_insights_report_sections_label">تضمين الأقسام</string>
+    <string name="screens_insights_report_section_summary">ملخص</string>
+    <string name="screens_insights_report_section_categories">أهم الفئات</string>
+    <string name="screens_insights_report_section_cashflow">التدفق النقدي</string>
+    <string name="screens_insights_report_section_networth">صافي الثروة</string>
+    <string name="screens_insights_report_preview_title">معاينة</string>
+    <string name="screens_insights_report_export">تصدير ومشاركة</string>
+    <string name="screens_insights_report_empty">لا توجد بيانات للتصدير بعد.</string>
+</resources>

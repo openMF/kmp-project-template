@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_goals_list_title">Sparziele</string>
+    <string name="screens_goals_list_back_cd">Zurück</string>
+    <string name="screens_goals_list_new_fab_text">Ziel hinzufügen</string>
+    <string name="screens_goals_list_total_saved_label">Gesamt gespart</string>
+    <string name="screens_goals_list_reached">Erreicht</string>
+    <string name="screens_goals_list_on_track">Im Plan · %1$s</string>
+    <string name="screens_goals_detail_back_cd">Zurück</string>
+    <string name="screens_goals_detail_edit_cd">Ziel bearbeiten</string>
+    <string name="screens_goals_detail_delete_cd">Ziel löschen</string>
+    <string name="screens_goals_detail_contributions_title">Einzahlungen</string>
+    <string name="screens_goals_detail_add_contribution">Einzahlung hinzufügen</string>
+    <string name="screens_goals_detail_of_target">von %1$s</string>
+    <string name="screens_goals_detail_projected">Prognose %1$s</string>
+    <string name="screens_goals_detail_delete_title">Ziel löschen?</string>
+    <string name="screens_goals_detail_delete_message">Dadurch werden das Ziel und alle Einzahlungen entfernt. Dies kann nicht rückgängig gemacht werden.</string>
+    <string name="screens_goals_detail_delete_confirm">Löschen</string>
+    <string name="screens_goals_detail_delete_cancel">Abbrechen</string>
+    <string name="screens_goals_form_add_title">Ziel hinzufügen</string>
+    <string name="screens_goals_form_edit_title">Ziel bearbeiten</string>
+    <string name="screens_goals_form_cancel_cd">Abbrechen</string>
+    <string name="screens_goals_form_name_label">Zielname</string>
+    <string name="screens_goals_form_target_label">Zielbetrag</string>
+    <string name="screens_goals_form_date_label">Zieldatum (optional)</string>
+    <string name="screens_goals_form_save">Speichern</string>
+    <string name="screens_goals_contribution_title">Einzahlung hinzufügen</string>
+    <string name="screens_goals_contribution_cancel_cd">Abbrechen</string>
+    <string name="screens_goals_contribution_amount_label">Betrag</string>
+    <string name="screens_goals_contribution_account_label">Von Konto (optional)</string>
+    <string name="screens_goals_contribution_account_none">Keins</string>
+    <string name="screens_goals_contribution_save">Hinzufügen</string>
+</resources>

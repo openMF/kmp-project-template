@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_goals_list_title">Цілі заощаджень</string>
+    <string name="screens_goals_list_back_cd">Назад</string>
+    <string name="screens_goals_list_new_fab_text">Додати ціль</string>
+    <string name="screens_goals_list_total_saved_label">Усього заощаджено</string>
+    <string name="screens_goals_list_reached">Досягнуто</string>
+    <string name="screens_goals_list_on_track">За планом · %1$s</string>
+    <string name="screens_goals_detail_back_cd">Назад</string>
+    <string name="screens_goals_detail_edit_cd">Редагувати ціль</string>
+    <string name="screens_goals_detail_delete_cd">Видалити ціль</string>
+    <string name="screens_goals_detail_contributions_title">Внески</string>
+    <string name="screens_goals_detail_add_contribution">Додати внесок</string>
+    <string name="screens_goals_detail_of_target">з %1$s</string>
+    <string name="screens_goals_detail_projected">Прогноз %1$s</string>
+    <string name="screens_goals_detail_delete_title">Видалити ціль?</string>
+    <string name="screens_goals_detail_delete_message">Це видалить ціль і всі її внески. Скасувати неможливо.</string>
+    <string name="screens_goals_detail_delete_confirm">Видалити</string>
+    <string name="screens_goals_detail_delete_cancel">Скасувати</string>
+    <string name="screens_goals_form_add_title">Додати ціль</string>
+    <string name="screens_goals_form_edit_title">Редагувати ціль</string>
+    <string name="screens_goals_form_cancel_cd">Скасувати</string>
+    <string name="screens_goals_form_name_label">Назва цілі</string>
+    <string name="screens_goals_form_target_label">Цільова сума</string>
+    <string name="screens_goals_form_date_label">Цільова дата (необов’язково)</string>
+    <string name="screens_goals_form_save">Зберегти</string>
+    <string name="screens_goals_contribution_title">Додати внесок</string>
+    <string name="screens_goals_contribution_cancel_cd">Скасувати</string>
+    <string name="screens_goals_contribution_amount_label">Сума</string>
+    <string name="screens_goals_contribution_account_label">З рахунку (необов’язково)</string>
+    <string name="screens_goals_contribution_account_none">Немає</string>
+    <string name="screens_goals_contribution_save">Додати</string>
+</resources>

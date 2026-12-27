@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_vault_type_statement">명세서</string>
+    <string name="screens_vault_type_receipt">영수증</string>
+    <string name="screens_vault_type_other">기타</string>
+    <string name="screens_security_home_title">보안</string>
+    <string name="screens_security_home_back_cd">뒤로</string>
+    <string name="screens_security_app_lock_title">앱 잠금</string>
+    <string name="screens_security_app_lock_subtitle">비밀번호 및 생체 인증 잠금 해제</string>
+    <string name="screens_security_analytics">익명 분석 공유</string>
+    <string name="screens_security_vault_title">문서 보관함</string>
+    <string name="screens_security_vault_subtitle">문서 %1$d개 · %2$s</string>
+    <string name="screens_security_data_title">내 데이터</string>
+    <string name="screens_security_export">내 데이터 내보내기</string>
+    <string name="screens_security_wipe">모든 데이터 지우기</string>
+    <string name="screens_security_wipe_dialog_title">모든 데이터를 지우시겠어요?</string>
+    <string name="screens_security_wipe_dialog_message">이 기기의 모든 문서와 보안 설정이 영구적으로 삭제됩니다. 실행을 취소할 수 없습니다.</string>
+    <string name="screens_security_wipe_confirm">지우기</string>
+    <string name="screens_security_wipe_cancel">취소</string>
+    <string name="screens_vault_title">문서 보관함</string>
+    <string name="screens_vault_back_cd">뒤로</string>
+    <string name="screens_vault_fab">문서 추가</string>
+    <string name="screens_vault_empty">아직 문서가 없습니다. 첫 번째 문서를 추가하세요.</string>
+    <string name="screens_document_title_screen">문서 추가</string>
+    <string name="screens_document_cancel_cd">취소</string>
+    <string name="screens_document_pick">파일 또는 사진 선택</string>
+    <string name="screens_document_picked">선택됨 · %1$s</string>
+    <string name="screens_document_title_label">제목</string>
+    <string name="screens_document_type_label">유형</string>
+    <string name="screens_document_save">저장</string>
+</resources>

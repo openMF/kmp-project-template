@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_debts_kind_loan">قرض</string>
+    <string name="screens_debts_kind_credit_card">بطاقة ائتمان</string>
+    <string name="screens_debts_list_title">الديون</string>
+    <string name="screens_debts_list_back_cd">رجوع</string>
+    <string name="screens_debts_list_new_fab_text">إضافة دين</string>
+    <string name="screens_debts_list_total_owed_label">إجمالي المستحق</string>
+    <string name="screens_debts_list_strategy_avalanche">الانهيار</string>
+    <string name="screens_debts_list_strategy_snowball">كرة الثلج</string>
+    <string name="screens_debts_list_percent_paid">%1$d%% مسدَّد</string>
+    <string name="screens_debts_detail_back_cd">رجوع</string>
+    <string name="screens_debts_detail_edit_cd">تعديل الدين</string>
+    <string name="screens_debts_detail_delete_cd">حذف الدين</string>
+    <string name="screens_debts_detail_payments_title">المدفوعات</string>
+    <string name="screens_debts_detail_add_payment">تسجيل دفعة</string>
+    <string name="screens_debts_detail_balance_remaining">الرصيد المتبقي</string>
+    <string name="screens_debts_detail_percent_paid">%1$d%% مسدَّد</string>
+    <string name="screens_debts_detail_projected">السداد المتوقع %1$s</string>
+    <string name="screens_debts_detail_delete_title">حذف الدين؟</string>
+    <string name="screens_debts_detail_delete_message">هذا يزيل الدين وجميع مدفوعاته. لا يمكن التراجع عن ذلك.</string>
+    <string name="screens_debts_detail_delete_confirm">حذف</string>
+    <string name="screens_debts_detail_delete_cancel">إلغاء</string>
+    <string name="screens_debts_form_add_title">إضافة دين</string>
+    <string name="screens_debts_form_edit_title">تعديل الدين</string>
+    <string name="screens_debts_form_cancel_cd">إلغاء</string>
+    <string name="screens_debts_form_name_label">اسم الدين</string>
+    <string name="screens_debts_form_kind_label">النوع</string>
+    <string name="screens_debts_form_balance_label">الرصيد الحالي</string>
+    <string name="screens_debts_form_apr_label">معدل الفائدة السنوي %</string>
+    <string name="screens_debts_form_min_label">الحد الأدنى للدفع</string>
+    <string name="screens_debts_form_due_day_label">يوم الاستحقاق (اختياري)</string>
+    <string name="screens_debts_form_save">حفظ</string>
+    <string name="screens_debts_payment_title">تسجيل دفعة</string>
+    <string name="screens_debts_payment_cancel_cd">إلغاء</string>
+    <string name="screens_debts_payment_amount_label">المبلغ</string>
+    <string name="screens_debts_payment_account_label">من الحساب (اختياري)</string>
+    <string name="screens_debts_payment_account_none">لا شيء</string>
+    <string name="screens_debts_payment_save">إضافة</string>
+</resources>

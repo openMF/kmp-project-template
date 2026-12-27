@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_investments_card_qty">수량 %1$s</string>
+    <string name="screens_investments_card_no_price">—</string>
+    <string name="screens_investments_list_title">투자</string>
+    <string name="screens_investments_list_back_cd">뒤로</string>
+    <string name="screens_investments_list_new_fab_text">보유 추가</string>
+    <string name="screens_investments_list_total_label">포트폴리오 가치</string>
+    <string name="screens_investments_list_today">오늘 %1$s</string>
+    <string name="screens_investments_list_stale">%1$s 기준 가격</string>
+    <string name="screens_investments_list_empty_cta">아직 보유 종목이 없습니다. "보유 추가"를 눌러 포트폴리오를 시작하세요.</string>
+    <string name="screens_investments_list_watchlist_title">관심 목록</string>
+    <string name="screens_investments_list_add_watch">추가</string>
+    <string name="screens_investments_detail_back_cd">뒤로</string>
+    <string name="screens_investments_detail_edit_cd">보유 편집</string>
+    <string name="screens_investments_detail_delete_cd">보유 삭제</string>
+    <string name="screens_investments_detail_market_value">시장 가치</string>
+    <string name="screens_investments_detail_price">%1$s 오늘 %2$s</string>
+    <string name="screens_investments_detail_quantity">수량</string>
+    <string name="screens_investments_detail_cost_basis">단가 / 단위</string>
+    <string name="screens_investments_detail_delete_title">보유를 삭제할까요?</string>
+    <string name="screens_investments_detail_delete_message">보유가 포트폴리오에서 삭제됩니다. 실행을 취소할 수 없습니다.</string>
+    <string name="screens_investments_detail_delete_confirm">삭제</string>
+    <string name="screens_investments_detail_delete_cancel">취소</string>
+    <string name="screens_investments_form_add_title">보유 추가</string>
+    <string name="screens_investments_form_edit_title">보유 편집</string>
+    <string name="screens_investments_form_cancel_cd">취소</string>
+    <string name="screens_investments_form_symbol_label">심볼(예: bitcoin)</string>
+    <string name="screens_investments_form_quantity_label">수량</string>
+    <string name="screens_investments_form_cost_label">단위당 단가</string>
+    <string name="screens_investments_form_save">저장</string>
+    <string name="screens_investments_watch_title">관심 목록에 추가</string>
+    <string name="screens_investments_watch_cancel_cd">취소</string>
+    <string name="screens_investments_watch_symbol_label">심볼 검색(예: ethereum)</string>
+    <string name="screens_investments_watch_save">관심 목록에 추가</string>
+</resources>

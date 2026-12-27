@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_investments_card_qty">Кол-во %1$s</string>
+    <string name="screens_investments_card_no_price">—</string>
+    <string name="screens_investments_list_title">Инвестиции</string>
+    <string name="screens_investments_list_back_cd">Назад</string>
+    <string name="screens_investments_list_new_fab_text">Добавить актив</string>
+    <string name="screens_investments_list_total_label">Стоимость портфеля</string>
+    <string name="screens_investments_list_today">Сегодня %1$s</string>
+    <string name="screens_investments_list_stale">Цены на %1$s</string>
+    <string name="screens_investments_list_empty_cta">Активов пока нет. Нажмите «Добавить актив», чтобы начать портфель.</string>
+    <string name="screens_investments_list_watchlist_title">Список наблюдения</string>
+    <string name="screens_investments_list_add_watch">Добавить</string>
+    <string name="screens_investments_detail_back_cd">Назад</string>
+    <string name="screens_investments_detail_edit_cd">Изменить актив</string>
+    <string name="screens_investments_detail_delete_cd">Удалить актив</string>
+    <string name="screens_investments_detail_market_value">Рыночная стоимость</string>
+    <string name="screens_investments_detail_price">%1$s сегодня %2$s</string>
+    <string name="screens_investments_detail_quantity">Количество</string>
+    <string name="screens_investments_detail_cost_basis">Стоимость / единица</string>
+    <string name="screens_investments_detail_delete_title">Удалить актив?</string>
+    <string name="screens_investments_detail_delete_message">Это удалит актив из вашего портфеля. Отменить нельзя.</string>
+    <string name="screens_investments_detail_delete_confirm">Удалить</string>
+    <string name="screens_investments_detail_delete_cancel">Отмена</string>
+    <string name="screens_investments_form_add_title">Добавить актив</string>
+    <string name="screens_investments_form_edit_title">Изменить актив</string>
+    <string name="screens_investments_form_cancel_cd">Отмена</string>
+    <string name="screens_investments_form_symbol_label">Символ (напр. bitcoin)</string>
+    <string name="screens_investments_form_quantity_label">Количество</string>
+    <string name="screens_investments_form_cost_label">Стоимость за единицу</string>
+    <string name="screens_investments_form_save">Сохранить</string>
+    <string name="screens_investments_watch_title">Добавить в наблюдение</string>
+    <string name="screens_investments_watch_cancel_cd">Отмена</string>
+    <string name="screens_investments_watch_symbol_label">Поиск символа (напр. ethereum)</string>
+    <string name="screens_investments_watch_save">Добавить в наблюдение</string>
+</resources>

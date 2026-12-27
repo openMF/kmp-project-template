@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_vault_type_statement">Kontoauszug</string>
+    <string name="screens_vault_type_receipt">Beleg</string>
+    <string name="screens_vault_type_other">Sonstiges</string>
+    <string name="screens_security_home_title">Sicherheit</string>
+    <string name="screens_security_home_back_cd">Zurück</string>
+    <string name="screens_security_app_lock_title">App-Sperre</string>
+    <string name="screens_security_app_lock_subtitle">Code &amp; biometrisches Entsperren</string>
+    <string name="screens_security_analytics">Anonyme Statistiken teilen</string>
+    <string name="screens_security_vault_title">Dokumententresor</string>
+    <string name="screens_security_vault_subtitle">%1$d Dokumente · %2$s</string>
+    <string name="screens_security_data_title">Deine Daten</string>
+    <string name="screens_security_export">Meine Daten exportieren</string>
+    <string name="screens_security_wipe">Alle Daten löschen</string>
+    <string name="screens_security_wipe_dialog_title">Alle Daten löschen?</string>
+    <string name="screens_security_wipe_dialog_message">Dadurch werden alle Dokumente und Sicherheitseinstellungen auf diesem Gerät dauerhaft gelöscht. Dies kann nicht rückgängig gemacht werden.</string>
+    <string name="screens_security_wipe_confirm">Löschen</string>
+    <string name="screens_security_wipe_cancel">Abbrechen</string>
+    <string name="screens_vault_title">Dokumententresor</string>
+    <string name="screens_vault_back_cd">Zurück</string>
+    <string name="screens_vault_fab">Dokument hinzufügen</string>
+    <string name="screens_vault_empty">Noch keine Dokumente. Füge dein erstes Dokument hinzu.</string>
+    <string name="screens_document_title_screen">Dokument hinzufügen</string>
+    <string name="screens_document_cancel_cd">Abbrechen</string>
+    <string name="screens_document_pick">Datei oder Foto auswählen</string>
+    <string name="screens_document_picked">Ausgewählt · %1$s</string>
+    <string name="screens_document_title_label">Titel</string>
+    <string name="screens_document_type_label">Typ</string>
+    <string name="screens_document_save">Speichern</string>
+</resources>

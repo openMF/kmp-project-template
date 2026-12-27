@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_vault_type_statement">Afschrift</string>
+    <string name="screens_vault_type_receipt">Bon</string>
+    <string name="screens_vault_type_other">Overig</string>
+    <string name="screens_security_home_title">Beveiliging</string>
+    <string name="screens_security_home_back_cd">Terug</string>
+    <string name="screens_security_app_lock_title">App-vergrendeling</string>
+    <string name="screens_security_app_lock_subtitle">Toegangscode en biometrisch ontgrendelen</string>
+    <string name="screens_security_analytics">Anonieme statistieken delen</string>
+    <string name="screens_security_vault_title">Documentkluis</string>
+    <string name="screens_security_vault_subtitle">%1$d documenten · %2$s</string>
+    <string name="screens_security_data_title">Jouw gegevens</string>
+    <string name="screens_security_export">Mijn gegevens exporteren</string>
+    <string name="screens_security_wipe">Alle gegevens wissen</string>
+    <string name="screens_security_wipe_dialog_title">Alle gegevens wissen?</string>
+    <string name="screens_security_wipe_dialog_message">Hiermee worden alle documenten en beveiligingsinstellingen op dit apparaat permanent verwijderd. Dit kan niet ongedaan worden gemaakt.</string>
+    <string name="screens_security_wipe_confirm">Wissen</string>
+    <string name="screens_security_wipe_cancel">Annuleren</string>
+    <string name="screens_vault_title">Documentkluis</string>
+    <string name="screens_vault_back_cd">Terug</string>
+    <string name="screens_vault_fab">Document toevoegen</string>
+    <string name="screens_vault_empty">Nog geen documenten. Voeg je eerste document toe.</string>
+    <string name="screens_document_title_screen">Document toevoegen</string>
+    <string name="screens_document_cancel_cd">Annuleren</string>
+    <string name="screens_document_pick">Bestand of foto kiezen</string>
+    <string name="screens_document_picked">Geselecteerd · %1$s</string>
+    <string name="screens_document_title_label">Titel</string>
+    <string name="screens_document_type_label">Type</string>
+    <string name="screens_document_save">Opslaan</string>
+</resources>

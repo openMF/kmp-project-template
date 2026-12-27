@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_debts_kind_loan">ऋण</string>
+    <string name="screens_debts_kind_credit_card">क्रेडिट कार्ड</string>
+    <string name="screens_debts_list_title">कर्ज़</string>
+    <string name="screens_debts_list_back_cd">वापस</string>
+    <string name="screens_debts_list_new_fab_text">कर्ज़ जोड़ें</string>
+    <string name="screens_debts_list_total_owed_label">कुल बकाया</string>
+    <string name="screens_debts_list_strategy_avalanche">एवलांश</string>
+    <string name="screens_debts_list_strategy_snowball">स्नोबॉल</string>
+    <string name="screens_debts_list_percent_paid">%1$d%% चुकाया</string>
+    <string name="screens_debts_detail_back_cd">वापस</string>
+    <string name="screens_debts_detail_edit_cd">कर्ज़ संपादित करें</string>
+    <string name="screens_debts_detail_delete_cd">कर्ज़ हटाएँ</string>
+    <string name="screens_debts_detail_payments_title">भुगतान</string>
+    <string name="screens_debts_detail_add_payment">भुगतान दर्ज करें</string>
+    <string name="screens_debts_detail_balance_remaining">शेष बकाया</string>
+    <string name="screens_debts_detail_percent_paid">%1$d%% चुकाया</string>
+    <string name="screens_debts_detail_projected">अनुमानित भुगतान %1$s</string>
+    <string name="screens_debts_detail_delete_title">कर्ज़ हटाएँ?</string>
+    <string name="screens_debts_detail_delete_message">इससे कर्ज़ और उसके सभी भुगतान हट जाते हैं. इसे पूर्ववत नहीं किया जा सकता.</string>
+    <string name="screens_debts_detail_delete_confirm">हटाएँ</string>
+    <string name="screens_debts_detail_delete_cancel">रद्द करें</string>
+    <string name="screens_debts_form_add_title">कर्ज़ जोड़ें</string>
+    <string name="screens_debts_form_edit_title">कर्ज़ संपादित करें</string>
+    <string name="screens_debts_form_cancel_cd">रद्द करें</string>
+    <string name="screens_debts_form_name_label">कर्ज़ का नाम</string>
+    <string name="screens_debts_form_kind_label">प्रकार</string>
+    <string name="screens_debts_form_balance_label">वर्तमान बकाया</string>
+    <string name="screens_debts_form_apr_label">वार्षिक दर %</string>
+    <string name="screens_debts_form_min_label">न्यूनतम भुगतान</string>
+    <string name="screens_debts_form_due_day_label">देय दिन (वैकल्पिक)</string>
+    <string name="screens_debts_form_save">सहेजें</string>
+    <string name="screens_debts_payment_title">भुगतान दर्ज करें</string>
+    <string name="screens_debts_payment_cancel_cd">रद्द करें</string>
+    <string name="screens_debts_payment_amount_label">राशि</string>
+    <string name="screens_debts_payment_account_label">खाते से (वैकल्पिक)</string>
+    <string name="screens_debts_payment_account_none">कोई नहीं</string>
+    <string name="screens_debts_payment_save">जोड़ें</string>
+</resources>

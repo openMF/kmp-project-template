@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_goals_list_title">Metas de ahorro</string>
+    <string name="screens_goals_list_back_cd">Atrás</string>
+    <string name="screens_goals_list_new_fab_text">Añadir meta</string>
+    <string name="screens_goals_list_total_saved_label">Total ahorrado</string>
+    <string name="screens_goals_list_reached">Alcanzada</string>
+    <string name="screens_goals_list_on_track">En camino · %1$s</string>
+    <string name="screens_goals_detail_back_cd">Atrás</string>
+    <string name="screens_goals_detail_edit_cd">Editar meta</string>
+    <string name="screens_goals_detail_delete_cd">Eliminar meta</string>
+    <string name="screens_goals_detail_contributions_title">Aportes</string>
+    <string name="screens_goals_detail_add_contribution">Añadir aporte</string>
+    <string name="screens_goals_detail_of_target">de %1$s</string>
+    <string name="screens_goals_detail_projected">Previsto %1$s</string>
+    <string name="screens_goals_detail_delete_title">¿Eliminar meta?</string>
+    <string name="screens_goals_detail_delete_message">Esto elimina la meta y todos sus aportes. No se puede deshacer.</string>
+    <string name="screens_goals_detail_delete_confirm">Eliminar</string>
+    <string name="screens_goals_detail_delete_cancel">Cancelar</string>
+    <string name="screens_goals_form_add_title">Añadir meta</string>
+    <string name="screens_goals_form_edit_title">Editar meta</string>
+    <string name="screens_goals_form_cancel_cd">Cancelar</string>
+    <string name="screens_goals_form_name_label">Nombre de la meta</string>
+    <string name="screens_goals_form_target_label">Importe objetivo</string>
+    <string name="screens_goals_form_date_label">Fecha objetivo (opcional)</string>
+    <string name="screens_goals_form_save">Guardar</string>
+    <string name="screens_goals_contribution_title">Añadir aporte</string>
+    <string name="screens_goals_contribution_cancel_cd">Cancelar</string>
+    <string name="screens_goals_contribution_amount_label">Importe</string>
+    <string name="screens_goals_contribution_account_label">Desde la cuenta (opcional)</string>
+    <string name="screens_goals_contribution_account_none">Ninguna</string>
+    <string name="screens_goals_contribution_save">Añadir</string>
+</resources>

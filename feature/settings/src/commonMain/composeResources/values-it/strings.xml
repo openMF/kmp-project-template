@@ -79,4 +79,29 @@
     <string name="feature_settings_privacy_integrity_title">Avviso sulla sicurezza del dispositivo</string>
     <string name="feature_settings_privacy_device_compromised">Questo dispositivo sembra avere il root o il jailbreak. Software esterni a questa app potrebbero leggere ciò che memorizza qui.</string>
     <string name="feature_settings_privacy_debugger_attached">Un debugger è collegato a questa app. Tutto ciò che inserisci potrebbe essergli visibile.</string>
+    <string name="feature_settings_devtools_title" translate="pending">Developer tools</string>
+    <string name="feature_settings_devtools_db_section" translate="pending">Local database</string>
+    <string name="feature_settings_devtools_db_integrity" translate="pending">Integrity</string>
+    <string name="feature_settings_devtools_db_integrity_ok" translate="pending">OK</string>
+    <string name="feature_settings_devtools_db_integrity_bad" translate="pending">Problems found</string>
+    <string name="feature_settings_devtools_db_size" translate="pending">Size on disk</string>
+    <string name="feature_settings_devtools_db_size_kb" translate="pending">%1$d KB</string>
+    <string name="feature_settings_devtools_db_schema" translate="pending">Schema version</string>
+    <string name="feature_settings_devtools_db_inspect" translate="pending">Check</string>
+    <string name="feature_settings_devtools_db_optimize" translate="pending">Optimize</string>
+    <string name="feature_settings_devtools_sandbox_section" translate="pending">Fineract sandbox</string>
+    <string name="feature_settings_devtools_sandbox_intro" translate="pending">Sign in to the public sandbox. The key it returns becomes the Authorization header on every call that follows.</string>
+    <string name="feature_settings_devtools_sandbox_username" translate="pending">Username</string>
+    <string name="feature_settings_devtools_sandbox_password" translate="pending">Password</string>
+    <string name="feature_settings_devtools_sandbox_sign_in" translate="pending">Sign in</string>
+    <string name="feature_settings_devtools_sandbox_sign_out" translate="pending">Sign out</string>
+    <string name="feature_settings_devtools_sandbox_signed_in" translate="pending">Signed in as %1$s · %2$d offices</string>
+    <string name="feature_settings_devtools_sandbox_office" translate="pending">Office: %1$s</string>
+    <string name="feature_settings_devtools_working" translate="pending">Working…</string>
+    <string name="feature_settings_devtools_server_section" translate="pending">Server</string>
+    <string name="feature_settings_devtools_server_intro" translate="pending">Point the app at a different backend. The change takes effect on the next request, no rebuild.</string>
+    <string name="feature_settings_devtools_server_active" translate="pending">Active</string>
+    <string name="feature_settings_devtools_server_use" translate="pending">Use</string>
+    <string name="feature_settings_devtools_server_reset" translate="pending">Reset to default</string>
+    <string name="feature_settings_sync_drafts_open" translate="pending">Open</string>
 </resources>

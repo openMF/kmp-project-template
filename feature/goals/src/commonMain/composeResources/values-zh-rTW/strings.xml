@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_goals_list_title">儲蓄目標</string>
+    <string name="screens_goals_list_back_cd">返回</string>
+    <string name="screens_goals_list_new_fab_text">新增目標</string>
+    <string name="screens_goals_list_total_saved_label">已儲蓄總額</string>
+    <string name="screens_goals_list_reached">已達成</string>
+    <string name="screens_goals_list_on_track">進度正常 · %1$s</string>
+    <string name="screens_goals_detail_back_cd">返回</string>
+    <string name="screens_goals_detail_edit_cd">編輯目標</string>
+    <string name="screens_goals_detail_delete_cd">刪除目標</string>
+    <string name="screens_goals_detail_contributions_title">存入記錄</string>
+    <string name="screens_goals_detail_add_contribution">新增存入</string>
+    <string name="screens_goals_detail_of_target">/ %1$s</string>
+    <string name="screens_goals_detail_projected">預計 %1$s</string>
+    <string name="screens_goals_detail_delete_title">刪除目標？</string>
+    <string name="screens_goals_detail_delete_message">這將刪除該目標及其所有存入記錄。此操作無法復原。</string>
+    <string name="screens_goals_detail_delete_confirm">刪除</string>
+    <string name="screens_goals_detail_delete_cancel">取消</string>
+    <string name="screens_goals_form_add_title">新增目標</string>
+    <string name="screens_goals_form_edit_title">編輯目標</string>
+    <string name="screens_goals_form_cancel_cd">取消</string>
+    <string name="screens_goals_form_name_label">目標名稱</string>
+    <string name="screens_goals_form_target_label">目標金額</string>
+    <string name="screens_goals_form_date_label">目標日期（選填）</string>
+    <string name="screens_goals_form_save">儲存</string>
+    <string name="screens_goals_contribution_title">新增存入</string>
+    <string name="screens_goals_contribution_cancel_cd">取消</string>
+    <string name="screens_goals_contribution_amount_label">金額</string>
+    <string name="screens_goals_contribution_account_label">從帳戶（選填）</string>
+    <string name="screens_goals_contribution_account_none">無</string>
+    <string name="screens_goals_contribution_save">新增</string>
+</resources>

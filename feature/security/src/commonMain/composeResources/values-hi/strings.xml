@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_vault_type_statement">विवरण</string>
+    <string name="screens_vault_type_receipt">रसीद</string>
+    <string name="screens_vault_type_other">अन्य</string>
+    <string name="screens_security_home_title">सुरक्षा</string>
+    <string name="screens_security_home_back_cd">वापस</string>
+    <string name="screens_security_app_lock_title">ऐप लॉक</string>
+    <string name="screens_security_app_lock_subtitle">पासकोड और बायोमेट्रिक अनलॉक</string>
+    <string name="screens_security_analytics">गुमनाम विश्लेषण साझा करें</string>
+    <string name="screens_security_vault_title">दस्तावेज़ वॉल्ट</string>
+    <string name="screens_security_vault_subtitle">%1$d दस्तावेज़ · %2$s</string>
+    <string name="screens_security_data_title">आपका डेटा</string>
+    <string name="screens_security_export">मेरा डेटा निर्यात करें</string>
+    <string name="screens_security_wipe">सभी डेटा मिटाएँ</string>
+    <string name="screens_security_wipe_dialog_title">सभी डेटा मिटाएँ?</string>
+    <string name="screens_security_wipe_dialog_message">यह इस डिवाइस के सभी दस्तावेज़ और सुरक्षा सेटिंग्स को स्थायी रूप से हटा देता है. इसे पूर्ववत नहीं किया जा सकता.</string>
+    <string name="screens_security_wipe_confirm">मिटाएँ</string>
+    <string name="screens_security_wipe_cancel">रद्द करें</string>
+    <string name="screens_vault_title">दस्तावेज़ वॉल्ट</string>
+    <string name="screens_vault_back_cd">वापस</string>
+    <string name="screens_vault_fab">दस्तावेज़ जोड़ें</string>
+    <string name="screens_vault_empty">अभी तक कोई दस्तावेज़ नहीं. अपना पहला दस्तावेज़ जोड़ें.</string>
+    <string name="screens_document_title_screen">दस्तावेज़ जोड़ें</string>
+    <string name="screens_document_cancel_cd">रद्द करें</string>
+    <string name="screens_document_pick">फ़ाइल या फ़ोटो चुनें</string>
+    <string name="screens_document_picked">चयनित · %1$s</string>
+    <string name="screens_document_title_label">शीर्षक</string>
+    <string name="screens_document_type_label">प्रकार</string>
+    <string name="screens_document_save">सहेजें</string>
+</resources>

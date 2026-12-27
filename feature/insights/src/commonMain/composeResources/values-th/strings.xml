@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_insights_period_this_month">เดือนนี้</string>
+    <string name="screens_insights_period_3m">3ด</string>
+    <string name="screens_insights_period_6m">6ด</string>
+    <string name="screens_insights_period_year">ปี</string>
+    <string name="screens_insights_overview_title">ข้อมูลเชิงลึก</string>
+    <string name="screens_insights_overview_back_cd">ย้อนกลับ</string>
+    <string name="screens_insights_hero_income">รายรับ</string>
+    <string name="screens_insights_hero_expense">รายจ่าย</string>
+    <string name="screens_insights_hero_net">สุทธิ</string>
+    <string name="screens_insights_spending_trend_title">แนวโน้มการใช้จ่าย</string>
+    <string name="screens_insights_categories_title">หมวดหมู่ยอดนิยม</string>
+    <string name="screens_insights_categories_subtitle">ดูรายละเอียดทั้งหมด</string>
+    <string name="screens_insights_networth_title">มูลค่าสุทธิ</string>
+    <string name="screens_insights_networth_subtitle">ดูกระแสเงินสดตามช่วงเวลา</string>
+    <string name="screens_insights_export">ส่งออกรายงาน</string>
+    <string name="screens_insights_overview_empty">ยังไม่มีกิจกรรม — เพิ่มธุรกรรมเพื่อดูข้อมูลเชิงลึก</string>
+    <string name="screens_insights_category_title">การใช้จ่ายตามหมวดหมู่</string>
+    <string name="screens_insights_category_back_cd">ย้อนกลับ</string>
+    <string name="screens_insights_category_total_label">ใช้จ่ายทั้งหมด</string>
+    <string name="screens_insights_category_empty">ไม่มีการใช้จ่ายในช่วงนี้</string>
+    <string name="screens_insights_cashflow_title">กระแสเงินสด</string>
+    <string name="screens_insights_cashflow_back_cd">ย้อนกลับ</string>
+    <string name="screens_insights_cashflow_income">รายรับ</string>
+    <string name="screens_insights_cashflow_expense">รายจ่าย</string>
+    <string name="screens_insights_cashflow_net">สุทธิ</string>
+    <string name="screens_insights_cashflow_empty">ไม่มีข้อมูลกระแสเงินสดสำหรับช่วงนี้</string>
+    <string name="screens_insights_report_title">ส่งออกรายงาน</string>
+    <string name="screens_insights_report_cancel_cd">ยกเลิก</string>
+    <string name="screens_insights_report_period_label">ช่วงเวลา</string>
+    <string name="screens_insights_report_sections_label">รวมส่วนต่าง ๆ</string>
+    <string name="screens_insights_report_section_summary">สรุป</string>
+    <string name="screens_insights_report_section_categories">หมวดหมู่ยอดนิยม</string>
+    <string name="screens_insights_report_section_cashflow">กระแสเงินสด</string>
+    <string name="screens_insights_report_section_networth">มูลค่าสุทธิ</string>
+    <string name="screens_insights_report_preview_title">ตัวอย่าง</string>
+    <string name="screens_insights_report_export">ส่งออกและแชร์</string>
+    <string name="screens_insights_report_empty">ยังไม่มีข้อมูลให้ส่งออก</string>
+</resources>

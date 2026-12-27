@@ -12,4 +12,12 @@
     <string name="dashboard_freshness_updated">已更新 %1$s</string>
     <string name="dashboard_freshness_updated_refreshing">已更新 %1$s · 重新整理中…</string>
     <string name="dashboard_freshness_loading">載入中…</string>
+    <string name="draft_unsaved" translate="pending">You have an unsaved draft</string>
+    <string name="draft_pending" translate="pending">You have a saved draft. It will be sent when you are back online.</string>
+    <string name="draft_failed" translate="pending">You have a saved draft the server did not accept.</string>
+    <string name="draft_resume" translate="pending">Resume</string>
+    <string name="draft_discard" translate="pending">Discard</string>
+    <string name="draft_save" translate="pending">Save as draft</string>
+    <string name="draft_saved_offline" translate="pending">No connection. Saved as a draft — it will be sent when you are back online. You can find it in Settings › Sync &amp; Drafts.</string>
+    <string name="draft_saved" translate="pending">Saved as a draft. You can find it in Settings › Sync &amp; Drafts.</string>
 </resources>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_insights_period_this_month">本月</string>
+    <string name="screens_insights_period_3m">3个月</string>
+    <string name="screens_insights_period_6m">6个月</string>
+    <string name="screens_insights_period_year">全年</string>
+    <string name="screens_insights_overview_title">洞察</string>
+    <string name="screens_insights_overview_back_cd">返回</string>
+    <string name="screens_insights_hero_income">收入</string>
+    <string name="screens_insights_hero_expense">支出</string>
+    <string name="screens_insights_hero_net">净额</string>
+    <string name="screens_insights_spending_trend_title">支出趋势</string>
+    <string name="screens_insights_categories_title">主要类别</string>
+    <string name="screens_insights_categories_subtitle">查看完整明细</string>
+    <string name="screens_insights_networth_title">净资产</string>
+    <string name="screens_insights_networth_subtitle">查看一段时间内的现金流</string>
+    <string name="screens_insights_export">导出报告</string>
+    <string name="screens_insights_overview_empty">暂无活动——添加交易即可查看洞察。</string>
+    <string name="screens_insights_category_title">按类别支出</string>
+    <string name="screens_insights_category_back_cd">返回</string>
+    <string name="screens_insights_category_total_label">支出总额</string>
+    <string name="screens_insights_category_empty">本期无支出。</string>
+    <string name="screens_insights_cashflow_title">现金流</string>
+    <string name="screens_insights_cashflow_back_cd">返回</string>
+    <string name="screens_insights_cashflow_income">收入</string>
+    <string name="screens_insights_cashflow_expense">支出</string>
+    <string name="screens_insights_cashflow_net">净额</string>
+    <string name="screens_insights_cashflow_empty">本期无现金流数据。</string>
+    <string name="screens_insights_report_title">导出报告</string>
+    <string name="screens_insights_report_cancel_cd">取消</string>
+    <string name="screens_insights_report_period_label">期间</string>
+    <string name="screens_insights_report_sections_label">包含板块</string>
+    <string name="screens_insights_report_section_summary">摘要</string>
+    <string name="screens_insights_report_section_categories">主要类别</string>
+    <string name="screens_insights_report_section_cashflow">现金流</string>
+    <string name="screens_insights_report_section_networth">净资产</string>
+    <string name="screens_insights_report_preview_title">预览</string>
+    <string name="screens_insights_report_export">导出并分享</string>
+    <string name="screens_insights_report_empty">暂无可导出的数据。</string>
+</resources>

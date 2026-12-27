@@ -33,6 +33,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.ReceiptLong
 import androidx.compose.material.icons.automirrored.filled.TrendingUp
+import androidx.compose.material.icons.filled.Autorenew
 import androidx.compose.material.icons.filled.Calculate
 import androidx.compose.material.icons.filled.Compare
 import androidx.compose.material.icons.filled.CreditCard
@@ -56,6 +57,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kpt.core.base.designsystem.component.AppCard
@@ -144,6 +146,8 @@ import kpt.feature.home.generated.resources.screens_home_tool_history_subtitle
 import kpt.feature.home.generated.resources.screens_home_tool_history_title
 import kpt.feature.home.generated.resources.screens_home_tool_macro_subtitle
 import kpt.feature.home.generated.resources.screens_home_tool_macro_title
+import kpt.feature.home.generated.resources.screens_home_tool_subscriptions_subtitle
+import kpt.feature.home.generated.resources.screens_home_tool_subscriptions_title
 import kpt.feature.home.generated.resources.screens_home_tool_transactions_subtitle
 import kpt.feature.home.generated.resources.screens_home_tool_transactions_title
 import kpt.feature.home.generated.resources.screens_home_tool_wizard_subtitle
@@ -171,6 +175,7 @@ fun HomeDashboard(
     onNavigateToTransactions: () -> Unit,
     onNavigateToGoals: () -> Unit,
     onNavigateToDebts: () -> Unit,
+    onNavigateToSubscriptions: () -> Unit,
     onNavigateToLoans: () -> Unit,
     onNavigateToBills: () -> Unit,
     onNavigateToRates: () -> Unit,
@@ -270,98 +275,22 @@ fun HomeDashboard(
             title = stringResource(Res.string.screens_home_section_tools),
             supporting = stringResource(Res.string.screens_home_section_tools_subtitle),
         )
-        // Grid-layouts showcase: KptGrid derives its column count from the window width (4 on a
-        // phone, 8 on a medium window, 12 expanded); every tile claims TOOL_TILE_SPAN columns, so the
-        // list of tools becomes 1 → 2 → 3 tiles per row with no per-width branching here.
-        KptGrid(
-            modifier = Modifier.testTag(TestTags.Home.TOOLS_GRID),
-            configuration = GridConfiguration(spacing = sp.md, horizontalPadding = 0.dp),
-        ) {
-            FeatureRow(
-                title = stringResource(Res.string.screens_home_tool_transactions_title),
-                subtitle = stringResource(Res.string.screens_home_tool_transactions_subtitle),
-                icon = Icons.AutoMirrored.Default.ReceiptLong,
-                onClick = onNavigateToTransactions,
-                modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
-            )
-            FeatureRow(
-                title = stringResource(Res.string.screens_home_tool_goals_title),
-                subtitle = stringResource(Res.string.screens_home_tool_goals_subtitle),
-                icon = Icons.Default.Flag,
-                onClick = onNavigateToGoals,
-                modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
-            )
-            FeatureRow(
-                title = stringResource(Res.string.screens_home_tool_debts_title),
-                subtitle = stringResource(Res.string.screens_home_tool_debts_subtitle),
-                icon = Icons.Default.CreditCard,
-                onClick = onNavigateToDebts,
-                modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
-            )
-            FeatureRow(
-                title = stringResource(Res.string.screens_home_tool_emi_title),
-                subtitle = stringResource(Res.string.screens_home_tool_emi_subtitle),
-                icon = Icons.Default.Calculate,
-                onClick = onNavigateToEmi,
-                modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
-            )
-            FeatureRow(
-                title = stringResource(Res.string.screens_home_tool_affordability_title),
-                subtitle = stringResource(Res.string.screens_home_tool_affordability_subtitle),
-                icon = Icons.Default.Savings,
-                onClick = onNavigateToAffordability,
-                modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
-            )
-            FeatureRow(
-                title = stringResource(Res.string.screens_home_tool_amortization_title),
-                subtitle = stringResource(Res.string.screens_home_tool_amortization_subtitle),
-                icon = Icons.AutoMirrored.Default.TrendingUp,
-                onClick = onNavigateToAmortization,
-                modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
-            )
-            FeatureRow(
-                title = stringResource(Res.string.screens_home_tool_compare_title),
-                subtitle = stringResource(Res.string.screens_home_tool_compare_subtitle),
-                icon = Icons.Default.Compare,
-                onClick = onNavigateToLoanComparison,
-                modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
-            )
-            FeatureRow(
-                title = stringResource(Res.string.screens_home_tool_wizard_title),
-                subtitle = stringResource(Res.string.screens_home_tool_wizard_subtitle),
-                icon = Icons.Default.Tune,
-                onClick = onNavigateToLoanCalcWizard,
-                modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
-            )
-            FeatureRow(
-                title = stringResource(Res.string.screens_home_tool_currency_title),
-                subtitle = stringResource(Res.string.screens_home_tool_currency_subtitle),
-                icon = Icons.Default.CurrencyExchange,
-                onClick = onNavigateToExchangeRates,
-                modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
-            )
-            FeatureRow(
-                title = stringResource(Res.string.screens_home_tool_history_title),
-                subtitle = stringResource(Res.string.screens_home_tool_history_subtitle),
-                icon = Icons.AutoMirrored.Default.ReceiptLong,
-                onClick = onNavigateToRateHistory,
-                modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
-            )
-            FeatureRow(
-                title = stringResource(Res.string.screens_home_tool_macro_title),
-                subtitle = stringResource(Res.string.screens_home_tool_macro_subtitle),
-                icon = Icons.Default.Public,
-                onClick = onNavigateToMacro,
-                modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
-            )
-            FeatureRow(
-                title = stringResource(Res.string.screens_home_tool_crypto_title),
-                subtitle = stringResource(Res.string.screens_home_tool_crypto_subtitle),
-                icon = Icons.AutoMirrored.Default.TrendingUp,
-                onClick = onNavigateToCrypto,
-                modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
-            )
-        }
+        ToolsGrid(
+            spacing = sp.md,
+            onNavigateToTransactions = onNavigateToTransactions,
+            onNavigateToGoals = onNavigateToGoals,
+            onNavigateToDebts = onNavigateToDebts,
+            onNavigateToSubscriptions = onNavigateToSubscriptions,
+            onNavigateToEmi = onNavigateToEmi,
+            onNavigateToAffordability = onNavigateToAffordability,
+            onNavigateToAmortization = onNavigateToAmortization,
+            onNavigateToLoanComparison = onNavigateToLoanComparison,
+            onNavigateToLoanCalcWizard = onNavigateToLoanCalcWizard,
+            onNavigateToExchangeRates = onNavigateToExchangeRates,
+            onNavigateToRateHistory = onNavigateToRateHistory,
+            onNavigateToMacro = onNavigateToMacro,
+            onNavigateToCrypto = onNavigateToCrypto,
+        )
 
         Spacer(Modifier.height(sp.lg))
     }
@@ -372,6 +301,128 @@ fun HomeDashboard(
  * the 8-column medium grid, the whole 4-column compact grid.
  */
 private const val TOOL_TILE_SPAN = 4
+
+/**
+ * The tools grid — one tappable [FeatureRow] tile per Money-Toolkit tool. Extracted from the
+ * dashboard body so [HomeDashboard] stays readable as tools are added. Grid-layouts showcase:
+ * [KptGrid] derives its column count from the window width (4 on a phone, 8 on a medium window, 12
+ * expanded); every tile claims [TOOL_TILE_SPAN] columns, so the list of tools becomes 1 → 2 → 3 tiles
+ * per row with no per-width branching here.
+ */
+@Composable
+private fun ToolsGrid(
+    spacing: Dp,
+    onNavigateToTransactions: () -> Unit,
+    onNavigateToGoals: () -> Unit,
+    onNavigateToDebts: () -> Unit,
+    onNavigateToSubscriptions: () -> Unit,
+    onNavigateToEmi: () -> Unit,
+    onNavigateToAffordability: () -> Unit,
+    onNavigateToAmortization: () -> Unit,
+    onNavigateToLoanComparison: () -> Unit,
+    onNavigateToLoanCalcWizard: () -> Unit,
+    onNavigateToExchangeRates: () -> Unit,
+    onNavigateToRateHistory: () -> Unit,
+    onNavigateToMacro: () -> Unit,
+    onNavigateToCrypto: () -> Unit,
+) {
+    KptGrid(
+        modifier = Modifier.testTag(TestTags.Home.TOOLS_GRID),
+        configuration = GridConfiguration(spacing = spacing, horizontalPadding = 0.dp),
+    ) {
+        FeatureRow(
+            title = stringResource(Res.string.screens_home_tool_transactions_title),
+            subtitle = stringResource(Res.string.screens_home_tool_transactions_subtitle),
+            icon = Icons.AutoMirrored.Default.ReceiptLong,
+            onClick = onNavigateToTransactions,
+            modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
+        )
+        FeatureRow(
+            title = stringResource(Res.string.screens_home_tool_goals_title),
+            subtitle = stringResource(Res.string.screens_home_tool_goals_subtitle),
+            icon = Icons.Default.Flag,
+            onClick = onNavigateToGoals,
+            modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
+        )
+        FeatureRow(
+            title = stringResource(Res.string.screens_home_tool_debts_title),
+            subtitle = stringResource(Res.string.screens_home_tool_debts_subtitle),
+            icon = Icons.Default.CreditCard,
+            onClick = onNavigateToDebts,
+            modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
+        )
+        FeatureRow(
+            title = stringResource(Res.string.screens_home_tool_subscriptions_title),
+            subtitle = stringResource(Res.string.screens_home_tool_subscriptions_subtitle),
+            icon = Icons.Default.Autorenew,
+            onClick = onNavigateToSubscriptions,
+            modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
+        )
+        FeatureRow(
+            title = stringResource(Res.string.screens_home_tool_emi_title),
+            subtitle = stringResource(Res.string.screens_home_tool_emi_subtitle),
+            icon = Icons.Default.Calculate,
+            onClick = onNavigateToEmi,
+            modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
+        )
+        FeatureRow(
+            title = stringResource(Res.string.screens_home_tool_affordability_title),
+            subtitle = stringResource(Res.string.screens_home_tool_affordability_subtitle),
+            icon = Icons.Default.Savings,
+            onClick = onNavigateToAffordability,
+            modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
+        )
+        FeatureRow(
+            title = stringResource(Res.string.screens_home_tool_amortization_title),
+            subtitle = stringResource(Res.string.screens_home_tool_amortization_subtitle),
+            icon = Icons.AutoMirrored.Default.TrendingUp,
+            onClick = onNavigateToAmortization,
+            modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
+        )
+        FeatureRow(
+            title = stringResource(Res.string.screens_home_tool_compare_title),
+            subtitle = stringResource(Res.string.screens_home_tool_compare_subtitle),
+            icon = Icons.Default.Compare,
+            onClick = onNavigateToLoanComparison,
+            modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
+        )
+        FeatureRow(
+            title = stringResource(Res.string.screens_home_tool_wizard_title),
+            subtitle = stringResource(Res.string.screens_home_tool_wizard_subtitle),
+            icon = Icons.Default.Tune,
+            onClick = onNavigateToLoanCalcWizard,
+            modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
+        )
+        FeatureRow(
+            title = stringResource(Res.string.screens_home_tool_currency_title),
+            subtitle = stringResource(Res.string.screens_home_tool_currency_subtitle),
+            icon = Icons.Default.CurrencyExchange,
+            onClick = onNavigateToExchangeRates,
+            modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
+        )
+        FeatureRow(
+            title = stringResource(Res.string.screens_home_tool_history_title),
+            subtitle = stringResource(Res.string.screens_home_tool_history_subtitle),
+            icon = Icons.AutoMirrored.Default.ReceiptLong,
+            onClick = onNavigateToRateHistory,
+            modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
+        )
+        FeatureRow(
+            title = stringResource(Res.string.screens_home_tool_macro_title),
+            subtitle = stringResource(Res.string.screens_home_tool_macro_subtitle),
+            icon = Icons.Default.Public,
+            onClick = onNavigateToMacro,
+            modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
+        )
+        FeatureRow(
+            title = stringResource(Res.string.screens_home_tool_crypto_title),
+            subtitle = stringResource(Res.string.screens_home_tool_crypto_subtitle),
+            icon = Icons.AutoMirrored.Default.TrendingUp,
+            onClick = onNavigateToCrypto,
+            modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
+        )
+    }
+}
 
 /**
  * Net-worth headline card (F1 Accounts & net worth) — the Money Toolkit's top figure on a

@@ -47,6 +47,7 @@ import kpt.feature.settings.navigateToSyncAndDrafts
 import kpt.feature.settings.notificationDestination
 import kpt.feature.settings.settingsDestination
 import kpt.feature.settings.syncAndDraftsDestination
+import kpt.feature.subscriptions.navigation.navigateToSubscriptions
 import kpt.feature.transactions.navigation.navigateToTransactions
 import org.koin.compose.koinInject
 
@@ -78,6 +79,7 @@ object ForkBackboneRegistry {
             onNavigateToTransactions = { navController.navigateToTransactions() },
             onNavigateToGoals = { navController.navigateToGoals() },
             onNavigateToDebts = { navController.navigateToDebts() },
+            onNavigateToSubscriptions = { navController.navigateToSubscriptions() },
             onNavigateToLoans = { navController.navigateToLoans() },
             onNavigateToBills = { navController.navigateToBills() },
             onNavigateToRates = { navController.navigateToRates() },

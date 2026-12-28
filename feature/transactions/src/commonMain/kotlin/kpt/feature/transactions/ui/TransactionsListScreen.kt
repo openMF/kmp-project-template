@@ -21,6 +21,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.ReceiptLong
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FilterChip
@@ -40,7 +41,11 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kpt.core.base.designsystem.component.HeroCard
+import kpt.core.base.ui.screen.DefaultEmptyContent
+import kpt.core.base.ui.screen.LocalScreenStateDefaults
 import kpt.core.base.ui.screen.ScreenContent
+import kpt.core.base.ui.screen.ScreenStateCta
+import kpt.core.base.ui.screen.ScreenStateVisual
 import kpt.core.designsystem.component.MoneyText
 import kpt.core.designsystem.component.MoneyTone
 import kpt.core.designsystem.theme.spacing
@@ -124,6 +129,17 @@ fun TransactionsListScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding),
+            empty = {
+                DefaultEmptyContent(
+                    config = LocalScreenStateDefaults.current.empty.copy(
+                        visual = ScreenStateVisual.Vector(Icons.Filled.ReceiptLong),
+                        cta = ScreenStateCta(
+                            label = stringResource(Res.string.screens_transactions_list_new_fab_text),
+                            onClick = onAddTransactionClick,
+                        ),
+                    ),
+                )
+            },
         ) { ui, _ ->
             val visible = ui.transactions.filter { txn ->
                 when (filter) {

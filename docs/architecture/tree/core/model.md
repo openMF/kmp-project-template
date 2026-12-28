@@ -656,7 +656,7 @@ data class DebtPayment(
 ```
 One payment toward a `Debt`. Purely local.
 
-<details><summary>Used in the template — <code>feature/debts/src/commonMain/kotlin/kpt/feature/debts/ui/AddPaymentViewModel.kt:60</code></summary>
+<details><summary>Used in the template — <code>feature/debts/src/commonMain/kotlin/kpt/feature/debts/ui/AddPaymentViewModel.kt:57</code></summary>
 
 ```kotlin
 
@@ -885,7 +885,7 @@ data class GoalContribution(
 ```
 One contribution toward a `Goal`. Purely local.
 
-<details><summary>Used in the template — <code>feature/goals/src/commonMain/kotlin/kpt/feature/goals/ui/AddContributionViewModel.kt:63</code></summary>
+<details><summary>Used in the template — <code>feature/goals/src/commonMain/kotlin/kpt/feature/goals/ui/AddContributionViewModel.kt:60</code></summary>
 
 ```kotlin
 
@@ -949,15 +949,16 @@ data class HouseholdMember(
 ```
 A member of a `Household` (F8).
 
-<details><summary>Used in the template — <code>feature/household/src/commonMain/kotlin/kpt/feature/household/ui/AddSharedExpenseViewModel.kt:39</code></summary>
+<details><summary>Used in the template — <code>feature/household/src/commonMain/kotlin/kpt/feature/household/ui/AddSharedExpenseViewModel.kt:36</code></summary>
 
 ```kotlin
 
     /** Members of the current household (the paid-by options). */
     val members: StateFlow<List<HouseholdMember>> =
-        householdRepository.home(viewModelScope).state
-            .map { (it as? ScreenState.Content<HouseholdHome>)?.data?.members.orEmpty() }
+        householdRepository.members(viewModelScope)
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), emptyList())
+
+    /** Amount as typed. */
 ```
 
 </details>
@@ -1024,7 +1025,7 @@ data class SharedExpense(
 ```
 A shared expense logged against a household (F8). The MUTABLE write-sync archetype's payload.
 
-<details><summary>Used in the template — <code>feature/household/src/commonMain/kotlin/kpt/feature/household/ui/AddSharedExpenseViewModel.kt:95</code></summary>
+<details><summary>Used in the template — <code>feature/household/src/commonMain/kotlin/kpt/feature/household/ui/AddSharedExpenseViewModel.kt:91</code></summary>
 
 ```kotlin
         if (!canSave || amount == null || payer == null) return
@@ -1081,16 +1082,16 @@ data class HouseholdHome(
 ```
 The composed read-model the household home screen renders (F8). A null `household` is the "no household yet" state (the Create / Join empty surface); otherwise the shared space is populated.
 
-<details><summary>Used in the template — <code>feature/household/src/commonMain/kotlin/kpt/feature/household/ui/AddSharedExpenseViewModel.kt:41</code></summary>
+<details><summary>Used in the template — <code>feature/household/src/commonMain/kotlin/kpt/feature/household/ui/HouseholdHomeScreen.kt:172</code></summary>
 
 ```kotlin
-    val members: StateFlow<List<HouseholdMember>> =
-        householdRepository.home(viewModelScope).state
-            .map { (it as? ScreenState.Content<HouseholdHome>)?.data?.members.orEmpty() }
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), emptyList())
-
-    /** Amount as typed. */
-    var amountText by mutableStateOf("")
+@Composable
+private fun Populated(
+    home: HouseholdHome,
+    onSyncClick: () -> Unit,
+    onInviteClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
 ```
 
 </details>
@@ -1790,7 +1791,7 @@ data class SubscriptionPayment(
 ```
 One payment toward a `Subscription`. Purely local; append-only history.
 
-<details><summary>Used in the template — <code>feature/subscriptions/src/commonMain/kotlin/kpt/feature/subscriptions/ui/MarkPaidViewModel.kt:64</code></summary>
+<details><summary>Used in the template — <code>feature/subscriptions/src/commonMain/kotlin/kpt/feature/subscriptions/ui/MarkPaidViewModel.kt:62</code></summary>
 
 ```kotlin
 

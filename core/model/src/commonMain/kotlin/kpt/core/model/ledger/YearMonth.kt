@@ -26,7 +26,7 @@ import kotlin.time.Instant
  */
 fun yearMonthOf(epochMs: Long): String {
     val dateTime = Instant.fromEpochMilliseconds(epochMs).toLocalDateTime(TimeZone.currentSystemDefault())
-    val month = dateTime.monthNumber.toString().padStart(2, '0')
+    val month = dateTime.month.ordinal.plus(1).toString().padStart(2, '0')
     return "${dateTime.year}-$month"
 }
 

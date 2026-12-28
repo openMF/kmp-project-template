@@ -23,6 +23,7 @@ import kpt.core.base.store.screen.asScreenStream
 import kpt.core.data.money.AccountRepository
 import kpt.core.database.money.dao.AccountDao
 import kpt.core.database.money.dao.BalanceSnapshotDao
+import kpt.core.database.money.entity.AccountEntity
 import kpt.core.database.money.entity.BalanceSnapshotEntity
 import kpt.core.model.money.Account
 import kpt.core.model.money.AccountKind
@@ -82,6 +83,9 @@ internal class AccountRepositoryImpl(
     override fun totalLiabilities(): Flow<Double> = accountDao.observeTotalLiabilities()
 
     override fun accountCount(): Flow<Int> = accountDao.count()
+
+    override fun accounts(): Flow<List<Account>> =
+        accountDao.observeAll().map { rows -> rows.map(AccountEntity::toDomain) }
 
     override fun accountSnapshots(accountId: String): Flow<List<BalanceSnapshot>> =
         balanceSnapshotDao.observeForAccount(accountId).map { rows -> rows.map(BalanceSnapshotEntity::toDomain) }

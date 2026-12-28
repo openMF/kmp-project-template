@@ -154,7 +154,7 @@ fun spendingTrendOf(monthsOldestFirst: List<Pair<String, MonthSummary>>): List<D
 fun recentYearMonths(nowMs: Long, count: Int): List<String> {
     val now = Instant.fromEpochMilliseconds(nowMs).toLocalDateTime(TimeZone.currentSystemDefault())
     var year = now.year
-    var month = now.monthNumber
+    var month = now.month.ordinal.plus(1)
     val out = ArrayList<String>(count)
     repeat(count) {
         out.add("$year-${month.toString().padStart(2, '0')}")

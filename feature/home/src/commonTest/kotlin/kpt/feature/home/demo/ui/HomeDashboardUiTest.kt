@@ -28,6 +28,7 @@ import kpt.core.model.economic.FredApiKeyMissingException
 import kpt.core.model.economic.InterestRateSeries
 import kpt.core.store.economic.impl.InterestRateSeriesKey
 import kpt.feature.home.demo.HomeDashboard
+import kpt.feature.home.demo.ToolsNav
 import kpt.feature.home.ui.TestTags
 import kotlin.test.Test
 
@@ -77,14 +78,25 @@ class HomeDashboardUiTest {
                     onNavigateToBills = {},
                     onNavigateToRates = {},
                     onNavigateToExchangeRates = {},
-                    onNavigateToRateHistory = {},
-                    onNavigateToMacro = {},
-                    onNavigateToEmi = {},
-                    onNavigateToAffordability = {},
-                    onNavigateToAmortization = {},
-                    onNavigateToLoanComparison = {},
-                    onNavigateToLoanCalcWizard = {},
-                    onNavigateToCrypto = {},
+                    toolsNav = ToolsNav(
+                        onNavigateToTransactions = {},
+                        onNavigateToGoals = {},
+                        onNavigateToDebts = {},
+                        onNavigateToSubscriptions = {},
+                        onNavigateToInvestments = {},
+                        onNavigateToInsights = {},
+                        onNavigateToHousehold = {},
+                        onNavigateToSecurityCenter = {},
+                        onNavigateToEmi = {},
+                        onNavigateToAffordability = {},
+                        onNavigateToAmortization = {},
+                        onNavigateToLoanComparison = {},
+                        onNavigateToLoanCalcWizard = {},
+                        onNavigateToExchangeRates = {},
+                        onNavigateToRateHistory = {},
+                        onNavigateToMacro = {},
+                        onNavigateToCrypto = {},
+                    ),
                     viewModel = viewModel,
                 )
             }

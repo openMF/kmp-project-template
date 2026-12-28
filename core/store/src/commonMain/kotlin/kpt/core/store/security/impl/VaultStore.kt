@@ -61,5 +61,21 @@ fun provideSecuritySettingsWriteStore(dao: SecuritySettingsDao): MutableStore<St
         ),
     )
 
+/**
+ * Paired read [Store] for the security settings — carries the logout purge for the settings row.
+ * [provideSecuritySettingsWriteStore] opts out (Store5 cannot register a `MutableStore`); this
+ * registered read store over the same [SecuritySettingsDao] wipes the row on sign-out.
+ */
+@StoreProvider(id = "securitySettings")
+fun provideSecuritySettingsReadStore(dao: SecuritySettingsDao): Store<String, SecuritySettings> =
+    StoreFactory.createOfflineStore(
+        sourceOfTruth = SourceOfTruth.of(
+            reader = { _: String -> dao.observe().map { it?.toDomain() } },
+            writer = { _: String, _: SecuritySettings -> },
+            delete = { _: String -> dao.clear() },
+            deleteAll = { dao.clear() },
+        ),
+    )
+
 /** The fixed single-row id for the security-settings record. */
 const val SECURITY_SETTINGS_ID: String = "security-settings"

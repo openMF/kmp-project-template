@@ -35,7 +35,7 @@
     <!-- %1$s = projected payoff month, e.g. "Mar 2029". -->
     <string name="screens_debts_detail_projected">Projected payoff %1$s</string>
     <string name="screens_debts_detail_delete_title">Delete debt?</string>
-    <string name="screens_debts_detail_delete_message">This removes the debt and all its payments. This can\'t be undone.</string>
+    <string name="screens_debts_detail_delete_message">This removes the debt and all its payments. This can't be undone.</string>
     <string name="screens_debts_detail_delete_confirm">Delete</string>
     <string name="screens_debts_detail_delete_cancel">Cancel</string>
 

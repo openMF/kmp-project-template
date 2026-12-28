@@ -10,8 +10,10 @@
 package kpt.core.data.household
 
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.Flow
 import kpt.core.base.store.screen.ScreenDataStream
 import kpt.core.model.household.HouseholdHome
+import kpt.core.model.household.HouseholdMember
 import kpt.core.model.household.SharedExpense
 import kpt.core.model.household.SharedExpenseConflict
 import kpt.core.model.household.SplitKind
@@ -28,6 +30,12 @@ interface HouseholdRepository {
 
     /** The composed home read-model (household + members + balances + activity + sync status). */
     fun home(scope: CoroutineScope): ScreenDataStream<HouseholdHome>
+
+    /**
+     * Plain members flow of the current household — the paid-by picker options behind [home], for a
+     * FORM that needs the values rather than a screen's load/empty/error states.
+     */
+    fun members(scope: CoroutineScope): Flow<List<HouseholdMember>>
 
     /** The current unresolved conflicts — the sync-settings list. */
     fun conflicts(scope: CoroutineScope): ScreenDataStream<List<SharedExpenseConflict>>

@@ -12,6 +12,7 @@
 package kpt.feature.household.ui
 
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.map
 import kpt.core.base.store.screen.ScreenDataStream
@@ -19,6 +20,7 @@ import kpt.core.base.store.screen.ScreenState
 import kpt.core.base.store.screen.screenDataStreamForTesting
 import kpt.core.data.household.HouseholdRepository
 import kpt.core.model.household.HouseholdHome
+import kpt.core.model.household.HouseholdMember
 import kpt.core.model.household.SharedExpense
 import kpt.core.model.household.SharedExpenseConflict
 import kpt.core.model.household.SplitKind
@@ -51,6 +53,9 @@ internal class FakeHouseholdRepository(initialHome: HouseholdHome) : HouseholdRe
 
     override fun home(scope: CoroutineScope): ScreenDataStream<HouseholdHome> =
         screenDataStreamForTesting(homeState.map { ScreenState.Content(it) })
+
+    override fun members(scope: CoroutineScope): Flow<List<HouseholdMember>> =
+        homeState.map { it.members }
 
     override fun conflicts(scope: CoroutineScope): ScreenDataStream<List<SharedExpenseConflict>> =
         screenDataStreamForTesting(conflictsState.map { ScreenState.Content(it) })

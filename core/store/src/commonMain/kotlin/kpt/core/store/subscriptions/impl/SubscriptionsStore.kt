@@ -87,3 +87,19 @@ fun provideSubscriptionPaymentsWriteStore(
             deleteAll = { dao.clear() },
         ),
     )
+
+/**
+ * Paired read [Store] for subscription payments — carries the logout purge for the payments table.
+ * [provideSubscriptionPaymentsWriteStore] opts out (Store5 cannot register a `MutableStore`); this
+ * registered read store over the same [SubscriptionPaymentDao] wipes the table on sign-out.
+ */
+@StoreProvider(id = "subscriptionPayments")
+fun provideSubscriptionPaymentsReadStore(dao: SubscriptionPaymentDao): Store<Unit, List<SubscriptionPayment>> =
+    StoreFactory.createOfflineStore(
+        sourceOfTruth = SourceOfTruth.of(
+            reader = { _: Unit -> dao.observeAll().map { rows -> rows.map { it.toDomain() } } },
+            writer = { _: Unit, _: List<SubscriptionPayment> -> },
+            delete = { _: Unit -> dao.clear() },
+            deleteAll = { dao.clear() },
+        ),
+    )

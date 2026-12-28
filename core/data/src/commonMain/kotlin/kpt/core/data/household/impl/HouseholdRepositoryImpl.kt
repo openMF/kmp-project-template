@@ -103,6 +103,11 @@ internal class HouseholdRepositoryImpl(
             }
         }.asLocalScreenDataStream()
 
+    override fun members(scope: CoroutineScope): Flow<List<HouseholdMember>> =
+        currentHousehold(scope).flatMapLatest { household ->
+            if (household == null) flowOf(emptyList()) else membersStreamFlow(household.id, scope)
+        }
+
     override fun conflicts(scope: CoroutineScope): ScreenDataStream<List<SharedExpenseConflict>> =
         currentHousehold(scope).flatMapLatest { household ->
             if (household == null) {

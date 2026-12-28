@@ -14,11 +14,11 @@
     <string name="screens_household_home_fab">Ajouter une dépense partagée</string>
     <string name="screens_household_invite">Inviter un membre</string>
     <string name="screens_household_home_create">Créer un foyer</string>
-    <string name="screens_household_home_empty_title">Aucun foyer pour l\'instant</string>
-    <string name="screens_household_home_empty_subtitle">Créez un espace partagé pour répartir les dépenses avec d\'autres.</string>
+    <string name="screens_household_home_empty_title">Aucun foyer pour l'instant</string>
+    <string name="screens_household_home_empty_subtitle">Créez un espace partagé pour répartir les dépenses avec d'autres.</string>
     <string name="screens_household_balances_title">Qui doit à qui</string>
     <string name="screens_household_activity_title">Activité récente</string>
-    <string name="screens_household_activity_empty">Aucune dépense partagée pour l\'instant.</string>
+    <string name="screens_household_activity_empty">Aucune dépense partagée pour l'instant.</string>
     <string name="screens_household_paid_by">Payé par %1$s</string>
     <string name="screens_household_sync_synced">Synchronisé</string>
     <string name="screens_household_sync_pending">%1$d en attente</string>
@@ -37,9 +37,9 @@
     <string name="screens_household_expense_save">Ajouter</string>
     <string name="screens_household_member_invite_title">Inviter un membre</string>
     <string name="screens_household_member_invite_back_cd">Retour</string>
-    <string name="screens_household_invite_code_label">Code d\'invitation</string>
+    <string name="screens_household_invite_code_label">Code d'invitation</string>
     <string name="screens_household_invite_share">Partager</string>
-    <string name="screens_household_invite_howto">Ouvrez l\'app, choisissez Rejoindre un foyer et saisissez ce code.</string>
+    <string name="screens_household_invite_howto">Ouvrez l'app, choisissez Rejoindre un foyer et saisissez ce code.</string>
     <string name="screens_household_invite_add_member">Ajouter un membre</string>
     <string name="screens_household_invite_new_member">Membre %1$d</string>
     <string name="screens_household_invite_share_message">Rejoignez mon foyer sur Money Toolkit — code %1$s</string>

@@ -38,7 +38,7 @@
     <string name="screens_debts_form_balance_label">Solde actuel</string>
     <string name="screens_debts_form_apr_label">TAEG %</string>
     <string name="screens_debts_form_min_label">Paiement minimum</string>
-    <string name="screens_debts_form_due_day_label">Jour d\'échéance (facultatif)</string>
+    <string name="screens_debts_form_due_day_label">Jour d'échéance (facultatif)</string>
     <string name="screens_debts_form_save">Enregistrer</string>
     <string name="screens_debts_payment_title">Enregistrer un paiement</string>
     <string name="screens_debts_payment_cancel_cd">Annuler</string>

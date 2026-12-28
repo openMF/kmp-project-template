@@ -17,9 +17,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
-import kpt.core.base.store.screen.ScreenState
 import kpt.core.base.store.submit.SubmitHandler
 import kpt.core.base.store.submit.submitHandler
 import kpt.core.base.ui.util.ShareUtils
@@ -53,14 +51,12 @@ class ReportExportViewModel(
     // kept current even when the preview is not currently being collected by the UI.
     /** Live overview snapshot for the selected period — the on-screen preview + the export source. */
     val overview: StateFlow<InsightsOverview?> =
-        insightsRepository.overview(periodFlow, viewModelScope).state
-            .map { (it as? ScreenState.Content<InsightsOverview>)?.data }
+        insightsRepository.overviewFlow(periodFlow, viewModelScope)
             .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     /** Live cash-flow snapshot for the selected period — the report's cash-flow section. */
     val cashflow: StateFlow<CashflowSeries?> =
-        insightsRepository.cashflow(periodFlow, viewModelScope).state
-            .map { (it as? ScreenState.Content<CashflowSeries>)?.data }
+        insightsRepository.cashflowFlow(periodFlow, viewModelScope)
             .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     /** The export (share) submit state. */

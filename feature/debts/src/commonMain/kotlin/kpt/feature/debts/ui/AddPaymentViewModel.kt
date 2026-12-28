@@ -17,9 +17,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
-import kpt.core.base.store.screen.ScreenState
 import kpt.core.base.store.submit.SubmitHandler
 import kpt.core.base.store.submit.submitHandler
 import kpt.core.base.ui.viewmodel.BaseViewModel
@@ -52,8 +50,7 @@ class AddPaymentViewModel(
         private set
 
     /** The F1 accounts available for the optional source-account picker. */
-    val accountOptions: StateFlow<List<Account>> = accountRepository.accountsStream(viewModelScope).state
-        .map { state -> (state as? ScreenState.Content<List<Account>>)?.data.orEmpty() }
+    val accountOptions: StateFlow<List<Account>> = accountRepository.accounts()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), emptyList())
 
     /** Write side. */

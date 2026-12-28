@@ -14,7 +14,7 @@
     <string name="dashboard_freshness_loading">Chargement…</string>
     <string name="draft_unsaved">Vous avez un brouillon non enregistré</string>
     <string name="draft_pending">Vous avez un brouillon enregistré. Il sera envoyé dès que vous serez de nouveau en ligne.</string>
-    <string name="draft_failed">Vous avez un brouillon enregistré que le serveur n\'a pas accepté.</string>
+    <string name="draft_failed">Vous avez un brouillon enregistré que le serveur n'a pas accepté.</string>
     <string name="draft_resume">Reprendre</string>
     <string name="draft_discard">Ignorer</string>
     <string name="draft_save">Enregistrer comme brouillon</string>

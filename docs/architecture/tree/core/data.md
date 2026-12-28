@@ -47,10 +47,10 @@ can never disagree with the list rendered beside it.
 `ScreenContent(stream = …)`; nothing is re-wrapped in a `StateFlow` (`vm-stream-idiom.sh` VS-1..3).
 Walkthrough: [`core/store-implementation.md`](store-implementation.md) · contract: [`core/data/CONSUMPTION.md`](../../../../core/data/CONSUMPTION.md).
 
-<!-- api-docs:begin module=core/data sha=ce77bb8785fab8a5af6d49439bdb3b0a50f51c06 -->
+<!-- api-docs:begin module=core/data sha=951d9da031aa9d30fd1ce7b85df88127d32694cd -->
 ## API reference
 
-_Generated from `core/data` at tree `ce77bb8785fa` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/data` at tree `951d9da031aa` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/data/src/commonMain/kotlin/kpt/core/data/alerts/AlertsDataProviders.kt`
@@ -460,7 +460,7 @@ interface DebtRepository
 ```
 Local-only debts & payoff (F4). Read side is offline-local Store5 (`ScreenDataStream`); payoff is folded from each debt's balance vs original. Writes are per-item mutations through the store.
 
-<details><summary>Used in the template — <code>feature/debts/src/commonMain/kotlin/kpt/feature/debts/ui/AddPaymentViewModel.kt:41</code></summary>
+<details><summary>Used in the template — <code>feature/debts/src/commonMain/kotlin/kpt/feature/debts/ui/AddPaymentViewModel.kt:39</code></summary>
 
 ```kotlin
  */
@@ -839,7 +839,7 @@ interface GoalRepository
 ```
 Local-only savings goals (F3). Read side is offline-local Store5 (`ScreenDataStream`); progress is folded from the summed contributions. Writes are per-item mutations through the store.
 
-<details><summary>Used in the template — <code>feature/goals/src/commonMain/kotlin/kpt/feature/goals/ui/AddContributionViewModel.kt:44</code></summary>
+<details><summary>Used in the template — <code>feature/goals/src/commonMain/kotlin/kpt/feature/goals/ui/AddContributionViewModel.kt:42</code></summary>
 
 ```kotlin
  */
@@ -876,7 +876,7 @@ interface HouseholdRepository
 ```
 A shared household, local-first with optional cloud sync (F8 — the MUTABLE write-sync archetype).
 
-<details><summary>Used in the template — <code>feature/household/src/commonMain/kotlin/kpt/feature/household/ui/AddSharedExpenseViewModel.kt:35</code></summary>
+<details><summary>Used in the template — <code>feature/household/src/commonMain/kotlin/kpt/feature/household/ui/AddSharedExpenseViewModel.kt:32</code></summary>
 
 ```kotlin
  */
@@ -891,6 +891,7 @@ class AddSharedExpenseViewModel(
 </details>
 
 - `fun home(scope: CoroutineScope): ScreenDataStream<HouseholdHome>` — The composed home read-model (household + members + balances + activity + sync status).
+- `fun members(scope: CoroutineScope): Flow<List<HouseholdMember>>` — Plain members flow of the current household — the paid-by picker options behind `home`, for a FORM that needs the values rather than a screen's load/empty/error states.
 - `fun conflicts(scope: CoroutineScope): ScreenDataStream<List<SharedExpenseConflict>>` — The current unresolved conflicts — the sync-settings list.
 - `suspend fun createHousehold(name: String)` — Create the local household (with the current user as its OWNER member).
 - `suspend fun addMember(name: String)` — Add a member to the current household.
@@ -922,6 +923,8 @@ class CashflowTrendViewModel(
 </details>
 
 - `fun overview(period: Flow<InsightsPeriod>, scope: CoroutineScope): ScreenDataStream<InsightsOverview>` — The overview read-model (summary + spending trend + top categories + net-worth points).
+- `fun overviewFlow(period: Flow<InsightsPeriod>, scope: CoroutineScope): Flow<InsightsOverview>` — Plain `InsightsOverview` flow for the selected period — the values behind `overview`, for a caller (e.g.
+- `fun cashflowFlow(period: Flow<InsightsPeriod>, scope: CoroutineScope): Flow<CashflowSeries>` — Plain `CashflowSeries` flow for the selected period — the values behind `cashflow`.
 - `fun categoryBreakdown(period: Flow<InsightsPeriod>, scope: CoroutineScope): ScreenDataStream<CategoryBreakdown>` — Period spending split by category, highest-first — the spending-by-category screen.
 - `fun cashflow(period: Flow<InsightsPeriod>, scope: CoroutineScope): ScreenDataStream<CashflowSeries>` — Income vs expense per month across the period, oldest-first — the cash-flow screen.
 
@@ -989,7 +992,7 @@ interface TransactionRepository
 ```
 Local-only ledger of income/expense transactions (F2). Read side is offline-local Store5 (`ScreenDataStream`); writes are per-item mutations. Every read is scoped to a `YYYY-MM` month.
 
-<details><summary>Used in the template — <code>feature/transactions/src/commonMain/kotlin/kpt/feature/transactions/ui/EditTransactionViewModel.kt:50</code></summary>
+<details><summary>Used in the template — <code>feature/transactions/src/commonMain/kotlin/kpt/feature/transactions/ui/EditTransactionViewModel.kt:49</code></summary>
 
 ```kotlin
  */
@@ -1031,6 +1034,7 @@ class AccountDetailViewModel(
 
 - `fun accountsStream(scope: CoroutineScope): ScreenDataStream<List<Account>>` — Observe all accounts as a Store5-backed `ScreenDataStream` (offline-local) for the list screen.
 - `fun accountDetailStream(id: String, scope: CoroutineScope): ScreenDataStream<Account>` — Observe a single account as a `ScreenDataStream` (absent id → Empty) for the detail screen.
+- `fun accounts(): Flow<List<Account>>` — Plain list flow of all accounts — for a FORM's account picker, where the caller needs the values (not a screen's loading/empty/error states).
 - `fun netWorth(): Flow<Double>` — Net worth: assets add their balance, liabilities subtract it. Reactive, computed in SQL.
 - `fun totalAssets(): Flow<Double>` — Sum of asset balances (every kind that is not a liability).
 - `fun totalLiabilities(): Flow<Double>` — Sum of liability balances.
@@ -1387,5 +1391,5 @@ class AddToWatchlistViewModel(
 
 ---
 
-_56 type(s), 165 function(s)/property(ies); 216 carry KDoc at source; 2 authored example(s); 46 live call site(s)._
+_56 type(s), 169 function(s)/property(ies); 220 carry KDoc at source; 2 authored example(s); 46 live call site(s)._
 <!-- api-docs:end -->

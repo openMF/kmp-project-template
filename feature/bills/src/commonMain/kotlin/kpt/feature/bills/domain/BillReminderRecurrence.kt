@@ -77,7 +77,7 @@ internal object BillReminderRecurrence {
      */
     private fun nextOccurrence(today: LocalDate, dueDay: Int, stepMonths: Int): LocalDate {
         // Build the candidate for the current month/year; if not yet passed, return it.
-        val sameMonth = clampedDate(today.year, today.month.number, dueDay)
+        val sameMonth = clampedDate(today.year, today.month.ordinal.plus(1), dueDay)
         if (sameMonth >= today) return sameMonth
         // Otherwise step forward `stepMonths` months and re-clamp. Loop in case `stepMonths`
         // skips us past several months (e.g. QUARTERLY when today is in the same month as the
@@ -85,7 +85,7 @@ internal object BillReminderRecurrence {
         var probe = today
         while (true) {
             probe = probe.plus(DatePeriod(months = stepMonths))
-            val clamped = clampedDate(probe.year, probe.month.number, dueDay)
+            val clamped = clampedDate(probe.year, probe.month.ordinal.plus(1), dueDay)
             if (clamped >= today) return clamped
         }
     }

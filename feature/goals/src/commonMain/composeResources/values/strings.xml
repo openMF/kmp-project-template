@@ -29,7 +29,7 @@
     <!-- %1$s = projected completion month, e.g. "Jun 2027". -->
     <string name="screens_goals_detail_projected">Projected %1$s</string>
     <string name="screens_goals_detail_delete_title">Delete goal?</string>
-    <string name="screens_goals_detail_delete_message">This removes the goal and all its contributions. This can\'t be undone.</string>
+    <string name="screens_goals_detail_delete_message">This removes the goal and all its contributions. This can't be undone.</string>
     <string name="screens_goals_detail_delete_confirm">Delete</string>
     <string name="screens_goals_detail_delete_cancel">Cancel</string>
 

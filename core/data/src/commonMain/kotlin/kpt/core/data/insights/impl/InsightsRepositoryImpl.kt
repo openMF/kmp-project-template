@@ -54,8 +54,11 @@ internal class InsightsRepositoryImpl(
     private val accountRepository: AccountRepository,
 ) : InsightsRepository {
 
+    override fun overviewFlow(period: Flow<InsightsPeriod>, scope: CoroutineScope): Flow<InsightsOverview> =
+        period.flatMapLatest { buildOverview(it, scope) }
+
     override fun overview(period: Flow<InsightsPeriod>, scope: CoroutineScope): ScreenDataStream<InsightsOverview> =
-        period.flatMapLatest { buildOverview(it, scope) }.asLocalScreenDataStream()
+        overviewFlow(period, scope).asLocalScreenDataStream()
 
     override fun categoryBreakdown(
         period: Flow<InsightsPeriod>,
@@ -64,8 +67,11 @@ internal class InsightsRepositoryImpl(
         monthTransactions(months(p), scope).map { categoryBreakdownOf(it) }
     }.asLocalScreenDataStream()
 
+    override fun cashflowFlow(period: Flow<InsightsPeriod>, scope: CoroutineScope): Flow<CashflowSeries> =
+        period.flatMapLatest { p -> monthSummaries(months(p)).map { cashflowSeriesOf(it) } }
+
     override fun cashflow(period: Flow<InsightsPeriod>, scope: CoroutineScope): ScreenDataStream<CashflowSeries> =
-        period.flatMapLatest { p -> monthSummaries(months(p)).map { cashflowSeriesOf(it) } }.asLocalScreenDataStream()
+        cashflowFlow(period, scope).asLocalScreenDataStream()
 
     private fun buildOverview(period: InsightsPeriod, scope: CoroutineScope): Flow<InsightsOverview> {
         val months = months(period)

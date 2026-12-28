@@ -37,7 +37,7 @@
     <string name="screens_investments_detail_quantity">Quantity</string>
     <string name="screens_investments_detail_cost_basis">Cost basis / unit</string>
     <string name="screens_investments_detail_delete_title">Delete holding?</string>
-    <string name="screens_investments_detail_delete_message">This removes the holding from your portfolio. This can\'t be undone.</string>
+    <string name="screens_investments_detail_delete_message">This removes the holding from your portfolio. This can't be undone.</string>
     <string name="screens_investments_detail_delete_confirm">Delete</string>
     <string name="screens_investments_detail_delete_cancel">Cancel</string>
 

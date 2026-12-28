@@ -90,8 +90,8 @@
     <string name="feature_settings_devtools_db_inspect">Vérifier</string>
     <string name="feature_settings_devtools_db_optimize">Optimiser</string>
     <string name="feature_settings_devtools_sandbox_section">Bac à sable Fineract</string>
-    <string name="feature_settings_devtools_sandbox_intro">Connectez-vous au bac à sable public. La clé renvoyée devient l\'en-tête Authorization de chaque appel suivant.</string>
-    <string name="feature_settings_devtools_sandbox_username">Nom d\'utilisateur</string>
+    <string name="feature_settings_devtools_sandbox_intro">Connectez-vous au bac à sable public. La clé renvoyée devient l'en-tête Authorization de chaque appel suivant.</string>
+    <string name="feature_settings_devtools_sandbox_username">Nom d'utilisateur</string>
     <string name="feature_settings_devtools_sandbox_password">Mot de passe</string>
     <string name="feature_settings_devtools_sandbox_sign_in">Se connecter</string>
     <string name="feature_settings_devtools_sandbox_sign_out">Se déconnecter</string>
@@ -99,7 +99,7 @@
     <string name="feature_settings_devtools_sandbox_office">Bureau : %1$s</string>
     <string name="feature_settings_devtools_working">En cours…</string>
     <string name="feature_settings_devtools_server_section">Serveur</string>
-    <string name="feature_settings_devtools_server_intro">Pointez l\'app vers un autre backend. Le changement prend effet à la prochaine requête, sans recompilation.</string>
+    <string name="feature_settings_devtools_server_intro">Pointez l'app vers un autre backend. Le changement prend effet à la prochaine requête, sans recompilation.</string>
     <string name="feature_settings_devtools_server_active">Actif</string>
     <string name="feature_settings_devtools_server_use">Utiliser</string>
     <string name="feature_settings_devtools_server_reset">Réinitialiser par défaut</string>

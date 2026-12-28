@@ -28,6 +28,16 @@ interface InsightsRepository {
     /** The overview read-model (summary + spending trend + top categories + net-worth points). */
     fun overview(period: Flow<InsightsPeriod>, scope: CoroutineScope): ScreenDataStream<InsightsOverview>
 
+    /**
+     * Plain [InsightsOverview] flow for the selected period — the values behind [overview], for a
+     * caller (e.g. the export ViewModel) that needs the data rather than a screen's load/empty/error
+     * states, so it reads a flow instead of re-wrapping the stream's `.state`.
+     */
+    fun overviewFlow(period: Flow<InsightsPeriod>, scope: CoroutineScope): Flow<InsightsOverview>
+
+    /** Plain [CashflowSeries] flow for the selected period — the values behind [cashflow]. */
+    fun cashflowFlow(period: Flow<InsightsPeriod>, scope: CoroutineScope): Flow<CashflowSeries>
+
     /** Period spending split by category, highest-first — the spending-by-category screen. */
     fun categoryBreakdown(period: Flow<InsightsPeriod>, scope: CoroutineScope): ScreenDataStream<CategoryBreakdown>
 

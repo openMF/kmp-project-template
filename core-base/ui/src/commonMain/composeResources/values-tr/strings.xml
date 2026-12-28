@@ -18,6 +18,6 @@
     <string name="draft_resume">Devam et</string>
     <string name="draft_discard">Sil</string>
     <string name="draft_save">Taslak olarak kaydet</string>
-    <string name="draft_saved_offline">Bağlantı yok. Taslak olarak kaydedildi — tekrar çevrimiçi olduğunda gönderilecek. Ayarlar › Eşitleme ve Taslaklar\'da bulabilirsin.</string>
-    <string name="draft_saved">Taslak olarak kaydedildi. Ayarlar › Eşitleme ve Taslaklar\'da bulabilirsin.</string>
+    <string name="draft_saved_offline">Bağlantı yok. Taslak olarak kaydedildi — tekrar çevrimiçi olduğunda gönderilecek. Ayarlar › Eşitleme ve Taslaklar'da bulabilirsin.</string>
+    <string name="draft_saved">Taslak olarak kaydedildi. Ayarlar › Eşitleme ve Taslaklar'da bulabilirsin.</string>
 </resources>

@@ -46,6 +46,18 @@ internal class FakeInsightsRepository(
     var lastCashflowPeriod: InsightsPeriod? = null
         private set
 
+    override fun overviewFlow(period: Flow<InsightsPeriod>, scope: CoroutineScope): Flow<InsightsOverview> =
+        period.map { p ->
+            lastOverviewPeriod = p
+            overviewState.value.copy(period = p)
+        }
+
+    override fun cashflowFlow(period: Flow<InsightsPeriod>, scope: CoroutineScope): Flow<CashflowSeries> =
+        period.map { p ->
+            lastCashflowPeriod = p
+            cashflowState.value
+        }
+
     override fun overview(period: Flow<InsightsPeriod>, scope: CoroutineScope): ScreenDataStream<InsightsOverview> =
         screenDataStreamForTesting(
             period.map { p ->

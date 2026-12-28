@@ -12,12 +12,12 @@
 package kpt.feature.transactions.ui
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ReceiptLong
 import androidx.compose.material.icons.filled.Category
 import androidx.compose.material.icons.filled.DirectionsBus
 import androidx.compose.material.icons.filled.Medication
 import androidx.compose.material.icons.filled.Movie
 import androidx.compose.material.icons.filled.Payments
-import androidx.compose.material.icons.filled.ReceiptLong
 import androidx.compose.material.icons.filled.Restaurant
 import androidx.compose.material.icons.filled.ShoppingBag
 import androidx.compose.material.icons.filled.ShoppingCart
@@ -67,7 +67,7 @@ internal fun transactionCategoryIcon(category: TransactionCategory): ImageVector
     TransactionCategory.GROCERIES -> Icons.Filled.ShoppingCart
     TransactionCategory.TRANSPORT -> Icons.Filled.DirectionsBus
     TransactionCategory.SHOPPING -> Icons.Filled.ShoppingBag
-    TransactionCategory.BILLS -> Icons.Filled.ReceiptLong
+    TransactionCategory.BILLS -> Icons.AutoMirrored.Filled.ReceiptLong
     TransactionCategory.ENTERTAINMENT -> Icons.Filled.Movie
     TransactionCategory.HEALTH -> Icons.Filled.Medication
     TransactionCategory.SALARY -> Icons.Filled.Payments
@@ -123,13 +123,13 @@ private val MONTH_ABBREV = listOf(
 /** Short day label for a transaction's `occurredAtMs`, e.g. "Dec 12" — the list's day-group header. */
 internal fun formatDayLabel(epochMs: Long): String {
     val dateTime = Instant.fromEpochMilliseconds(epochMs).toLocalDateTime(TimeZone.currentSystemDefault())
-    val month = MONTH_ABBREV.getOrElse(dateTime.monthNumber - 1) { dateTime.monthNumber.toString() }
-    return "$month ${dateTime.dayOfMonth}"
+    val month = MONTH_ABBREV.getOrElse(dateTime.month.ordinal.plus(1) - 1) { dateTime.month.ordinal.plus(1).toString() }
+    return "$month ${dateTime.day}"
 }
 
 /** Full date label for the detail screen, e.g. "Dec 12, 2026". */
 internal fun formatFullDate(epochMs: Long): String {
     val dateTime = Instant.fromEpochMilliseconds(epochMs).toLocalDateTime(TimeZone.currentSystemDefault())
-    val month = MONTH_ABBREV.getOrElse(dateTime.monthNumber - 1) { dateTime.monthNumber.toString() }
-    return "$month ${dateTime.dayOfMonth}, ${dateTime.year}"
+    val month = MONTH_ABBREV.getOrElse(dateTime.month.ordinal.plus(1) - 1) { dateTime.month.ordinal.plus(1).toString() }
+    return "$month ${dateTime.day}, ${dateTime.year}"
 }

@@ -22,8 +22,8 @@
     <string name="screens_goals_detail_add_contribution">Aggiungi versamento</string>
     <string name="screens_goals_detail_of_target">di %1$s</string>
     <string name="screens_goals_detail_projected">Previsto %1$s</string>
-    <string name="screens_goals_detail_delete_title">Eliminare l\'obiettivo?</string>
-    <string name="screens_goals_detail_delete_message">Questa azione rimuove l\'obiettivo e tutti i suoi versamenti. Non può essere annullata.</string>
+    <string name="screens_goals_detail_delete_title">Eliminare l'obiettivo?</string>
+    <string name="screens_goals_detail_delete_message">Questa azione rimuove l'obiettivo e tutti i suoi versamenti. Non può essere annullata.</string>
     <string name="screens_goals_detail_delete_confirm">Elimina</string>
     <string name="screens_goals_detail_delete_cancel">Annulla</string>
     <string name="screens_goals_form_add_title">Aggiungi obiettivo</string>

@@ -15,14 +15,11 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
-import kpt.core.base.store.screen.ScreenState
 import kpt.core.base.store.submit.SubmitHandler
 import kpt.core.base.store.submit.submitHandler
 import kpt.core.base.ui.viewmodel.BaseViewModel
 import kpt.core.data.household.HouseholdRepository
-import kpt.core.model.household.HouseholdHome
 import kpt.core.model.household.HouseholdMember
 import kpt.core.model.household.SplitKind
 
@@ -37,8 +34,7 @@ class AddSharedExpenseViewModel(
 
     /** Members of the current household (the paid-by options). */
     val members: StateFlow<List<HouseholdMember>> =
-        householdRepository.home(viewModelScope).state
-            .map { (it as? ScreenState.Content<HouseholdHome>)?.data?.members.orEmpty() }
+        householdRepository.members(viewModelScope)
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), emptyList())
 
     /** Amount as typed. */

@@ -31,12 +31,12 @@ import kpt.core.model.money.BalanceSnapshot
  */
 internal class FakeAccountRepository : AccountRepository {
 
-    private val accounts = MutableStateFlow<List<Account>>(emptyList())
+    private val accountsFlow = MutableStateFlow<List<Account>>(emptyList())
     private val snapshots = MutableStateFlow<List<BalanceSnapshot>>(emptyList())
 
     /** Synchronous seed for UI tests, whose bodies are not suspend. */
     fun seedAccounts(vararg items: Account) {
-        accounts.value = items.toList()
+        accountsFlow.value = items.toList()
     }
 
     /** Synchronous snapshot seed for UI tests. */
@@ -49,33 +49,34 @@ internal class FakeAccountRepository : AccountRepository {
 
     override fun accountsStream(scope: CoroutineScope): ScreenDataStream<List<Account>> =
         screenDataStreamForTesting(
-            accounts.map { rows ->
+            accountsFlow.map { rows ->
                 if (rows.isEmpty()) ScreenState.Empty else ScreenState.Content(sorted(rows))
             },
         )
 
     override fun accountDetailStream(id: String, scope: CoroutineScope): ScreenDataStream<Account> =
         screenDataStreamForTesting(
-            accounts.map { rows ->
+            accountsFlow.map { rows ->
                 rows.firstOrNull { it.id == id }?.let { ScreenState.Content(it) } ?: ScreenState.Empty
             },
         )
 
-    override fun netWorth(): Flow<Double> = accounts.map { rows -> rows.sumOf { it.netWorthContribution } }
+    override fun netWorth(): Flow<Double> = accountsFlow.map { rows -> rows.sumOf { it.netWorthContribution } }
 
     override fun totalAssets(): Flow<Double> =
-        accounts.map { rows -> rows.filterNot { it.isLiability }.sumOf { it.currentBalance } }
+        accountsFlow.map { rows -> rows.filterNot { it.isLiability }.sumOf { it.currentBalance } }
 
     override fun totalLiabilities(): Flow<Double> =
-        accounts.map { rows -> rows.filter { it.isLiability }.sumOf { it.currentBalance } }
+        accountsFlow.map { rows -> rows.filter { it.isLiability }.sumOf { it.currentBalance } }
 
-    override fun accountCount(): Flow<Int> = accounts.map { it.size }
+    override fun accountCount(): Flow<Int> = accountsFlow.map { it.size }
+    override fun accounts(): Flow<List<Account>> = accountsFlow
 
     override fun accountSnapshots(accountId: String): Flow<List<BalanceSnapshot>> =
         snapshots.map { rows -> rows.filter { it.accountId == accountId }.sortedByDescending { it.recordedAtMs } }
 
     override fun netWorthTrend(): Flow<List<Double>> =
-        combine(accounts, snapshots) { accountList, snapshotList ->
+        combine(accountsFlow, snapshots) { accountList, snapshotList ->
             val sign = accountList.associate { it.id to if (it.kind == AccountKind.LOAN) -1.0 else 1.0 }
             val latest = mutableMapOf<String, Double>()
             snapshotList.sortedBy { it.recordedAtMs }.map { snapshot ->
@@ -85,13 +86,15 @@ internal class FakeAccountRepository : AccountRepository {
         }
 
     override suspend fun upsert(account: Account) {
-        accounts.value = accounts.value.filterNot { it.id == account.id } + account
+        accountsFlow.value = accountsFlow.value.filterNot { it.id == account.id } + account
     }
 
     override suspend fun delete(id: String) {
-        accounts.value = accounts.value.filterNot { it.id == id }
+        accountsFlow.value = accountsFlow.value.filterNot { it.id == id }
         snapshots.value = snapshots.value.filterNot { it.accountId == id }
     }
+
+    override suspend fun adjustBalance(accountId: String, delta: Double, atMs: Long) = Unit
 
     override suspend fun recordBalance(accountId: String, amount: Double, recordedAtMs: Long) {
         snapshots.value = snapshots.value + BalanceSnapshot(
@@ -100,7 +103,7 @@ internal class FakeAccountRepository : AccountRepository {
             amount = amount,
             recordedAtMs = recordedAtMs,
         )
-        accounts.value = accounts.value.map { account ->
+        accountsFlow.value = accountsFlow.value.map { account ->
             if (account.id == accountId) account.copy(currentBalance = amount, updatedAtMs = recordedAtMs) else account
         }
     }

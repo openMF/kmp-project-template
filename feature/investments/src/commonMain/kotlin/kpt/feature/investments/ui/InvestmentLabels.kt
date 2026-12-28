@@ -80,7 +80,7 @@ private fun monthAbbrev(monthNumber: Int): String =
 /** "Mon D, Year" label for an instant, e.g. "Dec 1, 2026". */
 internal fun formatDate(epochMs: Long): String {
     val dt = Instant.fromEpochMilliseconds(epochMs).toLocalDateTime(TimeZone.currentSystemDefault())
-    return "${monthAbbrev(dt.monthNumber)} ${dt.dayOfMonth}, ${dt.year}"
+    return "${monthAbbrev(dt.month.ordinal.plus(1))} ${dt.day}, ${dt.year}"
 }
 
 /** Short "Mon D, HH:MM" for the price-as-of staleness note. */
@@ -88,5 +88,5 @@ internal fun formatAsOf(epochMs: Long): String {
     val dt = Instant.fromEpochMilliseconds(epochMs).toLocalDateTime(TimeZone.currentSystemDefault())
     val h = dt.hour.toString().padStart(2, '0')
     val m = dt.minute.toString().padStart(2, '0')
-    return "${monthAbbrev(dt.monthNumber)} ${dt.dayOfMonth}, $h:$m"
+    return "${monthAbbrev(dt.month.ordinal.plus(1))} ${dt.day}, $h:$m"
 }

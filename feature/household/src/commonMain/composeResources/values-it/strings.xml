@@ -39,7 +39,7 @@
     <string name="screens_household_member_invite_back_cd">Indietro</string>
     <string name="screens_household_invite_code_label">Codice invito</string>
     <string name="screens_household_invite_share">Condividi</string>
-    <string name="screens_household_invite_howto">Apri l\'app, scegli Unisciti a un nucleo e inserisci questo codice.</string>
+    <string name="screens_household_invite_howto">Apri l'app, scegli Unisciti a un nucleo e inserisci questo codice.</string>
     <string name="screens_household_invite_add_member">Aggiungi un membro</string>
     <string name="screens_household_invite_new_member">Membro %1$d</string>
     <string name="screens_household_invite_share_message">Unisciti al mio nucleo su Money Toolkit — usa il codice %1$s</string>

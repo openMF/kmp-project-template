@@ -90,7 +90,7 @@
     <string name="feature_settings_devtools_db_inspect">Controlla</string>
     <string name="feature_settings_devtools_db_optimize">Ottimizza</string>
     <string name="feature_settings_devtools_sandbox_section">Sandbox Fineract</string>
-    <string name="feature_settings_devtools_sandbox_intro">Accedi alla sandbox pubblica. La chiave restituita diventa l\'intestazione Authorization di ogni chiamata successiva.</string>
+    <string name="feature_settings_devtools_sandbox_intro">Accedi alla sandbox pubblica. La chiave restituita diventa l'intestazione Authorization di ogni chiamata successiva.</string>
     <string name="feature_settings_devtools_sandbox_username">Nome utente</string>
     <string name="feature_settings_devtools_sandbox_password">Password</string>
     <string name="feature_settings_devtools_sandbox_sign_in">Accedi</string>
@@ -99,7 +99,7 @@
     <string name="feature_settings_devtools_sandbox_office">Ufficio: %1$s</string>
     <string name="feature_settings_devtools_working">In corso…</string>
     <string name="feature_settings_devtools_server_section">Server</string>
-    <string name="feature_settings_devtools_server_intro">Punta l\'app a un backend diverso. La modifica ha effetto alla richiesta successiva, senza ricompilare.</string>
+    <string name="feature_settings_devtools_server_intro">Punta l'app a un backend diverso. La modifica ha effetto alla richiesta successiva, senza ricompilare.</string>
     <string name="feature_settings_devtools_server_active">Attivo</string>
     <string name="feature_settings_devtools_server_use">Usa</string>
     <string name="feature_settings_devtools_server_reset">Ripristina predefinito</string>

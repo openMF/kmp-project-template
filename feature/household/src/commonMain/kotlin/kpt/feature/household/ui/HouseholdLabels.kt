@@ -38,10 +38,10 @@ private val MONTH_ABBREV = listOf(
 /** Short "Mon D, HH:MM" for the last-synced note. */
 internal fun formatAsOf(epochMs: Long): String {
     val dt = Instant.fromEpochMilliseconds(epochMs).toLocalDateTime(TimeZone.currentSystemDefault())
-    val month = MONTH_ABBREV.getOrElse(dt.monthNumber - 1) { dt.monthNumber.toString() }
+    val month = MONTH_ABBREV.getOrElse(dt.month.ordinal.plus(1) - 1) { dt.month.ordinal.plus(1).toString() }
     val h = dt.hour.toString().padStart(2, '0')
     val m = dt.minute.toString().padStart(2, '0')
-    return "$month ${dt.dayOfMonth}, $h:$m"
+    return "$month ${dt.day}, $h:$m"
 }
 
 /** Money with an explicit +/- sign (for a member's net). */

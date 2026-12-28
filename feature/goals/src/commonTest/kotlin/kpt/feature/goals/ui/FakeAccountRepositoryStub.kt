@@ -48,6 +48,7 @@ internal class FakeAccountRepositoryStub(accounts: List<Account> = emptyList()) 
     override fun totalAssets(): Flow<Double> = flowOf(0.0)
     override fun totalLiabilities(): Flow<Double> = flowOf(0.0)
     override fun accountCount(): Flow<Int> = flowOf(0)
+    override fun accounts(): Flow<List<Account>> = state
     override fun accountSnapshots(accountId: String): Flow<List<BalanceSnapshot>> = flowOf(emptyList())
     override fun netWorthTrend(): Flow<List<Double>> = flowOf(emptyList())
     override suspend fun upsert(account: Account) = Unit

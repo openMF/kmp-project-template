@@ -75,20 +75,20 @@ private fun monthAbbrev(monthNumber: Int): String =
 /** Short "Mon D" label for an instant, e.g. "Dec 1". */
 internal fun formatDayLabel(epochMs: Long): String {
     val dt = Instant.fromEpochMilliseconds(epochMs).toLocalDateTime(TimeZone.currentSystemDefault())
-    return "${monthAbbrev(dt.monthNumber)} ${dt.dayOfMonth}"
+    return "${monthAbbrev(dt.month.ordinal.plus(1))} ${dt.day}"
 }
 
 /** "Mon D, Year" label for an instant, e.g. "Dec 1, 2026" — the detail hero + card next-due. */
 internal fun formatDueDate(epochMs: Long): String {
     val dt = Instant.fromEpochMilliseconds(epochMs).toLocalDateTime(TimeZone.currentSystemDefault())
-    return "${monthAbbrev(dt.monthNumber)} ${dt.dayOfMonth}, ${dt.year}"
+    return "${monthAbbrev(dt.month.ordinal.plus(1))} ${dt.day}, ${dt.year}"
 }
 
 /** The ISO `YYYY-MM-DD` form of an instant — the add/edit date field's text. */
 internal fun formatDueInput(epochMs: Long): String {
     val dt = Instant.fromEpochMilliseconds(epochMs).toLocalDateTime(TimeZone.currentSystemDefault())
-    val m = dt.monthNumber.toString().padStart(2, '0')
-    val d = dt.dayOfMonth.toString().padStart(2, '0')
+    val m = dt.month.ordinal.plus(1).toString().padStart(2, '0')
+    val d = dt.day.toString().padStart(2, '0')
     return "${dt.year}-$m-$d"
 }
 

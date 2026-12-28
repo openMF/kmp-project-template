@@ -33,7 +33,7 @@
     <string name="feature_applock_current_title">Mevcut parolanı gir</string>
     <string name="feature_applock_change_title">Parolayı değiştir</string>
     <string name="feature_applock_biometric_title">%1$s ile kilit açılsın mı?</string>
-    <string name="feature_applock_biometric_body">Parola yazmaktan daha hızlı. Parola çalışmaya devam eder ve bunu Ayarlar\'dan kapatabilirsin.</string>
+    <string name="feature_applock_biometric_body">Parola yazmaktan daha hızlı. Parola çalışmaya devam eder ve bunu Ayarlar'dan kapatabilirsin.</string>
     <string name="feature_applock_turn_on">Aç</string>
     <string name="feature_applock_not_now">Şimdi değil</string>
     <string name="feature_applock_biometric_changed">Cihazının parmak izi veya yüz ayarları değişti. Devam etmek için parolanı gir.</string>

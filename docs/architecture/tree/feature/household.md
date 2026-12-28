@@ -16,10 +16,10 @@ ViewModels: `AddSharedExpenseViewModel`, `HouseholdHomeViewModel`, `MemberInvite
 
 _Authored below this marker; regeneration never touches it._
 
-<!-- api-docs:begin module=feature/household sha=f134e1c6f2e4dc3718a0487f1f9b1f7f48900a76 -->
+<!-- api-docs:begin module=feature/household sha=51717d3dd8bea39cdf0464bea3b9a518c178cd37 -->
 ## API reference
 
-_Generated from `feature/household` at tree `f134e1c6f2e4` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/household` at tree `51717d3dd8be` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published

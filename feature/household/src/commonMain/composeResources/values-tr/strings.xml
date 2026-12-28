@@ -39,10 +39,10 @@
     <string name="screens_household_member_invite_back_cd">Geri</string>
     <string name="screens_household_invite_code_label">Davet kodu</string>
     <string name="screens_household_invite_share">Paylaş</string>
-    <string name="screens_household_invite_howto">Uygulamayı aç, Haneye katıl\'ı seç ve bu kodu gir.</string>
+    <string name="screens_household_invite_howto">Uygulamayı aç, Haneye katıl'ı seç ve bu kodu gir.</string>
     <string name="screens_household_invite_add_member">Üye ekle</string>
     <string name="screens_household_invite_new_member">Üye %1$d</string>
-    <string name="screens_household_invite_share_message">Money Toolkit\'teki haneme katıl — kodu kullan %1$s</string>
+    <string name="screens_household_invite_share_message">Money Toolkit'teki haneme katıl — kodu kullan %1$s</string>
     <string name="screens_household_members_list_title">Üyeler</string>
     <string name="screens_household_sync_title">Bulut eşitleme</string>
     <string name="screens_household_sync_cancel_cd">İptal</string>

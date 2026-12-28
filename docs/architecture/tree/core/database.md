@@ -1318,7 +1318,7 @@ interface AccountDao
 ```
 Data-access object for the `money_accounts` table. Reads are reactive `Flow`s; writes are `suspend`. Standard Room 3 KMP shape.
 
-<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/money/impl/AccountRepositoryImpl.kt:54</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/money/impl/AccountRepositoryImpl.kt:55</code></summary>
 
 ```kotlin
     @FromStore(AppStoreIds.Accounts) private val accountsStore: Store<Unit, List<Account>>,
@@ -1351,7 +1351,7 @@ interface BalanceSnapshotDao
 ```
 Data-access object for the `money_balance_snapshots` table (append-only balance history). A single account's trend reads `observeForAccount` (newest first); the net-worth sparkline reads `observeAll` (oldest first, chronological).
 
-<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/money/impl/AccountRepositoryImpl.kt:55</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/money/impl/AccountRepositoryImpl.kt:56</code></summary>
 
 ```kotlin
     @FromStore(AppStoreIds.AccountsMutable) private val accountsWriteStore: MutableStore<String, Account>,
@@ -1378,16 +1378,15 @@ data class AccountEntity(
 ```
 Persistent row for a manual financial account. Mirrors `kpt.core.model.money.Account`; mapping lives in `core/store/money/`. Stored locally only — no remote sync.
 
-<details><summary>Used in the template — <code>core/database/src/commonMain/kotlin/kpt/core/database/money/dao/AccountDao.kt:36</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/money/impl/AccountRepositoryImpl.kt:88</code></summary>
 
 ```kotlin
-    /** Observe all accounts, grouped by kind then name. Emits on every change. */
-    @Query("SELECT * FROM money_accounts ORDER BY kind ASC, name ASC")
-    fun observeAll(): Flow<List<AccountEntity>>
 
-    /** Observe a single account by [id]. Emits `null` if it has been deleted. */
-    @Query("SELECT * FROM money_accounts WHERE id = :id LIMIT 1")
-    fun observeById(id: String): Flow<AccountEntity?>
+    override fun accounts(): Flow<List<Account>> =
+        accountDao.observeAll().map { rows -> rows.map(AccountEntity::toDomain) }
+
+    override fun accountSnapshots(accountId: String): Flow<List<BalanceSnapshot>> =
+        balanceSnapshotDao.observeForAccount(accountId).map { rows -> rows.map(BalanceSnapshotEntity::toDomain) }
 ```
 
 </details>
@@ -1399,7 +1398,7 @@ data class BalanceSnapshotEntity(
 ```
 Persistent row for one recorded balance of an `AccountEntity` at a point in time. Append-only history, stored locally only. Indexed by `accountId` so a single account's trend query and the deletion-on-account-removal are cheap.
 
-<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/money/impl/AccountRepositoryImpl.kt:87</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/money/impl/AccountRepositoryImpl.kt:91</code></summary>
 
 ```kotlin
 

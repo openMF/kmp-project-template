@@ -15,6 +15,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.v2.runComposeUiTest
 import kpt.core.designsystem.theme.KptTheme
 import kpt.feature.home.demo.HomeDashboard
+import kpt.feature.home.demo.ToolsNav
 import kpt.feature.home.demo.ui.EmptyBillReminderRepository
 import kpt.feature.home.demo.ui.EmptyLoanRepository
 import kpt.feature.home.demo.ui.FakeAccountRepository
@@ -60,14 +61,25 @@ class HomeScreenUiTest {
                             onNavigateToBills = {},
                             onNavigateToRates = {},
                             onNavigateToExchangeRates = {},
-                            onNavigateToRateHistory = {},
-                            onNavigateToMacro = {},
-                            onNavigateToEmi = {},
-                            onNavigateToAffordability = {},
-                            onNavigateToAmortization = {},
-                            onNavigateToLoanComparison = {},
-                            onNavigateToLoanCalcWizard = {},
-                            onNavigateToCrypto = {},
+                            toolsNav = ToolsNav(
+                                onNavigateToTransactions = {},
+                                onNavigateToGoals = {},
+                                onNavigateToDebts = {},
+                                onNavigateToSubscriptions = {},
+                                onNavigateToInvestments = {},
+                                onNavigateToInsights = {},
+                                onNavigateToHousehold = {},
+                                onNavigateToSecurityCenter = {},
+                                onNavigateToEmi = {},
+                                onNavigateToAffordability = {},
+                                onNavigateToAmortization = {},
+                                onNavigateToLoanComparison = {},
+                                onNavigateToLoanCalcWizard = {},
+                                onNavigateToExchangeRates = {},
+                                onNavigateToRateHistory = {},
+                                onNavigateToMacro = {},
+                                onNavigateToCrypto = {},
+                            ),
                             viewModel = viewModel,
                         )
                     },

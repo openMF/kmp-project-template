@@ -83,3 +83,20 @@ fun provideDebtPaymentsWriteStore(dao: DebtPaymentDao): MutableStore<String, Deb
             deleteAll = { dao.clear() },
         ),
     )
+
+/**
+ * Paired read [Store] for debt payments — its only job is to carry the logout purge for the payments
+ * table. [provideDebtPaymentsWriteStore] opts out of the purge because Store5 5.1 cannot register a
+ * `MutableStore`; this read store over the same [DebtPaymentDao] IS registered (`logout = true`), so
+ * signing out wipes `debt_payments` and the mutable store's rows go with it.
+ */
+@StoreProvider(id = "debtPayments")
+fun provideDebtPaymentsReadStore(dao: DebtPaymentDao): Store<Unit, List<DebtPayment>> =
+    StoreFactory.createOfflineStore(
+        sourceOfTruth = SourceOfTruth.of(
+            reader = { _: Unit -> dao.observeAll().map { rows -> rows.map { it.toDomain() } } },
+            writer = { _: Unit, _: List<DebtPayment> -> },
+            delete = { _: Unit -> dao.clear() },
+            deleteAll = { dao.clear() },
+        ),
+    )

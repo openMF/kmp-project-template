@@ -30,12 +30,12 @@
     <string name="screens_subscriptions_detail_payments_title">Paiements</string>
     <string name="screens_subscriptions_detail_next_due">Prochaine échéance %1$s</string>
     <string name="screens_subscriptions_detail_category">Catégorie : %1$s</string>
-    <string name="screens_subscriptions_detail_delete_title">Supprimer l\'élément ?</string>
-    <string name="screens_subscriptions_detail_delete_message">Cela supprime l\'élément et tous ses paiements. Cette action est irréversible.</string>
+    <string name="screens_subscriptions_detail_delete_title">Supprimer l'élément ?</string>
+    <string name="screens_subscriptions_detail_delete_message">Cela supprime l'élément et tous ses paiements. Cette action est irréversible.</string>
     <string name="screens_subscriptions_detail_delete_confirm">Supprimer</string>
     <string name="screens_subscriptions_detail_delete_cancel">Annuler</string>
     <string name="screens_subscriptions_form_add_title">Ajouter un élément</string>
-    <string name="screens_subscriptions_form_edit_title">Modifier l\'élément</string>
+    <string name="screens_subscriptions_form_edit_title">Modifier l'élément</string>
     <string name="screens_subscriptions_form_cancel_cd">Annuler</string>
     <string name="screens_subscriptions_form_name_label">Nom</string>
     <string name="screens_subscriptions_form_kind_label">Type</string>

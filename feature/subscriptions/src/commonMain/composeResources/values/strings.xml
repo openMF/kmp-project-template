@@ -45,7 +45,7 @@
     <!-- %1$s = category. -->
     <string name="screens_subscriptions_detail_category">Category: %1$s</string>
     <string name="screens_subscriptions_detail_delete_title">Delete item?</string>
-    <string name="screens_subscriptions_detail_delete_message">This removes the item and all its payments. This can\'t be undone.</string>
+    <string name="screens_subscriptions_detail_delete_message">This removes the item and all its payments. This can't be undone.</string>
     <string name="screens_subscriptions_detail_delete_confirm">Delete</string>
     <string name="screens_subscriptions_detail_delete_cancel">Cancel</string>
 

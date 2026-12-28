@@ -18,7 +18,6 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.firstOrNull
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kpt.core.base.store.screen.ScreenState
@@ -79,8 +78,7 @@ class EditTransactionViewModel(
     private var occurredAtMs: Long = Clock.System.now().toEpochMilliseconds()
 
     /** The F1 accounts available for the optional account picker. */
-    val accountOptions: StateFlow<List<Account>> = accountRepository.accountsStream(viewModelScope).state
-        .map { state -> (state as? ScreenState.Content<List<Account>>)?.data.orEmpty() }
+    val accountOptions: StateFlow<List<Account>> = accountRepository.accounts()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), emptyList())
 
     /** Write side — its `state` is the SubmitState the Save button + screen surface. */

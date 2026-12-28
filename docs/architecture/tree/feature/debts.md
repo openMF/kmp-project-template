@@ -16,10 +16,10 @@ ViewModels: `AddPaymentViewModel`, `DebtDetailViewModel`, `DebtsListViewModel`, 
 
 _Authored below this marker; regeneration never touches it._
 
-<!-- api-docs:begin module=feature/debts sha=6e7543729ec2837af75df910037a6e1b563b97fb -->
+<!-- api-docs:begin module=feature/debts sha=67f021da325bfd89ab6ec4abf51335552479a3f8 -->
 ## API reference
 
-_Generated from `feature/debts` at tree `6e7543729ec2` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/debts` at tree `67f021da325b` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published

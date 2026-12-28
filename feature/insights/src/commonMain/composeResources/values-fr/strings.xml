@@ -24,7 +24,7 @@
     <string name="screens_insights_networth_title">Valeur nette</string>
     <string name="screens_insights_networth_subtitle">Voir les flux de trésorerie dans le temps</string>
     <string name="screens_insights_export">Exporter le rapport</string>
-    <string name="screens_insights_overview_empty">Aucune activité pour l\'instant — ajoutez des transactions pour voir les analyses.</string>
+    <string name="screens_insights_overview_empty">Aucune activité pour l'instant — ajoutez des transactions pour voir les analyses.</string>
     <string name="screens_insights_category_title">Dépenses par catégorie</string>
     <string name="screens_insights_category_back_cd">Retour</string>
     <string name="screens_insights_category_total_label">Total dépensé</string>

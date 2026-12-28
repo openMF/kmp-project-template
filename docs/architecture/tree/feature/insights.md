@@ -16,10 +16,10 @@ ViewModels: `CashflowTrendViewModel`, `InsightsOverviewViewModel`, `ReportExport
 
 _Authored below this marker; regeneration never touches it._
 
-<!-- api-docs:begin module=feature/insights sha=3b7d636807e4b949af91b202bd116401ef0de750 -->
+<!-- api-docs:begin module=feature/insights sha=156e1e3065f87458ece9d4b55af5441146af2724 -->
 ## API reference
 
-_Generated from `feature/insights` at tree `3b7d636807e4` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/insights` at tree `156e1e3065f8` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published

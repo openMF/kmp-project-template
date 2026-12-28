@@ -72,13 +72,13 @@ private fun monthAbbrev(monthNumber: Int): String =
 /** Short "Mon Year" label for the projected payoff instant, e.g. "Mar 2029". */
 internal fun formatShortMonthYear(epochMs: Long): String {
     val dt = Instant.fromEpochMilliseconds(epochMs).toLocalDateTime(TimeZone.currentSystemDefault())
-    return "${monthAbbrev(dt.monthNumber)} ${dt.year}"
+    return "${monthAbbrev(dt.month.ordinal.plus(1))} ${dt.year}"
 }
 
 /** Short day label for a payment's instant, e.g. "Dec 1". */
 internal fun formatDayLabel(epochMs: Long): String {
     val dt = Instant.fromEpochMilliseconds(epochMs).toLocalDateTime(TimeZone.currentSystemDefault())
-    return "${monthAbbrev(dt.monthNumber)} ${dt.dayOfMonth}"
+    return "${monthAbbrev(dt.month.ordinal.plus(1))} ${dt.day}"
 }
 
 /** Localized label for a [DebtKind] — the card chip. */

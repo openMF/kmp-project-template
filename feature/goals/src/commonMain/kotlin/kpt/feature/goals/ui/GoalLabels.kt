@@ -64,17 +64,17 @@ private fun monthAbbrev(monthNumber: Int): String =
 /** Short "Mon Year" label for a projected-completion / target instant, e.g. "Jun 2027". */
 internal fun formatShortMonthYear(epochMs: Long): String {
     val dt = Instant.fromEpochMilliseconds(epochMs).toLocalDateTime(TimeZone.currentSystemDefault())
-    return "${monthAbbrev(dt.monthNumber)} ${dt.year}"
+    return "${monthAbbrev(dt.month.ordinal.plus(1))} ${dt.year}"
 }
 
 /** Short day label for a contribution's instant, e.g. "Dec 1" — the detail history rows. */
 internal fun formatDayLabel(epochMs: Long): String {
     val dt = Instant.fromEpochMilliseconds(epochMs).toLocalDateTime(TimeZone.currentSystemDefault())
-    return "${monthAbbrev(dt.monthNumber)} ${dt.dayOfMonth}"
+    return "${monthAbbrev(dt.month.ordinal.plus(1))} ${dt.day}"
 }
 
 /** Full date label, e.g. "Dec 1, 2026". */
 internal fun formatFullDate(epochMs: Long): String {
     val dt = Instant.fromEpochMilliseconds(epochMs).toLocalDateTime(TimeZone.currentSystemDefault())
-    return "${monthAbbrev(dt.monthNumber)} ${dt.dayOfMonth}, ${dt.year}"
+    return "${monthAbbrev(dt.month.ordinal.plus(1))} ${dt.day}, ${dt.year}"
 }

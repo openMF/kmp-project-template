@@ -22,7 +22,7 @@
     <string name="feature_applock_not_you">Non sei %1$s?</string>
     <string name="feature_applock_switch_account">Accedi con un altro account</string>
     <string name="feature_applock_create_title">Crea un codice</string>
-    <string name="feature_applock_create_body">Lo userai per sbloccare l\'app su questo dispositivo.</string>
+    <string name="feature_applock_create_body">Lo userai per sbloccare l'app su questo dispositivo.</string>
     <string name="feature_applock_confirm_title">Inseriscilo di nuovo</string>
     <string name="feature_applock_confirm_body">Inserisci le stesse %1$d cifre per confermare.</string>
     <string name="feature_applock_mismatch">I codici non coincidono. Riprova.</string>
@@ -39,7 +39,7 @@
     <string name="feature_applock_biometric_changed">Le impostazioni di impronta o volto del dispositivo sono cambiate. Inserisci il codice per continuare.</string>
     <string name="feature_applock_prompt_reason">Sblocca %1$s</string>
     <string name="feature_applock_security_title">Sicurezza</string>
-    <string name="feature_applock_autolock_header">Blocca l\'app</string>
+    <string name="feature_applock_autolock_header">Blocca l'app</string>
     <string name="feature_applock_autolock_immediately">Immediatamente</string>
     <string name="feature_applock_autolock_5s">Dopo 5 secondi</string>
     <string name="feature_applock_autolock_30s">Dopo 30 secondi</string>

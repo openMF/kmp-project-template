@@ -85,3 +85,19 @@ fun provideGoalContributionsWriteStore(dao: GoalContributionDao): MutableStore<S
             deleteAll = { dao.clear() },
         ),
     )
+
+/**
+ * Paired read [Store] for goal contributions — carries the logout purge for the contributions table.
+ * [provideGoalContributionsWriteStore] opts out (Store5 cannot register a `MutableStore`); this
+ * registered read store over the same [GoalContributionDao] wipes `goal_contributions` on sign-out.
+ */
+@StoreProvider(id = "goalContributions")
+fun provideGoalContributionsReadStore(dao: GoalContributionDao): Store<Unit, List<GoalContribution>> =
+    StoreFactory.createOfflineStore(
+        sourceOfTruth = SourceOfTruth.of(
+            reader = { _: Unit -> dao.observeAll().map { rows -> rows.map { it.toDomain() } } },
+            writer = { _: Unit, _: List<GoalContribution> -> },
+            delete = { _: Unit -> dao.clear() },
+            deleteAll = { dao.clear() },
+        ),
+    )

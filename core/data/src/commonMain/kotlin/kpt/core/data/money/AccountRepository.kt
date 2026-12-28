@@ -32,6 +32,13 @@ interface AccountRepository {
     /** Observe a single account as a [ScreenDataStream] (absent id → Empty) for the detail screen. */
     fun accountDetailStream(id: String, scope: CoroutineScope): ScreenDataStream<Account>
 
+    /**
+     * Plain list flow of all accounts — for a FORM's account picker, where the caller needs the
+     * values (not a screen's loading/empty/error states). Offline-local, same source as
+     * [accountsStream], so a ViewModel reads a flow rather than re-wrapping the stream's `.state`.
+     */
+    fun accounts(): Flow<List<Account>>
+
     /** Net worth: assets add their balance, liabilities subtract it. Reactive, computed in SQL. */
     fun netWorth(): Flow<Double>
 

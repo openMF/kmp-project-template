@@ -9,27 +9,27 @@
     See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
 -->
 <resources>
-    <string name="screens_goals_list_title">Objectifs d\'épargne</string>
+    <string name="screens_goals_list_title">Objectifs d'épargne</string>
     <string name="screens_goals_list_back_cd">Retour</string>
     <string name="screens_goals_list_new_fab_text">Ajouter un objectif</string>
     <string name="screens_goals_list_total_saved_label">Total épargné</string>
     <string name="screens_goals_list_reached">Atteint</string>
     <string name="screens_goals_list_on_track">Dans les temps · %1$s</string>
     <string name="screens_goals_detail_back_cd">Retour</string>
-    <string name="screens_goals_detail_edit_cd">Modifier l\'objectif</string>
-    <string name="screens_goals_detail_delete_cd">Supprimer l\'objectif</string>
+    <string name="screens_goals_detail_edit_cd">Modifier l'objectif</string>
+    <string name="screens_goals_detail_delete_cd">Supprimer l'objectif</string>
     <string name="screens_goals_detail_contributions_title">Versements</string>
     <string name="screens_goals_detail_add_contribution">Ajouter un versement</string>
     <string name="screens_goals_detail_of_target">sur %1$s</string>
     <string name="screens_goals_detail_projected">Projeté %1$s</string>
-    <string name="screens_goals_detail_delete_title">Supprimer l\'objectif ?</string>
-    <string name="screens_goals_detail_delete_message">Cela supprime l\'objectif et tous ses versements. Cette action est irréversible.</string>
+    <string name="screens_goals_detail_delete_title">Supprimer l'objectif ?</string>
+    <string name="screens_goals_detail_delete_message">Cela supprime l'objectif et tous ses versements. Cette action est irréversible.</string>
     <string name="screens_goals_detail_delete_confirm">Supprimer</string>
     <string name="screens_goals_detail_delete_cancel">Annuler</string>
     <string name="screens_goals_form_add_title">Ajouter un objectif</string>
-    <string name="screens_goals_form_edit_title">Modifier l\'objectif</string>
+    <string name="screens_goals_form_edit_title">Modifier l'objectif</string>
     <string name="screens_goals_form_cancel_cd">Annuler</string>
-    <string name="screens_goals_form_name_label">Nom de l\'objectif</string>
+    <string name="screens_goals_form_name_label">Nom de l'objectif</string>
     <string name="screens_goals_form_target_label">Montant cible</string>
     <string name="screens_goals_form_date_label">Date cible (facultatif)</string>
     <string name="screens_goals_form_save">Enregistrer</string>

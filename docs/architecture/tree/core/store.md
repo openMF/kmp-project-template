@@ -46,10 +46,10 @@ serves is the S5-2 split-read defect (`vm-stream-idiom.sh` VS-4). The seams a fo
 (domain error → user copy). End-to-end: [`cross-cutting/store-architecture.md`](../../cross-cutting/store-architecture.md);
 the ViewModel/screen half: [`core/store-implementation.md`](store-implementation.md).
 
-<!-- api-docs:begin module=core/store sha=9c4c59a1888472933b0f678a03a9fbb45d9af588 -->
+<!-- api-docs:begin module=core/store sha=4aceedecf9d8a038caee6292af98301f488ac6cb -->
 ## API reference
 
-_Generated from `core/store` at tree `9c4c59a18884` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/store` at tree `4aceedecf9d8` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/store/src/commonMain/kotlin/kpt/core/store/alerts/impl/AlertMappers.kt`
@@ -476,6 +476,11 @@ fun provideDebtPaymentsWriteStore(dao: DebtPaymentDao): MutableStore<String, Deb
 ```
 Per-item WRITE store for debt payments (keyed by payment id). Payments are append-only; the repository writes each via `store.write`, keeping mutations on the store path. Local-only.
 
+```kotlin
+fun provideDebtPaymentsReadStore(dao: DebtPaymentDao): Store<Unit, List<DebtPayment>> =
+```
+Paired read `Store` for debt payments — its only job is to carry the logout purge for the payments table.
+
 ### `core/store/src/commonMain/kotlin/kpt/core/store/di/ForkStoreModule.kt`
 
 ```kotlin
@@ -650,6 +655,11 @@ Per-item WRITE store for goals (keyed by goal id). Every goal mutation flows thr
 fun provideGoalContributionsWriteStore(dao: GoalContributionDao): MutableStore<String, GoalContribution> =
 ```
 Per-item WRITE store for goal contributions (keyed by contribution id). Contributions are append-only; the repository writes each via `store.write`, keeping mutations on the store path (never a raw DAO insert). Local-only.
+
+```kotlin
+fun provideGoalContributionsReadStore(dao: GoalContributionDao): Store<Unit, List<GoalContribution>> =
+```
+Paired read `Store` for goal contributions — carries the logout purge for the contributions table.
 
 ### `core/store/src/commonMain/kotlin/kpt/core/store/household/impl/HouseholdMappers.kt`
 
@@ -973,6 +983,11 @@ fun provideSecuritySettingsWriteStore(dao: SecuritySettingsDao): MutableStore<St
 ```
 Per-item WRITE store for the single-row security settings (F9). The analytics-consent toggle flows through `store.write`, keyed by the fixed `SECURITY_SETTINGS_ID`.
 
+```kotlin
+fun provideSecuritySettingsReadStore(dao: SecuritySettingsDao): Store<String, SecuritySettings> =
+```
+Paired read `Store` for the security settings — carries the logout purge for the settings row.
+
 ### `core/store/src/commonMain/kotlin/kpt/core/store/subscriptions/impl/SubscriptionMappers.kt`
 
 ```kotlin
@@ -1017,6 +1032,11 @@ fun provideSubscriptionPaymentsWriteStore(
 ```
 Per-item WRITE store for subscription payments (keyed by payment id). Payments are append-only; the repository writes each via `store.write`, keeping mutations on the store path. Local-only.
 
+```kotlin
+fun provideSubscriptionPaymentsReadStore(dao: SubscriptionPaymentDao): Store<Unit, List<SubscriptionPayment>> =
+```
+Paired read `Store` for subscription payments — carries the logout purge for the payments table.
+
 ### `core/store/src/commonMain/kotlin/kpt/core/store/watchlist/impl/WatchlistStore.kt`
 
 ```kotlin
@@ -1031,5 +1051,5 @@ Per-item WRITE store for the watchlist (keyed by coin id).
 
 ---
 
-_14 type(s), 116 function(s)/property(ies); 124 carry KDoc at source; 4 authored example(s); 14 live call site(s)._
+_14 type(s), 120 function(s)/property(ies); 128 carry KDoc at source; 4 authored example(s); 14 live call site(s)._
 <!-- api-docs:end -->

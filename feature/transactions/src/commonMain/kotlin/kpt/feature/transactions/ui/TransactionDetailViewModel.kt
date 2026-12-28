@@ -16,12 +16,10 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kpt.core.base.store.screen.ScreenDataStream
-import kpt.core.base.store.screen.ScreenState
 import kpt.core.base.ui.viewmodel.BaseViewModel
 import kpt.core.data.ledger.TransactionRepository
 import kpt.core.data.money.AccountRepository
 import kpt.core.model.ledger.Transaction
-import kpt.core.model.money.Account
 
 /**
  * ViewModel for `TransactionDetailScreen` — the SINGLE-KEY DETAIL read shape plus delete.
@@ -44,8 +42,8 @@ class TransactionDetailViewModel(
         transactionRepository.transactionDetail(transactionId, viewModelScope)
 
     /** Account id → display name, for resolving the linked account on the detail screen. */
-    val accountNames: StateFlow<Map<String, String>> = accountRepository.accountsStream(viewModelScope).state
-        .map { state -> (state as? ScreenState.Content<List<Account>>)?.data.orEmpty().associate { it.id to it.name } }
+    val accountNames: StateFlow<Map<String, String>> = accountRepository.accounts()
+        .map { accounts -> accounts.associate { it.id to it.name } }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), emptyMap())
 
     override fun handleAction(action: TransactionDetailAction) {

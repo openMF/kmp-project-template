@@ -24,8 +24,8 @@ private val MONTH_ABBREV = listOf(
 /** "Mon D, Year" label for an instant, e.g. "Dec 27, 2026". */
 internal fun formatDate(epochMs: Long): String {
     val dt = Instant.fromEpochMilliseconds(epochMs).toLocalDateTime(TimeZone.currentSystemDefault())
-    val month = MONTH_ABBREV.getOrElse(dt.monthNumber - 1) { dt.monthNumber.toString() }
-    return "$month ${dt.dayOfMonth}, ${dt.year}"
+    val month = MONTH_ABBREV.getOrElse(dt.month.ordinal.plus(1) - 1) { dt.month.ordinal.plus(1).toString() }
+    return "$month ${dt.day}, ${dt.year}"
 }
 
 private const val KB = 1024L

@@ -14,7 +14,7 @@
     <string name="screens_vault_type_other">Autre</string>
     <string name="screens_security_home_title">Sécurité</string>
     <string name="screens_security_home_back_cd">Retour</string>
-    <string name="screens_security_app_lock_title">Verrouillage de l\'app</string>
+    <string name="screens_security_app_lock_title">Verrouillage de l'app</string>
     <string name="screens_security_app_lock_subtitle">Code et déverrouillage biométrique</string>
     <string name="screens_security_analytics">Partager des statistiques anonymes</string>
     <string name="screens_security_vault_title">Coffre de documents</string>
@@ -29,7 +29,7 @@
     <string name="screens_vault_title">Coffre de documents</string>
     <string name="screens_vault_back_cd">Retour</string>
     <string name="screens_vault_fab">Ajouter un document</string>
-    <string name="screens_vault_empty">Aucun document pour l\'instant. Ajoutez votre premier document.</string>
+    <string name="screens_vault_empty">Aucun document pour l'instant. Ajoutez votre premier document.</string>
     <string name="screens_document_title_screen">Ajouter un document</string>
     <string name="screens_document_cancel_cd">Annuler</string>
     <string name="screens_document_pick">Choisir un fichier ou une photo</string>

@@ -24,8 +24,12 @@ import org.mobilenativefoundation.store.store5.Store
 /**
  * Store5-backed impl of [ProfileRepository].
  *
- * `CACHE_ONLY` — the template's profile source is local. A fork that loads a remote user
- * changes this policy (and the store's fetcher); nothing above this line moves.
+ * `NETWORK_WITH_CACHE` — the profile is a MEMORY_ONLY store with a fetcher ([source.load]) and no
+ * source-of-truth, so a cold cache has nothing to read. The fixed [Unit] key never changes, so a
+ * `CACHE_ONLY` read would never drive the fetcher and the screen would sit on Empty forever (it did).
+ * This policy fetches on subscription and caches the result, so the profile settles on Content on
+ * first view. A fork that loads a remote user keeps this policy and swaps only the store's fetcher —
+ * it then gets real loading / cache / error for free; nothing above this line moves.
  */
 @RepositoryBinding(binds = ProfileRepository::class)
 internal class ProfileRepositoryImpl(
@@ -37,6 +41,6 @@ internal class ProfileRepositoryImpl(
             key = Unit,
             cacheKey = AppCacheKeys.Profile.KEY,
             scope = scope,
-            fetchPolicy = FetchPolicy.CACHE_ONLY,
+            fetchPolicy = FetchPolicy.NETWORK_WITH_CACHE,
         )
 }

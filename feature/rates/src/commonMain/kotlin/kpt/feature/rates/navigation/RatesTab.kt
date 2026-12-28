@@ -9,8 +9,9 @@
  */
 package kpt.feature.rates.navigation
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.TrendingUp
 import androidx.compose.ui.graphics.vector.ImageVector
-import kpt.core.designsystem.icon.AppIcons
 import kpt.core.ui.navigation.FeatureTab
 import kpt.core.ui.navigation.NavigationItem
 import kpt.feature.rates.generated.resources.Res
@@ -33,9 +34,9 @@ import org.jetbrains.compose.resources.StringResource
 @FeatureTab
 object RatesTab : NavigationItem {
     override val selectedIcon: ImageVector
-        get() = AppIcons.Finance
+        get() = Icons.AutoMirrored.Filled.TrendingUp
     override val icon: ImageVector
-        get() = AppIcons.FinanceBoarder
+        get() = Icons.AutoMirrored.Filled.TrendingUp
     override val labelRes: StringResource
         get() = Res.string.screens_rates_tab_label
     override val contentDescriptionRes: StringResource

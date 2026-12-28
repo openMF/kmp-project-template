@@ -16,10 +16,10 @@ ViewModels: `EditSubscriptionViewModel`, `MarkPaidViewModel`, `SubscriptionDetai
 
 _Authored below this marker; regeneration never touches it._
 
-<!-- api-docs:begin module=feature/subscriptions sha=3e084cf90d729f2865ec67b5da886b6a3f35130a -->
+<!-- api-docs:begin module=feature/subscriptions sha=0c2b623f49157c8ca9415c7393b14297344b393d -->
 ## API reference
 
-_Generated from `feature/subscriptions` at tree `3e084cf90d72` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/subscriptions` at tree `0c2b623f4915` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published

@@ -194,15 +194,16 @@ IndependentCardLayout(states = cards, onRetry = vm::onRetryCard) { i, content ->
 
 </details>
 
-<details><summary>Used in the template — <code>feature/accounts/src/commonTest/kotlin/kpt/feature/accounts/ui/FakeAccountRepository.kt:68</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonTest/kotlin/kpt/feature/accounts/ui/FakeAccountRepository.kt:34</code></summary>
 
 ```kotlin
-        )
+internal class FakeAccountRepository : AccountRepository {
 
-    override fun netWorth(): Flow<Double> = accounts.map { rows -> rows.sumOf { it.netWorthContribution } }
+    private val accountsFlow = MutableStateFlow<List<Account>>(emptyList())
+    private val snapshots = MutableStateFlow<List<BalanceSnapshot>>(emptyList())
 
-    override fun totalAssets(): Flow<Double> =
-        accounts.map { rows -> rows.filterNot { it.isLiability }.sumOf { it.currentBalance } }
+    /** Snapshot accessors for tests. */
+    val currentAccounts: List<Account> get() = accountsFlow.value
 ```
 
 </details>

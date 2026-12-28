@@ -16,10 +16,10 @@ ViewModels: `AddDocumentViewModel`, `DocumentVaultViewModel`, `SecurityHomeViewM
 
 _Authored below this marker; regeneration never touches it._
 
-<!-- api-docs:begin module=feature/security sha=1b691542835b9565203c8c1383d8c8585f49cb0d -->
+<!-- api-docs:begin module=feature/security sha=802865a4f175acb57f37870569c44eb012e83bf0 -->
 ## API reference
 
-_Generated from `feature/security` at tree `1b691542835b` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/security` at tree `802865a4f175` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published

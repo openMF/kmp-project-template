@@ -14,10 +14,10 @@
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core/model sha=cf550d2deeb54da8314926825fb163ee988adc84 -->
+<!-- api-docs:begin module=core/model sha=3614796656ec8e9ba302f5d6f1e5425b8c0bee30 -->
 ## API reference
 
-_Generated from `core/model` at tree `cf550d2deeb5` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/model` at tree `3614796656ec` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/model/src/commonMain/kotlin/kpt/core/model/alerts/PriceAlert.kt`
@@ -748,7 +748,7 @@ data class InterestRateSeries(
 ```
 Domain representation of an interest-rate time series sourced from FRED (Federal Reserve Economic Data). The default consumer is the Banking Utility Toolkit's "B7 Interest Rate Tracker" screen.
 
-<details><summary>Used in the template — <code>feature/home/src/commonTest/kotlin/kpt/feature/home/demo/ui/HomeDashboardUiTest.kt:101</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonTest/kotlin/kpt/feature/home/demo/ui/HomeDashboardUiTest.kt:113</code></summary>
 
 ```kotlin
         key: InterestRateSeriesKey,

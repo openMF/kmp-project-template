@@ -16,10 +16,10 @@ ViewModels: `AddContributionViewModel`, `EditGoalViewModel`, `GoalDetailViewMode
 
 _Authored below this marker; regeneration never touches it._
 
-<!-- api-docs:begin module=feature/goals sha=7beb767fa3d100f30337858e978e4dc527813beb -->
+<!-- api-docs:begin module=feature/goals sha=7fbe03d30f4702aeca0a664b5016a1bf6cf717e1 -->
 ## API reference
 
-_Generated from `feature/goals` at tree `7beb767fa3d1` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/goals` at tree `7fbe03d30f47` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published

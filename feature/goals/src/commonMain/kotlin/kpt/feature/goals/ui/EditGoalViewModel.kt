@@ -152,7 +152,9 @@ class EditGoalViewModel(
         /** Render an epoch-millis instant as an ISO `yyyy-MM-dd` for the date field. */
         fun formatIsoDate(epochMs: Long): String {
             val d = Instant.fromEpochMilliseconds(epochMs).toLocalDateTime(TimeZone.currentSystemDefault()).date
-            return "${d.year}-${d.month.ordinal.plus(1).toString().padStart(2, '0')}-${d.day.toString().padStart(2, '0')}"
+            val mm = d.month.ordinal.plus(1).toString().padStart(2, '0')
+            val dd = d.day.toString().padStart(2, '0')
+            return "${d.year}-$mm-$dd"
         }
     }
 }

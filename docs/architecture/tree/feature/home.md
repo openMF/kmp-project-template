@@ -30,10 +30,10 @@ It is also a **fork seam**. `HomeDashboard` is public rather than internal becau
 package so `--clean` removes it together with that default. A fork replaces the body without touching
 the shell.
 
-<!-- api-docs:begin module=feature/home sha=9e31b820b0ef7f64b355cfcd7021bf63a37b782e -->
+<!-- api-docs:begin module=feature/home sha=c41056a81d56ecd11a204b041fa7b15f7a46d0e8 -->
 ## API reference
 
-_Generated from `feature/home` at tree `9e31b820b0ef` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/home` at tree `c41056a81d56` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published
@@ -70,7 +70,7 @@ fun HomeDashboard(
 ```
 The demo dashboard: loans summary, upcoming bills, rates and an exchange rate, each an independent card.
 
-<details><summary>Used in the template — <code>feature/home/src/commonTest/kotlin/kpt/feature/home/HomeScreenUiTest.kt:57</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonTest/kotlin/kpt/feature/home/HomeScreenUiTest.kt:58</code></summary>
 
 ```kotlin
                     // production where cmp-navigation's ForkBackboneRegistry.homeBody supplies it.
@@ -88,6 +88,20 @@ The demo dashboard: loans summary, upcoming bills, rates and an exchange rate, e
 data class ToolsNav(
 ```
 Navigation callbacks for the Money-Toolkit tool tiles, grouped so `HomeDashboard` stays well under the parameter-count limit as tools grow.
+
+<details><summary>Used in the template — <code>feature/home/src/commonTest/kotlin/kpt/feature/home/HomeScreenUiTest.kt:64</code></summary>
+
+```kotlin
+                            onNavigateToRates = {},
+                            onNavigateToExchangeRates = {},
+                            toolsNav = ToolsNav(
+                                onNavigateToTransactions = {},
+                                onNavigateToGoals = {},
+                                onNavigateToDebts = {},
+                                onNavigateToSubscriptions = {},
+```
+
+</details>
 
 ### `feature/home/src/commonMain/kotlin/kpt/feature/home/demo/ui/HomeViewModel.kt`
 
@@ -222,5 +236,5 @@ Test-tag registry for the home / bottom-nav dashboard. Consumed by: - `HomeScree
 
 ---
 
-_9 type(s), 9 function(s)/property(ies); 18 carry KDoc at source; 0 authored example(s); 7 live call site(s)._
+_9 type(s), 9 function(s)/property(ies); 18 carry KDoc at source; 0 authored example(s); 8 live call site(s)._
 <!-- api-docs:end -->

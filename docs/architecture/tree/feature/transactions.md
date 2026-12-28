@@ -16,10 +16,10 @@ ViewModels: `BudgetsViewModel`, `EditBudgetViewModel`, `EditTransactionViewModel
 
 _Authored below this marker; regeneration never touches it._
 
-<!-- api-docs:begin module=feature/transactions sha=a6b14842daf265b2d8173336ef3b86ca3d1ce742 -->
+<!-- api-docs:begin module=feature/transactions sha=0dd342d6dc2780258e1b0cb1c4dd7988194c674a -->
 ## API reference
 
-_Generated from `feature/transactions` at tree `a6b14842daf2` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/transactions` at tree `0dd342d6dc27` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published

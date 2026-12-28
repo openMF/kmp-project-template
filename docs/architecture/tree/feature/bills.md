@@ -29,10 +29,10 @@ seam, so the feature spans `core/data` and `core/platform` rather than staying i
 `dueDay` is a day-of-month clamped to the month's length at read time, so 31 is safe in February — the
 kind of detail a screen must not re-derive per render.
 
-<!-- api-docs:begin module=feature/bills sha=10e69be5969a0f587866def96d5bb7a63a030db0 -->
+<!-- api-docs:begin module=feature/bills sha=8c66fb2f3178f7de04fb403b67c44b2dbb3cff84 -->
 ## API reference
 
-_Generated from `feature/bills` at tree `10e69be5969a` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/bills` at tree `8c66fb2f3178` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published

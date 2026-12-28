@@ -16,10 +16,10 @@ ViewModels: `AccountDetailViewModel`, `AccountsListViewModel`, `EditAccountViewM
 
 _Authored below this marker; regeneration never touches it._
 
-<!-- api-docs:begin module=feature/accounts sha=0a2a4057fe80eac701b3796fd22218d3d851dee3 -->
+<!-- api-docs:begin module=feature/accounts sha=ecc2556a640ae90f9fd3377433ca0a70e43d492b -->
 ## API reference
 
-_Generated from `feature/accounts` at tree `0a2a4057fe80` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/accounts` at tree `ecc2556a640a` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published

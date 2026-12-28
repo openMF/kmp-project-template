@@ -1383,15 +1383,16 @@ fun <T> Flow<ScreenState<T>>.asScreenDataStream(): ScreenDataStream<T> =
 ```
 Wrap an already-decided `Flow<ScreenState<T>>` as a stream with no-op refresh. See `asLocalScreenDataStream`.
 
-<details><summary>Used in the template — <code>feature/accounts/src/commonTest/kotlin/kpt/feature/accounts/ui/FakeAccountRepository.kt:68</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonTest/kotlin/kpt/feature/accounts/ui/FakeAccountRepository.kt:34</code></summary>
 
 ```kotlin
-        )
+internal class FakeAccountRepository : AccountRepository {
 
-    override fun netWorth(): Flow<Double> = accounts.map { rows -> rows.sumOf { it.netWorthContribution } }
+    private val accountsFlow = MutableStateFlow<List<Account>>(emptyList())
+    private val snapshots = MutableStateFlow<List<BalanceSnapshot>>(emptyList())
 
-    override fun totalAssets(): Flow<Double> =
-        accounts.map { rows -> rows.filterNot { it.isLiability }.sumOf { it.currentBalance } }
+    /** Snapshot accessors for tests. */
+    val currentAccounts: List<Account> get() = accountsFlow.value
 ```
 
 </details>
@@ -1456,15 +1457,16 @@ fun <T, R> Flow<ScreenState<T>>.mapContent(
 ```
 Transforms only `ScreenState.Content` data, passing through all other states unchanged.
 
-<details><summary>Used in the template — <code>feature/accounts/src/commonTest/kotlin/kpt/feature/accounts/ui/FakeAccountRepository.kt:68</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonTest/kotlin/kpt/feature/accounts/ui/FakeAccountRepository.kt:34</code></summary>
 
 ```kotlin
-        )
+internal class FakeAccountRepository : AccountRepository {
 
-    override fun netWorth(): Flow<Double> = accounts.map { rows -> rows.sumOf { it.netWorthContribution } }
+    private val accountsFlow = MutableStateFlow<List<Account>>(emptyList())
+    private val snapshots = MutableStateFlow<List<BalanceSnapshot>>(emptyList())
 
-    override fun totalAssets(): Flow<Double> =
-        accounts.map { rows -> rows.filterNot { it.isLiability }.sumOf { it.currentBalance } }
+    /** Snapshot accessors for tests. */
+    val currentAccounts: List<Account> get() = accountsFlow.value
 ```
 
 </details>
@@ -1474,15 +1476,16 @@ fun <T, S, R> Flow<ScreenState<T>>.combineContent(
 ```
 Combines ScreenState with a local state flow for reactive filter/sort/preferences.
 
-<details><summary>Used in the template — <code>feature/accounts/src/commonTest/kotlin/kpt/feature/accounts/ui/FakeAccountRepository.kt:68</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonTest/kotlin/kpt/feature/accounts/ui/FakeAccountRepository.kt:34</code></summary>
 
 ```kotlin
-        )
+internal class FakeAccountRepository : AccountRepository {
 
-    override fun netWorth(): Flow<Double> = accounts.map { rows -> rows.sumOf { it.netWorthContribution } }
+    private val accountsFlow = MutableStateFlow<List<Account>>(emptyList())
+    private val snapshots = MutableStateFlow<List<BalanceSnapshot>>(emptyList())
 
-    override fun totalAssets(): Flow<Double> =
-        accounts.map { rows -> rows.filterNot { it.isLiability }.sumOf { it.currentBalance } }
+    /** Snapshot accessors for tests. */
+    val currentAccounts: List<Account> get() = accountsFlow.value
 ```
 
 </details>
@@ -1492,15 +1495,16 @@ fun <T> Flow<ScreenState<T>>.emptyIfContent(
 ```
 Converts Content to Empty when business-level predicate says data is empty. Applied AFTER DecisionEngine (which only handles structural empty from Store).
 
-<details><summary>Used in the template — <code>feature/accounts/src/commonTest/kotlin/kpt/feature/accounts/ui/FakeAccountRepository.kt:68</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonTest/kotlin/kpt/feature/accounts/ui/FakeAccountRepository.kt:34</code></summary>
 
 ```kotlin
-        )
+internal class FakeAccountRepository : AccountRepository {
 
-    override fun netWorth(): Flow<Double> = accounts.map { rows -> rows.sumOf { it.netWorthContribution } }
+    private val accountsFlow = MutableStateFlow<List<Account>>(emptyList())
+    private val snapshots = MutableStateFlow<List<BalanceSnapshot>>(emptyList())
 
-    override fun totalAssets(): Flow<Double> =
-        accounts.map { rows -> rows.filterNot { it.isLiability }.sumOf { it.currentBalance } }
+    /** Snapshot accessors for tests. */
+    val currentAccounts: List<Account> get() = accountsFlow.value
 ```
 
 </details>
@@ -1520,15 +1524,16 @@ fun <T> Flow<ScreenState<T>>.mapError(
 ```
 Maps Error throwable to a user-facing type.
 
-<details><summary>Used in the template — <code>feature/accounts/src/commonTest/kotlin/kpt/feature/accounts/ui/FakeAccountRepository.kt:68</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonTest/kotlin/kpt/feature/accounts/ui/FakeAccountRepository.kt:34</code></summary>
 
 ```kotlin
-        )
+internal class FakeAccountRepository : AccountRepository {
 
-    override fun netWorth(): Flow<Double> = accounts.map { rows -> rows.sumOf { it.netWorthContribution } }
+    private val accountsFlow = MutableStateFlow<List<Account>>(emptyList())
+    private val snapshots = MutableStateFlow<List<BalanceSnapshot>>(emptyList())
 
-    override fun totalAssets(): Flow<Double> =
-        accounts.map { rows -> rows.filterNot { it.isLiability }.sumOf { it.currentBalance } }
+    /** Snapshot accessors for tests. */
+    val currentAccounts: List<Account> get() = accountsFlow.value
 ```
 
 </details>
@@ -1735,15 +1740,16 @@ fun <T, R> Flow<StoreData<T>>.mapData(transform: (T) -> R): Flow<StoreData<R>>
 ```
 Maps a Flow of `StoreData` content while preserving all metadata.
 
-<details><summary>Used in the template — <code>feature/accounts/src/commonTest/kotlin/kpt/feature/accounts/ui/FakeAccountRepository.kt:68</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonTest/kotlin/kpt/feature/accounts/ui/FakeAccountRepository.kt:34</code></summary>
 
 ```kotlin
-        )
+internal class FakeAccountRepository : AccountRepository {
 
-    override fun netWorth(): Flow<Double> = accounts.map { rows -> rows.sumOf { it.netWorthContribution } }
+    private val accountsFlow = MutableStateFlow<List<Account>>(emptyList())
+    private val snapshots = MutableStateFlow<List<BalanceSnapshot>>(emptyList())
 
-    override fun totalAssets(): Flow<Double> =
-        accounts.map { rows -> rows.filterNot { it.isLiability }.sumOf { it.currentBalance } }
+    /** Snapshot accessors for tests. */
+    val currentAccounts: List<Account> get() = accountsFlow.value
 ```
 
 </details>
@@ -1760,15 +1766,16 @@ fun <Output : Any> Flow<StoreReadResponse<Output>>.mapToStoreData(
 ```
 Maps a `StoreReadResponse` flow into `Flow<StoreData<Output>>`.
 
-<details><summary>Used in the template — <code>feature/accounts/src/commonTest/kotlin/kpt/feature/accounts/ui/FakeAccountRepository.kt:68</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonTest/kotlin/kpt/feature/accounts/ui/FakeAccountRepository.kt:34</code></summary>
 
 ```kotlin
-        )
+internal class FakeAccountRepository : AccountRepository {
 
-    override fun netWorth(): Flow<Double> = accounts.map { rows -> rows.sumOf { it.netWorthContribution } }
+    private val accountsFlow = MutableStateFlow<List<Account>>(emptyList())
+    private val snapshots = MutableStateFlow<List<BalanceSnapshot>>(emptyList())
 
-    override fun totalAssets(): Flow<Double> =
-        accounts.map { rows -> rows.filterNot { it.isLiability }.sumOf { it.currentBalance } }
+    /** Snapshot accessors for tests. */
+    val currentAccounts: List<Account> get() = accountsFlow.value
 ```
 
 </details>
@@ -1778,15 +1785,16 @@ fun <Output : Any> Flow<StoreReadResponse<Output>>.mapToStoreDataWithErrors(
 ```
 Like `mapToStoreData` but also emits on errors, carrying the last known data.
 
-<details><summary>Used in the template — <code>feature/accounts/src/commonTest/kotlin/kpt/feature/accounts/ui/FakeAccountRepository.kt:68</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonTest/kotlin/kpt/feature/accounts/ui/FakeAccountRepository.kt:34</code></summary>
 
 ```kotlin
-        )
+internal class FakeAccountRepository : AccountRepository {
 
-    override fun netWorth(): Flow<Double> = accounts.map { rows -> rows.sumOf { it.netWorthContribution } }
+    private val accountsFlow = MutableStateFlow<List<Account>>(emptyList())
+    private val snapshots = MutableStateFlow<List<BalanceSnapshot>>(emptyList())
 
-    override fun totalAssets(): Flow<Double> =
-        accounts.map { rows -> rows.filterNot { it.isLiability }.sumOf { it.currentBalance } }
+    /** Snapshot accessors for tests. */
+    val currentAccounts: List<Account> get() = accountsFlow.value
 ```
 
 </details>
@@ -1798,15 +1806,16 @@ fun <Output : Any> Flow<StoreReadResponse<Output>>.mapToResult(): Flow<Result<Ou
 ```
 Maps a `StoreReadResponse` flow to `Flow<Result<Output>>`. - `StoreReadResponse.Data` → `Result.success` - `StoreReadResponse.Error` → `Result.failure` - `StoreReadResponse.Loading` and `StoreReadResponse.NoNewData` are filtered out.
 
-<details><summary>Used in the template — <code>feature/accounts/src/commonTest/kotlin/kpt/feature/accounts/ui/FakeAccountRepository.kt:68</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonTest/kotlin/kpt/feature/accounts/ui/FakeAccountRepository.kt:34</code></summary>
 
 ```kotlin
-        )
+internal class FakeAccountRepository : AccountRepository {
 
-    override fun netWorth(): Flow<Double> = accounts.map { rows -> rows.sumOf { it.netWorthContribution } }
+    private val accountsFlow = MutableStateFlow<List<Account>>(emptyList())
+    private val snapshots = MutableStateFlow<List<BalanceSnapshot>>(emptyList())
 
-    override fun totalAssets(): Flow<Double> =
-        accounts.map { rows -> rows.filterNot { it.isLiability }.sumOf { it.currentBalance } }
+    /** Snapshot accessors for tests. */
+    val currentAccounts: List<Account> get() = accountsFlow.value
 ```
 
 </details>
@@ -1816,15 +1825,16 @@ fun <Output : Any> Flow<StoreReadResponse<Output>>.mapToData(): Flow<Output>
 ```
 Maps a `StoreReadResponse` flow to `Flow<Output>`, emitting only data values. Loading, error, and no-data responses are silently filtered out. Use `mapToResult` when error handling is needed.
 
-<details><summary>Used in the template — <code>feature/accounts/src/commonTest/kotlin/kpt/feature/accounts/ui/FakeAccountRepository.kt:68</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonTest/kotlin/kpt/feature/accounts/ui/FakeAccountRepository.kt:34</code></summary>
 
 ```kotlin
-        )
+internal class FakeAccountRepository : AccountRepository {
 
-    override fun netWorth(): Flow<Double> = accounts.map { rows -> rows.sumOf { it.netWorthContribution } }
+    private val accountsFlow = MutableStateFlow<List<Account>>(emptyList())
+    private val snapshots = MutableStateFlow<List<BalanceSnapshot>>(emptyList())
 
-    override fun totalAssets(): Flow<Double> =
-        accounts.map { rows -> rows.filterNot { it.isLiability }.sumOf { it.currentBalance } }
+    /** Snapshot accessors for tests. */
+    val currentAccounts: List<Account> get() = accountsFlow.value
 ```
 
 </details>

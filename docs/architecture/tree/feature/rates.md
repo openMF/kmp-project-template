@@ -29,10 +29,10 @@ The point is the **4-way fan-in**: one slow or failing series must not blank the
 series means extending `RateSeriesCatalog.kt`; no client change is needed, which is the seam a fork
 exercises when it points the feature at its own data.
 
-<!-- api-docs:begin module=feature/rates sha=2edcc0d51c55408e385ad19ece9e58eea75fa658 -->
+<!-- api-docs:begin module=feature/rates sha=ac069cc8aedc905f70e8e35f99d20e77b50e88d1 -->
 ## API reference
 
-_Generated from `feature/rates` at tree `2edcc0d51c55` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/rates` at tree `ac069cc8aedc` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published
@@ -54,7 +54,7 @@ data object RatesGraphRoute
 ```
 Parent graph route for the B7 Interest Rate Tracker.
 
-<details><summary>Used in the template — <code>feature/rates/src/commonMain/kotlin/kpt/feature/rates/navigation/RatesTab.kt:44</code></summary>
+<details><summary>Used in the template — <code>feature/rates/src/commonMain/kotlin/kpt/feature/rates/navigation/RatesTab.kt:45</code></summary>
 
 ```kotlin
         get() = Res.string.screens_rates_tab_label

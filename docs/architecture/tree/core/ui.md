@@ -205,7 +205,7 @@ public annotation class FeatureTab
 ```
 Marks a `NavigationItem` object as a bottom-navigation tab contributed by a feature.
 
-<details><summary>Used in the template — <code>feature/rates/src/commonMain/kotlin/kpt/feature/rates/navigation/RatesTab.kt:33</code></summary>
+<details><summary>Used in the template — <code>feature/rates/src/commonMain/kotlin/kpt/feature/rates/navigation/RatesTab.kt:34</code></summary>
 
 ```kotlin
  * Routes are the type-safe objects' serial names — exactly what `navigate(route: String)` resolves.
@@ -213,7 +213,7 @@ Marks a `NavigationItem` object as a bottom-navigation tab contributed by a feat
 @FeatureTab
 object RatesTab : NavigationItem {
     override val selectedIcon: ImageVector
-        get() = AppIcons.Finance
+        get() = Icons.AutoMirrored.Filled.TrendingUp
     override val icon: ImageVector
 ```
 
@@ -226,16 +226,16 @@ interface NavigationItem
 ```
 Represents a user-interactable item to navigate a user via the bottom app bar or navigation rail.
 
-<details><summary>Used in the template — <code>feature/rates/src/commonMain/kotlin/kpt/feature/rates/navigation/RatesTab.kt:34</code></summary>
+<details><summary>Used in the template — <code>feature/rates/src/commonMain/kotlin/kpt/feature/rates/navigation/RatesTab.kt:35</code></summary>
 
 ```kotlin
  */
 @FeatureTab
 object RatesTab : NavigationItem {
     override val selectedIcon: ImageVector
-        get() = AppIcons.Finance
+        get() = Icons.AutoMirrored.Filled.TrendingUp
     override val icon: ImageVector
-        get() = AppIcons.FinanceBoarder
+        get() = Icons.AutoMirrored.Filled.TrendingUp
 ```
 
 </details>

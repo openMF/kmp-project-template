@@ -2,7 +2,7 @@
 
 > **Layer:** core — fork-owned; a codegen target
 > **Corpus surface:** `CORE_DATA.md`
-> **Measured:** 80 Kotlin files, 25 test files
+> **Measured:** 102 Kotlin files, 25 test files
 
 ## Codegen contracts owned here
 
@@ -17,7 +17,7 @@ Declared in [`../../CONTRACT.yaml`](../../CONTRACT.yaml); that file is the machi
 
 ## Principal types
 
-`AlertsRepository`, `AlertsRepositoryImpl`, `AmortizationCalcRepository`, `AmortizationCalcRepositoryImpl`, `AppLockController`, `AppLockGate`, `BillReminderRepository`, `BillReminderRepositoryImpl`, `BillReminderSubmitSyncer`, `BiometricHooks`, `BiometricOutcome`, `CloudTodoRepository`, `CloudTodoRepositoryImpl`, `CryptoRepository`  …and 39 more
+`AccountRepository`, `AccountRepositoryImpl`, `AlertsRepository`, `AlertsRepositoryImpl`, `AmortizationCalcRepository`, `AmortizationCalcRepositoryImpl`, `AppLockController`, `AppLockGate`, `BillReminderRepository`, `BillReminderRepositoryImpl`, `BillReminderSubmitSyncer`, `BiometricHooks`, `BiometricOutcome`, `BudgetRepository`  …and 60 more
 
 <!-- scaffold:end -->
 
@@ -47,10 +47,10 @@ can never disagree with the list rendered beside it.
 `ScreenContent(stream = …)`; nothing is re-wrapped in a `StateFlow` (`vm-stream-idiom.sh` VS-1..3).
 Walkthrough: [`core/store-implementation.md`](store-implementation.md) · contract: [`core/data/CONSUMPTION.md`](../../../../core/data/CONSUMPTION.md).
 
-<!-- api-docs:begin module=core/data sha=e3f04fedbd4ce3128b9917c37332ec8d8d5edf80 -->
+<!-- api-docs:begin module=core/data sha=ce77bb8785fab8a5af6d49439bdb3b0a50f51c06 -->
 ## API reference
 
-_Generated from `core/data` at tree `e3f04fedbd4c` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/data` at tree `ce77bb8785fa` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/data/src/commonMain/kotlin/kpt/core/data/alerts/AlertsDataProviders.kt`
@@ -453,6 +453,34 @@ Default `CurrencyRepository` over the Frankfurter-backed exchange-rate and histo
 
 </details>
 
+### `core/data/src/commonMain/kotlin/kpt/core/data/debts/DebtRepository.kt`
+
+```kotlin
+interface DebtRepository
+```
+Local-only debts & payoff (F4). Read side is offline-local Store5 (`ScreenDataStream`); payoff is folded from each debt's balance vs original. Writes are per-item mutations through the store.
+
+<details><summary>Used in the template — <code>feature/debts/src/commonMain/kotlin/kpt/feature/debts/ui/AddPaymentViewModel.kt:41</code></summary>
+
+```kotlin
+ */
+class AddPaymentViewModel(
+    private val debtRepository: DebtRepository,
+    accountRepository: AccountRepository,
+    private val debtId: String,
+) : BaseViewModel<Unit, Nothing, Nothing>(Unit) {
+```
+
+</details>
+
+- `fun debts(scope: CoroutineScope): ScreenDataStream<List<Debt>>` — Reactive stream of all debts (the list screen reorders by payoff strategy in-domain).
+- `fun debtDetail(id: String, scope: CoroutineScope): ScreenDataStream<Debt>` — Reactive stream of a single debt (the detail screen); Empty when the id is absent/deleted.
+- `fun totalOwed(): Flow<Double>` — Total owed across every debt (the list hero).
+- `fun payments(debtId: String): Flow<List<DebtPayment>>` — Payment history for one debt, newest first (the detail list).
+- `suspend fun upsert(debt: Debt)` — Insert or update a debt.
+- `suspend fun delete(debtId: String)` — Delete a debt and all its payments.
+- `suspend fun recordPayment(payment: DebtPayment)` — Record a payment toward a debt: inserts the `DebtPayment`, reduces the debt's balance by the amount (floored at 0), and — when `DebtPayment.accountId` is set — debits the linked F1 account by the amount (the cross-feature seam).
+
 ### `core/data/src/commonMain/kotlin/kpt/core/data/devtools/DatabaseMaintenance.kt`
 
 ```kotlin
@@ -688,16 +716,15 @@ interface EconomicRatesRepository
 ```
 Repository surface for FRED-sourced interest-rate time series.
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/ui/HomeViewModel.kt:49</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/ui/HomeViewModel.kt:53</code></summary>
 
 ```kotlin
     loanRepository: LoanRepository,
     billReminderRepository: BillReminderRepository,
     economicRatesRepository: EconomicRatesRepository,
     currencyRepository: CurrencyRepository,
+    accountRepository: AccountRepository,
 ) : BaseViewModel<Unit, Nothing, HomeAction>(Unit) {
-
-    /**
 ```
 
 </details>
@@ -805,6 +832,216 @@ class EmiCalculatorViewModel(
 
 - `fun emiStream(params: EmiParams, scope: CoroutineScope): ScreenDataStream<EmiResult>` — A `ScreenDataStream` over the EMI computed for `params`.
 
+### `core/data/src/commonMain/kotlin/kpt/core/data/goals/GoalRepository.kt`
+
+```kotlin
+interface GoalRepository
+```
+Local-only savings goals (F3). Read side is offline-local Store5 (`ScreenDataStream`); progress is folded from the summed contributions. Writes are per-item mutations through the store.
+
+<details><summary>Used in the template — <code>feature/goals/src/commonMain/kotlin/kpt/feature/goals/ui/AddContributionViewModel.kt:44</code></summary>
+
+```kotlin
+ */
+class AddContributionViewModel(
+    private val goalRepository: GoalRepository,
+    accountRepository: AccountRepository,
+    private val goalId: String,
+) : BaseViewModel<Unit, Nothing, Nothing>(Unit) {
+```
+
+</details>
+
+- `fun goals(scope: CoroutineScope): ScreenDataStream<List<Goal>>` — Reactive stream of all goals, newest first (the list screen).
+- `fun goalDetail(id: String, scope: CoroutineScope): ScreenDataStream<Goal>` — Reactive stream of a single goal (the detail screen); Empty when the id is absent/deleted.
+- `fun savedByGoal(): Flow<Map<String, Double>>` — Saved-so-far per goal id (goalId → summed contributions), for the list progress bars.
+- `fun savedForGoal(goalId: String): Flow<Double>` — Saved-so-far for one goal (the detail hero).
+- `fun totalSaved(): Flow<Double>` — Total saved across every goal (the list hero).
+- `fun contributions(goalId: String): Flow<List<GoalContribution>>` — Contribution history for one goal, newest first (the detail list).
+- `suspend fun upsert(goal: Goal)` — Insert or update a goal.
+- `suspend fun delete(goalId: String)` — Delete a goal and all its contributions.
+- `suspend fun addContribution(contribution: GoalContribution)` — Log a contribution. When `GoalContribution.accountId` is set, the linked F1 account's balance is debited by the amount (the cross-feature seam); otherwise it is a plain local record.
+
+### `core/data/src/commonMain/kotlin/kpt/core/data/household/HouseholdDataProviders.kt`
+
+```kotlin
+fun provideHouseholdSyncRemote(): HouseholdSyncRemote = HouseholdSyncRemote()
+```
+The household cloud-sync demo remote (F8), provided as a singleton so its in-memory "server" state survives for the session — a replayed write must reach the same remote, not a fresh one.
+
+### `core/data/src/commonMain/kotlin/kpt/core/data/household/HouseholdRepository.kt`
+
+```kotlin
+interface HouseholdRepository
+```
+A shared household, local-first with optional cloud sync (F8 — the MUTABLE write-sync archetype).
+
+<details><summary>Used in the template — <code>feature/household/src/commonMain/kotlin/kpt/feature/household/ui/AddSharedExpenseViewModel.kt:35</code></summary>
+
+```kotlin
+ */
+class AddSharedExpenseViewModel(
+    private val householdRepository: HouseholdRepository,
+) : BaseViewModel<Unit, Nothing, Nothing>(Unit) {
+
+    /** Members of the current household (the paid-by options). */
+    val members: StateFlow<List<HouseholdMember>> =
+```
+
+</details>
+
+- `fun home(scope: CoroutineScope): ScreenDataStream<HouseholdHome>` — The composed home read-model (household + members + balances + activity + sync status).
+- `fun conflicts(scope: CoroutineScope): ScreenDataStream<List<SharedExpenseConflict>>` — The current unresolved conflicts — the sync-settings list.
+- `suspend fun createHousehold(name: String)` — Create the local household (with the current user as its OWNER member).
+- `suspend fun addMember(name: String)` — Add a member to the current household.
+- `suspend fun addSharedExpense(description: String, amount: Double, paidByMemberId: String, split: SplitKind)` — Log a shared expense via the MutableStore; mirrors to the remote when cloud sync is on.
+- `suspend fun setCloudSync(enabled: Boolean)` — Turn cloud sync on (queues the local backlog + syncs) or off (back to local-only).
+- `suspend fun syncNow()` — Mirror every pending expense to the remote now.
+- `suspend fun resolveConflict(expenseId: String, keepMine: Boolean)` — Resolve one conflict: keep the local ("mine") value, or adopt the remote ("theirs") one.
+- `suspend fun currentExpenses(): List<SharedExpense>` — Current shared expenses of the household, one-shot (test + drain helper).
+
+### `core/data/src/commonMain/kotlin/kpt/core/data/insights/InsightsRepository.kt`
+
+```kotlin
+interface InsightsRepository
+```
+Read-only analytics over the F1–F6 money data (F7).
+
+<details><summary>Used in the template — <code>feature/insights/src/commonMain/kotlin/kpt/feature/insights/ui/CashflowTrendViewModel.kt:25</code></summary>
+
+```kotlin
+ */
+class CashflowTrendViewModel(
+    insightsRepository: InsightsRepository,
+    period: InsightsPeriod,
+) : BaseViewModel<Unit, Nothing, Nothing>(Unit) {
+
+    /** Per-month income / expense / net across the fixed period, oldest-first. */
+```
+
+</details>
+
+- `fun overview(period: Flow<InsightsPeriod>, scope: CoroutineScope): ScreenDataStream<InsightsOverview>` — The overview read-model (summary + spending trend + top categories + net-worth points).
+- `fun categoryBreakdown(period: Flow<InsightsPeriod>, scope: CoroutineScope): ScreenDataStream<CategoryBreakdown>` — Period spending split by category, highest-first — the spending-by-category screen.
+- `fun cashflow(period: Flow<InsightsPeriod>, scope: CoroutineScope): ScreenDataStream<CashflowSeries>` — Income vs expense per month across the period, oldest-first — the cash-flow screen.
+
+### `core/data/src/commonMain/kotlin/kpt/core/data/investments/HoldingRepository.kt`
+
+```kotlin
+interface HoldingRepository
+```
+Investments & watchlist (F6). Holdings + the watchlist are local (OFFLINE_LOCAL_ONLY Room); live prices come from a NETWORK_WITH_CACHE feed (`quotes`) that caches to Room so the portfolio values offline from last-known prices.
+
+<details><summary>Used in the template — <code>feature/investments/src/commonMain/kotlin/kpt/feature/investments/ui/AddWatchSymbolViewModel.kt:34</code></summary>
+
+```kotlin
+ */
+class AddWatchSymbolViewModel(
+    private val holdingRepository: HoldingRepository,
+) : BaseViewModel<Unit, Nothing, Nothing>(Unit) {
+
+    /** Symbol (price-feed id) as typed. */
+    var symbolText by mutableStateOf("")
+```
+
+</details>
+
+- `fun holdings(scope: CoroutineScope): ScreenDataStream<List<Holding>>` — Reactive stream of all holdings (local).
+- `fun holdingDetail(id: String, scope: CoroutineScope): ScreenDataStream<Holding>` — Reactive stream of a single holding (the detail screen); Empty when absent/deleted.
+- `fun watchlist(): Flow<List<WatchSymbol>>` — The watchlist, newest first (local).
+- `fun quotes(symbols: List<String>, scope: CoroutineScope): ScreenDataStream<List<Quote>>` — Networked live quotes for `symbols` (NETWORK_WITH_CACHE). Empty list key → no fetch. Offline yields last-cached quotes with a stale `Quote.asOfMs`.
+- `suspend fun upsert(holding: Holding)` — Insert or update a holding.
+- `suspend fun delete(holdingId: String)` — Delete a holding.
+- `suspend fun addToWatchlist(watch: WatchSymbol)` — Add a symbol to the watchlist.
+- `suspend fun removeFromWatchlist(id: String)` — Remove a watchlist symbol by id.
+
+### `core/data/src/commonMain/kotlin/kpt/core/data/ledger/BudgetRepository.kt`
+
+```kotlin
+interface BudgetRepository
+```
+Monthly per-category budgets and the computed spent-vs-limit read (F2). Purely local, no sync. `budgetsForMonth` is the store-backed `ScreenDataStream` that drives the budgets screen's state (empty = no budgets set this month).
+
+<details><summary>Used in the template — <code>feature/transactions/src/commonMain/kotlin/kpt/feature/transactions/ui/BudgetsViewModel.kt:34</code></summary>
+
+```kotlin
+ */
+class BudgetsViewModel(
+    private val budgetRepository: BudgetRepository,
+) : BaseViewModel<Unit, Nothing, Nothing>(Unit) {
+
+    /** The month this screen shows (the device's current `YYYY-MM`). */
+    val yearMonth: String = currentYearMonth()
+```
+
+</details>
+
+- `fun budgetsForMonth(yearMonth: String, scope: CoroutineScope): ScreenDataStream<List<Budget>>` — Reactive stream of a month's budgets (store-backed) — drives the budgets screen state.
+- `fun categorySpend(yearMonth: String): Flow<List<CategorySpend>>` — Reactive budget-vs-actual rows for the month: one `CategorySpend` per category that has a budget OR any spend, newest-spend first. A category with spend but no budget has `limit = null`.
+- `fun budgetSummary(yearMonth: String): Flow<BudgetSummary>` — Reactive total-budgeted vs total-spent for the month (the budgets header).
+- `suspend fun upsertBudget(category: TransactionCategory, yearMonth: String, amountLimit: Double)` — Set (or overwrite) the monthly limit for a category. Reuses the existing row's id when a budget for `category` + `yearMonth` already exists, so the unique index is never violated.
+- `suspend fun deleteBudget(id: String)` — Delete a budget by id. No-op if absent.
+
+### `core/data/src/commonMain/kotlin/kpt/core/data/ledger/TransactionRepository.kt`
+
+```kotlin
+interface TransactionRepository
+```
+Local-only ledger of income/expense transactions (F2). Read side is offline-local Store5 (`ScreenDataStream`); writes are per-item mutations. Every read is scoped to a `YYYY-MM` month.
+
+<details><summary>Used in the template — <code>feature/transactions/src/commonMain/kotlin/kpt/feature/transactions/ui/EditTransactionViewModel.kt:50</code></summary>
+
+```kotlin
+ */
+class EditTransactionViewModel(
+    private val transactionRepository: TransactionRepository,
+    accountRepository: AccountRepository,
+    private val transactionId: String?,
+) : BaseViewModel<Unit, Nothing, Nothing>(Unit) {
+```
+
+</details>
+
+- `fun transactionsForMonth(yearMonth: String, scope: CoroutineScope): ScreenDataStream<List<Transaction>>` — Reactive stream of a month's transactions, newest first (the list screen).
+- `fun transactionDetail(id: String, scope: CoroutineScope): ScreenDataStream<Transaction>` — Reactive stream of a single transaction (the detail screen); Empty when the id is absent.
+- `fun monthSummary(yearMonth: String): Flow<MonthSummary>` — Reactive income/expense/net totals for the month (the list header).
+- `suspend fun upsert(transaction: Transaction, adjustLinkedAccount: Boolean = true)` — Insert or update a transaction.
+- `suspend fun delete(id: String, adjustLinkedAccount: Boolean = true)` — Delete a transaction by id. When `adjustLinkedAccount` is true and it was linked to an account, that account's balance is reverted by the transaction's signed amount.
+
+### `core/data/src/commonMain/kotlin/kpt/core/data/money/AccountRepository.kt`
+
+```kotlin
+interface AccountRepository
+```
+User's manual accounts and their balance history — purely local persistence, no remote sync. Backs the F1 Accounts & net worth feature (Money Toolkit).
+
+<details><summary>Used in the template — <code>feature/accounts/src/commonMain/kotlin/kpt/feature/accounts/ui/AccountDetailViewModel.kt:42</code></summary>
+
+```kotlin
+ */
+class AccountDetailViewModel(
+    private val repository: AccountRepository,
+    private val accountId: String,
+) : BaseViewModel<Unit, Nothing, AccountDetailAction>(Unit) {
+
+    /** Continuous reactive stream of the account — the screen's read side (`ScreenContent`). */
+```
+
+</details>
+
+- `fun accountsStream(scope: CoroutineScope): ScreenDataStream<List<Account>>` — Observe all accounts as a Store5-backed `ScreenDataStream` (offline-local) for the list screen.
+- `fun accountDetailStream(id: String, scope: CoroutineScope): ScreenDataStream<Account>` — Observe a single account as a `ScreenDataStream` (absent id → Empty) for the detail screen.
+- `fun netWorth(): Flow<Double>` — Net worth: assets add their balance, liabilities subtract it. Reactive, computed in SQL.
+- `fun totalAssets(): Flow<Double>` — Sum of asset balances (every kind that is not a liability).
+- `fun totalLiabilities(): Flow<Double>` — Sum of liability balances.
+- `fun accountCount(): Flow<Int>` — Reactive account count.
+- `fun accountSnapshots(accountId: String): Flow<List<BalanceSnapshot>>` — Observe one account's balance snapshots, newest first — the detail trend + history.
+- `fun netWorthTrend(): Flow<List<Double>>` — The net-worth trend as a chronological series of points, oldest first — folded from every account's balance snapshots (liabilities subtract). Drives the Home net-worth sparkline.
+- `suspend fun upsert(account: Account)` — Insert-or-replace an account by `Account.id`. Idempotent.
+- `suspend fun delete(id: String)` — Delete an account by id and remove its balance snapshots. No-op if absent.
+- `suspend fun recordBalance(accountId: String, amount: Double, recordedAtMs: Long)` — Record a new balance for an account: append a `BalanceSnapshot` and update the account's current balance. `recordedAtMs` defaults to now at the call site.
+- `suspend fun adjustBalance(accountId: String, delta: Double, atMs: Long)` — Move an account's current balance by `delta` (signed: positive raises it, negative lowers it) without recording a history snapshot. The cross-feature seam the F2 ledger uses when a linked transaction is added, edited or removed.
+
 ### `core/data/src/commonMain/kotlin/kpt/core/data/owner/DemoAccountRepository.kt`
 
 ```kotlin
@@ -867,6 +1104,18 @@ class ProfileViewModel(
 
 - `fun profileStream(scope: CoroutineScope): ScreenDataStream<ProfileInfo>` — A `ScreenDataStream` over the profile info.
 
+### `core/data/src/commonMain/kotlin/kpt/core/data/sample/ShowcaseSampleSeeder.kt`
+
+```kotlin
+class ShowcaseSampleSeeder internal constructor()
+```
+The template's showcase sample data — one coherent dataset laid across EVERY data-bearing Money Toolkit feature so each demonstrates its UI populated, consistently, rather than one feature carrying hand-added rows and the rest blank.
+
+```kotlin
+fun provideShowcaseSampleSeeder(
+```
+Eager (`createdAtStart`): the seed runs on app start with nothing injecting it, exactly as the submit syncers do. `data-ksp` aggregates this `@DataProvider` with no central edit.
+
 ### `core/data/src/commonMain/kotlin/kpt/core/data/security/DeviceIntegrity.kt`
 
 ```kotlin
@@ -893,12 +1142,71 @@ fun interface DeviceIntegrity
 ```
 The feature-facing port over the template-managed `core-base/security` tamper detection. Features ask for a `snapshot` and render it; they never reach the detector itself.
 
+### `core/data/src/commonMain/kotlin/kpt/core/data/security/VaultRepository.kt`
+
+```kotlin
+interface VaultRepository
+```
+The local document vault + net-new privacy settings (F9) — purely local (OFFLINE_LOCAL_ONLY). App lock / biometric / auto-lock are NOT here; they live in the app-lock feature, which this feature links to rather than duplicating.
+
+<details><summary>Used in the template — <code>feature/security/src/commonMain/kotlin/kpt/feature/security/ui/AddDocumentViewModel.kt:28</code></summary>
+
+```kotlin
+ */
+class AddDocumentViewModel(
+    private val vaultRepository: VaultRepository,
+) : BaseViewModel<Unit, Nothing, Nothing>(Unit) {
+
+    /** Title as typed. */
+    var title by mutableStateOf("")
+```
+
+</details>
+
+- `fun documents(scope: CoroutineScope): ScreenDataStream<List<VaultDocument>>` — The document list (the vault screen).
+- `fun summary(): Flow<VaultSummary>` — The vault roll-up (count + total size) for the security-home entry card.
+- `fun analyticsConsent(): Flow<Boolean>` — The analytics-consent flag.
+- `suspend fun addDocument(title: String, type: DocumentType, sizeBytes: Long, note: String?)` — Add a document (metadata) via the MutableStore.
+- `suspend fun deleteDocument(id: String)` — Delete one document.
+- `suspend fun setAnalyticsConsent(enabled: Boolean)` — Set the analytics-consent flag.
+- `suspend fun wipeAllData()` — Wipe all local vault data + settings (the destructive data-wipe action).
+- `suspend fun exportData(): String` — A plain-text export of the vault contents, for the platform share sheet.
+
 ### `core/data/src/commonMain/kotlin/kpt/core/data/security/impl/TamperDeviceIntegrity.kt`
 
 ```kotlin
 class TamperDeviceIntegrity(
 ```
 `DeviceIntegrity` over the `core-base/security` `TamperDetector`: root / jailbreak indicators and an attached debugger, per platform `actual`.
+
+### `core/data/src/commonMain/kotlin/kpt/core/data/subscriptions/SubscriptionRepository.kt`
+
+```kotlin
+interface SubscriptionRepository
+```
+Local-only bills & subscriptions (F5). Read side is offline-local Store5 (`ScreenDataStream`); the monthly-cost roll-up normalizes each item's cadence. Writes are per-item mutations through the store.
+
+<details><summary>Used in the template — <code>feature/subscriptions/src/commonMain/kotlin/kpt/feature/subscriptions/ui/EditSubscriptionViewModel.kt:40</code></summary>
+
+```kotlin
+ */
+class EditSubscriptionViewModel(
+    private val subscriptionRepository: SubscriptionRepository,
+    private val subscriptionId: String?,
+) : BaseViewModel<Unit, Nothing, Nothing>(Unit) {
+
+    /** True when editing an existing item. */
+```
+
+</details>
+
+- `fun subscriptions(scope: CoroutineScope): ScreenDataStream<List<Subscription>>` — Reactive stream of all items (the list screen buckets by due date in-domain).
+- `fun subscriptionDetail(id: String, scope: CoroutineScope): ScreenDataStream<Subscription>` — Reactive stream of a single item (the detail screen); Empty when the id is absent/deleted.
+- `fun totalMonthlyCost(): Flow<Double>` — Total normalized monthly cost across every item (the list hero).
+- `fun payments(subscriptionId: String): Flow<List<SubscriptionPayment>>` — Payment history for one item, newest first (the detail list).
+- `suspend fun upsert(subscription: Subscription)` — Insert or update an item.
+- `suspend fun delete(subscriptionId: String)` — Delete an item and all its payments.
+- `suspend fun markPaid(payment: SubscriptionPayment)` — Mark an item paid: inserts the `SubscriptionPayment`, advances the item's next-due date by its cadence, and — when `SubscriptionPayment.accountId` is set — debits the linked F1 account by the amount (the cross-feature seam).
 
 ### `core/data/src/commonMain/kotlin/kpt/core/data/user/AuthTokenBridge.kt`
 
@@ -1079,5 +1387,5 @@ class AddToWatchlistViewModel(
 
 ---
 
-_45 type(s), 90 function(s)/property(ies); 130 carry KDoc at source; 2 authored example(s); 36 live call site(s)._
+_56 type(s), 165 function(s)/property(ies); 216 carry KDoc at source; 2 authored example(s); 46 live call site(s)._
 <!-- api-docs:end -->

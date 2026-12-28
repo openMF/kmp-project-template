@@ -10,6 +10,7 @@
 package kpt.core.datastore.prefs
 
 import com.russhwolf.settings.Settings
+import kotlinx.coroutines.withContext
 import kpt.core.base.common.manager.DispatcherManager
 
 /**
@@ -73,4 +74,15 @@ class ForkPreferencesRepositoryImpl(
      * control.
      */
     val dispatcher: DispatcherManager,
-) : ForkPreferencesRepository, UserPreferencesRepository by delegate
+) : ForkPreferencesRepository, UserPreferencesRepository by delegate {
+
+    override val isSampleDataSeeded: Boolean
+        get() = plainSettings.getBoolean(KEY_SAMPLE_DATA_SEEDED, false)
+
+    override suspend fun markSampleDataSeeded() = withContext(dispatcher.io) {
+        plainSettings.putBoolean(KEY_SAMPLE_DATA_SEEDED, true)
+    }
+}
+
+/** Namespaced so a future framework preference key cannot collide with it on the shared store. */
+private const val KEY_SAMPLE_DATA_SEEDED: String = "showcase.sample_data_seeded.v1"

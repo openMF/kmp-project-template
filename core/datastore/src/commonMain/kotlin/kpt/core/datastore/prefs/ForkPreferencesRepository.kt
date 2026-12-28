@@ -48,4 +48,16 @@ package kpt.core.datastore.prefs
  * Framework preferences cannot be REMOVED — the framework reads them. Inheritance makes that
  * structural rather than a rule: drop one and this interface no longer satisfies its supertype.
  */
-interface ForkPreferencesRepository : UserPreferencesRepository
+interface ForkPreferencesRepository : UserPreferencesRepository {
+
+    /**
+     * True once this install has written the template's showcase sample data.
+     *
+     * A fork-owned preference: whether the sample content has been laid down is the fork's concern,
+     * not a framework one, and a fork that ships real data simply never sets it.
+     */
+    val isSampleDataSeeded: Boolean
+
+    /** Records that the showcase sample data has been written, so a viewer is never re-seeded. */
+    suspend fun markSampleDataSeeded()
+}

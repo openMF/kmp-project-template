@@ -23,10 +23,10 @@ KMPPT-102 hash: on start the repository deletes any `passcode` left in the secur
 who had one sets it again. Signing out (`clearUserData`) removes the credential when the vault is
 open, keeping the data key.
 
-<!-- api-docs:begin module=core/datastore sha=94859cc771f8017aae792ba5fc7e0de36d0f0b18 -->
+<!-- api-docs:begin module=core/datastore sha=6328a8e5c882bd02b406067f60dafa2285f121e0 -->
 ## API reference
 
-_Generated from `core/datastore` at tree `94859cc771f8` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/datastore` at tree `6328a8e5c882` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/datastore/src/commonMain/kotlin/kpt/core/datastore/account/DemoAccountStore.kt`
@@ -219,19 +219,22 @@ override suspend fun setDarkThemeConfig(darkThemeConfig: DarkThemeConfig) {
 
 </details>
 
-<details><summary>Used in the template — <code>core/datastore/src/commonMain/kotlin/kpt/core/datastore/di/ForkDatastoreModule.kt:31</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/sample/ShowcaseSampleSeeder.kt:64</code></summary>
 
 ```kotlin
- */
-val ForkDatastoreModule = module {
-    single<ForkPreferencesRepository> {
-        ForkPreferencesRepositoryImpl(
-            delegate = get<UserPreferencesRepository>(),
-            // The SAME instances the framework's impl uses — an ownership boundary, not a second
-            // store. Namespace fork keys so they cannot collide with a future framework preference.
+fun provideShowcaseSampleSeeder(
+    scope: CoroutineScope,
+    preferences: ForkPreferencesRepository,
+    transactions: TransactionRepository,
+    budgets: BudgetRepository,
+    goals: GoalRepository,
+    debts: DebtRepository,
 ```
 
 </details>
+
+- `val isSampleDataSeeded: Boolean` — True once this install has written the template's showcase sample data. A fork-owned preference: whether the sample content has been laid down is the fork's concern, not a framework one, and a fork that ships real data simply never sets it.
+- `suspend fun markSampleDataSeeded()` — Records that the showcase sample data has been written, so a viewer is never re-seeded.
 
 ### `core/datastore/src/commonMain/kotlin/kpt/core/datastore/prefs/ForkPreferencesRepositoryImpl.kt`
 
@@ -331,5 +334,5 @@ Splits user data storage between plain (UI preferences) and secure (credentials/
 
 ---
 
-_11 type(s), 25 function(s)/property(ies); 36 carry KDoc at source; 2 authored example(s); 11 live call site(s)._
+_11 type(s), 27 function(s)/property(ies); 38 carry KDoc at source; 2 authored example(s); 11 live call site(s)._
 <!-- api-docs:end -->

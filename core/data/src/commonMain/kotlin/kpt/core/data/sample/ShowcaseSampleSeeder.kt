@@ -89,6 +89,13 @@ private suspend fun seedTransactionsAndBudgets(
     val now = Clock.System.now().toEpochMilliseconds()
 
     // Kept within the last ~30h so every row lands in the current month the F2 screens default to.
+    /**
+     * A seeded transaction row.
+     * @property type whether the entry is income or an expense.
+     * @property amount the entry's magnitude in the account currency.
+     * @property category the spend/earn category it is filed under.
+     * @property note the short human-readable label shown in the list.
+     */
     data class Sample(
         val type: TransactionType,
         val amount: Double,
@@ -135,6 +142,14 @@ private suspend fun seedTransactionsAndBudgets(
 private suspend fun seedGoals(goals: GoalRepository) {
     val now = Clock.System.now().toEpochMilliseconds()
 
+    /**
+     * A seeded savings-goal row.
+     * @property id the stable seed id so re-seeding stays idempotent.
+     * @property name the goal's display name.
+     * @property target the amount the goal is saving towards.
+     * @property dueInDays how far in the future the goal's target date sits.
+     * @property saved how much has already been contributed.
+     */
     data class GoalSample(
         val id: String,
         val name: String,
@@ -237,6 +252,15 @@ private suspend fun seedInvestments(holdings: HoldingRepository) {
 private suspend fun seedSubscriptions(subscriptions: SubscriptionRepository) {
     val now = Clock.System.now().toEpochMilliseconds()
 
+    /**
+     * A seeded subscription row.
+     * @property id the stable seed id so re-seeding stays idempotent.
+     * @property name the subscription's display name.
+     * @property kind the subscription's billing cadence / kind.
+     * @property amount the per-period charge.
+     * @property dueInDays how far in the future the next charge falls.
+     * @property category the spend category it is filed under.
+     */
     data class SubSample(
         val id: String,
         val name: String,

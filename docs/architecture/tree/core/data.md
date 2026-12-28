@@ -47,10 +47,10 @@ can never disagree with the list rendered beside it.
 `ScreenContent(stream = …)`; nothing is re-wrapped in a `StateFlow` (`vm-stream-idiom.sh` VS-1..3).
 Walkthrough: [`core/store-implementation.md`](store-implementation.md) · contract: [`core/data/CONSUMPTION.md`](../../../../core/data/CONSUMPTION.md).
 
-<!-- api-docs:begin module=core/data sha=951d9da031aa9d30fd1ce7b85df88127d32694cd -->
+<!-- api-docs:begin module=core/data sha=5312e2dc7a7d80026c94f12076e1a437498ae88e -->
 ## API reference
 
-_Generated from `core/data` at tree `951d9da031aa` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/data` at tree `5312e2dc7a7d` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/data/src/commonMain/kotlin/kpt/core/data/alerts/AlertsDataProviders.kt`

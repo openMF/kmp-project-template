@@ -14,10 +14,10 @@
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core/model sha=3614796656ec8e9ba302f5d6f1e5425b8c0bee30 -->
+<!-- api-docs:begin module=core/model sha=bf7cd5e14e988a0559cad8ac4e0d478ac1156e5a -->
 ## API reference
 
-_Generated from `core/model` at tree `3614796656ec` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/model` at tree `bf7cd5e14e98` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/model/src/commonMain/kotlin/kpt/core/model/alerts/PriceAlert.kt`

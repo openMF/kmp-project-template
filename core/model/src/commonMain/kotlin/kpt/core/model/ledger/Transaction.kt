@@ -68,6 +68,9 @@ enum class TransactionType {
  * A fixed, curated set keeps the showcase focused (and the budget/spend group-by trivial in SQL);
  * a fork that needs user-managed categories promotes this to its own `@DbEntity`. [isIncome] marks
  * the categories that only make sense for income so the add form can filter the picker by type.
+ *
+ * @property isIncome true for categories that only make sense as income (e.g. SALARY), so the add
+ *   form filters the category picker by the selected transaction type.
  */
 @Serializable
 enum class TransactionCategory(val isIncome: Boolean = false) {

@@ -17,14 +17,14 @@
     <string name="screens_debts_list_total_owed_label">Łączne zadłużenie</string>
     <string name="screens_debts_list_strategy_avalanche">Lawina</string>
     <string name="screens_debts_list_strategy_snowball">Kula śnieżna</string>
-    <string name="screens_debts_list_percent_paid">%1$d%% spłacone</string>
+    <string name="screens_debts_list_percent_paid">%1$d% spłacone</string>
     <string name="screens_debts_detail_back_cd">Wstecz</string>
     <string name="screens_debts_detail_edit_cd">Edytuj dług</string>
     <string name="screens_debts_detail_delete_cd">Usuń dług</string>
     <string name="screens_debts_detail_payments_title">Płatności</string>
     <string name="screens_debts_detail_add_payment">Zapisz płatność</string>
     <string name="screens_debts_detail_balance_remaining">pozostałe saldo</string>
-    <string name="screens_debts_detail_percent_paid">%1$d%% spłacone</string>
+    <string name="screens_debts_detail_percent_paid">%1$d% spłacone</string>
     <string name="screens_debts_detail_projected">Przewidywana spłata %1$s</string>
     <string name="screens_debts_detail_delete_title">Usunąć dług?</string>
     <string name="screens_debts_detail_delete_message">Spowoduje to usunięcie długu i wszystkich jego płatności. Nie można tego cofnąć.</string>

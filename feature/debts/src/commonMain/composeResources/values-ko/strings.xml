@@ -17,14 +17,14 @@
     <string name="screens_debts_list_total_owed_label">총 부채</string>
     <string name="screens_debts_list_strategy_avalanche">애벌런치</string>
     <string name="screens_debts_list_strategy_snowball">스노볼</string>
-    <string name="screens_debts_list_percent_paid">%1$d%% 상환</string>
+    <string name="screens_debts_list_percent_paid">%1$d% 상환</string>
     <string name="screens_debts_detail_back_cd">뒤로</string>
     <string name="screens_debts_detail_edit_cd">부채 편집</string>
     <string name="screens_debts_detail_delete_cd">부채 삭제</string>
     <string name="screens_debts_detail_payments_title">상환 내역</string>
     <string name="screens_debts_detail_add_payment">상환 기록</string>
     <string name="screens_debts_detail_balance_remaining">남은 잔액</string>
-    <string name="screens_debts_detail_percent_paid">%1$d%% 상환</string>
+    <string name="screens_debts_detail_percent_paid">%1$d% 상환</string>
     <string name="screens_debts_detail_projected">예상 완납 %1$s</string>
     <string name="screens_debts_detail_delete_title">부채를 삭제할까요?</string>
     <string name="screens_debts_detail_delete_message">부채와 모든 상환 내역이 삭제됩니다. 실행을 취소할 수 없습니다.</string>

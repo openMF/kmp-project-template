@@ -11,21 +11,21 @@
 | `cmp-ios/` | 50 | [`cmp-ios/`](tree/cmp-ios.md) |
 | `cmp-desktop/` | 13 | [`cmp-desktop/`](tree/cmp-desktop.md) |
 | `cmp-web/` | 26 | [`cmp-web/`](tree/cmp-web.md) |
-| `cmp-shared/` | 8 | [`cmp-shared/`](tree/cmp-shared.md) |
+| `cmp-shared/` | 9 | [`cmp-shared/`](tree/cmp-shared.md) |
 | `cmp-navigation/` | 62 | [`cmp-navigation/`](tree/cmp-navigation.md) |
 
 ## Features
 
 | Area | Files | Page |
 |---|---:|---|
-| `feature/` | 753 | [`feature/`](tree/feature.md) |
+| `feature/` | 1139 | [`feature/`](tree/feature.md) |
 
 ## Core layers
 
 | Area | Files | Page |
 |---|---:|---|
-| `core/` | 498 | [`core/`](tree/core.md) |
-| `core-base/` | 601 | [`core-base/`](tree/core-base.md) |
+| `core/` | 624 | [`core/`](tree/core.md) |
+| `core-base/` | 602 | [`core-base/`](tree/core-base.md) |
 
 ## Codegen
 
@@ -56,7 +56,7 @@
 
 | Area | Files | Page |
 |---|---:|---|
-| `scripts/` | 584 | [`scripts/`](tree/scripts.md) |
+| `scripts/` | 660 | [`scripts/`](tree/scripts.md) |
 | `tests/` | 30 | [`tests/`](tree/tests.md) |
 
 ## No page, and why
@@ -71,6 +71,6 @@ oversight. A directory missing from a map reads the same as one nobody looked at
 | `.swiftpm-locks/` | 33 | generated SwiftPM resolution locks |
 | `META-INF/` | 1 | one service-registration file |
 | `config/` | 1 | the detekt config — documented where detekt is configured |
-| `docs/` | 136 | this documentation tree |
+| `docs/` | 145 | this documentation tree |
 | `kotlin-js-store/` | 2 | generated yarn.lock for Kotlin/JS |
 | `spotless/` | 1 | the license-header template applied by Spotless |

@@ -158,16 +158,16 @@ object TestTags
 ```
 Test-tag registry for the crypto feature. Consumed by: - `CoinMarketsScreen` via `Modifier.testTag(...)`.
 
-<details><summary>Used in the template — <code>feature/add-to-watchlist/src/commonMain/kotlin/kpt/feature/addtowatchlist/ui/AddToWatchlistStar.kt:51</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonMain/kotlin/kpt/feature/accounts/ui/AccountDetailScreen.kt:102</code></summary>
 
 ```kotlin
-    IconButton(
-        onClick = viewModel::onToggle,
-        modifier = modifier.testTag(TestTags.AddToWatchlist.STAR_PREFIX + coinId),
-    ) {
-        Icon(
-            imageVector = if (isTracked) Icons.Filled.Star else Icons.Outlined.StarBorder,
-            contentDescription = stringResource(
+
+    Scaffold(
+        modifier = modifier.testTag(TestTags.AccountDetail.SCAFFOLD),
+        topBar = {
+            AccountDetailTopBar(
+                accountId = accountId,
+                stream = viewModel,
 ```
 
 </details>

@@ -2,7 +2,7 @@
 
 > **Layer:** core — fork-owned; a codegen target
 > **Corpus surface:** `CORE_NETWORK.md`
-> **Measured:** 42 Kotlin files, 18 test files
+> **Measured:** 43 Kotlin files, 18 test files
 
 ## Codegen contracts owned here
 
@@ -14,7 +14,7 @@ Declared in [`../../CONTRACT.yaml`](../../CONTRACT.yaml); that file is the machi
 
 ## Principal types
 
-`AppAccessPoints`, `AppMultiUrlConfigProvider`, `AppUrlTypes`, `CloudTodoDto`, `CoinDetailDto`, `CoinGeckoApi`, `CoinImageDto`, `CoinMarketDto`, `DescriptionDto`, `ExchangeRatesDto`, `FineractApi`, `FineractAuthResponseDto`, `FineractOfficeDto`, `FrankfurterApi`  …and 18 more
+`AppAccessPoints`, `AppMultiUrlConfigProvider`, `AppUrlTypes`, `CloudTodoDto`, `CoinDetailDto`, `CoinGeckoApi`, `CoinImageDto`, `CoinMarketDto`, `DescriptionDto`, `ExchangeRatesDto`, `FineractApi`, `FineractAuthResponseDto`, `FineractOfficeDto`, `FrankfurterApi`  …and 19 more
 
 <!-- scaffold:end -->
 
@@ -28,10 +28,10 @@ _Authored prose below this marker is preserved by the scaffolder._
 point is enough to put its host on the web relay allowlist. How the relay works and when to choose
 `direct`: [`core-base/network`](../core-base/network.md#web-cors--relay-by-default-direct-as-an-opt-in).
 
-<!-- api-docs:begin module=core/network sha=565ab860b3a772d773bcae7907bf454367aed501 -->
+<!-- api-docs:begin module=core/network sha=c6e6f965a8cc4027cf48927f3581db0313567618 -->
 ## API reference
 
-_Generated from `core/network` at tree `565ab860b3a7` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/network` at tree `c6e6f965a8cc` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/network/src/commonMain/kotlin/kpt/core/network/coingecko/api/CoinGeckoApi.kt`
@@ -57,6 +57,7 @@ fun provideCoinDetailStore(
 
 - `suspend fun getMarkets(` — One page of the market list, ordered by market cap descending by default.
 - `suspend fun getCoinDetail(` — Full detail for one coin. The four `false` defaults switch off payload sections the detail screen does not render — CoinGecko returns them by default and they dominate the response size.
+- `suspend fun getSimplePrices(` — Simple spot prices for a set of coins (F6 Investments price feed). The response is a map keyed by coin id: `{"bitcoin": {"usd": 123.0, "usd_24h_change": 1.5}}`.
 
 ### `core/network/src/commonMain/kotlin/kpt/core/network/coingecko/dto/CoinDetailDto.kt`
 
@@ -65,13 +66,16 @@ data class CoinDetailDto(
 ```
 Wire shape of CoinGecko's `/coins/{id}` response. Mapped to the domain model in the Store's `SourceOfTruth`; nothing outside `core/network` should see this type.
 
-<details><summary>Used in the template — <code>core/network/src/commonMain/kotlin/kpt/core/network/coingecko/api/CoinGeckoApi.kt:54</code></summary>
+<details><summary>Used in the template — <code>core/network/src/commonMain/kotlin/kpt/core/network/coingecko/api/CoinGeckoApi.kt:55</code></summary>
 
 ```kotlin
         @Query("community_data") communityData: Boolean = false,
         @Query("developer_data") developerData: Boolean = false,
     ): CoinDetailDto
-}
+
+    /**
+     * Simple spot prices for a set of coins (F6 Investments price feed). The response is a map keyed
+     * by coin id: `{"bitcoin": {"usd": 123.0, "usd_24h_change": 1.5}}`.
 ```
 
 </details>
@@ -88,7 +92,7 @@ data class CoinMarketDto(
 ```
 One row of CoinGecko's `/coins/markets` response — the paged market list.
 
-<details><summary>Used in the template — <code>core/network/src/commonMain/kotlin/kpt/core/network/coingecko/api/CoinGeckoApi.kt:37</code></summary>
+<details><summary>Used in the template — <code>core/network/src/commonMain/kotlin/kpt/core/network/coingecko/api/CoinGeckoApi.kt:38</code></summary>
 
 ```kotlin
         @Query("per_page") perPage: Int,
@@ -136,6 +140,24 @@ Nested market figures (price, market cap, 24h change) inside a coin detail respo
     val description: DescriptionDto? = null,
 ) {
     /**
+```
+
+</details>
+
+### `core/network/src/commonMain/kotlin/kpt/core/network/coingecko/dto/SimplePriceEntryDto.kt`
+
+```kotlin
+data class SimplePriceEntryDto(
+```
+One coin's entry in CoinGecko's `/simple/price` response. The response is a map keyed by coin id, each value this object: `{"bitcoin": {"usd": 123.0, "usd_24h_change": 1.5}}`. Used by the F6 Investments price feed.
+
+<details><summary>Used in the template — <code>core/network/src/commonMain/kotlin/kpt/core/network/coingecko/api/CoinGeckoApi.kt:70</code></summary>
+
+```kotlin
+        @Query("vs_currencies") vsCurrencies: String = "usd",
+        @Query("include_24hr_change") include24hChange: Boolean = true,
+    ): Map<String, SimplePriceEntryDto>
+}
 ```
 
 </details>
@@ -703,5 +725,5 @@ Custom serializer that destructures the World Bank's `[metadata, observations[]]
 
 ---
 
-_32 type(s), 39 function(s)/property(ies); 60 carry KDoc at source; 3 authored example(s); 26 live call site(s)._
+_33 type(s), 40 function(s)/property(ies); 62 carry KDoc at source; 3 authored example(s); 27 live call site(s)._
 <!-- api-docs:end -->

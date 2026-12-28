@@ -17,14 +17,14 @@
     <string name="screens_debts_list_total_owed_label">إجمالي المستحق</string>
     <string name="screens_debts_list_strategy_avalanche">الانهيار</string>
     <string name="screens_debts_list_strategy_snowball">كرة الثلج</string>
-    <string name="screens_debts_list_percent_paid">%1$d%% مسدَّد</string>
+    <string name="screens_debts_list_percent_paid">%1$d% مسدَّد</string>
     <string name="screens_debts_detail_back_cd">رجوع</string>
     <string name="screens_debts_detail_edit_cd">تعديل الدين</string>
     <string name="screens_debts_detail_delete_cd">حذف الدين</string>
     <string name="screens_debts_detail_payments_title">المدفوعات</string>
     <string name="screens_debts_detail_add_payment">تسجيل دفعة</string>
     <string name="screens_debts_detail_balance_remaining">الرصيد المتبقي</string>
-    <string name="screens_debts_detail_percent_paid">%1$d%% مسدَّد</string>
+    <string name="screens_debts_detail_percent_paid">%1$d% مسدَّد</string>
     <string name="screens_debts_detail_projected">السداد المتوقع %1$s</string>
     <string name="screens_debts_detail_delete_title">حذف الدين؟</string>
     <string name="screens_debts_detail_delete_message">هذا يزيل الدين وجميع مدفوعاته. لا يمكن التراجع عن ذلك.</string>

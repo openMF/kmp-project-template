@@ -17,14 +17,14 @@
     <string name="screens_debts_list_total_owed_label">Totaal verschuldigd</string>
     <string name="screens_debts_list_strategy_avalanche">Lawine</string>
     <string name="screens_debts_list_strategy_snowball">Sneeuwbal</string>
-    <string name="screens_debts_list_percent_paid">%1$d%% betaald</string>
+    <string name="screens_debts_list_percent_paid">%1$d% betaald</string>
     <string name="screens_debts_detail_back_cd">Terug</string>
     <string name="screens_debts_detail_edit_cd">Schuld bewerken</string>
     <string name="screens_debts_detail_delete_cd">Schuld verwijderen</string>
     <string name="screens_debts_detail_payments_title">Betalingen</string>
     <string name="screens_debts_detail_add_payment">Betaling vastleggen</string>
     <string name="screens_debts_detail_balance_remaining">resterend saldo</string>
-    <string name="screens_debts_detail_percent_paid">%1$d%% betaald</string>
+    <string name="screens_debts_detail_percent_paid">%1$d% betaald</string>
     <string name="screens_debts_detail_projected">Verwacht afbetaald %1$s</string>
     <string name="screens_debts_detail_delete_title">Schuld verwijderen?</string>
     <string name="screens_debts_detail_delete_message">Hiermee worden de schuld en alle betalingen verwijderd. Dit kan niet ongedaan worden gemaakt.</string>

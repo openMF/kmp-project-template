@@ -17,14 +17,14 @@
     <string name="screens_debts_list_total_owed_label">Общий долг</string>
     <string name="screens_debts_list_strategy_avalanche">Лавина</string>
     <string name="screens_debts_list_strategy_snowball">Снежный ком</string>
-    <string name="screens_debts_list_percent_paid">%1$d%% выплачено</string>
+    <string name="screens_debts_list_percent_paid">%1$d% выплачено</string>
     <string name="screens_debts_detail_back_cd">Назад</string>
     <string name="screens_debts_detail_edit_cd">Изменить долг</string>
     <string name="screens_debts_detail_delete_cd">Удалить долг</string>
     <string name="screens_debts_detail_payments_title">Платежи</string>
     <string name="screens_debts_detail_add_payment">Записать платёж</string>
     <string name="screens_debts_detail_balance_remaining">остаток долга</string>
-    <string name="screens_debts_detail_percent_paid">%1$d%% выплачено</string>
+    <string name="screens_debts_detail_percent_paid">%1$d% выплачено</string>
     <string name="screens_debts_detail_projected">Прогноз погашения %1$s</string>
     <string name="screens_debts_detail_delete_title">Удалить долг?</string>
     <string name="screens_debts_detail_delete_message">Это удалит долг и все его платежи. Отменить нельзя.</string>

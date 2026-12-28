@@ -17,14 +17,14 @@
     <string name="screens_debts_list_total_owed_label">Tổng nợ</string>
     <string name="screens_debts_list_strategy_avalanche">Thác nước</string>
     <string name="screens_debts_list_strategy_snowball">Quả cầu tuyết</string>
-    <string name="screens_debts_list_percent_paid">Đã trả %1$d%%</string>
+    <string name="screens_debts_list_percent_paid">Đã trả %1$d%</string>
     <string name="screens_debts_detail_back_cd">Quay lại</string>
     <string name="screens_debts_detail_edit_cd">Sửa khoản nợ</string>
     <string name="screens_debts_detail_delete_cd">Xóa khoản nợ</string>
     <string name="screens_debts_detail_payments_title">Thanh toán</string>
     <string name="screens_debts_detail_add_payment">Ghi thanh toán</string>
     <string name="screens_debts_detail_balance_remaining">số dư còn lại</string>
-    <string name="screens_debts_detail_percent_paid">Đã trả %1$d%%</string>
+    <string name="screens_debts_detail_percent_paid">Đã trả %1$d%</string>
     <string name="screens_debts_detail_projected">Dự kiến trả hết %1$s</string>
     <string name="screens_debts_detail_delete_title">Xóa khoản nợ?</string>
     <string name="screens_debts_detail_delete_message">Thao tác này xóa khoản nợ và tất cả thanh toán của nó. Không thể hoàn tác.</string>

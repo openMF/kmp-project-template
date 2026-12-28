@@ -17,14 +17,14 @@
     <string name="screens_debts_list_total_owed_label">欠款总额</string>
     <string name="screens_debts_list_strategy_avalanche">雪崩法</string>
     <string name="screens_debts_list_strategy_snowball">滚雪球法</string>
-    <string name="screens_debts_list_percent_paid">已还 %1$d%%</string>
+    <string name="screens_debts_list_percent_paid">已还 %1$d%</string>
     <string name="screens_debts_detail_back_cd">返回</string>
     <string name="screens_debts_detail_edit_cd">编辑债务</string>
     <string name="screens_debts_detail_delete_cd">删除债务</string>
     <string name="screens_debts_detail_payments_title">还款</string>
     <string name="screens_debts_detail_add_payment">记录还款</string>
     <string name="screens_debts_detail_balance_remaining">剩余余额</string>
-    <string name="screens_debts_detail_percent_paid">已还 %1$d%%</string>
+    <string name="screens_debts_detail_percent_paid">已还 %1$d%</string>
     <string name="screens_debts_detail_projected">预计还清 %1$s</string>
     <string name="screens_debts_detail_delete_title">删除债务？</string>
     <string name="screens_debts_detail_delete_message">这将删除该债务及其所有还款记录。此操作无法撤销。</string>

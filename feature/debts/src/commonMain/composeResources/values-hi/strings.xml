@@ -17,14 +17,14 @@
     <string name="screens_debts_list_total_owed_label">कुल बकाया</string>
     <string name="screens_debts_list_strategy_avalanche">एवलांश</string>
     <string name="screens_debts_list_strategy_snowball">स्नोबॉल</string>
-    <string name="screens_debts_list_percent_paid">%1$d%% चुकाया</string>
+    <string name="screens_debts_list_percent_paid">%1$d% चुकाया</string>
     <string name="screens_debts_detail_back_cd">वापस</string>
     <string name="screens_debts_detail_edit_cd">कर्ज़ संपादित करें</string>
     <string name="screens_debts_detail_delete_cd">कर्ज़ हटाएँ</string>
     <string name="screens_debts_detail_payments_title">भुगतान</string>
     <string name="screens_debts_detail_add_payment">भुगतान दर्ज करें</string>
     <string name="screens_debts_detail_balance_remaining">शेष बकाया</string>
-    <string name="screens_debts_detail_percent_paid">%1$d%% चुकाया</string>
+    <string name="screens_debts_detail_percent_paid">%1$d% चुकाया</string>
     <string name="screens_debts_detail_projected">अनुमानित भुगतान %1$s</string>
     <string name="screens_debts_detail_delete_title">कर्ज़ हटाएँ?</string>
     <string name="screens_debts_detail_delete_message">इससे कर्ज़ और उसके सभी भुगतान हट जाते हैं. इसे पूर्ववत नहीं किया जा सकता.</string>

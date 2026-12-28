@@ -767,16 +767,16 @@ val SecurityModule = module
 ```
 Zero-config security Koin module. Auto-detects build type via platform-specific `kpt.core.base.security.isReleaseBuild` and registers all security components with sensible defaults.
 
-<details><summary>Used in the template — <code>core-base/security/src/androidMain/kotlin/kpt/core/base/security/di/SecurityModule.android.kt:24</code></summary>
+<details><summary>Used in the template — <code>feature/security/src/commonMain/kotlin/kpt/feature/security/di/SecurityModule.kt:24</code></summary>
 
 ```kotlin
-
-/** `platformSecurityModule` on Android. */
-actual val platformSecurityModule: Module = module {
-    single { SecureKeyProvider() }
-    single<WipeTarget>(named("wipe.field-key")) {
-        val keys = get<SecureKeyProvider>()
-        WipeTarget("field encryption key") {
+ * `VaultRepository` binding is provided by `core/data`. VMs stay factory-bound.
+ */
+val SecurityModule = module {
+    viewModel { SecurityHomeViewModel(vaultRepository = get()) }
+    viewModel { DocumentVaultViewModel(vaultRepository = get()) }
+    viewModel { AddDocumentViewModel(vaultRepository = get()) }
+}
 ```
 
 </details>

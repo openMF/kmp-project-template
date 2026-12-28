@@ -1,7 +1,7 @@
 # `feature/applock/`
 
 > Part of [`feature/`](../feature.md)  
-> **Measured:** 37 tracked files — 18× `.kt`, 17× `.png`, 1× `.kts`, 1× `.xml`
+> **Measured:** 56 tracked files — 20× `.xml`, 18× `.kt`, 17× `.png`, 1× `.kts`
 
 **18 Kotlin files** — 1 screen(s), 1 ViewModel(s).
 

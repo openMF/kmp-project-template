@@ -17,14 +17,14 @@
     <string name="screens_debts_list_total_owed_label">負債総額</string>
     <string name="screens_debts_list_strategy_avalanche">アバランチ</string>
     <string name="screens_debts_list_strategy_snowball">スノーボール</string>
-    <string name="screens_debts_list_percent_paid">%1$d%% 返済済み</string>
+    <string name="screens_debts_list_percent_paid">%1$d% 返済済み</string>
     <string name="screens_debts_detail_back_cd">戻る</string>
     <string name="screens_debts_detail_edit_cd">負債を編集</string>
     <string name="screens_debts_detail_delete_cd">負債を削除</string>
     <string name="screens_debts_detail_payments_title">支払い</string>
     <string name="screens_debts_detail_add_payment">支払いを記録</string>
     <string name="screens_debts_detail_balance_remaining">残高</string>
-    <string name="screens_debts_detail_percent_paid">%1$d%% 返済済み</string>
+    <string name="screens_debts_detail_percent_paid">%1$d% 返済済み</string>
     <string name="screens_debts_detail_projected">完済予定 %1$s</string>
     <string name="screens_debts_detail_delete_title">負債を削除しますか？</string>
     <string name="screens_debts_detail_delete_message">負債とすべての支払いが削除されます。元に戻すことはできません。</string>

@@ -102,10 +102,38 @@ data class BarDatum(
 ```
 One bar of `KptBarChart`. `value` is unitless — the chart normalizes each bar to a fraction of the running max.
 
+<details><summary>Used in the template — <code>feature/insights/src/commonMain/kotlin/kpt/feature/insights/ui/CashflowTrendScreen.kt:112</code></summary>
+
+```kotlin
+                val negative = MaterialTheme.colorScheme.error
+                val bars = series.months.map { month ->
+                    BarDatum(
+                        label = shortMonth(month.yearMonth),
+                        value = abs(month.net).toFloat(),
+                        color = if (month.net >= 0.0) positive else negative,
+                    )
+```
+
+</details>
+
 ```kotlin
 fun KptBarChart(
 ```
 Vertical bar chart with rounded tops and optional axis labels. Practical input cap: ~24 bars (2 years monthly). For longer series, caller decimates or buckets. Empty input → renders nothing.
+
+<details><summary>Used in the template — <code>feature/insights/src/commonMain/kotlin/kpt/feature/insights/ui/CashflowTrendScreen.kt:127</code></summary>
+
+```kotlin
+                    item(key = "chart") {
+                        HeroCard {
+                            KptBarChart(data = bars, modifier = Modifier.fillMaxWidth().height(180.dp))
+                        }
+                    }
+                    items(items = series.months, key = { it.yearMonth }) { month ->
+                        MonthRow(
+```
+
+</details>
 
 ### `core/designsystem/src/commonMain/kotlin/kpt/core/designsystem/chart/KptCandlestick.kt`
 
@@ -140,10 +168,38 @@ data class DonutSlice(
 ```
 One slice of `KptDonutChart`. `value` is unitless — the chart normalizes each slice to a fraction of the sum.
 
+<details><summary>Used in the template — <code>feature/insights/src/commonMain/kotlin/kpt/feature/insights/ui/SpendingByCategoryScreen.kt:138</code></summary>
+
+```kotlin
+        ) {
+            KptDonutChart(
+                slices = categories.map { DonutSlice(label = categoryLabel(it.category), value = it.amount.toFloat()) },
+                modifier = Modifier.height(180.dp),
+            )
+            Text(
+                text = stringResource(Res.string.screens_insights_category_total_label),
+```
+
+</details>
+
 ```kotlin
 fun KptDonutChart(
 ```
 Canvas-based donut chart. Renders concentric arcs around a hollow center, optionally hosting a centered Composable (e.g. summary number). Practical input cap: any size (rendering cost is per-slice, fixed).
+
+<details><summary>Used in the template — <code>feature/insights/src/commonMain/kotlin/kpt/feature/insights/ui/SpendingByCategoryScreen.kt:137</code></summary>
+
+```kotlin
+            verticalArrangement = Arrangement.spacedBy(sp.sm),
+        ) {
+            KptDonutChart(
+                slices = categories.map { DonutSlice(label = categoryLabel(it.category), value = it.amount.toFloat()) },
+                modifier = Modifier.height(180.dp),
+            )
+            Text(
+```
+
+</details>
 
 ### `core/designsystem/src/commonMain/kotlin/kpt/core/designsystem/chart/KptSparkline.kt`
 
@@ -152,16 +208,16 @@ fun KptSparkline(
 ```
 Minimal Canvas-based sparkline — a one-pass connected polyline whose y-axis is normalized to the series's own `[min, max]` range. No external chart dependency.
 
-<details><summary>Used in the template — <code>feature/rates/src/commonMain/kotlin/kpt/feature/rates/ui/InterestRatesScreen.kt:251</code></summary>
+<details><summary>Used in the template — <code>feature/insights/src/commonMain/kotlin/kpt/feature/insights/ui/InsightsOverviewScreen.kt:249</code></summary>
 
 ```kotlin
-        }
-
-        KptSparkline(
-            values = series.observations.map { it.value },
-            modifier = Modifier.weight(1f).fillMaxSize(),
-        )
-    }
+                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+            )
+            KptSparkline(
+                values = values,
+                modifier = Modifier.fillMaxWidth().height(64.dp),
+                markerAtEnd = true,
+            )
 ```
 
 </details>
@@ -194,16 +250,16 @@ fun MoneyText(
 ```
 Currency text that picks its color from `MaterialTheme.finance` based on the amount's sign (or a forced `MoneyTone`). Use everywhere a monetary value is rendered so the app has a single visual grammar for money.
 
-<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:391</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonMain/kotlin/kpt/feature/accounts/ui/AccountDetailScreen.kt:261</code></summary>
 
 ```kotlin
-                overflow = TextOverflow.Ellipsis,
-            )
-            MoneyText(
-                text = formatCurrency(bill.amount),
-                tone = MoneyTone.Negative,
-                style = MaterialTheme.typography.titleMedium,
-            )
+            ) {
+                Text(text = formatSnapshotDate(snapshot.recordedAtMs), style = MaterialTheme.typography.bodyMedium)
+                MoneyText(
+                    text = formatMoney(snapshot.amount),
+                    tone = MoneyTone.Neutral,
+                    style = MaterialTheme.typography.bodyMedium,
+                )
 ```
 
 </details>
@@ -215,16 +271,16 @@ enum class MoneyTone
 ```
 Money tone — how a monetary amount should be colored regardless of the raw value's sign.
 
-<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:393</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonMain/kotlin/kpt/feature/accounts/ui/AccountDetailScreen.kt:263</code></summary>
 
 ```kotlin
-            MoneyText(
-                text = formatCurrency(bill.amount),
-                tone = MoneyTone.Negative,
-                style = MaterialTheme.typography.titleMedium,
-            )
-        }
-        Spacer(Modifier.height(sp.sm))
+                MoneyText(
+                    text = formatMoney(snapshot.amount),
+                    tone = MoneyTone.Neutral,
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 ```
 
 </details>
@@ -236,7 +292,7 @@ fun RateBadge(delta: String, direction: RateDirection, modifier: Modifier = Modi
 ```
 Compact rate-change indicator — directional icon + percentage / delta text, both colored from `MaterialTheme.finance` (rateUp / rateDown / rateFlat). Renders inside a tinted container so it reads as a single visual unit.
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:772</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:1036</code></summary>
 
 ```kotlin
         )
@@ -257,7 +313,7 @@ enum class RateDirection
 ```
 Direction of a rate / price / metric change relative to the prior period.
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:615</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:879</code></summary>
 
 ```kotlin
                         rates.fedFundsPercent.formatDecimal(2),
@@ -278,16 +334,16 @@ fun SectionHeader(
 ```
 Section header — title (+ optional supporting text) + optional trailing action button. Use to break dashboards into scannable groups (Loans, Bills, Rates, Currencies).
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:214</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonMain/kotlin/kpt/feature/accounts/ui/AccountsListScreen.kt:134</code></summary>
 
 ```kotlin
-
-        // ── Quick stats grid (Bills + Rates) ─────────────────────────────
-        SectionHeader(title = stringResource(Res.string.screens_home_section_this_week))
-
-        BillsQuickCard(
-            state = bills,
-            onSeeAll = onNavigateToBills,
+                }
+                item(key = "section") {
+                    SectionHeader(count = ui.accounts.size)
+                }
+                items(items = ui.accounts, key = { it.id }) { account ->
+                    AccountRowCard(
+                        account = account,
 ```
 
 </details>
@@ -299,16 +355,16 @@ fun StatusChip(text: String, intent: StatusChipIntent, modifier: Modifier = Modi
 ```
 Compact colored pill used to convey state at a glance — bill status, loan stage, rate direction, sync state. Stays one line; no icons (use `UrgencyDot` when you want a leading accent).
 
-<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:405</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonMain/kotlin/kpt/feature/accounts/ui/AccountDetailScreen.kt:218</code></summary>
 
 ```kotlin
-            horizontalArrangement = Arrangement.spacedBy(sp.sm),
-        ) {
-            StatusChip(text = shortDueLabel(diff), intent = statusIntentFor(diff))
-            StatusChip(
-                text = bill.category.name.lowercase().replaceFirstChar { it.uppercase() },
-                intent = StatusChipIntent.Neutral,
-            )
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                        StatusChip(text = accountKindLabel(account.kind), intent = StatusChipIntent.Info)
+                    }
+                    Text(
+                        text = formatMoney(account.currentBalance),
+                        style = MaterialTheme.typography.headlineLarge.copy(fontWeight = FontWeight.Bold),
 ```
 
 </details>
@@ -320,16 +376,16 @@ enum class StatusChipIntent
 ```
 Semantic intent of a `StatusChip`. Maps to a (container, content) color pair derived from the active Material color scheme + finance palette.
 
-<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:408</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonMain/kotlin/kpt/feature/accounts/ui/AccountDetailScreen.kt:218</code></summary>
 
 ```kotlin
-            StatusChip(
-                text = bill.category.name.lowercase().replaceFirstChar { it.uppercase() },
-                intent = StatusChipIntent.Neutral,
-            )
-        }
-        if (!bill.enabled) {
-            Spacer(Modifier.height(sp.xs))
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                        StatusChip(text = accountKindLabel(account.kind), intent = StatusChipIntent.Info)
+                    }
+                    Text(
+                        text = formatMoney(account.currentBalance),
+                        style = MaterialTheme.typography.headlineLarge.copy(fontWeight = FontWeight.Bold),
 ```
 
 </details>
@@ -1006,16 +1062,16 @@ fun KptTheme(
 ```
 The main theme composable for the application. This composable uses KptMaterialTheme under the hood to provide seamless integration between KptTheme design tokens and Material3 theming system.
 
-<details><summary>Used in the template — <code>feature/alerts/src/commonMain/kotlin/kpt/feature/alerts/ui/AlertCreateScreenPreview.kt:39</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonMain/kotlin/kpt/feature/accounts/ui/AccountsListScreenPreview.kt:67</code></summary>
 
 ```kotlin
-    hasResumableDraft: Boolean = false,
-) {
+@Composable
+internal fun NetWorthHeroPreview() {
     KptTheme {
-        AlertCreateScreenContent(
-            form = form,
-            screenState = ScreenState.Content(previewAlert()),
-            submitState = submitState,
+        NetWorthHero(
+            ui = previewUiState(previewAccounts()),
+            trend = listOf(4_200.0, 4_800.0, 5_500.0, 6_000.0, 6_458.25),
+        )
 ```
 
 </details>
@@ -1096,5 +1152,5 @@ Click handling with the app's ripple and accessibility semantics already attache
 
 ---
 
-_12 type(s), 124 function(s)/property(ies); 135 carry KDoc at source; 1 authored example(s); 27 live call site(s)._
+_12 type(s), 124 function(s)/property(ies); 135 carry KDoc at source; 1 authored example(s); 31 live call site(s)._
 <!-- api-docs:end -->

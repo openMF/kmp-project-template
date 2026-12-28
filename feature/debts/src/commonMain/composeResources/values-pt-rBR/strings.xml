@@ -17,14 +17,14 @@
     <string name="screens_debts_list_total_owed_label">Total devido</string>
     <string name="screens_debts_list_strategy_avalanche">Avalanche</string>
     <string name="screens_debts_list_strategy_snowball">Bola de neve</string>
-    <string name="screens_debts_list_percent_paid">%1$d%% pago</string>
+    <string name="screens_debts_list_percent_paid">%1$d% pago</string>
     <string name="screens_debts_detail_back_cd">Voltar</string>
     <string name="screens_debts_detail_edit_cd">Editar dívida</string>
     <string name="screens_debts_detail_delete_cd">Excluir dívida</string>
     <string name="screens_debts_detail_payments_title">Pagamentos</string>
     <string name="screens_debts_detail_add_payment">Registrar pagamento</string>
     <string name="screens_debts_detail_balance_remaining">saldo restante</string>
-    <string name="screens_debts_detail_percent_paid">%1$d%% pago</string>
+    <string name="screens_debts_detail_percent_paid">%1$d% pago</string>
     <string name="screens_debts_detail_projected">Quitação prevista %1$s</string>
     <string name="screens_debts_detail_delete_title">Excluir dívida?</string>
     <string name="screens_debts_detail_delete_message">Isso remove a dívida e todos os seus pagamentos. Não pode ser desfeito.</string>

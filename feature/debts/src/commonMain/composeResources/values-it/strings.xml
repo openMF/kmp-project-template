@@ -17,14 +17,14 @@
     <string name="screens_debts_list_total_owed_label">Totale dovuto</string>
     <string name="screens_debts_list_strategy_avalanche">Valanga</string>
     <string name="screens_debts_list_strategy_snowball">Palla di neve</string>
-    <string name="screens_debts_list_percent_paid">%1$d%% pagato</string>
+    <string name="screens_debts_list_percent_paid">%1$d% pagato</string>
     <string name="screens_debts_detail_back_cd">Indietro</string>
     <string name="screens_debts_detail_edit_cd">Modifica debito</string>
     <string name="screens_debts_detail_delete_cd">Elimina debito</string>
     <string name="screens_debts_detail_payments_title">Pagamenti</string>
     <string name="screens_debts_detail_add_payment">Registra pagamento</string>
     <string name="screens_debts_detail_balance_remaining">saldo residuo</string>
-    <string name="screens_debts_detail_percent_paid">%1$d%% pagato</string>
+    <string name="screens_debts_detail_percent_paid">%1$d% pagato</string>
     <string name="screens_debts_detail_projected">Estinzione prevista %1$s</string>
     <string name="screens_debts_detail_delete_title">Eliminare il debito?</string>
     <string name="screens_debts_detail_delete_message">Questa azione rimuove il debito e tutti i suoi pagamenti. Non può essere annullata.</string>

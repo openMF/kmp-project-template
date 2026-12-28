@@ -21,7 +21,7 @@
     <string name="screens_debts_list_strategy_avalanche">Avalanche</string>
     <string name="screens_debts_list_strategy_snowball">Snowball</string>
     <!-- %1$d = percent paid off. -->
-    <string name="screens_debts_list_percent_paid">%1$d%% paid</string>
+    <string name="screens_debts_list_percent_paid">%1$d% paid</string>
 
     <!-- Debt detail. -->
     <string name="screens_debts_detail_back_cd">Back</string>
@@ -31,7 +31,7 @@
     <string name="screens_debts_detail_add_payment">Log payment</string>
     <string name="screens_debts_detail_balance_remaining">balance remaining</string>
     <!-- %1$d = percent paid off. -->
-    <string name="screens_debts_detail_percent_paid">%1$d%% paid</string>
+    <string name="screens_debts_detail_percent_paid">%1$d% paid</string>
     <!-- %1$s = projected payoff month, e.g. "Mar 2029". -->
     <string name="screens_debts_detail_projected">Projected payoff %1$s</string>
     <string name="screens_debts_detail_delete_title">Delete debt?</string>

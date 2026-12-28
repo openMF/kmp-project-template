@@ -17,14 +17,14 @@
     <string name="screens_debts_list_total_owed_label">Total utang</string>
     <string name="screens_debts_list_strategy_avalanche">Longsoran</string>
     <string name="screens_debts_list_strategy_snowball">Bola salju</string>
-    <string name="screens_debts_list_percent_paid">%1$d%% lunas</string>
+    <string name="screens_debts_list_percent_paid">%1$d% lunas</string>
     <string name="screens_debts_detail_back_cd">Kembali</string>
     <string name="screens_debts_detail_edit_cd">Edit utang</string>
     <string name="screens_debts_detail_delete_cd">Hapus utang</string>
     <string name="screens_debts_detail_payments_title">Pembayaran</string>
     <string name="screens_debts_detail_add_payment">Catat pembayaran</string>
     <string name="screens_debts_detail_balance_remaining">sisa saldo</string>
-    <string name="screens_debts_detail_percent_paid">%1$d%% lunas</string>
+    <string name="screens_debts_detail_percent_paid">%1$d% lunas</string>
     <string name="screens_debts_detail_projected">Perkiraan pelunasan %1$s</string>
     <string name="screens_debts_detail_delete_title">Hapus utang?</string>
     <string name="screens_debts_detail_delete_message">Ini menghapus utang dan semua pembayarannya. Tindakan ini tidak dapat dibatalkan.</string>

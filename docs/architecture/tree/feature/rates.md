@@ -29,10 +29,10 @@ The point is the **4-way fan-in**: one slow or failing series must not blank the
 series means extending `RateSeriesCatalog.kt`; no client change is needed, which is the seam a fork
 exercises when it points the feature at its own data.
 
-<!-- api-docs:begin module=feature/rates sha=8cb113f5d4a1ce16bda79960f270871ea56630a1 -->
+<!-- api-docs:begin module=feature/rates sha=2edcc0d51c55408e385ad19ece9e58eea75fa658 -->
 ## API reference
 
-_Generated from `feature/rates` at tree `8cb113f5d4a1` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/rates` at tree `2edcc0d51c55` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published
@@ -135,16 +135,16 @@ object TestTags
 ```
 Append-only test-tag registry for the interest-rates feature. Consumed by: - Compose UI tests in `feature/rates/src/commonTest/` (`InterestRatesScreenUiTest`, `InterestRateDetailScreenUiTest`).
 
-<details><summary>Used in the template — <code>feature/add-to-watchlist/src/commonMain/kotlin/kpt/feature/addtowatchlist/ui/AddToWatchlistStar.kt:51</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonMain/kotlin/kpt/feature/accounts/ui/AccountDetailScreen.kt:102</code></summary>
 
 ```kotlin
-    IconButton(
-        onClick = viewModel::onToggle,
-        modifier = modifier.testTag(TestTags.AddToWatchlist.STAR_PREFIX + coinId),
-    ) {
-        Icon(
-            imageVector = if (isTracked) Icons.Filled.Star else Icons.Outlined.StarBorder,
-            contentDescription = stringResource(
+
+    Scaffold(
+        modifier = modifier.testTag(TestTags.AccountDetail.SCAFFOLD),
+        topBar = {
+            AccountDetailTopBar(
+                accountId = accountId,
+                stream = viewModel,
 ```
 
 </details>

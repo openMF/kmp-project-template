@@ -17,14 +17,14 @@
     <string name="screens_debts_list_total_owed_label">Загальний борг</string>
     <string name="screens_debts_list_strategy_avalanche">Лавина</string>
     <string name="screens_debts_list_strategy_snowball">Снігова куля</string>
-    <string name="screens_debts_list_percent_paid">%1$d%% сплачено</string>
+    <string name="screens_debts_list_percent_paid">%1$d% сплачено</string>
     <string name="screens_debts_detail_back_cd">Назад</string>
     <string name="screens_debts_detail_edit_cd">Редагувати борг</string>
     <string name="screens_debts_detail_delete_cd">Видалити борг</string>
     <string name="screens_debts_detail_payments_title">Платежі</string>
     <string name="screens_debts_detail_add_payment">Записати платіж</string>
     <string name="screens_debts_detail_balance_remaining">залишок боргу</string>
-    <string name="screens_debts_detail_percent_paid">%1$d%% сплачено</string>
+    <string name="screens_debts_detail_percent_paid">%1$d% сплачено</string>
     <string name="screens_debts_detail_projected">Прогноз погашення %1$s</string>
     <string name="screens_debts_detail_delete_title">Видалити борг?</string>
     <string name="screens_debts_detail_delete_message">Це видалить борг і всі його платежі. Скасувати неможливо.</string>

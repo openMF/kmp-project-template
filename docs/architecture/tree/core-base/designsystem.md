@@ -2,7 +2,7 @@
 
 > **Layer:** core-base — framework-shared; generators CONSUME, never write
 > **Corpus surface:** `CORE_BASE_DESIGNSYSTEM.md`
-> **Measured:** 46 Kotlin files, 9 test files
+> **Measured:** 47 Kotlin files, 10 test files
 
 **Defines annotations:** `@ComponentDsl`, `@TopAppBarDsl`
 
@@ -41,10 +41,10 @@ Every screen is designed for three window widths — the Material window size cl
   `AdaptivePreview(WindowWidth.Expanded)`; the device-free render tier captures each as a golden. In a
   UI test, `AdaptivePreview(width)` plus `assertWidthIsEqualTo` pins the width a screen gives its content.
 
-<!-- api-docs:begin module=core-base/designsystem sha=73b041cc111f33cb7db47aab53298c5b25669483 -->
+<!-- api-docs:begin module=core-base/designsystem sha=a1e4cc6b4463060fbca5cb1e12b4ff11bbcc408b -->
 ## API reference
 
-_Generated from `core-base/designsystem` at tree `73b041cc111f` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/designsystem` at tree `a1e4cc6b4463` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is
@@ -167,16 +167,16 @@ KptTheme {
 
 </details>
 
-<details><summary>Used in the template — <code>feature/alerts/src/commonMain/kotlin/kpt/feature/alerts/ui/AlertCreateScreenPreview.kt:39</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonMain/kotlin/kpt/feature/accounts/ui/AccountsListScreenPreview.kt:67</code></summary>
 
 ```kotlin
-    hasResumableDraft: Boolean = false,
-) {
+@Composable
+internal fun NetWorthHeroPreview() {
     KptTheme {
-        AlertCreateScreenContent(
-            form = form,
-            screenState = ScreenState.Content(previewAlert()),
-            submitState = submitState,
+        NetWorthHero(
+            ui = previewUiState(previewAccounts()),
+            trend = listOf(4_200.0, 4_800.0, 5_500.0, 6_000.0, 6_458.25),
+        )
 ```
 
 </details>
@@ -439,16 +439,16 @@ fun AppCard(
 ```
 Material 3 elevated card for grouping related content (loan rows, form sections, dashboard tiles).
 
-<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/AddOrEditBillReminderScreen.kt:281</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonMain/kotlin/kpt/feature/accounts/ui/AccountDetailScreen.kt:229</code></summary>
 
 ```kotlin
-) {
-    val sp = MaterialTheme.spacing
-    AppCard {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(sp.md),
+        if (snapshots.size >= 2) {
+            item(key = "trend") {
+                AppCard(containerColor = MaterialTheme.colorScheme.surface) {
+                    Column(verticalArrangement = Arrangement.spacedBy(sp.sm)) {
+                        Text(
+                            text = stringResource(Res.string.screens_accounts_detail_trend_label),
+                            style = MaterialTheme.typography.labelLarge,
 ```
 
 </details>
@@ -505,16 +505,16 @@ fun HeroCard(
 ```
 Hero card — the dashboard's first impression.
 
-<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/BillRemindersListScreen.kt:333</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonMain/kotlin/kpt/feature/accounts/ui/AccountDetailScreen.kt:211</code></summary>
 
 ```kotlin
-internal fun UpcomingSummaryHero(totalAmount: Double, upcomingCount: Int) {
-    Box(modifier = Modifier.testTag(TestTags.BillsList.SUMMARY_HERO)) {
-        HeroCard {
-            key(totalAmount) {
-                BounceAnimation(targetValue = HERO_BOUNCE_SCALE, durationMillis = HERO_BOUNCE_MILLIS) { scale ->
-                    AmountDisplay(
-                        amountText = formatCurrency(totalAmount),
+    ) {
+        item(key = "balance") {
+            HeroCard {
+                Column(verticalArrangement = Arrangement.spacedBy(sp.xs)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(sp.sm)) {
+                        Text(
+                            text = stringResource(Res.string.screens_accounts_detail_balance_label),
 ```
 
 </details>
@@ -2231,16 +2231,16 @@ object KptTheme
 ```
 Composition-local accessor for the active design language — `KptTheme.colors`, `.typography`, `.shapes`, `.spacing`, `.elevation`. The read side of the theme; `kptTheme` is the write side.
 
-<details><summary>Used in the template — <code>feature/alerts/src/commonMain/kotlin/kpt/feature/alerts/ui/AlertCreateScreenPreview.kt:39</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonMain/kotlin/kpt/feature/accounts/ui/AccountsListScreenPreview.kt:67</code></summary>
 
 ```kotlin
-    hasResumableDraft: Boolean = false,
-) {
+@Composable
+internal fun NetWorthHeroPreview() {
     KptTheme {
-        AlertCreateScreenContent(
-            form = form,
-            screenState = ScreenState.Content(previewAlert()),
-            submitState = submitState,
+        NetWorthHero(
+            ui = previewUiState(previewAccounts()),
+            trend = listOf(4_200.0, 4_800.0, 5_500.0, 6_000.0, 6_458.25),
+        )
 ```
 
 </details>

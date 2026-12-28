@@ -1,25 +1,34 @@
 # `feature/`
 
 > **Kind:** Kotlin Multiplatform module group  
-> **Measured:** 753 tracked files — 364× `.xml`, 297× `.kt`, 50× `.png`, 19× `.kts`, 16× `.md`
+> **Measured:** 1139 tracked files — 563× `.xml`, 475× `.kt`, 50× `.png`, 28× `.kts`, 16× `.md`
 
 ## Shape
 
 | Path | Files |
 |---|---:|
 | `feature/settings/` | 85 |
+| `feature/applock/` | 56 |
 | `feature/loans/` | 50 |
 | `feature/calculators/` | 49 |
+| `feature/transactions/` | 45 |
 | `feature/bills/` | 44 |
 | `feature/macro/` | 44 |
+| `feature/debts/` | 42 |
+| `feature/goals/` | 42 |
+| `feature/subscriptions/` | 42 |
+| `feature/accounts/` | 41 |
 | `feature/onboarding/` | 41 |
+| `feature/investments/` | 40 |
 | `feature/rates/` | 40 |
-| `feature/applock/` | 37 |
+| `feature/household/` | 39 |
+| `feature/insights/` | 39 |
 | `feature/currency-rates/` | 37 |
+| `feature/home/` | 37 |
 | `feature/alerts/` | 36 |
 | `feature/crypto/` | 36 |
-| `feature/home/` | 36 |
 | `feature/profile/` | 36 |
+| `feature/security/` | 36 |
 | `feature/amortization/` | 31 |
 | `feature/emi-calculator/` | 31 |
 | `feature/showcase/` | 31 |
@@ -32,6 +41,7 @@
 
 | | |
 |---|---|
+| `feature:accounts` | 20 Kotlin files — [guide](feature/accounts.md) |
 | `feature:add-to-watchlist` | 5 Kotlin files — [guide](feature/add-to-watchlist.md) |
 | `feature:alerts` | 14 Kotlin files — [guide](feature/alerts.md) |
 | `feature:amortization` | 9 Kotlin files — [guide](feature/amortization.md) |
@@ -41,39 +51,52 @@
 | `feature:cloudtodo` | 9 Kotlin files — [guide](feature/cloudtodo.md) |
 | `feature:crypto` | 14 Kotlin files — [guide](feature/crypto.md) |
 | `feature:currency-rates` | 15 Kotlin files — [guide](feature/currency-rates.md) |
+| `feature:debts` | 21 Kotlin files — [guide](feature/debts.md) |
 | `feature:emi-calculator` | 9 Kotlin files — [guide](feature/emi-calculator.md) |
-| `feature:home` | 11 Kotlin files — [guide](feature/home.md) |
+| `feature:goals` | 21 Kotlin files — [guide](feature/goals.md) |
+| `feature:home` | 12 Kotlin files — [guide](feature/home.md) |
+| `feature:household` | 18 Kotlin files — [guide](feature/household.md) |
+| `feature:insights` | 18 Kotlin files — [guide](feature/insights.md) |
+| `feature:investments` | 19 Kotlin files — [guide](feature/investments.md) |
 | `feature:loans` | 28 Kotlin files — [guide](feature/loans.md) |
 | `feature:macro` | 22 Kotlin files — [guide](feature/macro.md) |
 | `feature:onboarding` | 9 Kotlin files — [guide](feature/onboarding.md) |
 | `feature:profile` | 11 Kotlin files — [guide](feature/profile.md) |
 | `feature:rates` | 18 Kotlin files — [guide](feature/rates.md) |
+| `feature:security` | 15 Kotlin files — [guide](feature/security.md) |
 | `feature:settings` | 38 Kotlin files — [guide](feature/settings.md) |
-| `feature:showcase` | 9 Kotlin files — [guide](feature/showcase.md) |
-| `feature:watchlist` | 9 Kotlin files — [guide](feature/watchlist.md) |
 
 ## Subsections
 
 | Unit | Files | Page |
 |---|---:|---|
+| `feature/accounts/` | 41 | [accounts](feature/accounts.md) |
 | `feature/add-to-watchlist/` | 27 | [add-to-watchlist](feature/add-to-watchlist.md) |
 | `feature/alerts/` | 36 | [alerts](feature/alerts.md) |
 | `feature/amortization/` | 31 | [amortization](feature/amortization.md) |
-| `feature/applock/` | 37 | [applock](feature/applock.md) |
+| `feature/applock/` | 56 | [applock](feature/applock.md) |
 | `feature/bills/` | 44 | [bills](feature/bills.md) |
 | `feature/calculators/` | 49 | [calculators](feature/calculators.md) |
 | `feature/cloudtodo/` | 30 | [cloudtodo](feature/cloudtodo.md) |
 | `feature/crypto/` | 36 | [crypto](feature/crypto.md) |
 | `feature/currency-rates/` | 37 | [currency-rates](feature/currency-rates.md) |
+| `feature/debts/` | 42 | [debts](feature/debts.md) |
 | `feature/emi-calculator/` | 31 | [emi-calculator](feature/emi-calculator.md) |
-| `feature/home/` | 36 | [home](feature/home.md) |
+| `feature/goals/` | 42 | [goals](feature/goals.md) |
+| `feature/home/` | 37 | [home](feature/home.md) |
+| `feature/household/` | 39 | [household](feature/household.md) |
+| `feature/insights/` | 39 | [insights](feature/insights.md) |
+| `feature/investments/` | 40 | [investments](feature/investments.md) |
 | `feature/loans/` | 50 | [loans](feature/loans.md) |
 | `feature/macro/` | 44 | [macro](feature/macro.md) |
 | `feature/onboarding/` | 41 | [onboarding](feature/onboarding.md) |
 | `feature/profile/` | 36 | [profile](feature/profile.md) |
 | `feature/rates/` | 40 | [rates](feature/rates.md) |
+| `feature/security/` | 36 | [security](feature/security.md) |
 | `feature/settings/` | 85 | [settings](feature/settings.md) |
 | `feature/showcase/` | 31 | [showcase](feature/showcase.md) |
+| `feature/subscriptions/` | 42 | [subscriptions](feature/subscriptions.md) |
+| `feature/transactions/` | 45 | [transactions](feature/transactions.md) |
 | `feature/watchlist/` | 31 | [watchlist](feature/watchlist.md) |
 
 ## Docs in the tree

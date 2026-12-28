@@ -194,16 +194,15 @@ IndependentCardLayout(states = cards, onRetry = vm::onRetryCard) { i, content ->
 
 </details>
 
-<details><summary>Used in the template — <code>feature/add-to-watchlist/src/commonTest/kotlin/kpt/feature/addtowatchlist/ui/AddToWatchlistViewModelTest.kt:108</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonTest/kotlin/kpt/feature/accounts/ui/FakeAccountRepository.kt:68</code></summary>
 
 ```kotlin
-    val removeCalls = mutableListOf<String>()
+        )
 
-    override fun contains(coinId: String): Flow<Boolean> = tracked.map { coinId in it }
+    override fun netWorth(): Flow<Double> = accounts.map { rows -> rows.sumOf { it.netWorthContribution } }
 
-    override suspend fun add(coinId: String) {
-        addCalls += coinId
-        tracked.update { it + coinId }
+    override fun totalAssets(): Flow<Double> =
+        accounts.map { rows -> rows.filterNot { it.isLiability }.sumOf { it.currentBalance } }
 ```
 
 </details>
@@ -213,14 +212,16 @@ fun List<ScreenState<*>>.toDashboardProgressState(): DashboardProgressState =
 ```
 Pure conversion from a list of per-card states to a single `DashboardProgressState`. Exposed so tests + non-Flow call sites can re-use the aggregation contract.
 
-<details><summary>Used in the template — <code>feature/add-to-watchlist/src/commonTest/kotlin/kpt/feature/addtowatchlist/ui/AddToWatchlistViewModelTest.kt:120</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonMain/kotlin/kpt/feature/accounts/ui/AccountDetailScreen.kt:199</code></summary>
 
 ```kotlin
-    }
-
-    override fun watchlistStream(scope: CoroutineScope): ScreenDataStream<List<WatchlistItem>> =
-        error("watchlistStream is the read-side feature's concern; not used by AddToWatchlistViewModel")
-}
+private fun AccountDetailContent(
+    account: Account,
+    snapshots: List<BalanceSnapshot>,
+    onUpdateBalanceClick: () -> Unit,
+) {
+    val sp = MaterialTheme.spacing
+    LazyColumn(
 ```
 
 </details>
@@ -232,16 +233,16 @@ fun DashboardProgressBar(
 ```
 Top-of-dashboard **freshness** strip: shows *when* the data was last loaded — "Updated 5m ago" — NOT a "2 of 4 loaded" count.
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:198</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:229</code></summary>
 
 ```kotlin
         // It shows a subtle "Loading…" bar until the first card has data and hides once
         // there is nothing to surface — the per-card independence + retry below is untouched.
         DashboardProgressBar(
             state = listOf(
+                netWorth,
                 loans,
                 bills,
-                rates,
 ```
 
 </details>
@@ -253,7 +254,7 @@ data class DashboardProgressState(
 ```
 Aggregate progress snapshot for a multi-card dashboard.
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:204</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:236</code></summary>
 
 ```kotlin
                 rates,
@@ -261,8 +262,8 @@ Aggregate progress snapshot for a multi-card dashboard.
             ).toDashboardProgressState(),
         )
 
-        // ── Hero: at-a-glance financial snapshot ─────────────────────────
-        HeroSnapshot(loans)
+        // ── Net-worth headline (F1) — the Money Toolkit's top figure; tap → Accounts ──
+        NetWorthCard(
 ```
 
 </details>
@@ -589,16 +590,16 @@ public annotation class FeatureDestination
 ```
 Marks a `NavGraphBuilder` extension as a TOP-LEVEL feature destination — one the app shell registers directly on the authenticated graph.
 
-<details><summary>Used in the template — <code>feature/alerts/src/commonMain/kotlin/kpt/feature/alerts/navigation/AlertsNavigation.kt:48</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonMain/kotlin/kpt/feature/accounts/navigation/AccountsNavigation.kt:61</code></summary>
 
 ```kotlin
- * into the top-level RootNavGraph by calling [alertsGraph] inside its own `NavHost { ... }`.
+ * annotate-and-done ergonomic, since accounts has no cross-feature navigation.
  */
 @FeatureDestination
-fun NavGraphBuilder.alertsGraph(navController: NavController) {
-    navigation<AlertsGraphRoute>(startDestination = AlertsListRoute) {
-        composableWithPushTransitions<AlertsListRoute> {
-            AlertsListScreen(
+fun NavGraphBuilder.accountsGraph(navController: NavController) {
+    navigation<AccountsGraphRoute>(startDestination = AccountsListRoute) {
+        composableWithPushTransitions<AccountsListRoute> {
+            AccountsListScreen(
 ```
 
 </details>
@@ -949,16 +950,16 @@ fun SavingsScreen(vm: SavingsViewModel) {
 
 </details>
 
-<details><summary>Used in the template — <code>feature/alerts/src/commonMain/kotlin/kpt/feature/alerts/ui/AlertsListScreen.kt:87</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonMain/kotlin/kpt/feature/accounts/ui/AccountDetailScreen.kt:114</code></summary>
 
 ```kotlin
-        },
+        containerColor = MaterialTheme.colorScheme.background,
     ) { padding ->
         ScreenContent(
-            stream = viewModel.alerts,
-            modifier = Modifier.fillMaxSize().padding(padding),
-        ) { alerts, _ ->
-            LazyColumn(modifier = Modifier.fillMaxSize()) {
+            stream = viewModel.account,
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding),
 ```
 
 </details>
@@ -977,16 +978,16 @@ ScreenContent(stream = viewModel.alerts) { alerts, _ -> LazyColumn { … } }
 
 </details>
 
-<details><summary>Used in the template — <code>feature/alerts/src/commonMain/kotlin/kpt/feature/alerts/ui/AlertsListScreen.kt:87</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonMain/kotlin/kpt/feature/accounts/ui/AccountDetailScreen.kt:114</code></summary>
 
 ```kotlin
-        },
+        containerColor = MaterialTheme.colorScheme.background,
     ) { padding ->
         ScreenContent(
-            stream = viewModel.alerts,
-            modifier = Modifier.fillMaxSize().padding(padding),
-        ) { alerts, _ ->
-            LazyColumn(modifier = Modifier.fillMaxSize()) {
+            stream = viewModel.account,
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding),
 ```
 
 </details>
@@ -1015,16 +1016,16 @@ fun DefaultEmptyContent(
 ```
 The framework's empty rendering — for a successful read that returned nothing. Distinct from error on purpose: "no results" is a valid outcome, and showing a retry affordance for it invites the user to retry something that already worked.
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:596</code></summary>
+<details><summary>Used in the template — <code>feature/debts/src/commonMain/kotlin/kpt/feature/debts/ui/DebtsListScreen.kt:119</code></summary>
 
 ```kotlin
-                // No FRED key is a setup gap, not a failure: a retry button here could never succeed.
-                if (error is FredApiKeyMissingException) {
-                    DefaultEmptyContent(
-                        modifier = Modifier.testTag(TestTags.Home.RATES_FRED_KEY_MISSING),
-                        config = LocalScreenStateDefaults.current.empty.copy(
-                            visual = ScreenStateVisual.Vector(Icons.Default.Key),
-                            message = stringResource(Res.string.screens_home_rates_fred_key_missing),
+            modifier = Modifier.fillMaxSize().padding(padding),
+            empty = {
+                DefaultEmptyContent(
+                    config = LocalScreenStateDefaults.current.empty.copy(
+                        visual = ScreenStateVisual.Vector(Icons.Filled.CreditCard),
+                        cta = ScreenStateCta(
+                            label = stringResource(Res.string.screens_debts_list_new_fab_text),
 ```
 
 </details>
@@ -1053,7 +1054,7 @@ fun DefaultErrorContent(
 ```
 The framework's error rendering, with the retry affordance wired to the screen's stream.
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:604</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:868</code></summary>
 
 ```kotlin
                     )
@@ -1215,16 +1216,16 @@ data class ScreenStateCta(
 ```
 A primary call-to-action shown alongside an empty/error state.
 
-<details><summary>Used in the template — <code>feature/macro/src/commonMain/kotlin/kpt/feature/macro/ui/CountryMacroScreen.kt:226</code></summary>
+<details><summary>Used in the template — <code>feature/debts/src/commonMain/kotlin/kpt/feature/debts/ui/DebtsListScreen.kt:122</code></summary>
 
 ```kotlin
-                            config = ScreenStateEmpty(
-                                message = stringResource(Res.string.screens_macro_card_empty),
-                                cta = ScreenStateCta(
-                                    label = stringResource(Res.string.screens_macro_card_empty_cta),
-                                    onClick = onPickCountry,
-                                ),
-                            ),
+                    config = LocalScreenStateDefaults.current.empty.copy(
+                        visual = ScreenStateVisual.Vector(Icons.Filled.CreditCard),
+                        cta = ScreenStateCta(
+                            label = stringResource(Res.string.screens_debts_list_new_fab_text),
+                            onClick = onAddDebtClick,
+                        ),
+                    ),
 ```
 
 </details>
@@ -1253,16 +1254,16 @@ sealed interface ScreenStateVisual
 ```
 Visual element for empty/error/no-network states. Sealed: extend by adding a new variant here and a branch in `ScreenStateVisualRenderer`.
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:599</code></summary>
+<details><summary>Used in the template — <code>feature/debts/src/commonMain/kotlin/kpt/feature/debts/ui/DebtsListScreen.kt:121</code></summary>
 
 ```kotlin
-                        modifier = Modifier.testTag(TestTags.Home.RATES_FRED_KEY_MISSING),
-                        config = LocalScreenStateDefaults.current.empty.copy(
-                            visual = ScreenStateVisual.Vector(Icons.Default.Key),
-                            message = stringResource(Res.string.screens_home_rates_fred_key_missing),
+                DefaultEmptyContent(
+                    config = LocalScreenStateDefaults.current.empty.copy(
+                        visual = ScreenStateVisual.Vector(Icons.Filled.CreditCard),
+                        cta = ScreenStateCta(
+                            label = stringResource(Res.string.screens_debts_list_new_fab_text),
+                            onClick = onAddDebtClick,
                         ),
-                    )
-                } else {
 ```
 
 </details>
@@ -1280,16 +1281,16 @@ CompositionLocalProvider(LocalScreenStateDefaults provides myDefaults) { App() }
 
 </details>
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:598</code></summary>
+<details><summary>Used in the template — <code>feature/debts/src/commonMain/kotlin/kpt/feature/debts/ui/DebtsListScreen.kt:120</code></summary>
 
 ```kotlin
-                    DefaultEmptyContent(
-                        modifier = Modifier.testTag(TestTags.Home.RATES_FRED_KEY_MISSING),
-                        config = LocalScreenStateDefaults.current.empty.copy(
-                            visual = ScreenStateVisual.Vector(Icons.Default.Key),
-                            message = stringResource(Res.string.screens_home_rates_fred_key_missing),
-                        ),
-                    )
+            empty = {
+                DefaultEmptyContent(
+                    config = LocalScreenStateDefaults.current.empty.copy(
+                        visual = ScreenStateVisual.Vector(Icons.Filled.CreditCard),
+                        cta = ScreenStateCta(
+                            label = stringResource(Res.string.screens_debts_list_new_fab_text),
+                            onClick = onAddDebtClick,
 ```
 
 </details>
@@ -1628,16 +1629,16 @@ SubmitButton(state = submitState, enabled = form.isValid, onClick = viewModel::o
 
 </details>
 
-<details><summary>Used in the template — <code>feature/alerts/src/commonMain/kotlin/kpt/feature/alerts/ui/AlertCreateScreen.kt:189</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonMain/kotlin/kpt/feature/accounts/ui/AddOrEditAccountScreen.kt:165</code></summary>
 
 ```kotlin
-                // Submit-button showcase: enabled + in-flight progress come from SubmitState; the
-                // form only contributes its own validity gate.
+                        .testTag(TestTags.AddOrEditAccount.BALANCE),
+                )
                 SubmitButton(
                     state = submitState,
-                    enabled = form.canSubmit,
-                    onClick = onSubmit,
-                    modifier = Modifier.fillMaxWidth().testTag(TestTags.AlertCreate.SUBMIT),
+                    onClick = viewModel::save,
+                    enabled = viewModel.canSave,
+                    modifier = Modifier
 ```
 
 </details>
@@ -1647,16 +1648,16 @@ fun SubmitButton(
 ```
 Boolean-driven overload for callers that already compute the enabled flag externally (e.g., `screenState.canInteract(submitState)`). Carries no progress indicator, since it has no state to derive one from.
 
-<details><summary>Used in the template — <code>feature/alerts/src/commonMain/kotlin/kpt/feature/alerts/ui/AlertCreateScreen.kt:189</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonMain/kotlin/kpt/feature/accounts/ui/AddOrEditAccountScreen.kt:165</code></summary>
 
 ```kotlin
-                // Submit-button showcase: enabled + in-flight progress come from SubmitState; the
-                // form only contributes its own validity gate.
+                        .testTag(TestTags.AddOrEditAccount.BALANCE),
+                )
                 SubmitButton(
                     state = submitState,
-                    enabled = form.canSubmit,
-                    onClick = onSubmit,
-                    modifier = Modifier.fillMaxWidth().testTag(TestTags.AlertCreate.SUBMIT),
+                    onClick = viewModel::save,
+                    enabled = viewModel.canSave,
+                    modifier = Modifier
 ```
 
 </details>
@@ -1829,16 +1830,16 @@ expect object ShareUtils
 ```
 Platform-specific utility for sharing content with other applications. This expect class requires platform-specific implementations.
 
-<details><summary>Used in the template — <code>core-base/ui/src/androidMain/kotlin/kpt/core/base/ui/util/ShareUtils.android.kt:39</code></summary>
+<details><summary>Used in the template — <code>feature/household/src/commonMain/kotlin/kpt/feature/household/ui/MemberInviteScreen.kt:115</code></summary>
 
 ```kotlin
-
-/** Android implementation of `ShareUtils`. */
-actual object ShareUtils {
-
-    private var activityProvider: () -> Activity = {
-        throw IllegalArgumentException(
-            "You need to implement the 'activityProvider' to provide the required Activity. " +
+                    InviteCodeHero(
+                        code = code,
+                        onShare = { scope.launch { ShareUtils.shareText(shareMessage) } },
+                    )
+                }
+                item(key = "howto") {
+                    Text(
 ```
 
 </details>
@@ -2106,16 +2107,15 @@ abstract class BaseViewModel<S, E, A>(
 ```
 A base `ViewModel` that helps enforce the unidirectional data flow pattern and associated responsibilities of a typical ViewModel: - Maintaining and emitting a current state (of type `S`) with the given `initialState`.
 
-<details><summary>Used in the template — <code>feature/add-to-watchlist/src/commonMain/kotlin/kpt/feature/addtowatchlist/ui/AddToWatchlistViewModel.kt:43</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonMain/kotlin/kpt/feature/accounts/ui/AccountDetailViewModel.kt:44</code></summary>
 
 ```kotlin
-    private val repository: WatchlistRepository,
-    private val coinId: String,
-) : BaseViewModel<Unit, Nothing, AddToWatchlistAction>(Unit) {
+    private val repository: AccountRepository,
+    private val accountId: String,
+) : BaseViewModel<Unit, Nothing, AccountDetailAction>(Unit) {
 
-    private val toggleSubmitHandler = viewModelScope.submitHandler<Unit>()
-
-    /** Read side — filled/outline. Seeded `false` until `contains()` first emits. */
+    /** Continuous reactive stream of the account — the screen's read side (`ScreenContent`). */
+    val account: ScreenDataStream<Account> = repository.accountDetailStream(accountId, viewModelScope)
 ```
 
 </details>

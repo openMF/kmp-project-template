@@ -17,14 +17,14 @@
     <string name="screens_debts_list_total_owed_label">Total adeudado</string>
     <string name="screens_debts_list_strategy_avalanche">Avalancha</string>
     <string name="screens_debts_list_strategy_snowball">Bola de nieve</string>
-    <string name="screens_debts_list_percent_paid">%1$d%% pagado</string>
+    <string name="screens_debts_list_percent_paid">%1$d% pagado</string>
     <string name="screens_debts_detail_back_cd">Atrás</string>
     <string name="screens_debts_detail_edit_cd">Editar deuda</string>
     <string name="screens_debts_detail_delete_cd">Eliminar deuda</string>
     <string name="screens_debts_detail_payments_title">Pagos</string>
     <string name="screens_debts_detail_add_payment">Registrar pago</string>
     <string name="screens_debts_detail_balance_remaining">saldo restante</string>
-    <string name="screens_debts_detail_percent_paid">%1$d%% pagado</string>
+    <string name="screens_debts_detail_percent_paid">%1$d% pagado</string>
     <string name="screens_debts_detail_projected">Liquidación prevista %1$s</string>
     <string name="screens_debts_detail_delete_title">¿Eliminar deuda?</string>
     <string name="screens_debts_detail_delete_message">Esto elimina la deuda y todos sus pagos. No se puede deshacer.</string>

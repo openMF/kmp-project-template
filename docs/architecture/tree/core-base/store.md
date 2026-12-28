@@ -40,10 +40,10 @@ the same names remain for test code and the screen-wrapper internals — a ViewM
 [`cross-cutting/store-architecture.md`](../../cross-cutting/store-architecture.md) §3; the worked
 screens: [`core/store-implementation.md`](../core/store-implementation.md).
 
-<!-- api-docs:begin module=core-base/store sha=ce8ebfca09b9a767d04500eca918eab7847cb5a4 -->
+<!-- api-docs:begin module=core-base/store sha=5a1093e09bd549a198fb87a0d152c3b96160ae31 -->
 ## API reference
 
-_Generated from `core-base/store` at tree `ce8ebfca09b9` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/store` at tree `5a1093e09bd5` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is
@@ -1273,14 +1273,16 @@ class ScreenDataStream<T> internal constructor(
 ```
 One screen's read surface: a cold `ScreenState` flow plus the refresh/retry controls that drive it.
 
-<details><summary>Used in the template — <code>feature/add-to-watchlist/src/commonTest/kotlin/kpt/feature/addtowatchlist/ui/AddToWatchlistViewModelTest.kt:120</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonMain/kotlin/kpt/feature/accounts/ui/AccountDetailViewModel.kt:47</code></summary>
 
 ```kotlin
-    }
 
-    override fun watchlistStream(scope: CoroutineScope): ScreenDataStream<List<WatchlistItem>> =
-        error("watchlistStream is the read-side feature's concern; not used by AddToWatchlistViewModel")
-}
+    /** Continuous reactive stream of the account — the screen's read side (`ScreenContent`). */
+    val account: ScreenDataStream<Account> = repository.accountDetailStream(accountId, viewModelScope)
+
+    /** The account's balance snapshots, newest first — the detail trend sparkline + history list. */
+    val snapshots: StateFlow<List<BalanceSnapshot>> = repository.accountSnapshots(accountId)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), emptyList())
 ```
 
 </details>
@@ -1290,15 +1292,16 @@ annotation class ExperimentalScreenDataStreamTestingApi
 ```
 Opt-in marker for the testing-only `ScreenDataStream` constructors.
 
-<details><summary>Used in the template — <code>feature/alerts/src/commonTest/kotlin/kpt/feature/alerts/ui/AlertCreateViewModelTest.kt:57</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonTest/kotlin/kpt/feature/accounts/ui/FakeAccountRepository.kt:10</code></summary>
 
 ```kotlin
- * not reach the domain model as anything but a defined value.
+ * See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
  */
-@OptIn(ExperimentalCoroutinesApi::class, ExperimentalScreenDataStreamTestingApi::class)
-class AlertCreateViewModelTest {
+@file:OptIn(kpt.core.base.store.screen.ExperimentalScreenDataStreamTestingApi::class)
 
-    private val dispatcher = StandardTestDispatcher()
+package kpt.feature.accounts.ui
+
+import kotlinx.coroutines.CoroutineScope
 ```
 
 </details>
@@ -1380,16 +1383,15 @@ fun <T> Flow<ScreenState<T>>.asScreenDataStream(): ScreenDataStream<T> =
 ```
 Wrap an already-decided `Flow<ScreenState<T>>` as a stream with no-op refresh. See `asLocalScreenDataStream`.
 
-<details><summary>Used in the template — <code>feature/add-to-watchlist/src/commonTest/kotlin/kpt/feature/addtowatchlist/ui/AddToWatchlistViewModelTest.kt:108</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonTest/kotlin/kpt/feature/accounts/ui/FakeAccountRepository.kt:68</code></summary>
 
 ```kotlin
-    val removeCalls = mutableListOf<String>()
+        )
 
-    override fun contains(coinId: String): Flow<Boolean> = tracked.map { coinId in it }
+    override fun netWorth(): Flow<Double> = accounts.map { rows -> rows.sumOf { it.netWorthContribution } }
 
-    override suspend fun add(coinId: String) {
-        addCalls += coinId
-        tracked.update { it + coinId }
+    override fun totalAssets(): Flow<Double> =
+        accounts.map { rows -> rows.filterNot { it.isLiability }.sumOf { it.currentBalance } }
 ```
 
 </details>
@@ -1433,16 +1435,16 @@ sealed interface ScreenState<out T>
 ```
 Unified UI state produced by `ScreenDataStream`. Replaces per-ViewModel ScreenUiState + isFromCache + isRefreshing + networkStatus.
 
-<details><summary>Used in the template — <code>feature/alerts/src/commonMain/kotlin/kpt/feature/alerts/ui/AlertCreateScreen.kt:101</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonMain/kotlin/kpt/feature/accounts/ui/AccountDetailScreen.kt:158</code></summary>
 
 ```kotlin
-internal fun AlertCreateScreenContent(
-    form: AlertFormState,
-    screenState: ScreenState<PriceAlert>,
-    submitState: SubmitState<PriceAlert>,
-    hasResumableDraft: Boolean,
-    onBackClick: () -> Unit,
-    onSubmitted: () -> Unit,
+    onDeleteClick: () -> Unit,
+) {
+    val account by stream.account.state.collectAsStateWithLifecycle(initialValue = ScreenState.Loading)
+    val title = (account as? ScreenState.Content<Account>)?.data?.name.orEmpty()
+    TopAppBar(
+        title = {
+            Text(
 ```
 
 </details>
@@ -1454,16 +1456,15 @@ fun <T, R> Flow<ScreenState<T>>.mapContent(
 ```
 Transforms only `ScreenState.Content` data, passing through all other states unchanged.
 
-<details><summary>Used in the template — <code>feature/add-to-watchlist/src/commonTest/kotlin/kpt/feature/addtowatchlist/ui/AddToWatchlistViewModelTest.kt:108</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonTest/kotlin/kpt/feature/accounts/ui/FakeAccountRepository.kt:68</code></summary>
 
 ```kotlin
-    val removeCalls = mutableListOf<String>()
+        )
 
-    override fun contains(coinId: String): Flow<Boolean> = tracked.map { coinId in it }
+    override fun netWorth(): Flow<Double> = accounts.map { rows -> rows.sumOf { it.netWorthContribution } }
 
-    override suspend fun add(coinId: String) {
-        addCalls += coinId
-        tracked.update { it + coinId }
+    override fun totalAssets(): Flow<Double> =
+        accounts.map { rows -> rows.filterNot { it.isLiability }.sumOf { it.currentBalance } }
 ```
 
 </details>
@@ -1473,16 +1474,15 @@ fun <T, S, R> Flow<ScreenState<T>>.combineContent(
 ```
 Combines ScreenState with a local state flow for reactive filter/sort/preferences.
 
-<details><summary>Used in the template — <code>feature/add-to-watchlist/src/commonTest/kotlin/kpt/feature/addtowatchlist/ui/AddToWatchlistViewModelTest.kt:108</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonTest/kotlin/kpt/feature/accounts/ui/FakeAccountRepository.kt:68</code></summary>
 
 ```kotlin
-    val removeCalls = mutableListOf<String>()
+        )
 
-    override fun contains(coinId: String): Flow<Boolean> = tracked.map { coinId in it }
+    override fun netWorth(): Flow<Double> = accounts.map { rows -> rows.sumOf { it.netWorthContribution } }
 
-    override suspend fun add(coinId: String) {
-        addCalls += coinId
-        tracked.update { it + coinId }
+    override fun totalAssets(): Flow<Double> =
+        accounts.map { rows -> rows.filterNot { it.isLiability }.sumOf { it.currentBalance } }
 ```
 
 </details>
@@ -1492,16 +1492,15 @@ fun <T> Flow<ScreenState<T>>.emptyIfContent(
 ```
 Converts Content to Empty when business-level predicate says data is empty. Applied AFTER DecisionEngine (which only handles structural empty from Store).
 
-<details><summary>Used in the template — <code>feature/add-to-watchlist/src/commonTest/kotlin/kpt/feature/addtowatchlist/ui/AddToWatchlistViewModelTest.kt:108</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonTest/kotlin/kpt/feature/accounts/ui/FakeAccountRepository.kt:68</code></summary>
 
 ```kotlin
-    val removeCalls = mutableListOf<String>()
+        )
 
-    override fun contains(coinId: String): Flow<Boolean> = tracked.map { coinId in it }
+    override fun netWorth(): Flow<Double> = accounts.map { rows -> rows.sumOf { it.netWorthContribution } }
 
-    override suspend fun add(coinId: String) {
-        addCalls += coinId
-        tracked.update { it + coinId }
+    override fun totalAssets(): Flow<Double> =
+        accounts.map { rows -> rows.filterNot { it.isLiability }.sumOf { it.currentBalance } }
 ```
 
 </details>
@@ -1521,16 +1520,15 @@ fun <T> Flow<ScreenState<T>>.mapError(
 ```
 Maps Error throwable to a user-facing type.
 
-<details><summary>Used in the template — <code>feature/add-to-watchlist/src/commonTest/kotlin/kpt/feature/addtowatchlist/ui/AddToWatchlistViewModelTest.kt:108</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonTest/kotlin/kpt/feature/accounts/ui/FakeAccountRepository.kt:68</code></summary>
 
 ```kotlin
-    val removeCalls = mutableListOf<String>()
+        )
 
-    override fun contains(coinId: String): Flow<Boolean> = tracked.map { coinId in it }
+    override fun netWorth(): Flow<Double> = accounts.map { rows -> rows.sumOf { it.netWorthContribution } }
 
-    override suspend fun add(coinId: String) {
-        addCalls += coinId
-        tracked.update { it + coinId }
+    override fun totalAssets(): Flow<Double> =
+        accounts.map { rows -> rows.filterNot { it.isLiability }.sumOf { it.currentBalance } }
 ```
 
 </details>
@@ -1737,16 +1735,15 @@ fun <T, R> Flow<StoreData<T>>.mapData(transform: (T) -> R): Flow<StoreData<R>>
 ```
 Maps a Flow of `StoreData` content while preserving all metadata.
 
-<details><summary>Used in the template — <code>feature/add-to-watchlist/src/commonTest/kotlin/kpt/feature/addtowatchlist/ui/AddToWatchlistViewModelTest.kt:108</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonTest/kotlin/kpt/feature/accounts/ui/FakeAccountRepository.kt:68</code></summary>
 
 ```kotlin
-    val removeCalls = mutableListOf<String>()
+        )
 
-    override fun contains(coinId: String): Flow<Boolean> = tracked.map { coinId in it }
+    override fun netWorth(): Flow<Double> = accounts.map { rows -> rows.sumOf { it.netWorthContribution } }
 
-    override suspend fun add(coinId: String) {
-        addCalls += coinId
-        tracked.update { it + coinId }
+    override fun totalAssets(): Flow<Double> =
+        accounts.map { rows -> rows.filterNot { it.isLiability }.sumOf { it.currentBalance } }
 ```
 
 </details>
@@ -1763,16 +1760,15 @@ fun <Output : Any> Flow<StoreReadResponse<Output>>.mapToStoreData(
 ```
 Maps a `StoreReadResponse` flow into `Flow<StoreData<Output>>`.
 
-<details><summary>Used in the template — <code>feature/add-to-watchlist/src/commonTest/kotlin/kpt/feature/addtowatchlist/ui/AddToWatchlistViewModelTest.kt:108</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonTest/kotlin/kpt/feature/accounts/ui/FakeAccountRepository.kt:68</code></summary>
 
 ```kotlin
-    val removeCalls = mutableListOf<String>()
+        )
 
-    override fun contains(coinId: String): Flow<Boolean> = tracked.map { coinId in it }
+    override fun netWorth(): Flow<Double> = accounts.map { rows -> rows.sumOf { it.netWorthContribution } }
 
-    override suspend fun add(coinId: String) {
-        addCalls += coinId
-        tracked.update { it + coinId }
+    override fun totalAssets(): Flow<Double> =
+        accounts.map { rows -> rows.filterNot { it.isLiability }.sumOf { it.currentBalance } }
 ```
 
 </details>
@@ -1782,16 +1778,15 @@ fun <Output : Any> Flow<StoreReadResponse<Output>>.mapToStoreDataWithErrors(
 ```
 Like `mapToStoreData` but also emits on errors, carrying the last known data.
 
-<details><summary>Used in the template — <code>feature/add-to-watchlist/src/commonTest/kotlin/kpt/feature/addtowatchlist/ui/AddToWatchlistViewModelTest.kt:108</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonTest/kotlin/kpt/feature/accounts/ui/FakeAccountRepository.kt:68</code></summary>
 
 ```kotlin
-    val removeCalls = mutableListOf<String>()
+        )
 
-    override fun contains(coinId: String): Flow<Boolean> = tracked.map { coinId in it }
+    override fun netWorth(): Flow<Double> = accounts.map { rows -> rows.sumOf { it.netWorthContribution } }
 
-    override suspend fun add(coinId: String) {
-        addCalls += coinId
-        tracked.update { it + coinId }
+    override fun totalAssets(): Flow<Double> =
+        accounts.map { rows -> rows.filterNot { it.isLiability }.sumOf { it.currentBalance } }
 ```
 
 </details>
@@ -1803,16 +1798,15 @@ fun <Output : Any> Flow<StoreReadResponse<Output>>.mapToResult(): Flow<Result<Ou
 ```
 Maps a `StoreReadResponse` flow to `Flow<Result<Output>>`. - `StoreReadResponse.Data` → `Result.success` - `StoreReadResponse.Error` → `Result.failure` - `StoreReadResponse.Loading` and `StoreReadResponse.NoNewData` are filtered out.
 
-<details><summary>Used in the template — <code>feature/add-to-watchlist/src/commonTest/kotlin/kpt/feature/addtowatchlist/ui/AddToWatchlistViewModelTest.kt:108</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonTest/kotlin/kpt/feature/accounts/ui/FakeAccountRepository.kt:68</code></summary>
 
 ```kotlin
-    val removeCalls = mutableListOf<String>()
+        )
 
-    override fun contains(coinId: String): Flow<Boolean> = tracked.map { coinId in it }
+    override fun netWorth(): Flow<Double> = accounts.map { rows -> rows.sumOf { it.netWorthContribution } }
 
-    override suspend fun add(coinId: String) {
-        addCalls += coinId
-        tracked.update { it + coinId }
+    override fun totalAssets(): Flow<Double> =
+        accounts.map { rows -> rows.filterNot { it.isLiability }.sumOf { it.currentBalance } }
 ```
 
 </details>
@@ -1822,16 +1816,15 @@ fun <Output : Any> Flow<StoreReadResponse<Output>>.mapToData(): Flow<Output>
 ```
 Maps a `StoreReadResponse` flow to `Flow<Output>`, emitting only data values. Loading, error, and no-data responses are silently filtered out. Use `mapToResult` when error handling is needed.
 
-<details><summary>Used in the template — <code>feature/add-to-watchlist/src/commonTest/kotlin/kpt/feature/addtowatchlist/ui/AddToWatchlistViewModelTest.kt:108</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonTest/kotlin/kpt/feature/accounts/ui/FakeAccountRepository.kt:68</code></summary>
 
 ```kotlin
-    val removeCalls = mutableListOf<String>()
+        )
 
-    override fun contains(coinId: String): Flow<Boolean> = tracked.map { coinId in it }
+    override fun netWorth(): Flow<Double> = accounts.map { rows -> rows.sumOf { it.netWorthContribution } }
 
-    override suspend fun add(coinId: String) {
-        addCalls += coinId
-        tracked.update { it + coinId }
+    override fun totalAssets(): Flow<Double> =
+        accounts.map { rows -> rows.filterNot { it.isLiability }.sumOf { it.currentBalance } }
 ```
 
 </details>
@@ -2213,16 +2206,16 @@ Box(Modifier.fillMaxSize()) {
 
 </details>
 
-<details><summary>Used in the template — <code>feature/add-to-watchlist/src/commonMain/kotlin/kpt/feature/addtowatchlist/ui/AddToWatchlistViewModel.kt:45</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonMain/kotlin/kpt/feature/accounts/ui/AccountDetailViewModel.kt:58</code></summary>
 
 ```kotlin
-) : BaseViewModel<Unit, Nothing, AddToWatchlistAction>(Unit) {
+     * updates the account's current balance (local Room commit, purely offline).
+     */
+    val recordBalanceSubmit: SubmitHandler<Unit> = viewModelScope.submitHandler()
 
-    private val toggleSubmitHandler = viewModelScope.submitHandler<Unit>()
-
-    /** Read side — filled/outline. Seeded `false` until `contains()` first emits. */
-    val isTracked: StateFlow<Boolean> = repository.contains(coinId)
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+    /** Record a new balance for this account (appends a snapshot + updates current balance). */
+    fun recordBalance(amount: Double) {
+        recordBalanceSubmit.submit {
 ```
 
 </details>
@@ -2367,16 +2360,16 @@ State machine for a single form/action submission lifecycle.
 
 </details>
 
-<details><summary>Used in the template — <code>feature/add-to-watchlist/src/commonMain/kotlin/kpt/feature/addtowatchlist/ui/AddToWatchlistViewModel.kt:52</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonMain/kotlin/kpt/feature/accounts/ui/AddOrEditAccountScreen.kt:86</code></summary>
 
 ```kotlin
 
-    /** Write side — Idle / Submitting / Submitted / Failed. */
-    val submitState: StateFlow<SubmitState<Unit>> = toggleSubmitHandler.state
+    LaunchedEffect(submitState) {
+        if (submitState is SubmitState.Submitted<*>) onSaved()
+    }
 
-    override fun handleAction(action: AddToWatchlistAction) {
-        when (action) {
-            is AddToWatchlistAction.Toggle -> onToggle()
+    Scaffold(
+        modifier = modifier.testTag(TestTags.AddOrEditAccount.SCAFFOLD),
 ```
 
 </details>

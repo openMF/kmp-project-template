@@ -17,14 +17,14 @@
     <string name="screens_debts_list_total_owed_label">ยอดค้างทั้งหมด</string>
     <string name="screens_debts_list_strategy_avalanche">อะวาแลนช์</string>
     <string name="screens_debts_list_strategy_snowball">สโนว์บอล</string>
-    <string name="screens_debts_list_percent_paid">ชำระแล้ว %1$d%%</string>
+    <string name="screens_debts_list_percent_paid">ชำระแล้ว %1$d%</string>
     <string name="screens_debts_detail_back_cd">ย้อนกลับ</string>
     <string name="screens_debts_detail_edit_cd">แก้ไขหนี้</string>
     <string name="screens_debts_detail_delete_cd">ลบหนี้</string>
     <string name="screens_debts_detail_payments_title">การชำระเงิน</string>
     <string name="screens_debts_detail_add_payment">บันทึกการชำระเงิน</string>
     <string name="screens_debts_detail_balance_remaining">ยอดคงเหลือ</string>
-    <string name="screens_debts_detail_percent_paid">ชำระแล้ว %1$d%%</string>
+    <string name="screens_debts_detail_percent_paid">ชำระแล้ว %1$d%</string>
     <string name="screens_debts_detail_projected">คาดว่าจะชำระหมด %1$s</string>
     <string name="screens_debts_detail_delete_title">ลบหนี้?</string>
     <string name="screens_debts_detail_delete_message">การดำเนินการนี้จะลบหนี้และการชำระเงินทั้งหมด ไม่สามารถเลิกทำได้</string>

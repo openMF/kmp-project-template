@@ -17,14 +17,14 @@
     <string name="screens_debts_list_total_owed_label">Total dû</string>
     <string name="screens_debts_list_strategy_avalanche">Avalanche</string>
     <string name="screens_debts_list_strategy_snowball">Boule de neige</string>
-    <string name="screens_debts_list_percent_paid">%1$d%% payé</string>
+    <string name="screens_debts_list_percent_paid">%1$d% payé</string>
     <string name="screens_debts_detail_back_cd">Retour</string>
     <string name="screens_debts_detail_edit_cd">Modifier la dette</string>
     <string name="screens_debts_detail_delete_cd">Supprimer la dette</string>
     <string name="screens_debts_detail_payments_title">Paiements</string>
     <string name="screens_debts_detail_add_payment">Enregistrer un paiement</string>
     <string name="screens_debts_detail_balance_remaining">solde restant</string>
-    <string name="screens_debts_detail_percent_paid">%1$d%% payé</string>
+    <string name="screens_debts_detail_percent_paid">%1$d% payé</string>
     <string name="screens_debts_detail_projected">Remboursement prévu %1$s</string>
     <string name="screens_debts_detail_delete_title">Supprimer la dette ?</string>
     <string name="screens_debts_detail_delete_message">Cela supprime la dette et tous ses paiements. Cette action est irréversible.</string>

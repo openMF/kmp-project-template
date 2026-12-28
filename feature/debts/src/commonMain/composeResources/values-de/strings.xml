@@ -17,14 +17,14 @@
     <string name="screens_debts_list_total_owed_label">Gesamtschuld</string>
     <string name="screens_debts_list_strategy_avalanche">Lawine</string>
     <string name="screens_debts_list_strategy_snowball">Schneeball</string>
-    <string name="screens_debts_list_percent_paid">%1$d%% bezahlt</string>
+    <string name="screens_debts_list_percent_paid">%1$d% bezahlt</string>
     <string name="screens_debts_detail_back_cd">Zurück</string>
     <string name="screens_debts_detail_edit_cd">Schuld bearbeiten</string>
     <string name="screens_debts_detail_delete_cd">Schuld löschen</string>
     <string name="screens_debts_detail_payments_title">Zahlungen</string>
     <string name="screens_debts_detail_add_payment">Zahlung erfassen</string>
     <string name="screens_debts_detail_balance_remaining">Restsaldo</string>
-    <string name="screens_debts_detail_percent_paid">%1$d%% bezahlt</string>
+    <string name="screens_debts_detail_percent_paid">%1$d% bezahlt</string>
     <string name="screens_debts_detail_projected">Voraussichtlich getilgt %1$s</string>
     <string name="screens_debts_detail_delete_title">Schuld löschen?</string>
     <string name="screens_debts_detail_delete_message">Dadurch werden die Schuld und alle Zahlungen entfernt. Dies kann nicht rückgängig gemacht werden.</string>

@@ -17,14 +17,14 @@
     <string name="screens_debts_list_total_owed_label">Toplam borç</string>
     <string name="screens_debts_list_strategy_avalanche">Çığ</string>
     <string name="screens_debts_list_strategy_snowball">Kartopu</string>
-    <string name="screens_debts_list_percent_paid">%%%1$d ödendi</string>
+    <string name="screens_debts_list_percent_paid">%%1$d ödendi</string>
     <string name="screens_debts_detail_back_cd">Geri</string>
     <string name="screens_debts_detail_edit_cd">Borcu düzenle</string>
     <string name="screens_debts_detail_delete_cd">Borcu sil</string>
     <string name="screens_debts_detail_payments_title">Ödemeler</string>
     <string name="screens_debts_detail_add_payment">Ödeme kaydet</string>
     <string name="screens_debts_detail_balance_remaining">kalan bakiye</string>
-    <string name="screens_debts_detail_percent_paid">%%%1$d ödendi</string>
+    <string name="screens_debts_detail_percent_paid">%%1$d ödendi</string>
     <string name="screens_debts_detail_projected">Öngörülen kapanış %1$s</string>
     <string name="screens_debts_detail_delete_title">Borç silinsin mi?</string>
     <string name="screens_debts_detail_delete_message">Bu, borcu ve tüm ödemelerini kaldırır. Geri alınamaz.</string>

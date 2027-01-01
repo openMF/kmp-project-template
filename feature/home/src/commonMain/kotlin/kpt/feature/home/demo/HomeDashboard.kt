@@ -9,6 +9,7 @@
  */
 package kpt.feature.home.demo
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -31,14 +32,21 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.ReceiptLong
+import androidx.compose.material.icons.automirrored.filled.ShowChart
 import androidx.compose.material.icons.automirrored.filled.TrendingUp
+import androidx.compose.material.icons.filled.Autorenew
 import androidx.compose.material.icons.filled.Calculate
 import androidx.compose.material.icons.filled.Compare
+import androidx.compose.material.icons.filled.CreditCard
 import androidx.compose.material.icons.filled.CurrencyExchange
+import androidx.compose.material.icons.filled.Flag
+import androidx.compose.material.icons.filled.Groups
+import androidx.compose.material.icons.filled.Insights
 import androidx.compose.material.icons.filled.Key
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.Savings
+import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -48,12 +56,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kpt.core.base.designsystem.component.AppCard
+import kpt.core.base.designsystem.layout.GridConfiguration
+import kpt.core.base.designsystem.layout.KptGrid
 import kpt.core.base.store.freshness.FreshnessSignal
 import kpt.core.base.store.screen.ScreenState
 import kpt.core.base.ui.dashboard.DashboardProgressBar
@@ -80,6 +93,7 @@ import kpt.core.model.economic.FredApiKeyMissingException
 import kpt.feature.home.demo.ui.HomeAction
 import kpt.feature.home.demo.ui.HomeViewModel
 import kpt.feature.home.demo.ui.LoansSummary
+import kpt.feature.home.demo.ui.NetWorthSummary
 import kpt.feature.home.demo.ui.RatesQuickView
 import kpt.feature.home.generated.resources.Res
 import kpt.feature.home.generated.resources.screens_home_active_loans_plural
@@ -95,6 +109,13 @@ import kpt.feature.home.generated.resources.screens_home_loans_label
 import kpt.feature.home.generated.resources.screens_home_money_value
 import kpt.feature.home.generated.resources.screens_home_money_zero
 import kpt.feature.home.generated.resources.screens_home_monthly_emi_label
+import kpt.feature.home.generated.resources.screens_home_net_worth_accounts_label
+import kpt.feature.home.generated.resources.screens_home_net_worth_assets_label
+import kpt.feature.home.generated.resources.screens_home_net_worth_delta_down
+import kpt.feature.home.generated.resources.screens_home_net_worth_delta_up
+import kpt.feature.home.generated.resources.screens_home_net_worth_empty
+import kpt.feature.home.generated.resources.screens_home_net_worth_label
+import kpt.feature.home.generated.resources.screens_home_net_worth_liabilities_label
 import kpt.feature.home.generated.resources.screens_home_no_loans_message
 import kpt.feature.home.generated.resources.screens_home_outstanding_label
 import kpt.feature.home.generated.resources.screens_home_rates_card_title
@@ -119,12 +140,28 @@ import kpt.feature.home.generated.resources.screens_home_tool_crypto_subtitle
 import kpt.feature.home.generated.resources.screens_home_tool_crypto_title
 import kpt.feature.home.generated.resources.screens_home_tool_currency_subtitle
 import kpt.feature.home.generated.resources.screens_home_tool_currency_title
+import kpt.feature.home.generated.resources.screens_home_tool_debts_subtitle
+import kpt.feature.home.generated.resources.screens_home_tool_debts_title
 import kpt.feature.home.generated.resources.screens_home_tool_emi_subtitle
 import kpt.feature.home.generated.resources.screens_home_tool_emi_title
+import kpt.feature.home.generated.resources.screens_home_tool_goals_subtitle
+import kpt.feature.home.generated.resources.screens_home_tool_goals_title
 import kpt.feature.home.generated.resources.screens_home_tool_history_subtitle
 import kpt.feature.home.generated.resources.screens_home_tool_history_title
+import kpt.feature.home.generated.resources.screens_home_tool_household_subtitle
+import kpt.feature.home.generated.resources.screens_home_tool_household_title
+import kpt.feature.home.generated.resources.screens_home_tool_insights_subtitle
+import kpt.feature.home.generated.resources.screens_home_tool_insights_title
+import kpt.feature.home.generated.resources.screens_home_tool_investments_subtitle
+import kpt.feature.home.generated.resources.screens_home_tool_investments_title
 import kpt.feature.home.generated.resources.screens_home_tool_macro_subtitle
 import kpt.feature.home.generated.resources.screens_home_tool_macro_title
+import kpt.feature.home.generated.resources.screens_home_tool_security_subtitle
+import kpt.feature.home.generated.resources.screens_home_tool_security_title
+import kpt.feature.home.generated.resources.screens_home_tool_subscriptions_subtitle
+import kpt.feature.home.generated.resources.screens_home_tool_subscriptions_title
+import kpt.feature.home.generated.resources.screens_home_tool_transactions_subtitle
+import kpt.feature.home.generated.resources.screens_home_tool_transactions_title
 import kpt.feature.home.generated.resources.screens_home_tool_wizard_subtitle
 import kpt.feature.home.generated.resources.screens_home_tool_wizard_title
 import kpt.feature.home.generated.resources.screens_home_total_outstanding_label
@@ -146,23 +183,19 @@ import org.koin.compose.viewmodel.koinViewModel as retainedKoinViewModel
  */
 @Composable
 fun HomeDashboard(
+    onNavigateToAccounts: () -> Unit,
     onNavigateToLoans: () -> Unit,
     onNavigateToBills: () -> Unit,
     onNavigateToRates: () -> Unit,
     onNavigateToExchangeRates: () -> Unit,
-    onNavigateToRateHistory: () -> Unit,
-    onNavigateToMacro: () -> Unit,
-    onNavigateToEmi: () -> Unit,
-    onNavigateToAffordability: () -> Unit,
-    onNavigateToAmortization: () -> Unit,
-    onNavigateToLoanComparison: () -> Unit,
-    onNavigateToLoanCalcWizard: () -> Unit,
-    onNavigateToCrypto: () -> Unit,
+    toolsNav: ToolsNav,
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = retainedKoinViewModel(),
 ) {
-    // Four independent streams, collected here for four independent cards. The ViewModel exposes
+    // Five independent streams, collected here for five independent cards. The ViewModel exposes
     // the streams; it never copies their states into a dashboard object — so no card can lag.
+    val netWorth by viewModel.netWorth.state.collectAsStateWithLifecycle(ScreenState.Loading)
+    val netWorthTrend by viewModel.netWorthTrend.collectAsStateWithLifecycle()
     val loans by viewModel.loans.state.collectAsStateWithLifecycle(ScreenState.Loading)
     val bills by viewModel.bills.state.collectAsStateWithLifecycle(ScreenState.Loading)
     val rates by viewModel.rates.state.collectAsStateWithLifecycle(ScreenState.Loading)
@@ -195,11 +228,19 @@ fun HomeDashboard(
         // there is nothing to surface — the per-card independence + retry below is untouched.
         DashboardProgressBar(
             state = listOf(
+                netWorth,
                 loans,
                 bills,
                 rates,
                 exchangeRate,
             ).toDashboardProgressState(),
+        )
+
+        // ── Net-worth headline (F1) — the Money Toolkit's top figure; tap → Accounts ──
+        NetWorthCard(
+            state = netWorth,
+            trend = netWorthTrend,
+            onClick = onNavigateToAccounts,
         )
 
         // ── Hero: at-a-glance financial snapshot ─────────────────────────
@@ -235,62 +276,310 @@ fun HomeDashboard(
             title = stringResource(Res.string.screens_home_section_tools),
             supporting = stringResource(Res.string.screens_home_section_tools_subtitle),
         )
+        ToolsGrid(spacing = sp.md, nav = toolsNav)
+
+        Spacer(Modifier.height(sp.lg))
+    }
+}
+
+/**
+ * Columns one tool tile claims in the tools [KptGrid]: a quarter of the 12-column expanded grid, half of
+ * the 8-column medium grid, the whole 4-column compact grid.
+ */
+private const val TOOL_TILE_SPAN = 4
+
+/**
+ * The tools grid — one tappable [FeatureRow] tile per Money-Toolkit tool. Extracted from the
+ * dashboard body so [HomeDashboard] stays readable as tools are added. Grid-layouts showcase:
+ * [KptGrid] derives its column count from the window width (4 on a phone, 8 on a medium window, 12
+ * expanded); every tile claims [TOOL_TILE_SPAN] columns, so the list of tools becomes 1 → 2 → 3 tiles
+ * per row with no per-width branching here.
+ */
+/**
+ * Navigation callbacks for the Money-Toolkit tool tiles, grouped so [HomeDashboard] stays well
+ * under the parameter-count limit as tools grow. A data class, so it is exempt from
+ * `LongParameterList` — a new tool adds a field here + a tile in [ToolsGrid], never a new
+ * [HomeDashboard] parameter.
+ */
+data class ToolsNav(
+    /** Opens Transactions & budgets (F2). */
+    val onNavigateToTransactions: () -> Unit,
+    /** Opens Savings goals (F3). */
+    val onNavigateToGoals: () -> Unit,
+    /** Opens Debts & payoff (F4). */
+    val onNavigateToDebts: () -> Unit,
+    /** Opens Bills & subscriptions (F5). */
+    val onNavigateToSubscriptions: () -> Unit,
+    /** Opens Investments & watchlist (F6). */
+    val onNavigateToInvestments: () -> Unit,
+    /** Opens Insights & reports (F7). */
+    val onNavigateToInsights: () -> Unit,
+    /** Opens Household & cloud sync (F8). */
+    val onNavigateToHousehold: () -> Unit,
+    /** Opens Security & documents (F9). */
+    val onNavigateToSecurityCenter: () -> Unit,
+    /** Opens the EMI calculator. */
+    val onNavigateToEmi: () -> Unit,
+    /** Opens the affordability calculator. */
+    val onNavigateToAffordability: () -> Unit,
+    /** Opens the amortization schedule. */
+    val onNavigateToAmortization: () -> Unit,
+    /** Opens the loan-comparison wizard. */
+    val onNavigateToLoanComparison: () -> Unit,
+    /** Opens the loan-calculator wizard. */
+    val onNavigateToLoanCalcWizard: () -> Unit,
+    /** Opens currency exchange rates. */
+    val onNavigateToExchangeRates: () -> Unit,
+    /** Opens rate history. */
+    val onNavigateToRateHistory: () -> Unit,
+    /** Opens country macro indicators. */
+    val onNavigateToMacro: () -> Unit,
+    /** Opens the crypto market. */
+    val onNavigateToCrypto: () -> Unit,
+)
+
+@Composable
+private fun ToolsGrid(
+    spacing: Dp,
+    nav: ToolsNav,
+) {
+    KptGrid(
+        modifier = Modifier.testTag(TestTags.Home.TOOLS_GRID),
+        configuration = GridConfiguration(spacing = spacing, horizontalPadding = 0.dp),
+    ) {
+        FeatureRow(
+            title = stringResource(Res.string.screens_home_tool_transactions_title),
+            subtitle = stringResource(Res.string.screens_home_tool_transactions_subtitle),
+            icon = Icons.AutoMirrored.Default.ReceiptLong,
+            onClick = nav.onNavigateToTransactions,
+            modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
+        )
+        FeatureRow(
+            title = stringResource(Res.string.screens_home_tool_goals_title),
+            subtitle = stringResource(Res.string.screens_home_tool_goals_subtitle),
+            icon = Icons.Default.Flag,
+            onClick = nav.onNavigateToGoals,
+            modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
+        )
+        FeatureRow(
+            title = stringResource(Res.string.screens_home_tool_debts_title),
+            subtitle = stringResource(Res.string.screens_home_tool_debts_subtitle),
+            icon = Icons.Default.CreditCard,
+            onClick = nav.onNavigateToDebts,
+            modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
+        )
+        FeatureRow(
+            title = stringResource(Res.string.screens_home_tool_subscriptions_title),
+            subtitle = stringResource(Res.string.screens_home_tool_subscriptions_subtitle),
+            icon = Icons.Default.Autorenew,
+            onClick = nav.onNavigateToSubscriptions,
+            modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
+        )
+        FeatureRow(
+            title = stringResource(Res.string.screens_home_tool_investments_title),
+            subtitle = stringResource(Res.string.screens_home_tool_investments_subtitle),
+            icon = Icons.AutoMirrored.Filled.ShowChart,
+            onClick = nav.onNavigateToInvestments,
+            modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
+        )
+        FeatureRow(
+            title = stringResource(Res.string.screens_home_tool_insights_title),
+            subtitle = stringResource(Res.string.screens_home_tool_insights_subtitle),
+            icon = Icons.Default.Insights,
+            onClick = nav.onNavigateToInsights,
+            modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
+        )
+        FeatureRow(
+            title = stringResource(Res.string.screens_home_tool_household_title),
+            subtitle = stringResource(Res.string.screens_home_tool_household_subtitle),
+            icon = Icons.Default.Groups,
+            onClick = nav.onNavigateToHousehold,
+            modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
+        )
+        FeatureRow(
+            title = stringResource(Res.string.screens_home_tool_security_title),
+            subtitle = stringResource(Res.string.screens_home_tool_security_subtitle),
+            icon = Icons.Default.Shield,
+            onClick = nav.onNavigateToSecurityCenter,
+            modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
+        )
         FeatureRow(
             title = stringResource(Res.string.screens_home_tool_emi_title),
             subtitle = stringResource(Res.string.screens_home_tool_emi_subtitle),
             icon = Icons.Default.Calculate,
-            onClick = onNavigateToEmi,
+            onClick = nav.onNavigateToEmi,
+            modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
         )
         FeatureRow(
             title = stringResource(Res.string.screens_home_tool_affordability_title),
             subtitle = stringResource(Res.string.screens_home_tool_affordability_subtitle),
             icon = Icons.Default.Savings,
-            onClick = onNavigateToAffordability,
+            onClick = nav.onNavigateToAffordability,
+            modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
         )
         FeatureRow(
             title = stringResource(Res.string.screens_home_tool_amortization_title),
             subtitle = stringResource(Res.string.screens_home_tool_amortization_subtitle),
             icon = Icons.AutoMirrored.Default.TrendingUp,
-            onClick = onNavigateToAmortization,
+            onClick = nav.onNavigateToAmortization,
+            modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
         )
         FeatureRow(
             title = stringResource(Res.string.screens_home_tool_compare_title),
             subtitle = stringResource(Res.string.screens_home_tool_compare_subtitle),
             icon = Icons.Default.Compare,
-            onClick = onNavigateToLoanComparison,
+            onClick = nav.onNavigateToLoanComparison,
+            modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
         )
         FeatureRow(
             title = stringResource(Res.string.screens_home_tool_wizard_title),
             subtitle = stringResource(Res.string.screens_home_tool_wizard_subtitle),
             icon = Icons.Default.Tune,
-            onClick = onNavigateToLoanCalcWizard,
+            onClick = nav.onNavigateToLoanCalcWizard,
+            modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
         )
         FeatureRow(
             title = stringResource(Res.string.screens_home_tool_currency_title),
             subtitle = stringResource(Res.string.screens_home_tool_currency_subtitle),
             icon = Icons.Default.CurrencyExchange,
-            onClick = onNavigateToExchangeRates,
+            onClick = nav.onNavigateToExchangeRates,
+            modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
         )
         FeatureRow(
             title = stringResource(Res.string.screens_home_tool_history_title),
             subtitle = stringResource(Res.string.screens_home_tool_history_subtitle),
             icon = Icons.AutoMirrored.Default.ReceiptLong,
-            onClick = onNavigateToRateHistory,
+            onClick = nav.onNavigateToRateHistory,
+            modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
         )
         FeatureRow(
             title = stringResource(Res.string.screens_home_tool_macro_title),
             subtitle = stringResource(Res.string.screens_home_tool_macro_subtitle),
             icon = Icons.Default.Public,
-            onClick = onNavigateToMacro,
+            onClick = nav.onNavigateToMacro,
+            modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
         )
         FeatureRow(
             title = stringResource(Res.string.screens_home_tool_crypto_title),
             subtitle = stringResource(Res.string.screens_home_tool_crypto_subtitle),
             icon = Icons.AutoMirrored.Default.TrendingUp,
-            onClick = onNavigateToCrypto,
+            onClick = nav.onNavigateToCrypto,
+            modifier = Modifier.gridItem(span = TOOL_TILE_SPAN),
         )
+    }
+}
 
-        Spacer(Modifier.height(sp.lg))
+/**
+ * Net-worth headline card (F1 Accounts & net worth) — the Money Toolkit's top figure on a
+ * primary-gradient [kpt.core.base.designsystem.component.HeroCard]. The whole card is tappable →
+ * the Accounts list. Empty (no accounts yet) shows an "add accounts" prompt instead of $0; Content
+ * renders net worth, the delta since the last snapshot, the asset / liability / account split, and a
+ * trend [Sparkline] (hidden until there are at least two points).
+ */
+@Composable
+private fun NetWorthCard(
+    state: ScreenState<NetWorthSummary>,
+    trend: List<Double>,
+    onClick: () -> Unit,
+) {
+    kpt.core.base.designsystem.component.HeroCard(
+        modifier = Modifier
+            .clickable(onClick = onClick)
+            .testTag(TestTags.Home.NET_WORTH_CARD),
+    ) {
+        ScreenContent(
+            state = state,
+            onRetry = {},
+            modifier = Modifier.fillMaxWidth(),
+            empty = {
+                Column {
+                    AmountDisplay(
+                        amountText = stringResource(Res.string.screens_home_money_zero),
+                        label = stringResource(Res.string.screens_home_net_worth_label),
+                    )
+                    Spacer(Modifier.height(MaterialTheme.spacing.sm))
+                    Text(
+                        text = stringResource(Res.string.screens_home_net_worth_empty),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
+            },
+        ) { summary, _ ->
+            val delta = if (trend.size >= 2) trend.last() - trend[trend.size - 2] else null
+            Column(verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.sm)) {
+                AmountDisplay(
+                    amountText = stringResource(
+                        Res.string.screens_home_money_value,
+                        summary.netWorth.formatGrouped(2),
+                    ),
+                    label = stringResource(Res.string.screens_home_net_worth_label),
+                )
+                if (delta != null) {
+                    Text(
+                        text = stringResource(
+                            if (delta >= 0) {
+                                Res.string.screens_home_net_worth_delta_up
+                            } else {
+                                Res.string.screens_home_net_worth_delta_down
+                            },
+                            kotlin.math.abs(delta).formatGrouped(2),
+                        ),
+                        style = MaterialTheme.typography.labelMedium,
+                    )
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    HeroStat(
+                        label = stringResource(Res.string.screens_home_net_worth_assets_label),
+                        value = stringResource(
+                            Res.string.screens_home_money_value,
+                            summary.totalAssets.formatGrouped(2),
+                        ),
+                    )
+                    HeroStat(
+                        label = stringResource(Res.string.screens_home_net_worth_liabilities_label),
+                        value = stringResource(
+                            Res.string.screens_home_money_value,
+                            summary.totalLiabilities.formatGrouped(2),
+                        ),
+                    )
+                    HeroStat(
+                        label = stringResource(Res.string.screens_home_net_worth_accounts_label),
+                        value = summary.accountCount.toString(),
+                    )
+                }
+                if (trend.size >= 2) {
+                    Sparkline(
+                        points = trend,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(40.dp),
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** Minimal trend sparkline: a polyline over the points, in the hero's on-primary colour. */
+@Composable
+private fun Sparkline(points: List<Double>, modifier: Modifier = Modifier) {
+    val lineColor = MaterialTheme.colorScheme.onPrimary
+    Canvas(modifier = modifier) {
+        if (points.size < 2) return@Canvas
+        val min = points.min()
+        val max = points.max()
+        val range = (max - min).takeIf { it != 0.0 } ?: 1.0
+        val stepX = size.width / (points.size - 1)
+        val path = Path()
+        points.forEachIndexed { index, value ->
+            val x = stepX * index
+            val y = size.height - ((value - min) / range * size.height).toFloat()
+            if (index == 0) path.moveTo(x, y) else path.lineTo(x, y)
+        }
+        drawPath(path = path, color = lineColor, style = Stroke(width = 3f))
     }
 }
 
@@ -765,9 +1054,15 @@ private fun WidgetEmpty(message: String) {
 }
 
 @Composable
-private fun FeatureRow(title: String, subtitle: String, icon: ImageVector, onClick: () -> Unit) {
+private fun FeatureRow(
+    title: String,
+    subtitle: String,
+    icon: ImageVector,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     AppCard(
-        modifier = Modifier.clickable(onClick = onClick),
+        modifier = modifier.clickable(onClick = onClick),
         contentPadding = PaddingValues(MaterialTheme.spacing.lg),
     ) {
         Row(

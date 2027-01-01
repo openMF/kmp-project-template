@@ -32,7 +32,7 @@ import org.koin.dsl.module
 val BillsModule = module {
     // BillNotificationGateway maps bill reminders onto the cross-platform `sync` WorkScheduler
     // (provided by SyncModule) — no per-platform scheduler module to include here anymore.
-    single<BillNotificationGateway> { BillNotificationGatewayImpl(get()) }
+    single<BillNotificationGateway> { BillNotificationGatewayImpl(notifier = get(), workScheduler = get()) }
 
     viewModel { BillRemindersListViewModel(repository = get(), scheduler = get()) }
     viewModel { (billId: String?) ->

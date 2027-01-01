@@ -14,6 +14,7 @@
     <string name="feature_settings_title">Ustawienia</string>
     <string name="feature_settings_loading">Ładowanie…</string>
     <string name="feature_settings_privacy_policy">Polityka prywatności</string>
+    <string name="feature_settings_privacy_system_settings">Otwórz ustawienia systemu</string>
     <string name="feature_settings_licenses">Licencje</string>
     <string name="feature_settings_brand_guidelines">Wytyczne marki</string>
     <string name="feature_settings_feedback">Opinie</string>
@@ -75,4 +76,32 @@
     <!-- App lock (KMPPT-106) -->
     <string name="feature_settings_app_lock_row">Blokada aplikacji</string>
     <string name="feature_settings_app_lock_row_description">Kod dostępu i odblokowanie biometryczne</string>
+    <string name="feature_settings_privacy_integrity_title">Ostrzeżenie o bezpieczeństwie urządzenia</string>
+    <string name="feature_settings_privacy_device_compromised">To urządzenie wygląda na zrootowane lub z jailbreakiem. Oprogramowanie spoza tej aplikacji może odczytać to, co ona tu przechowuje.</string>
+    <string name="feature_settings_privacy_debugger_attached">Do tej aplikacji podłączony jest debuger. Wszystko, co wpiszesz, może być dla niego widoczne.</string>
+    <string name="feature_settings_devtools_title">Narzędzia programistyczne</string>
+    <string name="feature_settings_devtools_db_section">Lokalna baza danych</string>
+    <string name="feature_settings_devtools_db_integrity">Integralność</string>
+    <string name="feature_settings_devtools_db_integrity_ok">OK</string>
+    <string name="feature_settings_devtools_db_integrity_bad">Znaleziono problemy</string>
+    <string name="feature_settings_devtools_db_size">Rozmiar na dysku</string>
+    <string name="feature_settings_devtools_db_size_kb">%1$d KB</string>
+    <string name="feature_settings_devtools_db_schema">Wersja schematu</string>
+    <string name="feature_settings_devtools_db_inspect">Sprawdź</string>
+    <string name="feature_settings_devtools_db_optimize">Optymalizuj</string>
+    <string name="feature_settings_devtools_sandbox_section">Piaskownica Fineract</string>
+    <string name="feature_settings_devtools_sandbox_intro">Zaloguj się do publicznej piaskownicy. Zwrócony klucz staje się nagłówkiem Authorization w każdym kolejnym wywołaniu.</string>
+    <string name="feature_settings_devtools_sandbox_username">Nazwa użytkownika</string>
+    <string name="feature_settings_devtools_sandbox_password">Hasło</string>
+    <string name="feature_settings_devtools_sandbox_sign_in">Zaloguj się</string>
+    <string name="feature_settings_devtools_sandbox_sign_out">Wyloguj się</string>
+    <string name="feature_settings_devtools_sandbox_signed_in">Zalogowano jako %1$s · %2$d biur</string>
+    <string name="feature_settings_devtools_sandbox_office">Biuro: %1$s</string>
+    <string name="feature_settings_devtools_working">Trwa…</string>
+    <string name="feature_settings_devtools_server_section">Serwer</string>
+    <string name="feature_settings_devtools_server_intro">Skieruj aplikację na inny backend. Zmiana działa od następnego żądania, bez przebudowy.</string>
+    <string name="feature_settings_devtools_server_active">Aktywny</string>
+    <string name="feature_settings_devtools_server_use">Użyj</string>
+    <string name="feature_settings_devtools_server_reset">Przywróć domyślne</string>
+    <string name="feature_settings_sync_drafts_open">Otwórz</string>
 </resources>

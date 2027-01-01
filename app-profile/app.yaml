@@ -156,7 +156,7 @@ network:
   #   owner: fork      the CONSUMER's endpoint. Kept by the customizer, never touched by a sync.
   #   owner: template  shipped to EVERY fork and KEPT by the customizer — `project` (Supabase) is the
   #                    one: a fork gets a working backend access point by default.
-  #   owner: demo      the template's own showcase. `scripts/remove-demo.sh` DELETES the entry AND
+  #   owner: demo      the template's own showcase. `scripts/remove-showcase.sh` DELETES the entry AND
   #                    its `kpt/core/network/<id>/` package, so "forking = starting clean" is a
   #                    declared property of each endpoint rather than a positional comment fence the
   #                    strip has to parse (such a fence could not express `project`, whose point

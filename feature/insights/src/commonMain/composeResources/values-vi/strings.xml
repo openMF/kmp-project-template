@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_insights_period_this_month">Tháng này</string>
+    <string name="screens_insights_period_3m">3T</string>
+    <string name="screens_insights_period_6m">6T</string>
+    <string name="screens_insights_period_year">Năm</string>
+    <string name="screens_insights_overview_title">Thông tin chi tiết</string>
+    <string name="screens_insights_overview_back_cd">Quay lại</string>
+    <string name="screens_insights_hero_income">Thu nhập</string>
+    <string name="screens_insights_hero_expense">Chi tiêu</string>
+    <string name="screens_insights_hero_net">Ròng</string>
+    <string name="screens_insights_spending_trend_title">Xu hướng chi tiêu</string>
+    <string name="screens_insights_categories_title">Danh mục hàng đầu</string>
+    <string name="screens_insights_categories_subtitle">Xem phân tích đầy đủ</string>
+    <string name="screens_insights_networth_title">Giá trị ròng</string>
+    <string name="screens_insights_networth_subtitle">Xem dòng tiền theo thời gian</string>
+    <string name="screens_insights_export">Xuất báo cáo</string>
+    <string name="screens_insights_overview_empty">Chưa có hoạt động — thêm giao dịch để xem thông tin chi tiết.</string>
+    <string name="screens_insights_category_title">Chi tiêu theo danh mục</string>
+    <string name="screens_insights_category_back_cd">Quay lại</string>
+    <string name="screens_insights_category_total_label">Tổng chi tiêu</string>
+    <string name="screens_insights_category_empty">Không có chi tiêu trong kỳ này.</string>
+    <string name="screens_insights_cashflow_title">Dòng tiền</string>
+    <string name="screens_insights_cashflow_back_cd">Quay lại</string>
+    <string name="screens_insights_cashflow_income">Thu nhập</string>
+    <string name="screens_insights_cashflow_expense">Chi tiêu</string>
+    <string name="screens_insights_cashflow_net">Ròng</string>
+    <string name="screens_insights_cashflow_empty">Không có dữ liệu dòng tiền cho kỳ này.</string>
+    <string name="screens_insights_report_title">Xuất báo cáo</string>
+    <string name="screens_insights_report_cancel_cd">Hủy</string>
+    <string name="screens_insights_report_period_label">Kỳ</string>
+    <string name="screens_insights_report_sections_label">Bao gồm các mục</string>
+    <string name="screens_insights_report_section_summary">Tóm tắt</string>
+    <string name="screens_insights_report_section_categories">Danh mục hàng đầu</string>
+    <string name="screens_insights_report_section_cashflow">Dòng tiền</string>
+    <string name="screens_insights_report_section_networth">Giá trị ròng</string>
+    <string name="screens_insights_report_preview_title">Xem trước</string>
+    <string name="screens_insights_report_export">Xuất và chia sẻ</string>
+    <string name="screens_insights_report_empty">Chưa có dữ liệu để xuất.</string>
+</resources>

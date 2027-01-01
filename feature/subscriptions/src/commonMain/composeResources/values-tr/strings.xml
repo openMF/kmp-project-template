@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_subscriptions_kind_bill">Fatura</string>
+    <string name="screens_subscriptions_kind_subscription">Abonelik</string>
+    <string name="screens_subscriptions_cadence_weekly">Haftalık</string>
+    <string name="screens_subscriptions_cadence_monthly">Aylık</string>
+    <string name="screens_subscriptions_cadence_yearly">Yıllık</string>
+    <string name="screens_subscriptions_group_overdue">Gecikmiş</string>
+    <string name="screens_subscriptions_group_due_soon">Yakında ödenecek</string>
+    <string name="screens_subscriptions_group_upcoming">Yaklaşan</string>
+    <string name="screens_subscriptions_card_next_due">Sonraki ödeme %1$s</string>
+    <string name="screens_subscriptions_list_title">Faturalar ve abonelikler</string>
+    <string name="screens_subscriptions_list_back_cd">Geri</string>
+    <string name="screens_subscriptions_list_new_fab_text">Ekle</string>
+    <string name="screens_subscriptions_list_month_label">Aylık maliyet</string>
+    <string name="screens_subscriptions_list_count">%1$d öğe</string>
+    <string name="screens_subscriptions_detail_back_cd">Geri</string>
+    <string name="screens_subscriptions_detail_edit_cd">Düzenle</string>
+    <string name="screens_subscriptions_detail_delete_cd">Sil</string>
+    <string name="screens_subscriptions_detail_mark_paid">Ödendi olarak işaretle</string>
+    <string name="screens_subscriptions_detail_payments_title">Ödemeler</string>
+    <string name="screens_subscriptions_detail_next_due">Sonraki ödeme %1$s</string>
+    <string name="screens_subscriptions_detail_category">Kategori: %1$s</string>
+    <string name="screens_subscriptions_detail_delete_title">Öğe silinsin mi?</string>
+    <string name="screens_subscriptions_detail_delete_message">Bu, öğeyi ve tüm ödemelerini kaldırır. Geri alınamaz.</string>
+    <string name="screens_subscriptions_detail_delete_confirm">Sil</string>
+    <string name="screens_subscriptions_detail_delete_cancel">İptal</string>
+    <string name="screens_subscriptions_form_add_title">Öğe ekle</string>
+    <string name="screens_subscriptions_form_edit_title">Öğeyi düzenle</string>
+    <string name="screens_subscriptions_form_cancel_cd">İptal</string>
+    <string name="screens_subscriptions_form_name_label">Ad</string>
+    <string name="screens_subscriptions_form_kind_label">Tür</string>
+    <string name="screens_subscriptions_form_amount_label">Tutar</string>
+    <string name="screens_subscriptions_form_cadence_label">Sıklık</string>
+    <string name="screens_subscriptions_form_due_label">Sonraki ödeme tarihi (YYYY-AA-GG, isteğe bağlı)</string>
+    <string name="screens_subscriptions_form_category_label">Kategori (isteğe bağlı)</string>
+    <string name="screens_subscriptions_form_save">Kaydet</string>
+    <string name="screens_subscriptions_pay_title">Ödendi olarak işaretle</string>
+    <string name="screens_subscriptions_pay_cancel_cd">İptal</string>
+    <string name="screens_subscriptions_pay_amount_label">Tutar</string>
+    <string name="screens_subscriptions_pay_account_label">Hesaptan (isteğe bağlı)</string>
+    <string name="screens_subscriptions_pay_account_none">Yok</string>
+    <string name="screens_subscriptions_pay_save">Ödendi olarak işaretle</string>
+</resources>

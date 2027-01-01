@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_vault_type_statement">明細書</string>
+    <string name="screens_vault_type_receipt">領収書</string>
+    <string name="screens_vault_type_other">その他</string>
+    <string name="screens_security_home_title">セキュリティ</string>
+    <string name="screens_security_home_back_cd">戻る</string>
+    <string name="screens_security_app_lock_title">アプリロック</string>
+    <string name="screens_security_app_lock_subtitle">パスコードと生体認証でロック解除</string>
+    <string name="screens_security_analytics">匿名の分析データを共有</string>
+    <string name="screens_security_vault_title">ドキュメント保管庫</string>
+    <string name="screens_security_vault_subtitle">%1$d 件のドキュメント · %2$s</string>
+    <string name="screens_security_data_title">あなたのデータ</string>
+    <string name="screens_security_export">データをエクスポート</string>
+    <string name="screens_security_wipe">すべてのデータを消去</string>
+    <string name="screens_security_wipe_dialog_title">すべてのデータを消去しますか？</string>
+    <string name="screens_security_wipe_dialog_message">この端末のすべてのドキュメントとセキュリティ設定が完全に削除されます。元に戻すことはできません。</string>
+    <string name="screens_security_wipe_confirm">消去</string>
+    <string name="screens_security_wipe_cancel">キャンセル</string>
+    <string name="screens_vault_title">ドキュメント保管庫</string>
+    <string name="screens_vault_back_cd">戻る</string>
+    <string name="screens_vault_fab">ドキュメントを追加</string>
+    <string name="screens_vault_empty">まだドキュメントがありません。最初のドキュメントを追加してください。</string>
+    <string name="screens_document_title_screen">ドキュメントを追加</string>
+    <string name="screens_document_cancel_cd">キャンセル</string>
+    <string name="screens_document_pick">ファイルまたは写真を選択</string>
+    <string name="screens_document_picked">選択済み · %1$s</string>
+    <string name="screens_document_title_label">タイトル</string>
+    <string name="screens_document_type_label">種類</string>
+    <string name="screens_document_save">保存</string>
+</resources>

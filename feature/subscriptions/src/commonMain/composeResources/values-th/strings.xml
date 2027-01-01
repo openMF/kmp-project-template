@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_subscriptions_kind_bill">บิล</string>
+    <string name="screens_subscriptions_kind_subscription">การสมัครสมาชิก</string>
+    <string name="screens_subscriptions_cadence_weekly">รายสัปดาห์</string>
+    <string name="screens_subscriptions_cadence_monthly">รายเดือน</string>
+    <string name="screens_subscriptions_cadence_yearly">รายปี</string>
+    <string name="screens_subscriptions_group_overdue">เกินกำหนด</string>
+    <string name="screens_subscriptions_group_due_soon">ใกล้ครบกำหนด</string>
+    <string name="screens_subscriptions_group_upcoming">ที่กำลังจะถึง</string>
+    <string name="screens_subscriptions_card_next_due">ครบกำหนดถัดไป %1$s</string>
+    <string name="screens_subscriptions_list_title">บิลและการสมัครสมาชิก</string>
+    <string name="screens_subscriptions_list_back_cd">ย้อนกลับ</string>
+    <string name="screens_subscriptions_list_new_fab_text">เพิ่ม</string>
+    <string name="screens_subscriptions_list_month_label">ค่าใช้จ่ายต่อเดือน</string>
+    <string name="screens_subscriptions_list_count">%1$d รายการ</string>
+    <string name="screens_subscriptions_detail_back_cd">ย้อนกลับ</string>
+    <string name="screens_subscriptions_detail_edit_cd">แก้ไข</string>
+    <string name="screens_subscriptions_detail_delete_cd">ลบ</string>
+    <string name="screens_subscriptions_detail_mark_paid">ทำเครื่องหมายว่าชำระแล้ว</string>
+    <string name="screens_subscriptions_detail_payments_title">การชำระเงิน</string>
+    <string name="screens_subscriptions_detail_next_due">ครบกำหนดถัดไป %1$s</string>
+    <string name="screens_subscriptions_detail_category">หมวดหมู่: %1$s</string>
+    <string name="screens_subscriptions_detail_delete_title">ลบรายการ?</string>
+    <string name="screens_subscriptions_detail_delete_message">การดำเนินการนี้จะลบรายการและการชำระเงินทั้งหมด ไม่สามารถเลิกทำได้</string>
+    <string name="screens_subscriptions_detail_delete_confirm">ลบ</string>
+    <string name="screens_subscriptions_detail_delete_cancel">ยกเลิก</string>
+    <string name="screens_subscriptions_form_add_title">เพิ่มรายการ</string>
+    <string name="screens_subscriptions_form_edit_title">แก้ไขรายการ</string>
+    <string name="screens_subscriptions_form_cancel_cd">ยกเลิก</string>
+    <string name="screens_subscriptions_form_name_label">ชื่อ</string>
+    <string name="screens_subscriptions_form_kind_label">ประเภท</string>
+    <string name="screens_subscriptions_form_amount_label">จำนวน</string>
+    <string name="screens_subscriptions_form_cadence_label">ความถี่</string>
+    <string name="screens_subscriptions_form_due_label">วันครบกำหนดถัดไป (YYYY-MM-DD, ไม่บังคับ)</string>
+    <string name="screens_subscriptions_form_category_label">หมวดหมู่ (ไม่บังคับ)</string>
+    <string name="screens_subscriptions_form_save">บันทึก</string>
+    <string name="screens_subscriptions_pay_title">ทำเครื่องหมายว่าชำระแล้ว</string>
+    <string name="screens_subscriptions_pay_cancel_cd">ยกเลิก</string>
+    <string name="screens_subscriptions_pay_amount_label">จำนวน</string>
+    <string name="screens_subscriptions_pay_account_label">จากบัญชี (ไม่บังคับ)</string>
+    <string name="screens_subscriptions_pay_account_none">ไม่มี</string>
+    <string name="screens_subscriptions_pay_save">ทำเครื่องหมายว่าชำระแล้ว</string>
+</resources>

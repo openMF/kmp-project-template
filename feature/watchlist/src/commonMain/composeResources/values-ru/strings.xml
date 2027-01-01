@@ -13,4 +13,8 @@
     <string name="screens_watchlist_back_cd">Назад</string>
     <string name="screens_watchlist_remove_cd">Удалить из списка отслеживания</string>
     <string name="screens_watchlist_empty">Ваш список отслеживания пуст</string>
+    <string name="screens_watchlist_remove_failed">Не удалось удалить %1$s</string>
+    <string name="screens_watchlist_remove_retry">Повторить</string>
+    <string name="screens_watchlist_remove_dismiss">Закрыть</string>
+    <string name="screens_watchlist_removing_cd">Удаление %1$s</string>
 </resources>

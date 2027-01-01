@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_household_home_title">Домохозяйство</string>
+    <string name="screens_household_home_back_cd">Назад</string>
+    <string name="screens_household_home_fab">Добавить общий расход</string>
+    <string name="screens_household_invite">Пригласить участника</string>
+    <string name="screens_household_home_create">Создать домохозяйство</string>
+    <string name="screens_household_home_empty_title">Домохозяйства пока нет</string>
+    <string name="screens_household_home_empty_subtitle">Создайте общее пространство, чтобы делить расходы с другими.</string>
+    <string name="screens_household_balances_title">Кто кому должен</string>
+    <string name="screens_household_activity_title">Недавняя активность</string>
+    <string name="screens_household_activity_empty">Общих расходов пока нет.</string>
+    <string name="screens_household_paid_by">Оплатил %1$s</string>
+    <string name="screens_household_sync_synced">Синхронизировано</string>
+    <string name="screens_household_sync_pending">%1$d в ожидании</string>
+    <string name="screens_household_sync_conflict">%1$d конфликт</string>
+    <string name="screens_household_sync_off">Синхронизация выключена</string>
+    <string name="screens_household_role_owner">Владелец</string>
+    <string name="screens_household_role_member">Участник</string>
+    <string name="screens_household_expense_title">Добавить общий расход</string>
+    <string name="screens_household_expense_cancel_cd">Отмена</string>
+    <string name="screens_household_expense_amount">Сумма</string>
+    <string name="screens_household_expense_description">Описание</string>
+    <string name="screens_household_expense_paidby">Оплатил</string>
+    <string name="screens_household_expense_split">Разделить</string>
+    <string name="screens_household_split_equal">Разделить поровну</string>
+    <string name="screens_household_split_others">Они должны мне</string>
+    <string name="screens_household_expense_save">Добавить</string>
+    <string name="screens_household_member_invite_title">Пригласить участника</string>
+    <string name="screens_household_member_invite_back_cd">Назад</string>
+    <string name="screens_household_invite_code_label">Код приглашения</string>
+    <string name="screens_household_invite_share">Поделиться</string>
+    <string name="screens_household_invite_howto">Откройте приложение, выберите «Присоединиться к домохозяйству» и введите этот код.</string>
+    <string name="screens_household_invite_add_member">Добавить участника</string>
+    <string name="screens_household_invite_new_member">Участник %1$d</string>
+    <string name="screens_household_invite_share_message">Присоединяйтесь к моему домохозяйству в Money Toolkit — код %1$s</string>
+    <string name="screens_household_members_list_title">Участники</string>
+    <string name="screens_household_sync_title">Облачная синхронизация</string>
+    <string name="screens_household_sync_cancel_cd">Отмена</string>
+    <string name="screens_household_sync_toggle">Облачная синхронизация</string>
+    <string name="screens_household_sync_status">Последняя синхронизация %1$s · %2$d в ожидании</string>
+    <string name="screens_household_sync_never">Ещё не синхронизировано</string>
+    <string name="screens_household_sync_now">Синхронизировать сейчас</string>
+    <string name="screens_household_conflicts_title">Конфликты</string>
+    <string name="screens_household_conflict_mine">Оставить моё (%1$s)</string>
+    <string name="screens_household_conflict_theirs">Оставить их (%1$s)</string>
+    <string name="screens_household_sync_done">Готово</string>
+</resources>

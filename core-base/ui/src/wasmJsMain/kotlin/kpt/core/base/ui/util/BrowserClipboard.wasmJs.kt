@@ -7,6 +7,8 @@
  *
  * See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
  */
+@file:OptIn(kotlin.js.ExperimentalWasmJsInterop::class)
+
 package kpt.core.base.ui.util
 
 /** `writeBrowserClipboard` on Kotlin/Wasm. */

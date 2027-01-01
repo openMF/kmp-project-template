@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_transactions_category_food">식비</string>
+    <string name="screens_transactions_category_groceries">장보기</string>
+    <string name="screens_transactions_category_transport">교통</string>
+    <string name="screens_transactions_category_shopping">쇼핑</string>
+    <string name="screens_transactions_category_bills">공과금</string>
+    <string name="screens_transactions_category_entertainment">여가</string>
+    <string name="screens_transactions_category_health">건강</string>
+    <string name="screens_transactions_category_salary">급여</string>
+    <string name="screens_transactions_category_other">기타</string>
+    <string name="screens_transactions_list_title">거래</string>
+    <string name="screens_transactions_list_back_cd">뒤로</string>
+    <string name="screens_transactions_list_budgets_action">예산</string>
+    <string name="screens_transactions_list_new_fab_text">거래 추가</string>
+    <string name="screens_transactions_list_net_label">이번 달 순액</string>
+    <string name="screens_transactions_list_income_label">수입</string>
+    <string name="screens_transactions_list_expense_label">지출</string>
+    <string name="screens_transactions_list_filter_all">전체</string>
+    <string name="screens_transactions_list_filter_income">수입</string>
+    <string name="screens_transactions_list_filter_expense">지출</string>
+    <string name="screens_transactions_detail_title">거래</string>
+    <string name="screens_transactions_detail_back_cd">뒤로</string>
+    <string name="screens_transactions_detail_edit_cd">거래 편집</string>
+    <string name="screens_transactions_detail_delete_cd">거래 삭제</string>
+    <string name="screens_transactions_detail_account_label">계좌</string>
+    <string name="screens_transactions_detail_date_label">날짜</string>
+    <string name="screens_transactions_detail_note_label">메모</string>
+    <string name="screens_transactions_detail_no_account">연결된 계좌 없음</string>
+    <string name="screens_transactions_detail_type_income">수입</string>
+    <string name="screens_transactions_detail_type_expense">지출</string>
+    <string name="screens_transactions_detail_delete_title">거래를 삭제할까요?</string>
+    <string name="screens_transactions_detail_delete_message">거래가 삭제되고 연결된 계좌 잔액이 되돌려집니다.</string>
+    <string name="screens_transactions_detail_delete_confirm">삭제</string>
+    <string name="screens_transactions_detail_delete_cancel">취소</string>
+    <string name="screens_transactions_form_add_title">거래 추가</string>
+    <string name="screens_transactions_form_edit_title">거래 편집</string>
+    <string name="screens_transactions_form_cancel_cd">취소</string>
+    <string name="screens_transactions_form_type_income">수입</string>
+    <string name="screens_transactions_form_type_expense">지출</string>
+    <string name="screens_transactions_form_amount_label">금액</string>
+    <string name="screens_transactions_form_category_label">카테고리</string>
+    <string name="screens_transactions_form_account_label">계좌(선택)</string>
+    <string name="screens_transactions_form_account_none">없음</string>
+    <string name="screens_transactions_form_note_label">메모(선택)</string>
+    <string name="screens_transactions_form_save">저장</string>
+    <string name="screens_budgets_title">예산</string>
+    <string name="screens_budgets_back_cd">뒤로</string>
+    <string name="screens_budgets_new_fab_text">예산 설정</string>
+    <string name="screens_budgets_spent_label">이번 달 지출</string>
+    <string name="screens_budgets_summary_remaining">%1$s 남음</string>
+    <string name="screens_budgets_remaining">%1$s 남음</string>
+    <string name="screens_budgets_over_by">%1$s 초과</string>
+    <string name="screens_budgets_no_budget">예산 미설정</string>
+    <string name="screens_budgets_set_limit_hint">탭하여 한도 설정</string>
+    <string name="screens_budget_form_add_title">예산 설정</string>
+    <string name="screens_budget_form_edit_title">예산 편집</string>
+    <string name="screens_budget_form_cancel_cd">취소</string>
+    <string name="screens_budget_form_category_label">카테고리</string>
+    <string name="screens_budget_form_amount_label">월 한도</string>
+    <string name="screens_budget_form_save">저장</string>
+</resources>

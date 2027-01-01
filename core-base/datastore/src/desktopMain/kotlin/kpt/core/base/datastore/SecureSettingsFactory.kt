@@ -141,6 +141,6 @@ actual class SecureSettingsFactory {
             file.setWritable(false, false)
             file.setReadable(true, true)
             file.setWritable(true, true)
-        }
+        }.onFailure { } // best-effort POSIX hardening; a SecurityManager denial is tolerated
     }
 }

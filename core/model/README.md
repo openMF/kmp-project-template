@@ -18,16 +18,16 @@ graph LR
 ### Ownership — declare the template's, everything else is the fork's
 
 `core/model` holds plain data classes: no DI, no registry, nothing generated. What it *does* need is
-a lifecycle for each package, because two different things rewrite a fork's tree — `remove-demo.sh`
+a lifecycle for each package, because two different things rewrite a fork's tree — `remove-showcase.sh`
 (the customizer) and `/kmp-project-template-sync`. Both are driven from ONE declaration:
 
 ```yaml
 # app-profile/app.yaml
 model:
   packages:
-    # demo:begin
+    # showcase:begin
     - { id: banking,   owner: template }   # …the 10 showcase domains
-    # demo:end
+    # showcase:end
     - { id: user,      owner: fork }       # framework models — kept by --clean
 ```
 
@@ -46,7 +46,7 @@ kpt/core/model/
 
 - **A fork's own** — create `kpt/core/model/<domain>/` and write the class. Nothing to declare. It is
   fork-owned from the moment it exists.
-- **A template showcase domain** — create the package AND add a row inside the `# demo:begin/end`
+- **A template showcase domain** — create the package AND add a row inside the `# showcase:begin/end`
   fence, AND a `demo-showcase` rule in `customization-surface.yaml`. `G-MODEL-PKG` (MP-1) fails the
   build if you add the row and forget the rule — without it the package resolves `fork` and silently
   stops reaching forks on sync.

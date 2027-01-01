@@ -9,7 +9,7 @@
 # checks the disk against THIS status instead of the template file's. The fork's OWN packages need no
 # row at all — they resolve `fork` through each module's catch-all, and the check accepts that.
 #
-#   status:  removed — the fork stripped it (the customizer, remove-demo.sh)
+#   status:  removed — the fork stripped it (the customizer, remove-showcase.sh)
 #            kept    — the fork keeps a package the template marks demo
 #            absent  — the fork never had it
 #

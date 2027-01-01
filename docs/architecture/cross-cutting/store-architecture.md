@@ -89,7 +89,7 @@ Rules that hold at every step:
 - A feature module sees only `core/data` + `core/domain` — never `core/store` or `core/network`.
 - `cacheKey` comes from `AppCacheKeys` (`core/store`), never an inline string literal. (The demo
   showcase's own keys live in the fork-owned `DemoCacheKeys` under `core/store/**/demo/`, so
-  `remove-demo.sh` strips them without touching the template seam.) Static keys are
+  `remove-showcase.sh` strips them without touching the template seam.) Static keys are
   constants (`AppCacheKeys.MY_THINGS`); per-key streams use typed builders (`AppCacheKeys.myThing(id)`) so the
   format lives in one place and cannot drift or collide.
 

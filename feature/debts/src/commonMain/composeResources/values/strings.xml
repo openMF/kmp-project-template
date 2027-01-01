@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright 2026 Mifos Initiative
+  ~
+  ~ This Source Code Form is subject to the terms of the Mozilla Public
+  ~ License, v. 2.0. If a copy of the MPL was not distributed with this
+  ~ file, You can obtain one at https://mozilla.org/MPL/2.0/.
+  ~
+  ~ See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+  -->
+<resources>
+    <!-- Kind chips. -->
+    <string name="screens_debts_kind_loan">Loan</string>
+    <string name="screens_debts_kind_credit_card">Credit card</string>
+
+    <!-- Debts list (Money Toolkit F4). -->
+    <string name="screens_debts_list_title">Debts</string>
+    <string name="screens_debts_list_back_cd">Back</string>
+    <string name="screens_debts_list_new_fab_text">Add debt</string>
+    <string name="screens_debts_list_total_owed_label">Total owed</string>
+    <string name="screens_debts_list_strategy_avalanche">Avalanche</string>
+    <string name="screens_debts_list_strategy_snowball">Snowball</string>
+    <!-- %1$d = percent paid off. -->
+    <string name="screens_debts_list_percent_paid">%1$d% paid</string>
+
+    <!-- Debt detail. -->
+    <string name="screens_debts_detail_back_cd">Back</string>
+    <string name="screens_debts_detail_edit_cd">Edit debt</string>
+    <string name="screens_debts_detail_delete_cd">Delete debt</string>
+    <string name="screens_debts_detail_payments_title">Payments</string>
+    <string name="screens_debts_detail_add_payment">Log payment</string>
+    <string name="screens_debts_detail_balance_remaining">balance remaining</string>
+    <!-- %1$d = percent paid off. -->
+    <string name="screens_debts_detail_percent_paid">%1$d% paid</string>
+    <!-- %1$s = projected payoff month, e.g. "Mar 2029". -->
+    <string name="screens_debts_detail_projected">Projected payoff %1$s</string>
+    <string name="screens_debts_detail_delete_title">Delete debt?</string>
+    <string name="screens_debts_detail_delete_message">This removes the debt and all its payments. This can't be undone.</string>
+    <string name="screens_debts_detail_delete_confirm">Delete</string>
+    <string name="screens_debts_detail_delete_cancel">Cancel</string>
+
+    <!-- Add / edit debt. -->
+    <string name="screens_debts_form_add_title">Add debt</string>
+    <string name="screens_debts_form_edit_title">Edit debt</string>
+    <string name="screens_debts_form_cancel_cd">Cancel</string>
+    <string name="screens_debts_form_name_label">Debt name</string>
+    <string name="screens_debts_form_kind_label">Type</string>
+    <string name="screens_debts_form_balance_label">Current balance</string>
+    <string name="screens_debts_form_apr_label">APR %</string>
+    <string name="screens_debts_form_min_label">Minimum payment</string>
+    <string name="screens_debts_form_due_day_label">Due day (optional)</string>
+    <string name="screens_debts_form_save">Save</string>
+
+    <!-- Log payment. -->
+    <string name="screens_debts_payment_title">Log payment</string>
+    <string name="screens_debts_payment_cancel_cd">Cancel</string>
+    <string name="screens_debts_payment_amount_label">Amount</string>
+    <string name="screens_debts_payment_account_label">From account (optional)</string>
+    <string name="screens_debts_payment_account_none">None</string>
+    <string name="screens_debts_payment_save">Add</string>
+</resources>

@@ -72,6 +72,8 @@ fun NavGraphBuilder.loansGraph(navController: NavController, onAmortizationClick
                 onBackClick = { navController.popBackStackSafely() },
                 onAddLoanClick = { navController.navigate(AddOrEditLoanRoute()) },
                 onLoanClick = { loanId -> navController.navigate(LoanDetailRoute(loanId)) },
+                onEditLoanClick = { loanId -> navController.navigate(AddOrEditLoanRoute(loanId = loanId)) },
+                onAmortizationClick = onAmortizationClick,
             )
         }
         composableWithPushTransitions<LoanDetailRoute> { entry ->

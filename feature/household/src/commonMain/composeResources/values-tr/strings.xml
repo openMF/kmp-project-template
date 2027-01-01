@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_household_home_title">Hane</string>
+    <string name="screens_household_home_back_cd">Geri</string>
+    <string name="screens_household_home_fab">Ortak harcama ekle</string>
+    <string name="screens_household_invite">Üye davet et</string>
+    <string name="screens_household_home_create">Hane oluştur</string>
+    <string name="screens_household_home_empty_title">Henüz hane yok</string>
+    <string name="screens_household_home_empty_subtitle">Başkalarıyla harcamaları paylaşmak için ortak bir alan oluştur.</string>
+    <string name="screens_household_balances_title">Kim kime borçlu</string>
+    <string name="screens_household_activity_title">Son etkinlik</string>
+    <string name="screens_household_activity_empty">Henüz ortak harcama yok.</string>
+    <string name="screens_household_paid_by">%1$s ödedi</string>
+    <string name="screens_household_sync_synced">Eşitlendi</string>
+    <string name="screens_household_sync_pending">%1$d bekliyor</string>
+    <string name="screens_household_sync_conflict">%1$d çakışma</string>
+    <string name="screens_household_sync_off">Eşitleme kapalı</string>
+    <string name="screens_household_role_owner">Sahip</string>
+    <string name="screens_household_role_member">Üye</string>
+    <string name="screens_household_expense_title">Ortak harcama ekle</string>
+    <string name="screens_household_expense_cancel_cd">İptal</string>
+    <string name="screens_household_expense_amount">Tutar</string>
+    <string name="screens_household_expense_description">Açıklama</string>
+    <string name="screens_household_expense_paidby">Ödeyen</string>
+    <string name="screens_household_expense_split">Paylaştır</string>
+    <string name="screens_household_split_equal">Eşit paylaştır</string>
+    <string name="screens_household_split_others">Bana borçlular</string>
+    <string name="screens_household_expense_save">Ekle</string>
+    <string name="screens_household_member_invite_title">Üye davet et</string>
+    <string name="screens_household_member_invite_back_cd">Geri</string>
+    <string name="screens_household_invite_code_label">Davet kodu</string>
+    <string name="screens_household_invite_share">Paylaş</string>
+    <string name="screens_household_invite_howto">Uygulamayı aç, Haneye katıl'ı seç ve bu kodu gir.</string>
+    <string name="screens_household_invite_add_member">Üye ekle</string>
+    <string name="screens_household_invite_new_member">Üye %1$d</string>
+    <string name="screens_household_invite_share_message">Money Toolkit'teki haneme katıl — kodu kullan %1$s</string>
+    <string name="screens_household_members_list_title">Üyeler</string>
+    <string name="screens_household_sync_title">Bulut eşitleme</string>
+    <string name="screens_household_sync_cancel_cd">İptal</string>
+    <string name="screens_household_sync_toggle">Bulut eşitleme</string>
+    <string name="screens_household_sync_status">Son eşitleme %1$s · %2$d bekliyor</string>
+    <string name="screens_household_sync_never">Henüz eşitlenmedi</string>
+    <string name="screens_household_sync_now">Şimdi eşitle</string>
+    <string name="screens_household_conflicts_title">Çakışmalar</string>
+    <string name="screens_household_conflict_mine">Benimkini tut (%1$s)</string>
+    <string name="screens_household_conflict_theirs">Onlarınkini tut (%1$s)</string>
+    <string name="screens_household_sync_done">Tamam</string>
+</resources>

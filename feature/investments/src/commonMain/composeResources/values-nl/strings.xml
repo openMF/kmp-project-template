@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_investments_card_qty">Aantal %1$s</string>
+    <string name="screens_investments_card_no_price">—</string>
+    <string name="screens_investments_list_title">Beleggingen</string>
+    <string name="screens_investments_list_back_cd">Terug</string>
+    <string name="screens_investments_list_new_fab_text">Positie toevoegen</string>
+    <string name="screens_investments_list_total_label">Portefeuillewaarde</string>
+    <string name="screens_investments_list_today">Vandaag %1$s</string>
+    <string name="screens_investments_list_stale">Koersen per %1$s</string>
+    <string name="screens_investments_list_empty_cta">Nog geen posities. Tik op "Positie toevoegen" om je portefeuille te starten.</string>
+    <string name="screens_investments_list_watchlist_title">Volglijst</string>
+    <string name="screens_investments_list_add_watch">Toevoegen</string>
+    <string name="screens_investments_detail_back_cd">Terug</string>
+    <string name="screens_investments_detail_edit_cd">Positie bewerken</string>
+    <string name="screens_investments_detail_delete_cd">Positie verwijderen</string>
+    <string name="screens_investments_detail_market_value">Marktwaarde</string>
+    <string name="screens_investments_detail_price">%1$s vandaag %2$s</string>
+    <string name="screens_investments_detail_quantity">Aantal</string>
+    <string name="screens_investments_detail_cost_basis">Kostprijs / eenheid</string>
+    <string name="screens_investments_detail_delete_title">Positie verwijderen?</string>
+    <string name="screens_investments_detail_delete_message">Hiermee wordt de positie uit je portefeuille verwijderd. Dit kan niet ongedaan worden gemaakt.</string>
+    <string name="screens_investments_detail_delete_confirm">Verwijderen</string>
+    <string name="screens_investments_detail_delete_cancel">Annuleren</string>
+    <string name="screens_investments_form_add_title">Positie toevoegen</string>
+    <string name="screens_investments_form_edit_title">Positie bewerken</string>
+    <string name="screens_investments_form_cancel_cd">Annuleren</string>
+    <string name="screens_investments_form_symbol_label">Symbool (bijv. bitcoin)</string>
+    <string name="screens_investments_form_quantity_label">Aantal</string>
+    <string name="screens_investments_form_cost_label">Kostprijs per eenheid</string>
+    <string name="screens_investments_form_save">Opslaan</string>
+    <string name="screens_investments_watch_title">Aan volglijst toevoegen</string>
+    <string name="screens_investments_watch_cancel_cd">Annuleren</string>
+    <string name="screens_investments_watch_symbol_label">Symbool zoeken (bijv. ethereum)</string>
+    <string name="screens_investments_watch_save">Aan volglijst toevoegen</string>
+</resources>

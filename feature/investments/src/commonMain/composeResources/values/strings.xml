@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright 2026 Mifos Initiative
+  ~
+  ~ This Source Code Form is subject to the terms of the Mozilla Public
+  ~ License, v. 2.0. If a copy of the MPL was not distributed with this
+  ~ file, You can obtain one at https://mozilla.org/MPL/2.0/.
+  ~
+  ~ See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+  -->
+<resources>
+    <!-- Holding card. -->
+    <!-- %1$s = quantity. -->
+    <string name="screens_investments_card_qty">Qty %1$s</string>
+    <string name="screens_investments_card_no_price">—</string>
+
+    <!-- Portfolio list (Money Toolkit F6). -->
+    <string name="screens_investments_list_title">Investments</string>
+    <string name="screens_investments_list_back_cd">Back</string>
+    <string name="screens_investments_list_new_fab_text">Add holding</string>
+    <string name="screens_investments_list_total_label">Portfolio value</string>
+    <!-- %1$s = today's change, signed money. -->
+    <string name="screens_investments_list_today">Today %1$s</string>
+    <!-- %1$s = as-of timestamp. -->
+    <string name="screens_investments_list_stale">Prices as of %1$s</string>
+    <string name="screens_investments_list_empty_cta">No holdings yet. Tap "Add holding" to start your portfolio.</string>
+    <string name="screens_investments_list_watchlist_title">Watchlist</string>
+    <string name="screens_investments_list_add_watch">Add</string>
+
+    <!-- Holding detail. -->
+    <string name="screens_investments_detail_back_cd">Back</string>
+    <string name="screens_investments_detail_edit_cd">Edit holding</string>
+    <string name="screens_investments_detail_delete_cd">Delete holding</string>
+    <string name="screens_investments_detail_market_value">Market value</string>
+    <!-- %1$s = live price, %2$s = signed day change. -->
+    <string name="screens_investments_detail_price">%1$s today %2$s</string>
+    <string name="screens_investments_detail_quantity">Quantity</string>
+    <string name="screens_investments_detail_cost_basis">Cost basis / unit</string>
+    <string name="screens_investments_detail_delete_title">Delete holding?</string>
+    <string name="screens_investments_detail_delete_message">This removes the holding from your portfolio. This can't be undone.</string>
+    <string name="screens_investments_detail_delete_confirm">Delete</string>
+    <string name="screens_investments_detail_delete_cancel">Cancel</string>
+
+    <!-- Add / edit holding. -->
+    <string name="screens_investments_form_add_title">Add holding</string>
+    <string name="screens_investments_form_edit_title">Edit holding</string>
+    <string name="screens_investments_form_cancel_cd">Cancel</string>
+    <string name="screens_investments_form_symbol_label">Symbol (e.g. bitcoin)</string>
+    <string name="screens_investments_form_quantity_label">Quantity</string>
+    <string name="screens_investments_form_cost_label">Cost basis per unit</string>
+    <string name="screens_investments_form_save">Save</string>
+
+    <!-- Add watchlist symbol. -->
+    <string name="screens_investments_watch_title">Add to watchlist</string>
+    <string name="screens_investments_watch_cancel_cd">Cancel</string>
+    <string name="screens_investments_watch_symbol_label">Search symbol (e.g. ethereum)</string>
+    <string name="screens_investments_watch_save">Add to watchlist</string>
+</resources>

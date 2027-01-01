@@ -25,5 +25,6 @@ val ProfileModule = module {
         ProfileInfoSource { ProfileInfo(appDisplayName = AppInfo.appDisplayName) }
     }
 
+    // DemoAccountStore comes from core/datastore's DatastoreModule — the owner the Profile tab selects.
     viewModelOf(::ProfileViewModel)
 }

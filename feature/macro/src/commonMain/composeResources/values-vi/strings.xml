@@ -19,6 +19,7 @@
     <string name="screens_macro_detail_source_label">Nguồn: %1$s</string>
     <string name="screens_macro_detail_year_by_year">Theo từng năm</string>
     <string name="screens_macro_card_empty">Chưa có dữ liệu công bố cho chỉ số này.</string>
+    <string name="screens_macro_card_empty_cta">Chọn quốc gia khác</string>
     <string name="screens_macro_card_captive_portal">Đang sau cổng bắt buộc — hãy đăng nhập để tiếp tục.</string>
     <string name="screens_macro_card_offline">Ngoại tuyến — hãy kết nối để tải chỉ số này.</string>
     <string name="screens_macro_card_generic_error">Không thể tải chỉ số này.</string>

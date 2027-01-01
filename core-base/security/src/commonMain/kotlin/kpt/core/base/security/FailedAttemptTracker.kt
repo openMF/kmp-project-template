@@ -55,10 +55,10 @@ class FailedAttemptTracker(
      */
     fun recordFailure(): FailureAction {
         val count = ledger.failedCount + 1
-        Logger.d("FailedAttemptTracker") { "Failed attempt $count/${policy.wipeAfterFailedAttempts}" }
+        Logger.d(tag = "FailedAttemptTracker") { "Failed attempt $count/${policy.wipeAfterFailedAttempts}" }
         return when {
             count >= policy.wipeAfterFailedAttempts -> {
-                Logger.w("FailedAttemptTracker") { "Wipe threshold reached — wiping secure storage" }
+                Logger.w(tag = "FailedAttemptTracker") { "Wipe threshold reached — wiping secure storage" }
                 // Record the attempt first: if the wipe fails part-way, the next launch is still at the threshold.
                 ledger.save(count, 0)
                 secureWiper.wipeSecureStorage()

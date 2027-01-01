@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_transactions_category_food">餐饮</string>
+    <string name="screens_transactions_category_groceries">生鲜杂货</string>
+    <string name="screens_transactions_category_transport">交通</string>
+    <string name="screens_transactions_category_shopping">购物</string>
+    <string name="screens_transactions_category_bills">账单</string>
+    <string name="screens_transactions_category_entertainment">娱乐</string>
+    <string name="screens_transactions_category_health">健康</string>
+    <string name="screens_transactions_category_salary">薪资</string>
+    <string name="screens_transactions_category_other">其他</string>
+    <string name="screens_transactions_list_title">交易</string>
+    <string name="screens_transactions_list_back_cd">返回</string>
+    <string name="screens_transactions_list_budgets_action">预算</string>
+    <string name="screens_transactions_list_new_fab_text">添加交易</string>
+    <string name="screens_transactions_list_net_label">本月净额</string>
+    <string name="screens_transactions_list_income_label">收入</string>
+    <string name="screens_transactions_list_expense_label">支出</string>
+    <string name="screens_transactions_list_filter_all">全部</string>
+    <string name="screens_transactions_list_filter_income">收入</string>
+    <string name="screens_transactions_list_filter_expense">支出</string>
+    <string name="screens_transactions_detail_title">交易</string>
+    <string name="screens_transactions_detail_back_cd">返回</string>
+    <string name="screens_transactions_detail_edit_cd">编辑交易</string>
+    <string name="screens_transactions_detail_delete_cd">删除交易</string>
+    <string name="screens_transactions_detail_account_label">账户</string>
+    <string name="screens_transactions_detail_date_label">日期</string>
+    <string name="screens_transactions_detail_note_label">备注</string>
+    <string name="screens_transactions_detail_no_account">未关联账户</string>
+    <string name="screens_transactions_detail_type_income">收入</string>
+    <string name="screens_transactions_detail_type_expense">支出</string>
+    <string name="screens_transactions_detail_delete_title">删除交易？</string>
+    <string name="screens_transactions_detail_delete_message">这将删除该交易并恢复所关联账户的余额。</string>
+    <string name="screens_transactions_detail_delete_confirm">删除</string>
+    <string name="screens_transactions_detail_delete_cancel">取消</string>
+    <string name="screens_transactions_form_add_title">添加交易</string>
+    <string name="screens_transactions_form_edit_title">编辑交易</string>
+    <string name="screens_transactions_form_cancel_cd">取消</string>
+    <string name="screens_transactions_form_type_income">收入</string>
+    <string name="screens_transactions_form_type_expense">支出</string>
+    <string name="screens_transactions_form_amount_label">金额</string>
+    <string name="screens_transactions_form_category_label">类别</string>
+    <string name="screens_transactions_form_account_label">账户（可选）</string>
+    <string name="screens_transactions_form_account_none">无</string>
+    <string name="screens_transactions_form_note_label">备注（可选）</string>
+    <string name="screens_transactions_form_save">保存</string>
+    <string name="screens_budgets_title">预算</string>
+    <string name="screens_budgets_back_cd">返回</string>
+    <string name="screens_budgets_new_fab_text">设置预算</string>
+    <string name="screens_budgets_spent_label">本月支出</string>
+    <string name="screens_budgets_summary_remaining">剩余 %1$s</string>
+    <string name="screens_budgets_remaining">剩余 %1$s</string>
+    <string name="screens_budgets_over_by">超出 %1$s</string>
+    <string name="screens_budgets_no_budget">未设置预算</string>
+    <string name="screens_budgets_set_limit_hint">点按以设置上限</string>
+    <string name="screens_budget_form_add_title">设置预算</string>
+    <string name="screens_budget_form_edit_title">编辑预算</string>
+    <string name="screens_budget_form_cancel_cd">取消</string>
+    <string name="screens_budget_form_category_label">类别</string>
+    <string name="screens_budget_form_amount_label">每月上限</string>
+    <string name="screens_budget_form_save">保存</string>
+</resources>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_goals_list_title">Цели накоплений</string>
+    <string name="screens_goals_list_back_cd">Назад</string>
+    <string name="screens_goals_list_new_fab_text">Добавить цель</string>
+    <string name="screens_goals_list_total_saved_label">Всего накоплено</string>
+    <string name="screens_goals_list_reached">Достигнута</string>
+    <string name="screens_goals_list_on_track">По плану · %1$s</string>
+    <string name="screens_goals_detail_back_cd">Назад</string>
+    <string name="screens_goals_detail_edit_cd">Изменить цель</string>
+    <string name="screens_goals_detail_delete_cd">Удалить цель</string>
+    <string name="screens_goals_detail_contributions_title">Взносы</string>
+    <string name="screens_goals_detail_add_contribution">Добавить взнос</string>
+    <string name="screens_goals_detail_of_target">из %1$s</string>
+    <string name="screens_goals_detail_projected">Прогноз %1$s</string>
+    <string name="screens_goals_detail_delete_title">Удалить цель?</string>
+    <string name="screens_goals_detail_delete_message">Это удалит цель и все её взносы. Отменить нельзя.</string>
+    <string name="screens_goals_detail_delete_confirm">Удалить</string>
+    <string name="screens_goals_detail_delete_cancel">Отмена</string>
+    <string name="screens_goals_form_add_title">Добавить цель</string>
+    <string name="screens_goals_form_edit_title">Изменить цель</string>
+    <string name="screens_goals_form_cancel_cd">Отмена</string>
+    <string name="screens_goals_form_name_label">Название цели</string>
+    <string name="screens_goals_form_target_label">Целевая сумма</string>
+    <string name="screens_goals_form_date_label">Целевая дата (необязательно)</string>
+    <string name="screens_goals_form_save">Сохранить</string>
+    <string name="screens_goals_contribution_title">Добавить взнос</string>
+    <string name="screens_goals_contribution_cancel_cd">Отмена</string>
+    <string name="screens_goals_contribution_amount_label">Сумма</string>
+    <string name="screens_goals_contribution_account_label">Со счёта (необязательно)</string>
+    <string name="screens_goals_contribution_account_none">Нет</string>
+    <string name="screens_goals_contribution_save">Добавить</string>
+</resources>

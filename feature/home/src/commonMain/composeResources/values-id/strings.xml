@@ -58,4 +58,27 @@
     <string name="screens_home_tool_crypto_subtitle">Harga kripto langsung dan daftar pantau</string>
     <string name="screens_home_money_zero">$0.00</string>
     <string name="screens_home_rates_fred_key_missing">Kunci API FRED belum dikonfigurasi</string>
+    <string name="screens_home_net_worth_label">Kekayaan bersih</string>
+    <string name="screens_home_net_worth_empty">Tambahkan akun untuk melihat kekayaan bersih Anda.</string>
+    <string name="screens_home_net_worth_delta_up">+$%1$s sejak pembaruan terakhir</string>
+    <string name="screens_home_net_worth_delta_down">−$%1$s sejak pembaruan terakhir</string>
+    <string name="screens_home_net_worth_assets_label">Aset</string>
+    <string name="screens_home_net_worth_liabilities_label">Liabilitas</string>
+    <string name="screens_home_net_worth_accounts_label">Akun</string>
+    <string name="screens_home_tool_transactions_title">Transaksi</string>
+    <string name="screens_home_tool_transactions_subtitle">Catat pemasukan dan pengeluaran, pantau anggaran</string>
+    <string name="screens_home_tool_goals_title">Target tabungan</string>
+    <string name="screens_home_tool_goals_subtitle">Menabung menuju target, pantau kemajuan</string>
+    <string name="screens_home_tool_debts_title">Utang &amp; pelunasan</string>
+    <string name="screens_home_tool_debts_subtitle">Pantau saldo, rencanakan longsoran atau bola salju</string>
+    <string name="screens_home_tool_subscriptions_title">Tagihan &amp; langganan</string>
+    <string name="screens_home_tool_subscriptions_subtitle">Biaya berulang, tanggal jatuh tempo, total bulanan</string>
+    <string name="screens_home_tool_investments_title">Investasi</string>
+    <string name="screens_home_tool_investments_subtitle">Kepemilikan, untung/rugi, harga langsung, daftar pantau</string>
+    <string name="screens_home_tool_insights_title">Wawasan &amp; laporan</string>
+    <string name="screens_home_tool_insights_subtitle">Tren pengeluaran, kategori, arus kas, ekspor</string>
+    <string name="screens_home_tool_household_title">Rumah tangga</string>
+    <string name="screens_home_tool_household_subtitle">Pengeluaran bersama, anggota, sinkronisasi cloud</string>
+    <string name="screens_home_tool_security_title">Keamanan &amp; dokumen</string>
+    <string name="screens_home_tool_security_subtitle">Kunci aplikasi, privasi, brankas dokumen terenkripsi</string>
 </resources>

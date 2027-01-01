@@ -23,7 +23,7 @@ import androidx.room3.migration.AutoMigrationSpec
  * Relocated OUT of `AppDatabase` (E1/C7): it was a nested `AppDatabase.MigrationSpec8to10`, which
  * pinned demo content inside the template-owned `@Database` file and forced that file to be
  * 3-way merged forever. As a top-level class under `demo/` it is deleted wholesale by
- * `scripts/remove-demo.sh`, and the migration that references it is declared in
+ * `scripts/remove-showcase.sh`, and the migration that references it is declared in
  * `app-profile/app.yaml#database.auto_migrations` (demo-fenced), so `AppDatabase.kt` can FULL-COPY.
  */
 @DeleteTable(tableName = "samples")

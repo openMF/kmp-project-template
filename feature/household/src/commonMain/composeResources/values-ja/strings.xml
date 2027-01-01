@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_household_home_title">世帯</string>
+    <string name="screens_household_home_back_cd">戻る</string>
+    <string name="screens_household_home_fab">共有支出を追加</string>
+    <string name="screens_household_invite">メンバーを招待</string>
+    <string name="screens_household_home_create">世帯を作成</string>
+    <string name="screens_household_home_empty_title">まだ世帯がありません</string>
+    <string name="screens_household_home_empty_subtitle">共有スペースを作成して、支出を他の人と分担しましょう。</string>
+    <string name="screens_household_balances_title">誰が誰に借りているか</string>
+    <string name="screens_household_activity_title">最近のアクティビティ</string>
+    <string name="screens_household_activity_empty">まだ共有支出がありません。</string>
+    <string name="screens_household_paid_by">%1$s が支払い</string>
+    <string name="screens_household_sync_synced">同期済み</string>
+    <string name="screens_household_sync_pending">%1$d 件保留中</string>
+    <string name="screens_household_sync_conflict">%1$d 件の競合</string>
+    <string name="screens_household_sync_off">同期オフ</string>
+    <string name="screens_household_role_owner">オーナー</string>
+    <string name="screens_household_role_member">メンバー</string>
+    <string name="screens_household_expense_title">共有支出を追加</string>
+    <string name="screens_household_expense_cancel_cd">キャンセル</string>
+    <string name="screens_household_expense_amount">金額</string>
+    <string name="screens_household_expense_description">説明</string>
+    <string name="screens_household_expense_paidby">支払者</string>
+    <string name="screens_household_expense_split">分割</string>
+    <string name="screens_household_split_equal">均等に分割</string>
+    <string name="screens_household_split_others">相手が私に借りている</string>
+    <string name="screens_household_expense_save">追加</string>
+    <string name="screens_household_member_invite_title">メンバーを招待</string>
+    <string name="screens_household_member_invite_back_cd">戻る</string>
+    <string name="screens_household_invite_code_label">招待コード</string>
+    <string name="screens_household_invite_share">共有</string>
+    <string name="screens_household_invite_howto">アプリを開き、世帯に参加を選んで、このコードを入力してください。</string>
+    <string name="screens_household_invite_add_member">メンバーを追加</string>
+    <string name="screens_household_invite_new_member">メンバー %1$d</string>
+    <string name="screens_household_invite_share_message">Money Toolkit で私の世帯に参加 — コード %1$s</string>
+    <string name="screens_household_members_list_title">メンバー</string>
+    <string name="screens_household_sync_title">クラウド同期</string>
+    <string name="screens_household_sync_cancel_cd">キャンセル</string>
+    <string name="screens_household_sync_toggle">クラウド同期</string>
+    <string name="screens_household_sync_status">最終同期 %1$s · %2$d 件保留中</string>
+    <string name="screens_household_sync_never">まだ同期していません</string>
+    <string name="screens_household_sync_now">今すぐ同期</string>
+    <string name="screens_household_conflicts_title">競合</string>
+    <string name="screens_household_conflict_mine">自分のを残す (%1$s)</string>
+    <string name="screens_household_conflict_theirs">相手のを残す (%1$s)</string>
+    <string name="screens_household_sync_done">完了</string>
+</resources>

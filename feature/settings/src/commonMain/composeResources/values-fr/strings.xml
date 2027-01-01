@@ -14,6 +14,7 @@
     <string name="feature_settings_title">Paramètres</string>
     <string name="feature_settings_loading">Chargement…</string>
     <string name="feature_settings_privacy_policy">Politique de confidentialité</string>
+    <string name="feature_settings_privacy_system_settings">Ouvrir les réglages du système</string>
     <string name="feature_settings_licenses">Licences</string>
     <string name="feature_settings_brand_guidelines">Directives de marque</string>
     <string name="feature_settings_feedback">Commentaires</string>
@@ -75,4 +76,32 @@
     <!-- App lock (KMPPT-106) -->
     <string name="feature_settings_app_lock_row">Verrouillage de l'app</string>
     <string name="feature_settings_app_lock_row_description">Code et déverrouillage biométrique</string>
+    <string name="feature_settings_privacy_integrity_title">Avis de sécurité de l'appareil</string>
+    <string name="feature_settings_privacy_device_compromised">Cet appareil semble rooté ou jailbreaké. Un logiciel extérieur à cette application pourrait lire ce qu'elle stocke ici.</string>
+    <string name="feature_settings_privacy_debugger_attached">Un débogueur est attaché à cette application. Tout ce que vous saisissez peut lui être visible.</string>
+    <string name="feature_settings_devtools_title">Outils de développement</string>
+    <string name="feature_settings_devtools_db_section">Base de données locale</string>
+    <string name="feature_settings_devtools_db_integrity">Intégrité</string>
+    <string name="feature_settings_devtools_db_integrity_ok">OK</string>
+    <string name="feature_settings_devtools_db_integrity_bad">Problèmes détectés</string>
+    <string name="feature_settings_devtools_db_size">Taille sur le disque</string>
+    <string name="feature_settings_devtools_db_size_kb">%1$d Ko</string>
+    <string name="feature_settings_devtools_db_schema">Version du schéma</string>
+    <string name="feature_settings_devtools_db_inspect">Vérifier</string>
+    <string name="feature_settings_devtools_db_optimize">Optimiser</string>
+    <string name="feature_settings_devtools_sandbox_section">Bac à sable Fineract</string>
+    <string name="feature_settings_devtools_sandbox_intro">Connectez-vous au bac à sable public. La clé renvoyée devient l'en-tête Authorization de chaque appel suivant.</string>
+    <string name="feature_settings_devtools_sandbox_username">Nom d'utilisateur</string>
+    <string name="feature_settings_devtools_sandbox_password">Mot de passe</string>
+    <string name="feature_settings_devtools_sandbox_sign_in">Se connecter</string>
+    <string name="feature_settings_devtools_sandbox_sign_out">Se déconnecter</string>
+    <string name="feature_settings_devtools_sandbox_signed_in">Connecté en tant que %1$s · %2$d bureaux</string>
+    <string name="feature_settings_devtools_sandbox_office">Bureau : %1$s</string>
+    <string name="feature_settings_devtools_working">En cours…</string>
+    <string name="feature_settings_devtools_server_section">Serveur</string>
+    <string name="feature_settings_devtools_server_intro">Pointez l'app vers un autre backend. Le changement prend effet à la prochaine requête, sans recompilation.</string>
+    <string name="feature_settings_devtools_server_active">Actif</string>
+    <string name="feature_settings_devtools_server_use">Utiliser</string>
+    <string name="feature_settings_devtools_server_reset">Réinitialiser par défaut</string>
+    <string name="feature_settings_sync_drafts_open">Ouvrir</string>
 </resources>

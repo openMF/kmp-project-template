@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_household_home_title">Hộ gia đình</string>
+    <string name="screens_household_home_back_cd">Quay lại</string>
+    <string name="screens_household_home_fab">Thêm chi phí chung</string>
+    <string name="screens_household_invite">Mời thành viên</string>
+    <string name="screens_household_home_create">Tạo hộ gia đình</string>
+    <string name="screens_household_home_empty_title">Chưa có hộ gia đình</string>
+    <string name="screens_household_home_empty_subtitle">Tạo một không gian chung để chia chi phí với người khác.</string>
+    <string name="screens_household_balances_title">Ai nợ ai</string>
+    <string name="screens_household_activity_title">Hoạt động gần đây</string>
+    <string name="screens_household_activity_empty">Chưa có chi phí chung.</string>
+    <string name="screens_household_paid_by">Thanh toán bởi %1$s</string>
+    <string name="screens_household_sync_synced">Đã đồng bộ</string>
+    <string name="screens_household_sync_pending">%1$d đang chờ</string>
+    <string name="screens_household_sync_conflict">%1$d xung đột</string>
+    <string name="screens_household_sync_off">Tắt đồng bộ</string>
+    <string name="screens_household_role_owner">Chủ sở hữu</string>
+    <string name="screens_household_role_member">Thành viên</string>
+    <string name="screens_household_expense_title">Thêm chi phí chung</string>
+    <string name="screens_household_expense_cancel_cd">Hủy</string>
+    <string name="screens_household_expense_amount">Số tiền</string>
+    <string name="screens_household_expense_description">Mô tả</string>
+    <string name="screens_household_expense_paidby">Thanh toán bởi</string>
+    <string name="screens_household_expense_split">Chia</string>
+    <string name="screens_household_split_equal">Chia đều</string>
+    <string name="screens_household_split_others">Họ nợ tôi</string>
+    <string name="screens_household_expense_save">Thêm</string>
+    <string name="screens_household_member_invite_title">Mời thành viên</string>
+    <string name="screens_household_member_invite_back_cd">Quay lại</string>
+    <string name="screens_household_invite_code_label">Mã mời</string>
+    <string name="screens_household_invite_share">Chia sẻ</string>
+    <string name="screens_household_invite_howto">Mở ứng dụng, chọn Tham gia hộ gia đình và nhập mã này.</string>
+    <string name="screens_household_invite_add_member">Thêm thành viên</string>
+    <string name="screens_household_invite_new_member">Thành viên %1$d</string>
+    <string name="screens_household_invite_share_message">Tham gia hộ gia đình của tôi trên Money Toolkit — dùng mã %1$s</string>
+    <string name="screens_household_members_list_title">Thành viên</string>
+    <string name="screens_household_sync_title">Đồng bộ đám mây</string>
+    <string name="screens_household_sync_cancel_cd">Hủy</string>
+    <string name="screens_household_sync_toggle">Đồng bộ đám mây</string>
+    <string name="screens_household_sync_status">Đồng bộ lần cuối %1$s · %2$d đang chờ</string>
+    <string name="screens_household_sync_never">Chưa đồng bộ</string>
+    <string name="screens_household_sync_now">Đồng bộ ngay</string>
+    <string name="screens_household_conflicts_title">Xung đột</string>
+    <string name="screens_household_conflict_mine">Giữ của tôi (%1$s)</string>
+    <string name="screens_household_conflict_theirs">Giữ của họ (%1$s)</string>
+    <string name="screens_household_sync_done">Xong</string>
+</resources>

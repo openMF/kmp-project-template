@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_household_home_title">Huishouden</string>
+    <string name="screens_household_home_back_cd">Terug</string>
+    <string name="screens_household_home_fab">Gedeelde uitgave toevoegen</string>
+    <string name="screens_household_invite">Lid uitnodigen</string>
+    <string name="screens_household_home_create">Huishouden maken</string>
+    <string name="screens_household_home_empty_title">Nog geen huishouden</string>
+    <string name="screens_household_home_empty_subtitle">Maak een gedeelde ruimte om uitgaven met anderen te splitsen.</string>
+    <string name="screens_household_balances_title">Wie is wie verschuldigd</string>
+    <string name="screens_household_activity_title">Recente activiteit</string>
+    <string name="screens_household_activity_empty">Nog geen gedeelde uitgaven.</string>
+    <string name="screens_household_paid_by">Betaald door %1$s</string>
+    <string name="screens_household_sync_synced">Gesynchroniseerd</string>
+    <string name="screens_household_sync_pending">%1$d in afwachting</string>
+    <string name="screens_household_sync_conflict">%1$d conflict</string>
+    <string name="screens_household_sync_off">Sync uit</string>
+    <string name="screens_household_role_owner">Eigenaar</string>
+    <string name="screens_household_role_member">Lid</string>
+    <string name="screens_household_expense_title">Gedeelde uitgave toevoegen</string>
+    <string name="screens_household_expense_cancel_cd">Annuleren</string>
+    <string name="screens_household_expense_amount">Bedrag</string>
+    <string name="screens_household_expense_description">Omschrijving</string>
+    <string name="screens_household_expense_paidby">Betaald door</string>
+    <string name="screens_household_expense_split">Splitsen</string>
+    <string name="screens_household_split_equal">Gelijk splitsen</string>
+    <string name="screens_household_split_others">Zij zijn mij verschuldigd</string>
+    <string name="screens_household_expense_save">Toevoegen</string>
+    <string name="screens_household_member_invite_title">Lid uitnodigen</string>
+    <string name="screens_household_member_invite_back_cd">Terug</string>
+    <string name="screens_household_invite_code_label">Uitnodigingscode</string>
+    <string name="screens_household_invite_share">Delen</string>
+    <string name="screens_household_invite_howto">Open de app, kies Deelnemen aan huishouden en voer deze code in.</string>
+    <string name="screens_household_invite_add_member">Een lid toevoegen</string>
+    <string name="screens_household_invite_new_member">Lid %1$d</string>
+    <string name="screens_household_invite_share_message">Doe mee met mijn huishouden in de Money Toolkit — gebruik code %1$s</string>
+    <string name="screens_household_members_list_title">Leden</string>
+    <string name="screens_household_sync_title">Cloudsynchronisatie</string>
+    <string name="screens_household_sync_cancel_cd">Annuleren</string>
+    <string name="screens_household_sync_toggle">Cloudsynchronisatie</string>
+    <string name="screens_household_sync_status">Laatst gesynchroniseerd %1$s · %2$d in afwachting</string>
+    <string name="screens_household_sync_never">Nog niet gesynchroniseerd</string>
+    <string name="screens_household_sync_now">Nu synchroniseren</string>
+    <string name="screens_household_conflicts_title">Conflicten</string>
+    <string name="screens_household_conflict_mine">Die van mij behouden (%1$s)</string>
+    <string name="screens_household_conflict_theirs">Die van hen behouden (%1$s)</string>
+    <string name="screens_household_sync_done">Klaar</string>
+</resources>

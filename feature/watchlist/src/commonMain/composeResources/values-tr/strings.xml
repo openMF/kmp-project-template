@@ -13,4 +13,8 @@
     <string name="screens_watchlist_back_cd">Geri</string>
     <string name="screens_watchlist_remove_cd">İzleme listesinden çıkar</string>
     <string name="screens_watchlist_empty">İzleme listeniz boş</string>
+    <string name="screens_watchlist_remove_failed">%1$s kaldırılamadı</string>
+    <string name="screens_watchlist_remove_retry">Yeniden dene</string>
+    <string name="screens_watchlist_remove_dismiss">Kapat</string>
+    <string name="screens_watchlist_removing_cd">%1$s kaldırılıyor</string>
 </resources>

@@ -36,4 +36,11 @@
     <string name="screens_cloudtodo_conflicts_empty_text">Brak nierozwiązanych konfliktów.</string>
     <string name="screens_cloudtodo_conflict_accept_server_text">Zachowaj wersję serwera</string>
     <string name="screens_cloudtodo_conflict_retry_local_text">Ponów moją wersję</string>
+    <string name="screens_cloudtodo_delete_text">Usuń (najpierw lokalnie)</string>
+    <string name="screens_cloudtodo_outcome_deleted_synced_title">Usunięto · zsynchronizowano</string>
+    <string name="screens_cloudtodo_outcome_deleted_synced_body">Od razu zniknęło z każdego lokalnego odczytu; serwer potwierdził usunięcie. jsonplaceholder niczego nie zapisuje, więc ponowne wczytanie przywraca wiersz demo.</string>
+    <string name="screens_cloudtodo_outcome_deleted_queued_title">Usunięto · w kolejce</string>
+    <string name="screens_cloudtodo_outcome_deleted_queued_body">Od razu zniknęło z każdego lokalnego odczytu; usunięcie sieciowe jest zapamiętane i zostanie ponowione po powrocie połączenia.</string>
+    <string name="screens_cloudtodo_outcome_reload_text">Wczytaj ponownie z serwera</string>
+    <string name="screens_cloudtodo_my_todos_title">Moje zadania (dla właściciela)</string>
 </resources>

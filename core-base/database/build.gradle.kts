@@ -60,14 +60,15 @@ kotlin {
 
         jsMain.dependencies {
             api(libs.androidx.sqlite.web)
-            implementation(npm("sqlite-wasm-worker", layout.projectDirectory.dir("sqlite-wasm-worker").asFile))
-            implementation(npm("sql-js-worker", layout.projectDirectory.dir("sql-js-worker").asFile))
+            // KGP 2.5: NPM deps are declared by calling npm(...) directly, not wrapped in a dependency scope.
+            npm("sqlite-wasm-worker", layout.projectDirectory.dir("sqlite-wasm-worker").asFile)
+            npm("sql-js-worker", layout.projectDirectory.dir("sql-js-worker").asFile)
         }
         wasmJsMain.dependencies {
             api(libs.androidx.sqlite.web)
             api(libs.kotlinx.browser)
-            implementation(npm("sqlite-wasm-worker", layout.projectDirectory.dir("sqlite-wasm-worker").asFile))
-            implementation(npm("sql-js-worker", layout.projectDirectory.dir("sql-js-worker").asFile))
+            npm("sqlite-wasm-worker", layout.projectDirectory.dir("sqlite-wasm-worker").asFile)
+            npm("sql-js-worker", layout.projectDirectory.dir("sql-js-worker").asFile)
         }
     }
 }

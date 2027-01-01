@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_goals_list_title">貯蓄目標</string>
+    <string name="screens_goals_list_back_cd">戻る</string>
+    <string name="screens_goals_list_new_fab_text">目標を追加</string>
+    <string name="screens_goals_list_total_saved_label">貯蓄合計</string>
+    <string name="screens_goals_list_reached">達成</string>
+    <string name="screens_goals_list_on_track">順調 · %1$s</string>
+    <string name="screens_goals_detail_back_cd">戻る</string>
+    <string name="screens_goals_detail_edit_cd">目標を編集</string>
+    <string name="screens_goals_detail_delete_cd">目標を削除</string>
+    <string name="screens_goals_detail_contributions_title">積立</string>
+    <string name="screens_goals_detail_add_contribution">積立を追加</string>
+    <string name="screens_goals_detail_of_target">/ %1$s</string>
+    <string name="screens_goals_detail_projected">予測 %1$s</string>
+    <string name="screens_goals_detail_delete_title">目標を削除しますか？</string>
+    <string name="screens_goals_detail_delete_message">目標とすべての積立が削除されます。元に戻すことはできません。</string>
+    <string name="screens_goals_detail_delete_confirm">削除</string>
+    <string name="screens_goals_detail_delete_cancel">キャンセル</string>
+    <string name="screens_goals_form_add_title">目標を追加</string>
+    <string name="screens_goals_form_edit_title">目標を編集</string>
+    <string name="screens_goals_form_cancel_cd">キャンセル</string>
+    <string name="screens_goals_form_name_label">目標名</string>
+    <string name="screens_goals_form_target_label">目標金額</string>
+    <string name="screens_goals_form_date_label">目標日（任意）</string>
+    <string name="screens_goals_form_save">保存</string>
+    <string name="screens_goals_contribution_title">積立を追加</string>
+    <string name="screens_goals_contribution_cancel_cd">キャンセル</string>
+    <string name="screens_goals_contribution_amount_label">金額</string>
+    <string name="screens_goals_contribution_account_label">口座から（任意）</string>
+    <string name="screens_goals_contribution_account_none">なし</string>
+    <string name="screens_goals_contribution_save">追加</string>
+</resources>

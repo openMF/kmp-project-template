@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_subscriptions_kind_bill">Bolletta</string>
+    <string name="screens_subscriptions_kind_subscription">Abbonamento</string>
+    <string name="screens_subscriptions_cadence_weekly">Settimanale</string>
+    <string name="screens_subscriptions_cadence_monthly">Mensile</string>
+    <string name="screens_subscriptions_cadence_yearly">Annuale</string>
+    <string name="screens_subscriptions_group_overdue">Scadute</string>
+    <string name="screens_subscriptions_group_due_soon">In scadenza</string>
+    <string name="screens_subscriptions_group_upcoming">In arrivo</string>
+    <string name="screens_subscriptions_card_next_due">Prossima scadenza %1$s</string>
+    <string name="screens_subscriptions_list_title">Bollette e abbonamenti</string>
+    <string name="screens_subscriptions_list_back_cd">Indietro</string>
+    <string name="screens_subscriptions_list_new_fab_text">Aggiungi</string>
+    <string name="screens_subscriptions_list_month_label">Costo mensile</string>
+    <string name="screens_subscriptions_list_count">%1$d elementi</string>
+    <string name="screens_subscriptions_detail_back_cd">Indietro</string>
+    <string name="screens_subscriptions_detail_edit_cd">Modifica</string>
+    <string name="screens_subscriptions_detail_delete_cd">Elimina</string>
+    <string name="screens_subscriptions_detail_mark_paid">Segna come pagata</string>
+    <string name="screens_subscriptions_detail_payments_title">Pagamenti</string>
+    <string name="screens_subscriptions_detail_next_due">Prossima scadenza %1$s</string>
+    <string name="screens_subscriptions_detail_category">Categoria: %1$s</string>
+    <string name="screens_subscriptions_detail_delete_title">Eliminare l'elemento?</string>
+    <string name="screens_subscriptions_detail_delete_message">Questa azione rimuove l'elemento e tutti i suoi pagamenti. Non può essere annullata.</string>
+    <string name="screens_subscriptions_detail_delete_confirm">Elimina</string>
+    <string name="screens_subscriptions_detail_delete_cancel">Annulla</string>
+    <string name="screens_subscriptions_form_add_title">Aggiungi elemento</string>
+    <string name="screens_subscriptions_form_edit_title">Modifica elemento</string>
+    <string name="screens_subscriptions_form_cancel_cd">Annulla</string>
+    <string name="screens_subscriptions_form_name_label">Nome</string>
+    <string name="screens_subscriptions_form_kind_label">Tipo</string>
+    <string name="screens_subscriptions_form_amount_label">Importo</string>
+    <string name="screens_subscriptions_form_cadence_label">Cadenza</string>
+    <string name="screens_subscriptions_form_due_label">Prossima scadenza (AAAA-MM-GG, facoltativa)</string>
+    <string name="screens_subscriptions_form_category_label">Categoria (facoltativa)</string>
+    <string name="screens_subscriptions_form_save">Salva</string>
+    <string name="screens_subscriptions_pay_title">Segna come pagata</string>
+    <string name="screens_subscriptions_pay_cancel_cd">Annulla</string>
+    <string name="screens_subscriptions_pay_amount_label">Importo</string>
+    <string name="screens_subscriptions_pay_account_label">Dal conto (facoltativo)</string>
+    <string name="screens_subscriptions_pay_account_none">Nessuno</string>
+    <string name="screens_subscriptions_pay_save">Segna come pagata</string>
+</resources>

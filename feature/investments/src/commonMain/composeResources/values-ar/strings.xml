@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_investments_card_qty">الكمية %1$s</string>
+    <string name="screens_investments_card_no_price">—</string>
+    <string name="screens_investments_list_title">الاستثمارات</string>
+    <string name="screens_investments_list_back_cd">رجوع</string>
+    <string name="screens_investments_list_new_fab_text">إضافة حيازة</string>
+    <string name="screens_investments_list_total_label">قيمة المحفظة</string>
+    <string name="screens_investments_list_today">اليوم %1$s</string>
+    <string name="screens_investments_list_stale">الأسعار حتى %1$s</string>
+    <string name="screens_investments_list_empty_cta">لا توجد حيازات بعد. انقر على "إضافة حيازة" لبدء محفظتك.</string>
+    <string name="screens_investments_list_watchlist_title">قائمة المتابعة</string>
+    <string name="screens_investments_list_add_watch">إضافة</string>
+    <string name="screens_investments_detail_back_cd">رجوع</string>
+    <string name="screens_investments_detail_edit_cd">تعديل الحيازة</string>
+    <string name="screens_investments_detail_delete_cd">حذف الحيازة</string>
+    <string name="screens_investments_detail_market_value">القيمة السوقية</string>
+    <string name="screens_investments_detail_price">%1$s اليوم %2$s</string>
+    <string name="screens_investments_detail_quantity">الكمية</string>
+    <string name="screens_investments_detail_cost_basis">التكلفة / وحدة</string>
+    <string name="screens_investments_detail_delete_title">حذف الحيازة؟</string>
+    <string name="screens_investments_detail_delete_message">هذا يزيل الحيازة من محفظتك. لا يمكن التراجع عن ذلك.</string>
+    <string name="screens_investments_detail_delete_confirm">حذف</string>
+    <string name="screens_investments_detail_delete_cancel">إلغاء</string>
+    <string name="screens_investments_form_add_title">إضافة حيازة</string>
+    <string name="screens_investments_form_edit_title">تعديل الحيازة</string>
+    <string name="screens_investments_form_cancel_cd">إلغاء</string>
+    <string name="screens_investments_form_symbol_label">الرمز (مثل bitcoin)</string>
+    <string name="screens_investments_form_quantity_label">الكمية</string>
+    <string name="screens_investments_form_cost_label">التكلفة لكل وحدة</string>
+    <string name="screens_investments_form_save">حفظ</string>
+    <string name="screens_investments_watch_title">إضافة إلى المتابعة</string>
+    <string name="screens_investments_watch_cancel_cd">إلغاء</string>
+    <string name="screens_investments_watch_symbol_label">بحث عن رمز (مثل ethereum)</string>
+    <string name="screens_investments_watch_save">إضافة إلى المتابعة</string>
+</resources>

@@ -15,6 +15,13 @@
         <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
         <item name="postSplashScreenTheme">@style/AppTheme</item>
         <item name="windowSplashScreenAnimationDuration">10</item>
+        <!-- MainActivity is an AppCompatActivity: under a theme that leaves the action bar enabled,
+             AppCompat creates the native ActionBar decor during onCreate — BEFORE postSplashScreenTheme
+             (@style/AppTheme, NoActionBar) is applied on splash exit — so a stray left-aligned
+             app-label toolbar leaks above the Compose UI on every screen. Disable it on the splash
+             theme too so the ActionBar is never created at any point. -->
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
     </style>
 
     <style name="AppTheme" parent="Theme.AppCompat.NoActionBar">

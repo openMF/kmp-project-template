@@ -13,4 +13,8 @@
     <string name="screens_watchlist_back_cd">ย้อนกลับ</string>
     <string name="screens_watchlist_remove_cd">นำออกจากรายการติดตาม</string>
     <string name="screens_watchlist_empty">รายการติดตามของคุณว่างเปล่า</string>
+    <string name="screens_watchlist_remove_failed">ไม่สามารถลบ %1$s ได้</string>
+    <string name="screens_watchlist_remove_retry">ลองอีกครั้ง</string>
+    <string name="screens_watchlist_remove_dismiss">ปิด</string>
+    <string name="screens_watchlist_removing_cd">กำลังลบ %1$s</string>
 </resources>

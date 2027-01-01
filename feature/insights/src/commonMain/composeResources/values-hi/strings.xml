@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_insights_period_this_month">इस महीने</string>
+    <string name="screens_insights_period_3m">3म</string>
+    <string name="screens_insights_period_6m">6म</string>
+    <string name="screens_insights_period_year">वर्ष</string>
+    <string name="screens_insights_overview_title">अंतर्दृष्टि</string>
+    <string name="screens_insights_overview_back_cd">वापस</string>
+    <string name="screens_insights_hero_income">आय</string>
+    <string name="screens_insights_hero_expense">व्यय</string>
+    <string name="screens_insights_hero_net">शुद्ध</string>
+    <string name="screens_insights_spending_trend_title">खर्च का रुझान</string>
+    <string name="screens_insights_categories_title">शीर्ष श्रेणियाँ</string>
+    <string name="screens_insights_categories_subtitle">पूरा विवरण देखें</string>
+    <string name="screens_insights_networth_title">निवल संपत्ति</string>
+    <string name="screens_insights_networth_subtitle">समय के साथ नकदी प्रवाह देखें</string>
+    <string name="screens_insights_export">रिपोर्ट निर्यात करें</string>
+    <string name="screens_insights_overview_empty">अभी कोई गतिविधि नहीं — अंतर्दृष्टि देखने के लिए लेनदेन जोड़ें.</string>
+    <string name="screens_insights_category_title">श्रेणी के अनुसार खर्च</string>
+    <string name="screens_insights_category_back_cd">वापस</string>
+    <string name="screens_insights_category_total_label">कुल खर्च</string>
+    <string name="screens_insights_category_empty">इस अवधि में कोई खर्च नहीं.</string>
+    <string name="screens_insights_cashflow_title">नकदी प्रवाह</string>
+    <string name="screens_insights_cashflow_back_cd">वापस</string>
+    <string name="screens_insights_cashflow_income">आय</string>
+    <string name="screens_insights_cashflow_expense">व्यय</string>
+    <string name="screens_insights_cashflow_net">शुद्ध</string>
+    <string name="screens_insights_cashflow_empty">इस अवधि के लिए कोई नकदी-प्रवाह डेटा नहीं.</string>
+    <string name="screens_insights_report_title">रिपोर्ट निर्यात करें</string>
+    <string name="screens_insights_report_cancel_cd">रद्द करें</string>
+    <string name="screens_insights_report_period_label">अवधि</string>
+    <string name="screens_insights_report_sections_label">अनुभाग शामिल करें</string>
+    <string name="screens_insights_report_section_summary">सारांश</string>
+    <string name="screens_insights_report_section_categories">शीर्ष श्रेणियाँ</string>
+    <string name="screens_insights_report_section_cashflow">नकदी प्रवाह</string>
+    <string name="screens_insights_report_section_networth">निवल संपत्ति</string>
+    <string name="screens_insights_report_preview_title">पूर्वावलोकन</string>
+    <string name="screens_insights_report_export">निर्यात करें और साझा करें</string>
+    <string name="screens_insights_report_empty">निर्यात के लिए अभी कोई डेटा नहीं.</string>
+</resources>

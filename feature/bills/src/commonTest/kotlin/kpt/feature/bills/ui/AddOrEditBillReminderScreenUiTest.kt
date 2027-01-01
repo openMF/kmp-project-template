@@ -10,6 +10,7 @@
 package kpt.feature.bills.ui
 
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.v2.runComposeUiTest
 import kpt.core.designsystem.theme.KptTheme
@@ -54,5 +55,25 @@ class AddOrEditBillReminderScreenUiTest {
             }
         }
         onNodeWithTag(TestTags.AddOrEditBill.SAVE_BUTTON).assertExists()
+    }
+
+    /**
+     * Submit-button showcase: the Save button is the framework `SubmitButton` — a blank add form is
+     * Idle (not Submitting), yet the button stays disabled until name + amount are valid.
+     */
+    @Test
+    fun saveButtonIsDisabledWhileTheFormIsInvalid() = runComposeUiTest {
+        val viewModel = EditBillReminderViewModel(
+            repository = FakeBillReminderRepository(),
+            scheduler = FakeBillReminderScheduler(),
+            billId = null,
+            outbox = InMemorySubmitOutbox<BillReminder>(),
+        )
+        setContent {
+            KptTheme {
+                AddOrEditBillReminderScreen(onBackClick = {}, billId = null, viewModel = viewModel)
+            }
+        }
+        onNodeWithTag(TestTags.AddOrEditBill.SAVE_BUTTON).assertIsNotEnabled()
     }
 }

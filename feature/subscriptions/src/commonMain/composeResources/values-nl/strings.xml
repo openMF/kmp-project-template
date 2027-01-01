@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_subscriptions_kind_bill">Rekening</string>
+    <string name="screens_subscriptions_kind_subscription">Abonnement</string>
+    <string name="screens_subscriptions_cadence_weekly">Wekelijks</string>
+    <string name="screens_subscriptions_cadence_monthly">Maandelijks</string>
+    <string name="screens_subscriptions_cadence_yearly">Jaarlijks</string>
+    <string name="screens_subscriptions_group_overdue">Te laat</string>
+    <string name="screens_subscriptions_group_due_soon">Binnenkort verschuldigd</string>
+    <string name="screens_subscriptions_group_upcoming">Aankomend</string>
+    <string name="screens_subscriptions_card_next_due">Volgende vervaldatum %1$s</string>
+    <string name="screens_subscriptions_list_title">Rekeningen &amp; abonnementen</string>
+    <string name="screens_subscriptions_list_back_cd">Terug</string>
+    <string name="screens_subscriptions_list_new_fab_text">Toevoegen</string>
+    <string name="screens_subscriptions_list_month_label">Maandelijkse kosten</string>
+    <string name="screens_subscriptions_list_count">%1$d items</string>
+    <string name="screens_subscriptions_detail_back_cd">Terug</string>
+    <string name="screens_subscriptions_detail_edit_cd">Bewerken</string>
+    <string name="screens_subscriptions_detail_delete_cd">Verwijderen</string>
+    <string name="screens_subscriptions_detail_mark_paid">Markeren als betaald</string>
+    <string name="screens_subscriptions_detail_payments_title">Betalingen</string>
+    <string name="screens_subscriptions_detail_next_due">Volgende vervaldatum %1$s</string>
+    <string name="screens_subscriptions_detail_category">Categorie: %1$s</string>
+    <string name="screens_subscriptions_detail_delete_title">Item verwijderen?</string>
+    <string name="screens_subscriptions_detail_delete_message">Hiermee worden het item en alle betalingen verwijderd. Dit kan niet ongedaan worden gemaakt.</string>
+    <string name="screens_subscriptions_detail_delete_confirm">Verwijderen</string>
+    <string name="screens_subscriptions_detail_delete_cancel">Annuleren</string>
+    <string name="screens_subscriptions_form_add_title">Item toevoegen</string>
+    <string name="screens_subscriptions_form_edit_title">Item bewerken</string>
+    <string name="screens_subscriptions_form_cancel_cd">Annuleren</string>
+    <string name="screens_subscriptions_form_name_label">Naam</string>
+    <string name="screens_subscriptions_form_kind_label">Type</string>
+    <string name="screens_subscriptions_form_amount_label">Bedrag</string>
+    <string name="screens_subscriptions_form_cadence_label">Frequentie</string>
+    <string name="screens_subscriptions_form_due_label">Volgende vervaldatum (JJJJ-MM-DD, optioneel)</string>
+    <string name="screens_subscriptions_form_category_label">Categorie (optioneel)</string>
+    <string name="screens_subscriptions_form_save">Opslaan</string>
+    <string name="screens_subscriptions_pay_title">Markeren als betaald</string>
+    <string name="screens_subscriptions_pay_cancel_cd">Annuleren</string>
+    <string name="screens_subscriptions_pay_amount_label">Bedrag</string>
+    <string name="screens_subscriptions_pay_account_label">Vanaf rekening (optioneel)</string>
+    <string name="screens_subscriptions_pay_account_none">Geen</string>
+    <string name="screens_subscriptions_pay_save">Markeren als betaald</string>
+</resources>

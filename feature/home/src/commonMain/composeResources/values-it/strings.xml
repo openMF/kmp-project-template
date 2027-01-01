@@ -58,4 +58,27 @@
     <string name="screens_home_tool_crypto_subtitle">Prezzi cripto in tempo reale e watchlist</string>
     <string name="screens_home_money_zero">$0.00</string>
     <string name="screens_home_rates_fred_key_missing">Chiave API FRED non configurata</string>
+    <string name="screens_home_net_worth_label">Patrimonio netto</string>
+    <string name="screens_home_net_worth_empty">Aggiungi conti per vedere il tuo patrimonio netto.</string>
+    <string name="screens_home_net_worth_delta_up">+$%1$s dall'ultimo aggiornamento</string>
+    <string name="screens_home_net_worth_delta_down">−$%1$s dall'ultimo aggiornamento</string>
+    <string name="screens_home_net_worth_assets_label">Attività</string>
+    <string name="screens_home_net_worth_liabilities_label">Passività</string>
+    <string name="screens_home_net_worth_accounts_label">Conti</string>
+    <string name="screens_home_tool_transactions_title">Transazioni</string>
+    <string name="screens_home_tool_transactions_subtitle">Registra entrate e uscite, monitora i budget</string>
+    <string name="screens_home_tool_goals_title">Obiettivi di risparmio</string>
+    <string name="screens_home_tool_goals_subtitle">Risparmia verso obiettivi, monitora i progressi</string>
+    <string name="screens_home_tool_debts_title">Debiti ed estinzione</string>
+    <string name="screens_home_tool_debts_subtitle">Monitora i saldi, pianifica valanga o palla di neve</string>
+    <string name="screens_home_tool_subscriptions_title">Bollette e abbonamenti</string>
+    <string name="screens_home_tool_subscriptions_subtitle">Costi ricorrenti, scadenze, totale mensile</string>
+    <string name="screens_home_tool_investments_title">Investimenti</string>
+    <string name="screens_home_tool_investments_subtitle">Posizioni, guadagno/perdita, prezzi live, lista di controllo</string>
+    <string name="screens_home_tool_insights_title">Analisi e report</string>
+    <string name="screens_home_tool_insights_subtitle">Andamento spese, categorie, flusso di cassa, esportazione</string>
+    <string name="screens_home_tool_household_title">Nucleo familiare</string>
+    <string name="screens_home_tool_household_subtitle">Spese condivise, membri, sincronizzazione cloud</string>
+    <string name="screens_home_tool_security_title">Sicurezza e documenti</string>
+    <string name="screens_home_tool_security_subtitle">Blocco app, privacy, cassaforte documenti cifrata</string>
 </resources>

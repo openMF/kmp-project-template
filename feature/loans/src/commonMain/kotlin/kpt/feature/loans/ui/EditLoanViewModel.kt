@@ -11,14 +11,26 @@ package kpt.feature.loans.ui
 
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.firstOrNull
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
+import kotlinx.serialization.Serializable
 import kpt.core.base.store.screen.ScreenState
 import kpt.core.base.store.submit.SubmitOutbox
+import kpt.core.base.store.submit.SubmitOutboxStatus
+import kpt.core.base.store.submit.draft.FormDraft
+import kpt.core.base.store.submit.draft.FormDraftJson
+import kpt.core.base.store.submit.draft.FormDraftRepository
+import kpt.core.base.store.submit.draft.FormDraftSlot
+import kpt.core.base.store.submit.draft.SavedFormDraft
+import kpt.core.base.store.submit.draft.formDraftSlot
 import kpt.core.base.ui.viewmodel.BaseMutationViewModel
 import kpt.core.base.ui.viewmodel.MutationMode
 import kpt.core.data.banking.LoanRepository
@@ -48,10 +60,19 @@ import kotlin.time.Clock
  * polish (Saving… / Saved ✓ / Saved offline) still applies, which is the whole point of
  * the showcase: forks see the framework's offline-resilience UX even when their submit is
  * a local commit, and can swap in a remote API call later with zero ViewModel changes.
+ *
+ * **Form-draft resume (add mode — the `form-draft-resume` capability showcase).** A
+ * [FormDraftSlot] over the same `framework_submit_drafts` table keeps an UNFINISHED form on
+ * "Save & exit" ([saveAndExit]) as a resume-only DRAFT the syncer never sends, and offers it back
+ * through [savedForm] when the add form reopens (Resume → [onResumeSavedForm], Discard →
+ * [onDiscardSavedForm]). It also surfaces a server-refused FAILED draft with its reason. PENDING
+ * offline drafts are NOT its business — those stay with the three-case resume prompt above, so the
+ * two never show together. A successful save clears the slot.
  */
 class EditLoanViewModel(
     private val repository: LoanRepository,
     outbox: SubmitOutbox<Loan>,
+    drafts: FormDraftRepository,
     private val tracker: LoansAnalyticsTracker,
     /**
      * The loan being edited, or null when adding. Also the draft's unique key, so an edit draft never collides with
@@ -71,6 +92,34 @@ class EditLoanViewModel(
 
     /** The form as it currently stands. */
     val formState: StateFlow<LoanFormState> = _formState.asStateFlow()
+
+    private val formDrafts: FormDraftRepository = drafts
+
+    /**
+     * The add form's draft slot (`formDraftSlot(null)` == [NEW_LOAN_KEY]); null in edit mode, whose
+     * per-loan drafts are the outbox's.
+     */
+    private val draftSlot: FormDraftSlot<LoanFormState, Loan>? = if (loanId == null) {
+        FormDraftSlot(
+            drafts = drafts,
+            scope = viewModelScope,
+            form = FORM_KEY,
+            ownerId = null,
+            stateSerializer = LoanFormState.serializer(),
+            payloadSerializer = Loan.serializer(),
+        )
+    } else {
+        null
+    }
+
+    /**
+     * The draft the add form offers to resume: a resume-only DRAFT ("Save & exit") or a FAILED one
+     * (server refused), never PENDING — a PENDING offline draft is replayed by the syncer and offered
+     * by the three-case prompt. Null in edit mode and once resumed or discarded this visit.
+     */
+    val savedForm: StateFlow<SavedFormDraft?> = (draftSlot?.offered ?: flowOf(null))
+        .map { draft -> draft?.takeIf { it.status in RESUMABLE_STATUSES } }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     init {
         // Form-opened is the pair of trackSaved: together they give the abandonment rate per step,
@@ -106,6 +155,36 @@ class EditLoanViewModel(
     fun onResume() {
         uiState.value.resumableDraft?.let { hydrateFromExisting(it) }
         onResumeDraft()
+    }
+
+    /**
+     * "Save & exit": keep the unfinished add form as a resume-only draft. Suspends until the row is
+     * written, so the screen can pop back only once the draft is safe — a fire-and-forget launch in
+     * [viewModelScope] would be cancelled with the ViewModel the moment the screen leaves.
+     *
+     * @param untitledTitle the draft's title when the loan has no name yet — resolved by the SCREEN
+     *   from resources, because a ViewModel never formats user-visible copy.
+     */
+    suspend fun saveAndExit(untitledTitle: String) {
+        if (loanId != null) return
+        val form = _formState.value
+        val draft = FormDraft(
+            form = FORM_KEY,
+            title = form.name.trim().ifBlank { untitledTitle },
+            payload = FormDraftJson.encode(Loan.serializer(), formSnapshot()),
+            state = FormDraftJson.encode(LoanFormState.serializer(), form),
+        )
+        formDrafts.saveResumeOnly(slot = formDraftSlot(ownerId = null), draft = draft)
+    }
+
+    /** Resume the offered form draft into the fields; the banner hides. */
+    fun onResumeSavedForm() {
+        draftSlot?.resume()?.let { _formState.value = it }
+    }
+
+    /** Delete the offered form draft; the banner hides. */
+    fun onDiscardSavedForm() {
+        draftSlot?.discard()
     }
 
     /** A [Loan] snapshot of the current form — the "form ready" sentinel for the screen state. */
@@ -260,6 +339,8 @@ class EditLoanViewModel(
             annualRatePercent = payload.annualRatePercent,
             tenureMonths = payload.tenureMonths,
         )
+        // The form landed: a kept resume-only draft in the add slot has nothing left to offer.
+        draftSlot?.clear()
         return payload
     }
 
@@ -285,6 +366,9 @@ class EditLoanViewModel(
          * collide with the add slot.
          */
         const val NEW_LOAN_KEY: String = "new"
+
+        /** The slot statuses the add form offers back: kept on purpose, or refused by the server. */
+        private val RESUMABLE_STATUSES = setOf(SubmitOutboxStatus.DRAFT, SubmitOutboxStatus.FAILED)
     }
 }
 
@@ -294,7 +378,11 @@ class EditLoanViewModel(
  * Default values render a sensible "blank form" — kind defaults to PERSONAL, dates default
  * to a stable epoch so the form is deterministic in tests. The Compose layer translates
  * 0.0 → empty text-field, "Pick date" → date picker prompt.
+ *
+ * Serializable because the add form's "Save & exit" keeps the WHOLE form (not just a payload) as a
+ * resume-only draft, and resuming must restore every field exactly as it was left.
  */
+@Serializable
 data class LoanFormState(
     /** User-facing label. */
     val name: String = "",
@@ -324,6 +412,10 @@ data class LoanFormState(
             principal > 0.0 &&
             tenureMonths > 0 &&
             annualRatePercent >= 0.0
+
+    /** True once the user typed anything — what makes "Save & exit" worth offering. */
+    val isDirty: Boolean
+        get() = this != LoanFormState()
 
     /** Live preview of the monthly payment — surfaced read-only on the form. */
     val previewMonthlyEmi: Double

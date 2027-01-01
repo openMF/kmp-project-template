@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_transactions_category_food">Yemek</string>
+    <string name="screens_transactions_category_groceries">Market</string>
+    <string name="screens_transactions_category_transport">Ulaşım</string>
+    <string name="screens_transactions_category_shopping">Alışveriş</string>
+    <string name="screens_transactions_category_bills">Faturalar</string>
+    <string name="screens_transactions_category_entertainment">Eğlence</string>
+    <string name="screens_transactions_category_health">Sağlık</string>
+    <string name="screens_transactions_category_salary">Maaş</string>
+    <string name="screens_transactions_category_other">Diğer</string>
+    <string name="screens_transactions_list_title">İşlemler</string>
+    <string name="screens_transactions_list_back_cd">Geri</string>
+    <string name="screens_transactions_list_budgets_action">Bütçeler</string>
+    <string name="screens_transactions_list_new_fab_text">İşlem ekle</string>
+    <string name="screens_transactions_list_net_label">Bu ay net</string>
+    <string name="screens_transactions_list_income_label">Gelir</string>
+    <string name="screens_transactions_list_expense_label">Gider</string>
+    <string name="screens_transactions_list_filter_all">Tümü</string>
+    <string name="screens_transactions_list_filter_income">Gelir</string>
+    <string name="screens_transactions_list_filter_expense">Gider</string>
+    <string name="screens_transactions_detail_title">İşlem</string>
+    <string name="screens_transactions_detail_back_cd">Geri</string>
+    <string name="screens_transactions_detail_edit_cd">İşlemi düzenle</string>
+    <string name="screens_transactions_detail_delete_cd">İşlemi sil</string>
+    <string name="screens_transactions_detail_account_label">Hesap</string>
+    <string name="screens_transactions_detail_date_label">Tarih</string>
+    <string name="screens_transactions_detail_note_label">Not</string>
+    <string name="screens_transactions_detail_no_account">Bağlı hesap yok</string>
+    <string name="screens_transactions_detail_type_income">Gelir</string>
+    <string name="screens_transactions_detail_type_expense">Gider</string>
+    <string name="screens_transactions_detail_delete_title">İşlem silinsin mi?</string>
+    <string name="screens_transactions_detail_delete_message">Bu, işlemi kaldırır ve bağlı hesap bakiyesini geri alır.</string>
+    <string name="screens_transactions_detail_delete_confirm">Sil</string>
+    <string name="screens_transactions_detail_delete_cancel">İptal</string>
+    <string name="screens_transactions_form_add_title">İşlem ekle</string>
+    <string name="screens_transactions_form_edit_title">İşlemi düzenle</string>
+    <string name="screens_transactions_form_cancel_cd">İptal</string>
+    <string name="screens_transactions_form_type_income">Gelir</string>
+    <string name="screens_transactions_form_type_expense">Gider</string>
+    <string name="screens_transactions_form_amount_label">Tutar</string>
+    <string name="screens_transactions_form_category_label">Kategori</string>
+    <string name="screens_transactions_form_account_label">Hesap (isteğe bağlı)</string>
+    <string name="screens_transactions_form_account_none">Yok</string>
+    <string name="screens_transactions_form_note_label">Not (isteğe bağlı)</string>
+    <string name="screens_transactions_form_save">Kaydet</string>
+    <string name="screens_budgets_title">Bütçeler</string>
+    <string name="screens_budgets_back_cd">Geri</string>
+    <string name="screens_budgets_new_fab_text">Bütçe belirle</string>
+    <string name="screens_budgets_spent_label">Bu ay harcanan</string>
+    <string name="screens_budgets_summary_remaining">%1$s kaldı</string>
+    <string name="screens_budgets_remaining">%1$s kaldı</string>
+    <string name="screens_budgets_over_by">%1$s aşıldı</string>
+    <string name="screens_budgets_no_budget">Bütçe belirlenmedi</string>
+    <string name="screens_budgets_set_limit_hint">Limit belirlemek için dokun</string>
+    <string name="screens_budget_form_add_title">Bütçe belirle</string>
+    <string name="screens_budget_form_edit_title">Bütçeyi düzenle</string>
+    <string name="screens_budget_form_cancel_cd">İptal</string>
+    <string name="screens_budget_form_category_label">Kategori</string>
+    <string name="screens_budget_form_amount_label">Aylık limit</string>
+    <string name="screens_budget_form_save">Kaydet</string>
+</resources>

@@ -36,6 +36,9 @@ internal class FakeWatchlistRepository(
     val removeCalls = mutableListOf<String>()
     val addCalls = mutableListOf<String>()
 
+    /** When set, [remove] records the call and then throws it — the failed-write path. */
+    var removeFailure: Throwable? = null
+
     override fun watchlistStream(scope: CoroutineScope): ScreenDataStream<List<WatchlistItem>> =
         screenDataStreamForTesting(
             rows.map { if (it.isEmpty()) ScreenState.Empty else ScreenState.Content(it) },
@@ -50,6 +53,7 @@ internal class FakeWatchlistRepository(
 
     override suspend fun remove(coinId: String) {
         removeCalls += coinId
+        removeFailure?.let { throw it }
         rows.update { list -> list.filterNot { it.coinId == coinId } }
     }
 }

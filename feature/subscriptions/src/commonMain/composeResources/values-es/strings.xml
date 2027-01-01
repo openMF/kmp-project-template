@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_subscriptions_kind_bill">Factura</string>
+    <string name="screens_subscriptions_kind_subscription">Suscripción</string>
+    <string name="screens_subscriptions_cadence_weekly">Semanal</string>
+    <string name="screens_subscriptions_cadence_monthly">Mensual</string>
+    <string name="screens_subscriptions_cadence_yearly">Anual</string>
+    <string name="screens_subscriptions_group_overdue">Vencidas</string>
+    <string name="screens_subscriptions_group_due_soon">Próximas a vencer</string>
+    <string name="screens_subscriptions_group_upcoming">Próximas</string>
+    <string name="screens_subscriptions_card_next_due">Próximo vencimiento %1$s</string>
+    <string name="screens_subscriptions_list_title">Facturas y suscripciones</string>
+    <string name="screens_subscriptions_list_back_cd">Atrás</string>
+    <string name="screens_subscriptions_list_new_fab_text">Añadir</string>
+    <string name="screens_subscriptions_list_month_label">Coste mensual</string>
+    <string name="screens_subscriptions_list_count">%1$d elementos</string>
+    <string name="screens_subscriptions_detail_back_cd">Atrás</string>
+    <string name="screens_subscriptions_detail_edit_cd">Editar</string>
+    <string name="screens_subscriptions_detail_delete_cd">Eliminar</string>
+    <string name="screens_subscriptions_detail_mark_paid">Marcar pagada</string>
+    <string name="screens_subscriptions_detail_payments_title">Pagos</string>
+    <string name="screens_subscriptions_detail_next_due">Próximo vencimiento %1$s</string>
+    <string name="screens_subscriptions_detail_category">Categoría: %1$s</string>
+    <string name="screens_subscriptions_detail_delete_title">¿Eliminar elemento?</string>
+    <string name="screens_subscriptions_detail_delete_message">Esto elimina el elemento y todos sus pagos. No se puede deshacer.</string>
+    <string name="screens_subscriptions_detail_delete_confirm">Eliminar</string>
+    <string name="screens_subscriptions_detail_delete_cancel">Cancelar</string>
+    <string name="screens_subscriptions_form_add_title">Añadir elemento</string>
+    <string name="screens_subscriptions_form_edit_title">Editar elemento</string>
+    <string name="screens_subscriptions_form_cancel_cd">Cancelar</string>
+    <string name="screens_subscriptions_form_name_label">Nombre</string>
+    <string name="screens_subscriptions_form_kind_label">Tipo</string>
+    <string name="screens_subscriptions_form_amount_label">Importe</string>
+    <string name="screens_subscriptions_form_cadence_label">Frecuencia</string>
+    <string name="screens_subscriptions_form_due_label">Próxima fecha de vencimiento (AAAA-MM-DD, opcional)</string>
+    <string name="screens_subscriptions_form_category_label">Categoría (opcional)</string>
+    <string name="screens_subscriptions_form_save">Guardar</string>
+    <string name="screens_subscriptions_pay_title">Marcar pagada</string>
+    <string name="screens_subscriptions_pay_cancel_cd">Cancelar</string>
+    <string name="screens_subscriptions_pay_amount_label">Importe</string>
+    <string name="screens_subscriptions_pay_account_label">Desde la cuenta (opcional)</string>
+    <string name="screens_subscriptions_pay_account_none">Ninguna</string>
+    <string name="screens_subscriptions_pay_save">Marcar pagada</string>
+</resources>

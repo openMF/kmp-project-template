@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_subscriptions_kind_bill">Conta</string>
+    <string name="screens_subscriptions_kind_subscription">Assinatura</string>
+    <string name="screens_subscriptions_cadence_weekly">Semanal</string>
+    <string name="screens_subscriptions_cadence_monthly">Mensal</string>
+    <string name="screens_subscriptions_cadence_yearly">Anual</string>
+    <string name="screens_subscriptions_group_overdue">Em atraso</string>
+    <string name="screens_subscriptions_group_due_soon">A vencer em breve</string>
+    <string name="screens_subscriptions_group_upcoming">Próximas</string>
+    <string name="screens_subscriptions_card_next_due">Próximo vencimento %1$s</string>
+    <string name="screens_subscriptions_list_title">Contas e assinaturas</string>
+    <string name="screens_subscriptions_list_back_cd">Voltar</string>
+    <string name="screens_subscriptions_list_new_fab_text">Adicionar</string>
+    <string name="screens_subscriptions_list_month_label">Custo mensal</string>
+    <string name="screens_subscriptions_list_count">%1$d itens</string>
+    <string name="screens_subscriptions_detail_back_cd">Voltar</string>
+    <string name="screens_subscriptions_detail_edit_cd">Editar</string>
+    <string name="screens_subscriptions_detail_delete_cd">Excluir</string>
+    <string name="screens_subscriptions_detail_mark_paid">Marcar como paga</string>
+    <string name="screens_subscriptions_detail_payments_title">Pagamentos</string>
+    <string name="screens_subscriptions_detail_next_due">Próximo vencimento %1$s</string>
+    <string name="screens_subscriptions_detail_category">Categoria: %1$s</string>
+    <string name="screens_subscriptions_detail_delete_title">Excluir item?</string>
+    <string name="screens_subscriptions_detail_delete_message">Isso remove o item e todos os seus pagamentos. Não pode ser desfeito.</string>
+    <string name="screens_subscriptions_detail_delete_confirm">Excluir</string>
+    <string name="screens_subscriptions_detail_delete_cancel">Cancelar</string>
+    <string name="screens_subscriptions_form_add_title">Adicionar item</string>
+    <string name="screens_subscriptions_form_edit_title">Editar item</string>
+    <string name="screens_subscriptions_form_cancel_cd">Cancelar</string>
+    <string name="screens_subscriptions_form_name_label">Nome</string>
+    <string name="screens_subscriptions_form_kind_label">Tipo</string>
+    <string name="screens_subscriptions_form_amount_label">Valor</string>
+    <string name="screens_subscriptions_form_cadence_label">Frequência</string>
+    <string name="screens_subscriptions_form_due_label">Próxima data de vencimento (AAAA-MM-DD, opcional)</string>
+    <string name="screens_subscriptions_form_category_label">Categoria (opcional)</string>
+    <string name="screens_subscriptions_form_save">Salvar</string>
+    <string name="screens_subscriptions_pay_title">Marcar como paga</string>
+    <string name="screens_subscriptions_pay_cancel_cd">Cancelar</string>
+    <string name="screens_subscriptions_pay_amount_label">Valor</string>
+    <string name="screens_subscriptions_pay_account_label">Da conta (opcional)</string>
+    <string name="screens_subscriptions_pay_account_none">Nenhuma</string>
+    <string name="screens_subscriptions_pay_save">Marcar como paga</string>
+</resources>

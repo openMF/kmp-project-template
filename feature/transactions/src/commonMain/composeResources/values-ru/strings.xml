@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_transactions_category_food">Еда</string>
+    <string name="screens_transactions_category_groceries">Продукты</string>
+    <string name="screens_transactions_category_transport">Транспорт</string>
+    <string name="screens_transactions_category_shopping">Покупки</string>
+    <string name="screens_transactions_category_bills">Счета</string>
+    <string name="screens_transactions_category_entertainment">Развлечения</string>
+    <string name="screens_transactions_category_health">Здоровье</string>
+    <string name="screens_transactions_category_salary">Зарплата</string>
+    <string name="screens_transactions_category_other">Другое</string>
+    <string name="screens_transactions_list_title">Транзакции</string>
+    <string name="screens_transactions_list_back_cd">Назад</string>
+    <string name="screens_transactions_list_budgets_action">Бюджеты</string>
+    <string name="screens_transactions_list_new_fab_text">Добавить транзакцию</string>
+    <string name="screens_transactions_list_net_label">Нетто за месяц</string>
+    <string name="screens_transactions_list_income_label">Доход</string>
+    <string name="screens_transactions_list_expense_label">Расход</string>
+    <string name="screens_transactions_list_filter_all">Все</string>
+    <string name="screens_transactions_list_filter_income">Доход</string>
+    <string name="screens_transactions_list_filter_expense">Расход</string>
+    <string name="screens_transactions_detail_title">Транзакция</string>
+    <string name="screens_transactions_detail_back_cd">Назад</string>
+    <string name="screens_transactions_detail_edit_cd">Изменить транзакцию</string>
+    <string name="screens_transactions_detail_delete_cd">Удалить транзакцию</string>
+    <string name="screens_transactions_detail_account_label">Счёт</string>
+    <string name="screens_transactions_detail_date_label">Дата</string>
+    <string name="screens_transactions_detail_note_label">Заметка</string>
+    <string name="screens_transactions_detail_no_account">Счёт не привязан</string>
+    <string name="screens_transactions_detail_type_income">Доход</string>
+    <string name="screens_transactions_detail_type_expense">Расход</string>
+    <string name="screens_transactions_detail_delete_title">Удалить транзакцию?</string>
+    <string name="screens_transactions_detail_delete_message">Это удалит транзакцию и вернёт баланс привязанного счёта.</string>
+    <string name="screens_transactions_detail_delete_confirm">Удалить</string>
+    <string name="screens_transactions_detail_delete_cancel">Отмена</string>
+    <string name="screens_transactions_form_add_title">Добавить транзакцию</string>
+    <string name="screens_transactions_form_edit_title">Изменить транзакцию</string>
+    <string name="screens_transactions_form_cancel_cd">Отмена</string>
+    <string name="screens_transactions_form_type_income">Доход</string>
+    <string name="screens_transactions_form_type_expense">Расход</string>
+    <string name="screens_transactions_form_amount_label">Сумма</string>
+    <string name="screens_transactions_form_category_label">Категория</string>
+    <string name="screens_transactions_form_account_label">Счёт (необязательно)</string>
+    <string name="screens_transactions_form_account_none">Нет</string>
+    <string name="screens_transactions_form_note_label">Заметка (необязательно)</string>
+    <string name="screens_transactions_form_save">Сохранить</string>
+    <string name="screens_budgets_title">Бюджеты</string>
+    <string name="screens_budgets_back_cd">Назад</string>
+    <string name="screens_budgets_new_fab_text">Задать бюджет</string>
+    <string name="screens_budgets_spent_label">Потрачено за месяц</string>
+    <string name="screens_budgets_summary_remaining">Осталось %1$s</string>
+    <string name="screens_budgets_remaining">Осталось %1$s</string>
+    <string name="screens_budgets_over_by">Превышено на %1$s</string>
+    <string name="screens_budgets_no_budget">Бюджет не задан</string>
+    <string name="screens_budgets_set_limit_hint">Нажмите, чтобы задать лимит</string>
+    <string name="screens_budget_form_add_title">Задать бюджет</string>
+    <string name="screens_budget_form_edit_title">Изменить бюджет</string>
+    <string name="screens_budget_form_cancel_cd">Отмена</string>
+    <string name="screens_budget_form_category_label">Категория</string>
+    <string name="screens_budget_form_amount_label">Месячный лимит</string>
+    <string name="screens_budget_form_save">Сохранить</string>
+</resources>

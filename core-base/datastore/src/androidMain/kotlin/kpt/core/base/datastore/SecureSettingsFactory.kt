@@ -66,7 +66,7 @@ actual class SecureSettingsFactory(private val context: Context) {
         // A failure here means the master key that wrote the store is gone (restored backup / reset
         // Keystore) or the file is corrupt — unrecoverable by design, so discard rather than crash on
         // every launch (the behaviour the old factory already had for an undecryptable store).
-        runCatching { copyLegacyInto(target) }
+        runCatching { copyLegacyInto(target) }.onFailure { } // unrecoverable legacy store: discard, don't crash
 
         // One-time: migrated OR unrecoverable, the legacy store is retired so this never runs again.
         context.deleteSharedPreferences(LEGACY_PREFS_NAME)

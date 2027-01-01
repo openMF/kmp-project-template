@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_transactions_category_food">भोजन</string>
+    <string name="screens_transactions_category_groceries">किराना</string>
+    <string name="screens_transactions_category_transport">परिवहन</string>
+    <string name="screens_transactions_category_shopping">खरीदारी</string>
+    <string name="screens_transactions_category_bills">बिल</string>
+    <string name="screens_transactions_category_entertainment">मनोरंजन</string>
+    <string name="screens_transactions_category_health">स्वास्थ्य</string>
+    <string name="screens_transactions_category_salary">वेतन</string>
+    <string name="screens_transactions_category_other">अन्य</string>
+    <string name="screens_transactions_list_title">लेनदेन</string>
+    <string name="screens_transactions_list_back_cd">वापस</string>
+    <string name="screens_transactions_list_budgets_action">बजट</string>
+    <string name="screens_transactions_list_new_fab_text">लेनदेन जोड़ें</string>
+    <string name="screens_transactions_list_net_label">इस महीने शुद्ध</string>
+    <string name="screens_transactions_list_income_label">आय</string>
+    <string name="screens_transactions_list_expense_label">व्यय</string>
+    <string name="screens_transactions_list_filter_all">सभी</string>
+    <string name="screens_transactions_list_filter_income">आय</string>
+    <string name="screens_transactions_list_filter_expense">व्यय</string>
+    <string name="screens_transactions_detail_title">लेनदेन</string>
+    <string name="screens_transactions_detail_back_cd">वापस</string>
+    <string name="screens_transactions_detail_edit_cd">लेनदेन संपादित करें</string>
+    <string name="screens_transactions_detail_delete_cd">लेनदेन हटाएँ</string>
+    <string name="screens_transactions_detail_account_label">खाता</string>
+    <string name="screens_transactions_detail_date_label">तारीख</string>
+    <string name="screens_transactions_detail_note_label">नोट</string>
+    <string name="screens_transactions_detail_no_account">कोई खाता लिंक नहीं</string>
+    <string name="screens_transactions_detail_type_income">आय</string>
+    <string name="screens_transactions_detail_type_expense">व्यय</string>
+    <string name="screens_transactions_detail_delete_title">लेनदेन हटाएँ?</string>
+    <string name="screens_transactions_detail_delete_message">इससे लेनदेन हट जाता है और लिंक किए गए खाते का बैलेंस पहले जैसा हो जाता है.</string>
+    <string name="screens_transactions_detail_delete_confirm">हटाएँ</string>
+    <string name="screens_transactions_detail_delete_cancel">रद्द करें</string>
+    <string name="screens_transactions_form_add_title">लेनदेन जोड़ें</string>
+    <string name="screens_transactions_form_edit_title">लेनदेन संपादित करें</string>
+    <string name="screens_transactions_form_cancel_cd">रद्द करें</string>
+    <string name="screens_transactions_form_type_income">आय</string>
+    <string name="screens_transactions_form_type_expense">व्यय</string>
+    <string name="screens_transactions_form_amount_label">राशि</string>
+    <string name="screens_transactions_form_category_label">श्रेणी</string>
+    <string name="screens_transactions_form_account_label">खाता (वैकल्पिक)</string>
+    <string name="screens_transactions_form_account_none">कोई नहीं</string>
+    <string name="screens_transactions_form_note_label">नोट (वैकल्पिक)</string>
+    <string name="screens_transactions_form_save">सहेजें</string>
+    <string name="screens_budgets_title">बजट</string>
+    <string name="screens_budgets_back_cd">वापस</string>
+    <string name="screens_budgets_new_fab_text">बजट सेट करें</string>
+    <string name="screens_budgets_spent_label">इस महीने खर्च</string>
+    <string name="screens_budgets_summary_remaining">%1$s शेष</string>
+    <string name="screens_budgets_remaining">%1$s शेष</string>
+    <string name="screens_budgets_over_by">%1$s अधिक</string>
+    <string name="screens_budgets_no_budget">कोई बजट सेट नहीं</string>
+    <string name="screens_budgets_set_limit_hint">सीमा सेट करने के लिए टैप करें</string>
+    <string name="screens_budget_form_add_title">बजट सेट करें</string>
+    <string name="screens_budget_form_edit_title">बजट संपादित करें</string>
+    <string name="screens_budget_form_cancel_cd">रद्द करें</string>
+    <string name="screens_budget_form_category_label">श्रेणी</string>
+    <string name="screens_budget_form_amount_label">मासिक सीमा</string>
+    <string name="screens_budget_form_save">सहेजें</string>
+</resources>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_household_home_title">الأسرة</string>
+    <string name="screens_household_home_back_cd">رجوع</string>
+    <string name="screens_household_home_fab">إضافة مصروف مشترك</string>
+    <string name="screens_household_invite">دعوة عضو</string>
+    <string name="screens_household_home_create">إنشاء أسرة</string>
+    <string name="screens_household_home_empty_title">لا توجد أسرة بعد</string>
+    <string name="screens_household_home_empty_subtitle">أنشئ مساحة مشتركة لتقسيم المصروفات مع الآخرين.</string>
+    <string name="screens_household_balances_title">من يدين لمن</string>
+    <string name="screens_household_activity_title">النشاط الأخير</string>
+    <string name="screens_household_activity_empty">لا توجد مصروفات مشتركة بعد.</string>
+    <string name="screens_household_paid_by">دفعها %1$s</string>
+    <string name="screens_household_sync_synced">متزامن</string>
+    <string name="screens_household_sync_pending">%1$d معلّق</string>
+    <string name="screens_household_sync_conflict">%1$d تعارض</string>
+    <string name="screens_household_sync_off">المزامنة متوقفة</string>
+    <string name="screens_household_role_owner">المالك</string>
+    <string name="screens_household_role_member">عضو</string>
+    <string name="screens_household_expense_title">إضافة مصروف مشترك</string>
+    <string name="screens_household_expense_cancel_cd">إلغاء</string>
+    <string name="screens_household_expense_amount">المبلغ</string>
+    <string name="screens_household_expense_description">الوصف</string>
+    <string name="screens_household_expense_paidby">دفعها</string>
+    <string name="screens_household_expense_split">تقسيم</string>
+    <string name="screens_household_split_equal">تقسيم بالتساوي</string>
+    <string name="screens_household_split_others">هم مدينون لي</string>
+    <string name="screens_household_expense_save">إضافة</string>
+    <string name="screens_household_member_invite_title">دعوة عضو</string>
+    <string name="screens_household_member_invite_back_cd">رجوع</string>
+    <string name="screens_household_invite_code_label">رمز الدعوة</string>
+    <string name="screens_household_invite_share">مشاركة</string>
+    <string name="screens_household_invite_howto">افتح التطبيق، اختر الانضمام إلى أسرة، وأدخل هذا الرمز.</string>
+    <string name="screens_household_invite_add_member">إضافة عضو</string>
+    <string name="screens_household_invite_new_member">العضو %1$d</string>
+    <string name="screens_household_invite_share_message">انضم إلى أسرتي على Money Toolkit — استخدم الرمز %1$s</string>
+    <string name="screens_household_members_list_title">الأعضاء</string>
+    <string name="screens_household_sync_title">المزامنة السحابية</string>
+    <string name="screens_household_sync_cancel_cd">إلغاء</string>
+    <string name="screens_household_sync_toggle">المزامنة السحابية</string>
+    <string name="screens_household_sync_status">آخر مزامنة %1$s · %2$d معلّق</string>
+    <string name="screens_household_sync_never">لم تتم المزامنة بعد</string>
+    <string name="screens_household_sync_now">المزامنة الآن</string>
+    <string name="screens_household_conflicts_title">التعارضات</string>
+    <string name="screens_household_conflict_mine">الاحتفاظ بنسختي (%1$s)</string>
+    <string name="screens_household_conflict_theirs">الاحتفاظ بنسختهم (%1$s)</string>
+    <string name="screens_household_sync_done">تم</string>
+</resources>

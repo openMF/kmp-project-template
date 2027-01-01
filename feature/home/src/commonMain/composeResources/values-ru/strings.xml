@@ -58,4 +58,27 @@
     <string name="screens_home_tool_crypto_subtitle">Цены криптовалют в реальном времени и список отслеживания</string>
     <string name="screens_home_money_zero">$0.00</string>
     <string name="screens_home_rates_fred_key_missing">Ключ API FRED не настроен</string>
+    <string name="screens_home_net_worth_label">Чистая стоимость</string>
+    <string name="screens_home_net_worth_empty">Добавьте счета, чтобы увидеть чистую стоимость.</string>
+    <string name="screens_home_net_worth_delta_up">+$%1$s с последнего обновления</string>
+    <string name="screens_home_net_worth_delta_down">−$%1$s с последнего обновления</string>
+    <string name="screens_home_net_worth_assets_label">Активы</string>
+    <string name="screens_home_net_worth_liabilities_label">Обязательства</string>
+    <string name="screens_home_net_worth_accounts_label">Счета</string>
+    <string name="screens_home_tool_transactions_title">Транзакции</string>
+    <string name="screens_home_tool_transactions_subtitle">Записывайте доходы и расходы, следите за бюджетами</string>
+    <string name="screens_home_tool_goals_title">Цели накоплений</string>
+    <string name="screens_home_tool_goals_subtitle">Копите к целям, следите за прогрессом</string>
+    <string name="screens_home_tool_debts_title">Долги и погашение</string>
+    <string name="screens_home_tool_debts_subtitle">Следите за остатками, планируйте лавину или снежный ком</string>
+    <string name="screens_home_tool_subscriptions_title">Счета и подписки</string>
+    <string name="screens_home_tool_subscriptions_subtitle">Регулярные расходы, сроки, месячный итог</string>
+    <string name="screens_home_tool_investments_title">Инвестиции</string>
+    <string name="screens_home_tool_investments_subtitle">Активы, прибыль/убыток, живые цены, список наблюдения</string>
+    <string name="screens_home_tool_insights_title">Аналитика и отчёты</string>
+    <string name="screens_home_tool_insights_subtitle">Тренды расходов, категории, денежный поток, экспорт</string>
+    <string name="screens_home_tool_household_title">Домохозяйство</string>
+    <string name="screens_home_tool_household_subtitle">Общие расходы, участники, облачная синхронизация</string>
+    <string name="screens_home_tool_security_title">Безопасность и документы</string>
+    <string name="screens_home_tool_security_subtitle">Блокировка приложения, конфиденциальность, зашифрованное хранилище документов</string>
 </resources>

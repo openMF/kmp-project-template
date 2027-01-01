@@ -53,17 +53,35 @@ object TestTags {
 
         /** Confirm button in the delete-loan alert dialog. */
         const val DELETE_CONFIRM: String = "loans_list_delete_confirm"
+
+        /** Root of the adaptive list-detail scaffold (list pane + detail pane on wide windows). */
+        const val PANES: String = "loans_list_panes"
+
+        /** The detail pane's "select a loan" placeholder — only composed when the pane is shown. */
+        const val DETAIL_PLACEHOLDER: String = "loans_list_detail_placeholder"
+
+        /** The detail pane once a loan is selected beside the list. */
+        const val DETAIL_PANE: String = "loans_list_detail_pane"
     }
 
     /** Tags for [LoanDetailScreen]. */
     object LoanDetail {
         /** Root [Scaffold] — always visible once the screen is composed. */
         const val SCAFFOLD: String = "loan_detail_scaffold"
+
+        /** Share the loan summary to another app (share showcase). */
+        const val SHARE: String = "loan_detail_share"
     }
 
     /** Tags for [AddOrEditLoanScreen]. */
     object AddOrEditLoan {
         /** Root [Scaffold] — always visible once the screen is composed. */
         const val SCAFFOLD: String = "addedit_loan_scaffold"
+
+        /** Top-bar "Save & exit" action (add mode) — keeps the unfinished form as a resume-only draft. */
+        const val SAVE_EXIT: String = "addedit_loan_save_exit"
+
+        /** The form's `SubmitButton` (Save Loan / Save changes) — enabled + progress derived from SubmitState. */
+        const val SUBMIT: String = "addedit_loan_submit"
     }
 }

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_investments_card_qty">จำนวน %1$s</string>
+    <string name="screens_investments_card_no_price">—</string>
+    <string name="screens_investments_list_title">การลงทุน</string>
+    <string name="screens_investments_list_back_cd">ย้อนกลับ</string>
+    <string name="screens_investments_list_new_fab_text">เพิ่มการถือครอง</string>
+    <string name="screens_investments_list_total_label">มูลค่าพอร์ต</string>
+    <string name="screens_investments_list_today">วันนี้ %1$s</string>
+    <string name="screens_investments_list_stale">ราคา ณ %1$s</string>
+    <string name="screens_investments_list_empty_cta">ยังไม่มีการถือครอง แตะ "เพิ่มการถือครอง" เพื่อเริ่มพอร์ตของคุณ</string>
+    <string name="screens_investments_list_watchlist_title">รายการเฝ้าดู</string>
+    <string name="screens_investments_list_add_watch">เพิ่ม</string>
+    <string name="screens_investments_detail_back_cd">ย้อนกลับ</string>
+    <string name="screens_investments_detail_edit_cd">แก้ไขการถือครอง</string>
+    <string name="screens_investments_detail_delete_cd">ลบการถือครอง</string>
+    <string name="screens_investments_detail_market_value">มูลค่าตลาด</string>
+    <string name="screens_investments_detail_price">%1$s วันนี้ %2$s</string>
+    <string name="screens_investments_detail_quantity">จำนวน</string>
+    <string name="screens_investments_detail_cost_basis">ต้นทุน / หน่วย</string>
+    <string name="screens_investments_detail_delete_title">ลบการถือครอง?</string>
+    <string name="screens_investments_detail_delete_message">การดำเนินการนี้จะลบการถือครองออกจากพอร์ตของคุณ ไม่สามารถเลิกทำได้</string>
+    <string name="screens_investments_detail_delete_confirm">ลบ</string>
+    <string name="screens_investments_detail_delete_cancel">ยกเลิก</string>
+    <string name="screens_investments_form_add_title">เพิ่มการถือครอง</string>
+    <string name="screens_investments_form_edit_title">แก้ไขการถือครอง</string>
+    <string name="screens_investments_form_cancel_cd">ยกเลิก</string>
+    <string name="screens_investments_form_symbol_label">สัญลักษณ์ (เช่น bitcoin)</string>
+    <string name="screens_investments_form_quantity_label">จำนวน</string>
+    <string name="screens_investments_form_cost_label">ต้นทุนต่อหน่วย</string>
+    <string name="screens_investments_form_save">บันทึก</string>
+    <string name="screens_investments_watch_title">เพิ่มในรายการเฝ้าดู</string>
+    <string name="screens_investments_watch_cancel_cd">ยกเลิก</string>
+    <string name="screens_investments_watch_symbol_label">ค้นหาสัญลักษณ์ (เช่น ethereum)</string>
+    <string name="screens_investments_watch_save">เพิ่มในรายการเฝ้าดู</string>
+</resources>

@@ -58,4 +58,27 @@
     <string name="screens_home_tool_crypto_subtitle">Kursy krypto na żywo i lista obserwowanych</string>
     <string name="screens_home_money_zero">$0.00</string>
     <string name="screens_home_rates_fred_key_missing">Klucz API FRED nie jest skonfigurowany</string>
+    <string name="screens_home_net_worth_label">Wartość netto</string>
+    <string name="screens_home_net_worth_empty">Dodaj konta, aby zobaczyć swoją wartość netto.</string>
+    <string name="screens_home_net_worth_delta_up">+$%1$s od ostatniej aktualizacji</string>
+    <string name="screens_home_net_worth_delta_down">−$%1$s od ostatniej aktualizacji</string>
+    <string name="screens_home_net_worth_assets_label">Aktywa</string>
+    <string name="screens_home_net_worth_liabilities_label">Zobowiązania</string>
+    <string name="screens_home_net_worth_accounts_label">Konta</string>
+    <string name="screens_home_tool_transactions_title">Transakcje</string>
+    <string name="screens_home_tool_transactions_subtitle">Zapisuj przychody i wydatki, śledź budżety</string>
+    <string name="screens_home_tool_goals_title">Cele oszczędnościowe</string>
+    <string name="screens_home_tool_goals_subtitle">Oszczędzaj na cele, śledź postęp</string>
+    <string name="screens_home_tool_debts_title">Długi i spłata</string>
+    <string name="screens_home_tool_debts_subtitle">Śledź salda, planuj lawinę lub kulę śnieżną</string>
+    <string name="screens_home_tool_subscriptions_title">Rachunki i subskrypcje</string>
+    <string name="screens_home_tool_subscriptions_subtitle">Koszty cykliczne, terminy, suma miesięczna</string>
+    <string name="screens_home_tool_investments_title">Inwestycje</string>
+    <string name="screens_home_tool_investments_subtitle">Pozycje, zysk/strata, ceny na żywo, lista obserwowanych</string>
+    <string name="screens_home_tool_insights_title">Analizy i raporty</string>
+    <string name="screens_home_tool_insights_subtitle">Trendy wydatków, kategorie, przepływy pieniężne, eksport</string>
+    <string name="screens_home_tool_household_title">Gospodarstwo</string>
+    <string name="screens_home_tool_household_subtitle">Wspólne wydatki, członkowie, synchronizacja w chmurze</string>
+    <string name="screens_home_tool_security_title">Bezpieczeństwo i dokumenty</string>
+    <string name="screens_home_tool_security_subtitle">Blokada aplikacji, prywatność, zaszyfrowany sejf dokumentów</string>
 </resources>

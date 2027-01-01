@@ -14,6 +14,8 @@ import kpt.core.base.common.di.CommonModule
 import kpt.core.base.datastore.di.DatastoreBaseModule
 import kpt.core.base.datastore.infra.SettingsSyncStatePersister
 import kpt.core.base.datastore.infra.SyncStatePersister
+import kpt.core.datastore.account.DemoAccountStore
+import kpt.core.datastore.account.SettingsDemoAccountStore
 import kpt.core.datastore.prefs.AppReviewPromptStore
 import kpt.core.datastore.prefs.SettingsAppReviewPromptStore
 import kpt.core.datastore.prefs.UserPreferencesRepository
@@ -45,6 +47,11 @@ val DatastoreModule = module {
     // Read once per launch by the app shell, which asks AppReviewConfig whether they justify a prompt.
     single<AppReviewPromptStore> {
         SettingsAppReviewPromptStore(plainSettings = get<Settings>(named("plain")))
+    }
+
+    // The demo "signed-in" account the owner-scoped stores partition by (Profile tab picks it).
+    single<DemoAccountStore> {
+        SettingsDemoAccountStore(settings = get<Settings>(named("plain")))
     }
 
     // Sync state persister — Settings-backed (same store as user prefs).

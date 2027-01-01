@@ -323,11 +323,13 @@ class HomeViewModelTest {
             mortgage = MutableStateFlow(ScreenState.Loading),
         ),
         currency: FakeCurrencyRepository = FakeCurrencyRepository(),
+        accounts: FakeAccountRepository = FakeAccountRepository(),
     ): HomeViewModel = HomeViewModel(
         loanRepository = loans,
         billReminderRepository = bills,
         economicRatesRepository = rates,
         currencyRepository = currency,
+        accountRepository = accounts,
     )
 
     private fun sampleLoan(id: String, monthlyPayment: Double = 500.0, principalRemaining: Double = 10_000.0): Loan =

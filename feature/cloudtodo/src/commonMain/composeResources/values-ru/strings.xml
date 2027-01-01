@@ -36,4 +36,11 @@
     <string name="screens_cloudtodo_conflicts_empty_text">Нет неразрешённых конфликтов.</string>
     <string name="screens_cloudtodo_conflict_accept_server_text">Оставить версию сервера</string>
     <string name="screens_cloudtodo_conflict_retry_local_text">Повторить мою версию</string>
+    <string name="screens_cloudtodo_delete_text">Удалить (сначала локально)</string>
+    <string name="screens_cloudtodo_outcome_deleted_synced_title">Удалено · синхронизировано</string>
+    <string name="screens_cloudtodo_outcome_deleted_synced_body">Сразу исчезло из всех локальных чтений; сервер подтвердил удаление. jsonplaceholder ничего не сохраняет, поэтому перезагрузка вернёт демо-строку.</string>
+    <string name="screens_cloudtodo_outcome_deleted_queued_title">Удалено · в очереди</string>
+    <string name="screens_cloudtodo_outcome_deleted_queued_body">Сразу исчезло из всех локальных чтений; сетевое удаление помечено и будет повторено при восстановлении связи.</string>
+    <string name="screens_cloudtodo_outcome_reload_text">Перезагрузить с сервера</string>
+    <string name="screens_cloudtodo_my_todos_title">Мои задачи (по владельцу)</string>
 </resources>

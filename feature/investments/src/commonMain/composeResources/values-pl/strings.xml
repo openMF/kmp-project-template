@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_investments_card_qty">Liczba %1$s</string>
+    <string name="screens_investments_card_no_price">—</string>
+    <string name="screens_investments_list_title">Inwestycje</string>
+    <string name="screens_investments_list_back_cd">Wstecz</string>
+    <string name="screens_investments_list_new_fab_text">Dodaj pozycję</string>
+    <string name="screens_investments_list_total_label">Wartość portfela</string>
+    <string name="screens_investments_list_today">Dziś %1$s</string>
+    <string name="screens_investments_list_stale">Ceny na dzień %1$s</string>
+    <string name="screens_investments_list_empty_cta">Brak pozycji. Dotknij „Dodaj pozycję”, aby rozpocząć portfel.</string>
+    <string name="screens_investments_list_watchlist_title">Lista obserwowanych</string>
+    <string name="screens_investments_list_add_watch">Dodaj</string>
+    <string name="screens_investments_detail_back_cd">Wstecz</string>
+    <string name="screens_investments_detail_edit_cd">Edytuj pozycję</string>
+    <string name="screens_investments_detail_delete_cd">Usuń pozycję</string>
+    <string name="screens_investments_detail_market_value">Wartość rynkowa</string>
+    <string name="screens_investments_detail_price">%1$s dziś %2$s</string>
+    <string name="screens_investments_detail_quantity">Ilość</string>
+    <string name="screens_investments_detail_cost_basis">Koszt / jednostka</string>
+    <string name="screens_investments_detail_delete_title">Usunąć pozycję?</string>
+    <string name="screens_investments_detail_delete_message">Spowoduje to usunięcie pozycji z portfela. Nie można tego cofnąć.</string>
+    <string name="screens_investments_detail_delete_confirm">Usuń</string>
+    <string name="screens_investments_detail_delete_cancel">Anuluj</string>
+    <string name="screens_investments_form_add_title">Dodaj pozycję</string>
+    <string name="screens_investments_form_edit_title">Edytuj pozycję</string>
+    <string name="screens_investments_form_cancel_cd">Anuluj</string>
+    <string name="screens_investments_form_symbol_label">Symbol (np. bitcoin)</string>
+    <string name="screens_investments_form_quantity_label">Ilość</string>
+    <string name="screens_investments_form_cost_label">Koszt za jednostkę</string>
+    <string name="screens_investments_form_save">Zapisz</string>
+    <string name="screens_investments_watch_title">Dodaj do obserwowanych</string>
+    <string name="screens_investments_watch_cancel_cd">Anuluj</string>
+    <string name="screens_investments_watch_symbol_label">Szukaj symbolu (np. ethereum)</string>
+    <string name="screens_investments_watch_save">Dodaj do obserwowanych</string>
+</resources>

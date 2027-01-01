@@ -242,16 +242,31 @@ sqliteWeb = "2.7.0"
 #   annotate @WorkerKmp in its own module, zero app-shell edit. ForkWorkerDeclarations.kt stays as the fork seam.
 # 4.0.17: interleaved-ctor-comment param-name fix. 4.0.16's Gradle CrossModuleWorkerScanner mis-read a ctor
 #   parameter's NAME when a // line or /* */ block comment was interleaved in the param list — it took the comment's
-#   trailing identifier as the next param's name (our DataSyncWorker's `// demo:begin`/`// demo:end` white-label strip
+#   trailing identifier as the next param's name (our DataSyncWorker's `// showcase:begin`/`// showcase:end` white-label strip
 #   markers made currencyRepository + persister both emit as `demo`, a non-compiling duplicate-key init). 4.0.17 strips
 #   Kotlin // and nestable /* */ comments whole-file ONCE up front, string-literal aware (a const like "https://x" is
 #   never truncated), so EVERY source read — ctor param names, tag consts, class name, const map, annotation detection —
 #   is immunized against interleaved comments. Additive/internal: no public API change (apiCheck clean); the 4.0.15 KSP
-#   paths are byte-for-byte untouched. So the template keeps its // demo:begin/end strip markers verbatim and the
+#   paths are byte-for-byte untouched. So the template keeps its // showcase:begin/end strip markers verbatim and the
 #   generated init now compiles with the real names (currencyRepository, macroIndicatorsRepository, persister).
 #   worker-kmp PR #89 (4.0.15 cross-module aggregation) + PR #91 (4.0.16 zero-anchor synthesis) + PR #92 (4.0.17
 #   interleaved-comment scanner fix). See CSS-38/CSS-39/CSS-40/CSS-41/CSS-42/CSS-43.
-worker-version = "4.0.17"
+# 4.0.18: memory-bounded cross-module scanner → no CI OOM. The 4.0.15+ aggregation scan ballooned the Gradle
+#   DAEMON heap and OOM-killed the 7GB ubuntu-latest wasmJs PR-check on every cold build (dies at the wasm-opt
+#   pass). Two daemon-heap sinks fixed, generated output byte-identical: (1) CrossModuleWorkerScanner.scan()
+#   slurped the ENTIRE dependency-closure commonMain into a List<String> (iterated twice, re-run per codegen
+#   task, several in parallel) — now streams file-by-file (read→strip→extract→discard) so the live footprint
+#   is O(largest single file), not O(whole closure); (2) crossModuleWorkerSources was @InputFiles
+#   @PathSensitive, so Gradle fingerprinted + RETAINED the whole-closure snapshot for the build session (+
+#   config-cache serialization on cold CI) — these tasks declare no outputs and always run, so the fingerprint
+#   bought zero incrementality; now @Internal. This is the fix for the OOM we reported — lets us drop the
+#   "raise the Web runner RAM / lower daemon heaps" workaround (never applied here, so nothing to revert).
+# 4.0.19 / 4.0.20: NO source/logic change vs 4.0.18 — publish-plumbing only (actionhub pin bumps so the full
+#   16-module + plugin set publishes in ONE attempt; 4.0.18 published only 4 of 17 before runner starvation).
+#   4.0.20 is the first COMPLETE release carrying the memory fix, so we pin it (not 4.0.18).
+#   worker-kmp PR #89 (4.0.15) + PR #91 (4.0.16) + PR #92 (4.0.17) + PR #93 (4.0.18 memory fix) + #94/#95
+#   (4.0.19/4.0.20 publish). See CSS-38..CSS-43.
+worker-version = "4.0.20"
 # KMPNotifier — Kotlin Multiplatform local + push notifications (Android/iOS/Desktop/Web).
 kmpnotifier = "2.0.2"
 

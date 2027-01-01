@@ -1,15 +1,15 @@
 # `feature/home/`
 
 > Part of [`feature/`](../feature.md)  
-> **Measured:** 36 tracked files — 21× `.xml`, 11× `.kt`, 1× `.gitignore`, 1× `.md`, 1× `.kts`
+> **Measured:** 37 tracked files — 21× `.xml`, 12× `.kt`, 1× `.gitignore`, 1× `.md`, 1× `.kts`
 
-**11 Kotlin files** — 1 screen(s), 1 ViewModel(s).
+**12 Kotlin files** — 1 screen(s), 1 ViewModel(s).
 
 Screens: `HomeScreen`
 
 ViewModels: `HomeViewModel`
 
-**Consumes:** `core/store/banking`, `core/store/currency`, `core/store/economic`
+**Consumes:** `core/store/banking`, `core/store/currency`, `core/store/economic`, `core/store/money`
 
 **Store5 archetype(s) exercised:** `CACHE_ONLY`, `LOAD_ONCE`, `MEMORY_ONLY`, `NETWORK_WITH_CACHE`, `OFFLINE_LOCAL_ONLY`, `PERIODIC` — from `core/store/STORE_ARCHETYPES.yaml`, which product-health fails the build against when an archetype loses its last showcase.
 
@@ -30,10 +30,10 @@ It is also a **fork seam**. `HomeDashboard` is public rather than internal becau
 package so `--clean` removes it together with that default. A fork replaces the body without touching
 the shell.
 
-<!-- api-docs:begin module=feature/home sha=0c1e40b9cbf4c90ff58d8e03da80a39d234f5ec1 -->
+<!-- api-docs:begin module=feature/home sha=c41056a81d56ecd11a204b041fa7b15f7a46d0e8 -->
 ## API reference
 
-_Generated from `feature/home` at tree `0c1e40b9cbf4` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `feature/home` at tree `c41056a81d56` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **fork-owned and writable** — the opposite of `core-base/**`. It is published
@@ -70,16 +70,35 @@ fun HomeDashboard(
 ```
 The demo dashboard: loans summary, upcoming bills, rates and an exchange rate, each an independent card.
 
-<details><summary>Used in the template — <code>feature/home/src/commonTest/kotlin/kpt/feature/home/HomeScreenUiTest.kt:55</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonTest/kotlin/kpt/feature/home/HomeScreenUiTest.kt:58</code></summary>
 
 ```kotlin
                     // production where cmp-navigation's ForkBackboneRegistry.homeBody supplies it.
                     homeBody = {
                         HomeDashboard(
+                            onNavigateToAccounts = {},
                             onNavigateToLoans = {},
                             onNavigateToBills = {},
                             onNavigateToRates = {},
+```
+
+</details>
+
+```kotlin
+data class ToolsNav(
+```
+Navigation callbacks for the Money-Toolkit tool tiles, grouped so `HomeDashboard` stays well under the parameter-count limit as tools grow.
+
+<details><summary>Used in the template — <code>feature/home/src/commonTest/kotlin/kpt/feature/home/HomeScreenUiTest.kt:64</code></summary>
+
+```kotlin
+                            onNavigateToRates = {},
                             onNavigateToExchangeRates = {},
+                            toolsNav = ToolsNav(
+                                onNavigateToTransactions = {},
+                                onNavigateToGoals = {},
+                                onNavigateToDebts = {},
+                                onNavigateToSubscriptions = {},
 ```
 
 </details>
@@ -91,16 +110,16 @@ class HomeViewModel(
 ```
 **Home dashboard ViewModel — the DASHBOARD FAN-OUT read shape.** Four independent cards, four independent streams, each EXPOSED as-is: one card can be Loading while another shows Content, and the dashboard collects each stream's state for its card and its freshness for the card's indicator. Nothing is copied into a `HomeUiState` — there is none; `S = Unit` — so no card's state can lag the stream that produced it. Sources split by character: - `exchangeRate` and the two FRED rate streams behind `rates` are network-backed `ScreenDataStream`s with their own Loading/Error/Content + freshness. The two rate streams are folded into ONE stream with `combineScreenStreams` (Content only when both are; freshness is the worse of the two; `retry()` fans out to both). - `loans` derives the summary from the loans Store's stream with `mapContent`. - `bills` is a purely local reactive `Flow` (a filtered DAO projection, not the bills Store's full-list read) lifted with `asLocalScreenDataStream` — Loading first, Content per emission, `Empty` when nothing is due.
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:162</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:193</code></summary>
 
 ```kotlin
-    onNavigateToCrypto: () -> Unit,
+    toolsNav: ToolsNav,
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = retainedKoinViewModel(),
 ) {
-    // Four independent streams, collected here for four independent cards. The ViewModel exposes
+    // Five independent streams, collected here for five independent cards. The ViewModel exposes
     // the streams; it never copies their states into a dashboard object — so no card can lag.
-    val loans by viewModel.loans.state.collectAsStateWithLifecycle(ScreenState.Loading)
+    val netWorth by viewModel.netWorth.state.collectAsStateWithLifecycle(ScreenState.Loading)
 ```
 
 </details>
@@ -110,7 +129,7 @@ data class LoansSummary(
 ```
 Compact projection of the user's loan portfolio for the home dashboard. Only the dashboard's summary surface needs these aggregates; the full list lives on the Loans screen.
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:302</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:591</code></summary>
 
 ```kotlin
  */
@@ -129,7 +148,7 @@ data class RatesQuickView(
 ```
 Compact projection of the two headline rate series for the home dashboard.
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:548</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:837</code></summary>
 
 ```kotlin
 @Composable
@@ -144,11 +163,30 @@ private fun RatesQuickCard(
 </details>
 
 ```kotlin
+data class NetWorthSummary(
+```
+Compact net-worth projection for the home dashboard headline card (F1).
+
+<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:481</code></summary>
+
+```kotlin
+@Composable
+private fun NetWorthCard(
+    state: ScreenState<NetWorthSummary>,
+    trend: List<Double>,
+    onClick: () -> Unit,
+) {
+    kpt.core.base.designsystem.component.HeroCard(
+```
+
+</details>
+
+```kotlin
 sealed interface HomeAction
 ```
 What the dashboard can be asked to do.
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:222</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:263</code></summary>
 
 ```kotlin
             state = rates,
@@ -176,25 +214,27 @@ object TestTags
 ```
 Test-tag registry for the home / bottom-nav dashboard. Consumed by: - `HomeScreen` via `Modifier.testTag(...)`.
 
-<details><summary>Used in the template — <code>feature/add-to-watchlist/src/commonMain/kotlin/kpt/feature/addtowatchlist/ui/AddToWatchlistStar.kt:51</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonMain/kotlin/kpt/feature/accounts/ui/AccountDetailScreen.kt:102</code></summary>
 
 ```kotlin
-    IconButton(
-        onClick = viewModel::onToggle,
-        modifier = modifier.testTag(TestTags.AddToWatchlist.STAR_PREFIX + coinId),
-    ) {
-        Icon(
-            imageVector = if (isTracked) Icons.Filled.Star else Icons.Outlined.StarBorder,
-            contentDescription = stringResource(
+
+    Scaffold(
+        modifier = modifier.testTag(TestTags.AccountDetail.SCAFFOLD),
+        topBar = {
+            AccountDetailTopBar(
+                accountId = accountId,
+                stream = viewModel,
 ```
 
 </details>
 
 - `const val SCREEN: String = "home.screen"` — Root `Scaffold` surface of `HomeScreen` — always rendered regardless of dashboard loading state. Stable target for Compose UI tests.
 - `const val DASHBOARD_SCROLL: String = "home_dashboard_scroll"` — The vertically-scrollable dashboard `Column`.
+- `const val NET_WORTH_CARD: String = "home_net_worth_card"` — The net-worth headline hero (accounts slot, F1). Tap target → onNavigateToAccounts.
+- `const val TOOLS_GRID: String = "home_tools_grid"` — The responsive `KptGrid` of tool tiles under the Tools header (1 / 2 / 3 per row by window width).
 - `const val RATES_FRED_KEY_MISSING: String = "home_rates_fred_key_missing"` — The rates card's setup notice when the build has no FRED key — shown instead of a retryable error.
 
 ---
 
-_7 type(s), 7 function(s)/property(ies); 14 carry KDoc at source; 0 authored example(s); 6 live call site(s)._
+_9 type(s), 9 function(s)/property(ies); 18 carry KDoc at source; 0 authored example(s); 8 live call site(s)._
 <!-- api-docs:end -->

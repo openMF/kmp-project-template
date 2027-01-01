@@ -36,4 +36,11 @@
     <string name="screens_cloudtodo_conflicts_empty_text">कोई अनसुलझा विरोध नहीं।</string>
     <string name="screens_cloudtodo_conflict_accept_server_text">सर्वर संस्करण रखें</string>
     <string name="screens_cloudtodo_conflict_retry_local_text">मेरा संस्करण पुनः आज़माएँ</string>
+    <string name="screens_cloudtodo_delete_text">हटाएँ (पहले स्थानीय)</string>
+    <string name="screens_cloudtodo_outcome_deleted_synced_title">हटाया गया · सिंक हुआ</string>
+    <string name="screens_cloudtodo_outcome_deleted_synced_body">हर स्थानीय रीड से तुरंत हट गया; सर्वर ने हटाने की पुष्टि की। jsonplaceholder कुछ सहेजता नहीं, इसलिए रीलोड करने पर डेमो पंक्ति वापस आ जाती है।</string>
+    <string name="screens_cloudtodo_outcome_deleted_queued_title">हटाया गया · कतार में</string>
+    <string name="screens_cloudtodo_outcome_deleted_queued_body">हर स्थानीय रीड से तुरंत हट गया; नेटवर्क डिलीट दर्ज है और कनेक्टिविटी लौटने पर दोबारा कोशिश होगी।</string>
+    <string name="screens_cloudtodo_outcome_reload_text">सर्वर से रीलोड करें</string>
+    <string name="screens_cloudtodo_my_todos_title">मेरे कार्य (स्वामी-सीमित)</string>
 </resources>

@@ -13,4 +13,8 @@
     <string name="screens_watchlist_back_cd">뒤로</string>
     <string name="screens_watchlist_remove_cd">관심 목록에서 제거</string>
     <string name="screens_watchlist_empty">관심 목록이 비어 있습니다</string>
+    <string name="screens_watchlist_remove_failed">%1$s을(를) 삭제하지 못했습니다</string>
+    <string name="screens_watchlist_remove_retry">다시 시도</string>
+    <string name="screens_watchlist_remove_dismiss">닫기</string>
+    <string name="screens_watchlist_removing_cd">%1$s 삭제 중</string>
 </resources>

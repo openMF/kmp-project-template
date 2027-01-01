@@ -11,4 +11,7 @@
 <resources>
     <string name="screens_profile_local_title">本地资料</string>
     <string name="screens_profile_local_message">%1$s 完全在设备上运行，无需账户。</string>
+    <string name="screens_profile_demo_account_title">演示账户</string>
+    <string name="screens_profile_demo_account_hint">按所有者划分的存储只读取此账户。云同步演示会列出它的条目。</string>
+    <string name="screens_profile_demo_account_chip">账户 %1$d</string>
 </resources>

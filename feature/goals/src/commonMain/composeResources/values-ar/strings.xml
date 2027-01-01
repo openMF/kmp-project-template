@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_goals_list_title">أهداف الادخار</string>
+    <string name="screens_goals_list_back_cd">رجوع</string>
+    <string name="screens_goals_list_new_fab_text">إضافة هدف</string>
+    <string name="screens_goals_list_total_saved_label">إجمالي المُدخر</string>
+    <string name="screens_goals_list_reached">تم تحقيقه</string>
+    <string name="screens_goals_list_on_track">على المسار · %1$s</string>
+    <string name="screens_goals_detail_back_cd">رجوع</string>
+    <string name="screens_goals_detail_edit_cd">تعديل الهدف</string>
+    <string name="screens_goals_detail_delete_cd">حذف الهدف</string>
+    <string name="screens_goals_detail_contributions_title">المساهمات</string>
+    <string name="screens_goals_detail_add_contribution">إضافة مساهمة</string>
+    <string name="screens_goals_detail_of_target">من %1$s</string>
+    <string name="screens_goals_detail_projected">المتوقع %1$s</string>
+    <string name="screens_goals_detail_delete_title">حذف الهدف؟</string>
+    <string name="screens_goals_detail_delete_message">هذا يزيل الهدف وجميع مساهماته. لا يمكن التراجع عن ذلك.</string>
+    <string name="screens_goals_detail_delete_confirm">حذف</string>
+    <string name="screens_goals_detail_delete_cancel">إلغاء</string>
+    <string name="screens_goals_form_add_title">إضافة هدف</string>
+    <string name="screens_goals_form_edit_title">تعديل الهدف</string>
+    <string name="screens_goals_form_cancel_cd">إلغاء</string>
+    <string name="screens_goals_form_name_label">اسم الهدف</string>
+    <string name="screens_goals_form_target_label">المبلغ المستهدف</string>
+    <string name="screens_goals_form_date_label">التاريخ المستهدف (اختياري)</string>
+    <string name="screens_goals_form_save">حفظ</string>
+    <string name="screens_goals_contribution_title">إضافة مساهمة</string>
+    <string name="screens_goals_contribution_cancel_cd">إلغاء</string>
+    <string name="screens_goals_contribution_amount_label">المبلغ</string>
+    <string name="screens_goals_contribution_account_label">من الحساب (اختياري)</string>
+    <string name="screens_goals_contribution_account_none">لا شيء</string>
+    <string name="screens_goals_contribution_save">إضافة</string>
+</resources>

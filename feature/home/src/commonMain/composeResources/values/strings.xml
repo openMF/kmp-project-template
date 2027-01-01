@@ -20,6 +20,15 @@
     <string name="screens_home_app_title">App Toolkit</string>
     <string name="screens_home_settings_cd">Settings</string>
 
+    <!-- ===== HomeScreen — NetWorthCard (F1 Accounts & net worth) ===== -->
+    <string name="screens_home_net_worth_label">Net worth</string>
+    <string name="screens_home_net_worth_empty">Add accounts to see your net worth.</string>
+    <string name="screens_home_net_worth_delta_up">+$%1$s since last update</string>
+    <string name="screens_home_net_worth_delta_down">−$%1$s since last update</string>
+    <string name="screens_home_net_worth_assets_label">Assets</string>
+    <string name="screens_home_net_worth_liabilities_label">Liabilities</string>
+    <string name="screens_home_net_worth_accounts_label">Accounts</string>
+
     <!-- ===== HomeScreen — HeroSnapshot ===== -->
     <string name="screens_home_outstanding_label">Outstanding balance</string>
     <string name="screens_home_no_loans_message">No active loans — start by adding one.</string>
@@ -62,6 +71,22 @@
     <string name="screens_home_see_all">See all</string>
 
     <!-- ===== HomeScreen — FeatureRow tile titles + subtitles ===== -->
+    <string name="screens_home_tool_transactions_title">Transactions</string>
+    <string name="screens_home_tool_transactions_subtitle">Log income and expenses, track budgets</string>
+    <string name="screens_home_tool_goals_title">Savings goals</string>
+    <string name="screens_home_tool_goals_subtitle">Save toward targets, track progress</string>
+    <string name="screens_home_tool_debts_title">Debts &amp; payoff</string>
+    <string name="screens_home_tool_debts_subtitle">Track balances, plan avalanche or snowball</string>
+    <string name="screens_home_tool_subscriptions_title">Bills &amp; subscriptions</string>
+    <string name="screens_home_tool_subscriptions_subtitle">Recurring costs, due dates, monthly total</string>
+    <string name="screens_home_tool_investments_title">Investments</string>
+    <string name="screens_home_tool_investments_subtitle">Holdings, gain/loss, live prices, watchlist</string>
+    <string name="screens_home_tool_insights_title">Insights &amp; reports</string>
+    <string name="screens_home_tool_insights_subtitle">Spending trends, categories, cash flow, export</string>
+    <string name="screens_home_tool_household_title">Household</string>
+    <string name="screens_home_tool_household_subtitle">Shared expenses, members, cloud sync</string>
+    <string name="screens_home_tool_security_title">Security &amp; documents</string>
+    <string name="screens_home_tool_security_subtitle">App lock, privacy, encrypted document vault</string>
     <string name="screens_home_tool_emi_title">EMI Calculator</string>
     <string name="screens_home_tool_emi_subtitle">Monthly payment for any loan</string>
     <string name="screens_home_tool_affordability_title">Affordability</string>

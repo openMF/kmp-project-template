@@ -43,6 +43,7 @@ internal fun TodoActionsPreview() {
             todo = previewTodo(),
             onToggleOptimistic = {},
             onCompleteOnline = {},
+            onDeleteLocalFirst = {},
         )
     }
 }
@@ -55,6 +56,7 @@ internal fun TodoActionsCompletedPreview() {
             todo = previewTodo(completed = true),
             onToggleOptimistic = {},
             onCompleteOnline = {},
+            onDeleteLocalFirst = {},
         )
     }
 }
@@ -67,6 +69,22 @@ internal fun OutcomeCardQueuedOfflinePreview() {
             outcome = MutationOutcome.AppliedQueued,
             onDismiss = {},
             onResolveConflict = {},
+            onReload = {},
+        )
+    }
+}
+
+@Preview
+@Composable
+internal fun OutcomeCardDeletedQueuedPreview() {
+    // The DeleteSync arm with the Reload affordance — the row is already gone locally, the
+    // network DELETE is tombstoned; Reload is how the demo row comes back from jsonplaceholder.
+    KptTheme {
+        OutcomeCard(
+            outcome = MutationOutcome.DeletedQueued,
+            onDismiss = {},
+            onResolveConflict = {},
+            onReload = {},
         )
     }
 }
@@ -81,6 +99,7 @@ internal fun OutcomeCardConflictedPreview() {
             outcome = MutationOutcome.Conflicted(conflictId = "c-1"),
             onDismiss = {},
             onResolveConflict = {},
+            onReload = {},
         )
     }
 }
@@ -93,6 +112,7 @@ internal fun OutcomeCardFailedRolledBackPreview() {
             outcome = MutationOutcome.Failed(message = "Server rejected the write", rolledBack = true),
             onDismiss = {},
             onResolveConflict = {},
+            onReload = {},
         )
     }
 }

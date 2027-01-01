@@ -14,6 +14,7 @@
     <string name="feature_settings_title">การตั้งค่า</string>
     <string name="feature_settings_loading">กำลังโหลด…</string>
     <string name="feature_settings_privacy_policy">นโยบายความเป็นส่วนตัว</string>
+    <string name="feature_settings_privacy_system_settings">เปิดการตั้งค่าระบบ</string>
     <string name="feature_settings_licenses">สัญญาอนุญาต</string>
     <string name="feature_settings_brand_guidelines">แนวทางแบรนด์</string>
     <string name="feature_settings_feedback">ความคิดเห็น</string>
@@ -75,4 +76,32 @@
     <!-- App lock (KMPPT-106) -->
     <string name="feature_settings_app_lock_row">ล็อกแอป</string>
     <string name="feature_settings_app_lock_row_description">รหัสผ่านและการปลดล็อกด้วยไบโอเมตริก</string>
+    <string name="feature_settings_privacy_integrity_title">ประกาศความปลอดภัยของอุปกรณ์</string>
+    <string name="feature_settings_privacy_device_compromised">อุปกรณ์นี้ดูเหมือนถูกรูทหรือเจลเบรก ซอฟต์แวร์ภายนอกแอปนี้อาจอ่านข้อมูลที่แอปเก็บไว้ที่นี่ได้</string>
+    <string name="feature_settings_privacy_debugger_attached">มีดีบักเกอร์เชื่อมต่อกับแอปนี้อยู่ สิ่งที่คุณป้อนอาจมองเห็นได้โดยดีบักเกอร์</string>
+    <string name="feature_settings_devtools_title">เครื่องมือนักพัฒนา</string>
+    <string name="feature_settings_devtools_db_section">ฐานข้อมูลในเครื่อง</string>
+    <string name="feature_settings_devtools_db_integrity">ความสมบูรณ์</string>
+    <string name="feature_settings_devtools_db_integrity_ok">ปกติ</string>
+    <string name="feature_settings_devtools_db_integrity_bad">พบปัญหา</string>
+    <string name="feature_settings_devtools_db_size">ขนาดบนดิสก์</string>
+    <string name="feature_settings_devtools_db_size_kb">%1$d KB</string>
+    <string name="feature_settings_devtools_db_schema">เวอร์ชันสคีมา</string>
+    <string name="feature_settings_devtools_db_inspect">ตรวจสอบ</string>
+    <string name="feature_settings_devtools_db_optimize">ปรับให้เหมาะสม</string>
+    <string name="feature_settings_devtools_sandbox_section">แซนด์บ็อกซ์ Fineract</string>
+    <string name="feature_settings_devtools_sandbox_intro">ลงชื่อเข้าใช้แซนด์บ็อกซ์สาธารณะ คีย์ที่ได้จะกลายเป็นส่วนหัว Authorization ในทุกการเรียกถัดไป</string>
+    <string name="feature_settings_devtools_sandbox_username">ชื่อผู้ใช้</string>
+    <string name="feature_settings_devtools_sandbox_password">รหัสผ่าน</string>
+    <string name="feature_settings_devtools_sandbox_sign_in">ลงชื่อเข้าใช้</string>
+    <string name="feature_settings_devtools_sandbox_sign_out">ออกจากระบบ</string>
+    <string name="feature_settings_devtools_sandbox_signed_in">ลงชื่อเข้าใช้เป็น %1$s · %2$d สำนักงาน</string>
+    <string name="feature_settings_devtools_sandbox_office">สำนักงาน: %1$s</string>
+    <string name="feature_settings_devtools_working">กำลังทำงาน…</string>
+    <string name="feature_settings_devtools_server_section">เซิร์ฟเวอร์</string>
+    <string name="feature_settings_devtools_server_intro">ชี้แอปไปยังแบ็กเอนด์อื่น การเปลี่ยนแปลงมีผลในคำขอถัดไป ไม่ต้องสร้างใหม่</string>
+    <string name="feature_settings_devtools_server_active">ใช้งานอยู่</string>
+    <string name="feature_settings_devtools_server_use">ใช้</string>
+    <string name="feature_settings_devtools_server_reset">รีเซ็ตเป็นค่าเริ่มต้น</string>
+    <string name="feature_settings_sync_drafts_open">เปิด</string>
 </resources>

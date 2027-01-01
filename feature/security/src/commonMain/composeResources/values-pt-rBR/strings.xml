@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_vault_type_statement">Extrato</string>
+    <string name="screens_vault_type_receipt">Recibo</string>
+    <string name="screens_vault_type_other">Outro</string>
+    <string name="screens_security_home_title">Segurança</string>
+    <string name="screens_security_home_back_cd">Voltar</string>
+    <string name="screens_security_app_lock_title">Bloqueio do app</string>
+    <string name="screens_security_app_lock_subtitle">Senha e desbloqueio biométrico</string>
+    <string name="screens_security_analytics">Compartilhar estatísticas anônimas</string>
+    <string name="screens_security_vault_title">Cofre de documentos</string>
+    <string name="screens_security_vault_subtitle">%1$d documentos · %2$s</string>
+    <string name="screens_security_data_title">Seus dados</string>
+    <string name="screens_security_export">Exportar meus dados</string>
+    <string name="screens_security_wipe">Apagar todos os dados</string>
+    <string name="screens_security_wipe_dialog_title">Apagar todos os dados?</string>
+    <string name="screens_security_wipe_dialog_message">Isso exclui permanentemente todos os documentos e configurações de segurança neste dispositivo. Não pode ser desfeito.</string>
+    <string name="screens_security_wipe_confirm">Apagar</string>
+    <string name="screens_security_wipe_cancel">Cancelar</string>
+    <string name="screens_vault_title">Cofre de documentos</string>
+    <string name="screens_vault_back_cd">Voltar</string>
+    <string name="screens_vault_fab">Adicionar documento</string>
+    <string name="screens_vault_empty">Ainda não há documentos. Adicione seu primeiro documento.</string>
+    <string name="screens_document_title_screen">Adicionar documento</string>
+    <string name="screens_document_cancel_cd">Cancelar</string>
+    <string name="screens_document_pick">Escolher arquivo ou foto</string>
+    <string name="screens_document_picked">Selecionado · %1$s</string>
+    <string name="screens_document_title_label">Título</string>
+    <string name="screens_document_type_label">Tipo</string>
+    <string name="screens_document_save">Salvar</string>
+</resources>

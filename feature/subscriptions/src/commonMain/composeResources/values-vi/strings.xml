@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_subscriptions_kind_bill">Hóa đơn</string>
+    <string name="screens_subscriptions_kind_subscription">Gói đăng ký</string>
+    <string name="screens_subscriptions_cadence_weekly">Hằng tuần</string>
+    <string name="screens_subscriptions_cadence_monthly">Hằng tháng</string>
+    <string name="screens_subscriptions_cadence_yearly">Hằng năm</string>
+    <string name="screens_subscriptions_group_overdue">Quá hạn</string>
+    <string name="screens_subscriptions_group_due_soon">Sắp đến hạn</string>
+    <string name="screens_subscriptions_group_upcoming">Sắp tới</string>
+    <string name="screens_subscriptions_card_next_due">Đến hạn tiếp theo %1$s</string>
+    <string name="screens_subscriptions_list_title">Hóa đơn &amp; gói đăng ký</string>
+    <string name="screens_subscriptions_list_back_cd">Quay lại</string>
+    <string name="screens_subscriptions_list_new_fab_text">Thêm</string>
+    <string name="screens_subscriptions_list_month_label">Chi phí hằng tháng</string>
+    <string name="screens_subscriptions_list_count">%1$d mục</string>
+    <string name="screens_subscriptions_detail_back_cd">Quay lại</string>
+    <string name="screens_subscriptions_detail_edit_cd">Sửa</string>
+    <string name="screens_subscriptions_detail_delete_cd">Xóa</string>
+    <string name="screens_subscriptions_detail_mark_paid">Đánh dấu đã trả</string>
+    <string name="screens_subscriptions_detail_payments_title">Thanh toán</string>
+    <string name="screens_subscriptions_detail_next_due">Đến hạn tiếp theo %1$s</string>
+    <string name="screens_subscriptions_detail_category">Danh mục: %1$s</string>
+    <string name="screens_subscriptions_detail_delete_title">Xóa mục?</string>
+    <string name="screens_subscriptions_detail_delete_message">Thao tác này xóa mục và tất cả thanh toán của nó. Không thể hoàn tác.</string>
+    <string name="screens_subscriptions_detail_delete_confirm">Xóa</string>
+    <string name="screens_subscriptions_detail_delete_cancel">Hủy</string>
+    <string name="screens_subscriptions_form_add_title">Thêm mục</string>
+    <string name="screens_subscriptions_form_edit_title">Sửa mục</string>
+    <string name="screens_subscriptions_form_cancel_cd">Hủy</string>
+    <string name="screens_subscriptions_form_name_label">Tên</string>
+    <string name="screens_subscriptions_form_kind_label">Loại</string>
+    <string name="screens_subscriptions_form_amount_label">Số tiền</string>
+    <string name="screens_subscriptions_form_cadence_label">Tần suất</string>
+    <string name="screens_subscriptions_form_due_label">Ngày đến hạn tiếp theo (YYYY-MM-DD, tùy chọn)</string>
+    <string name="screens_subscriptions_form_category_label">Danh mục (tùy chọn)</string>
+    <string name="screens_subscriptions_form_save">Lưu</string>
+    <string name="screens_subscriptions_pay_title">Đánh dấu đã trả</string>
+    <string name="screens_subscriptions_pay_cancel_cd">Hủy</string>
+    <string name="screens_subscriptions_pay_amount_label">Số tiền</string>
+    <string name="screens_subscriptions_pay_account_label">Từ tài khoản (tùy chọn)</string>
+    <string name="screens_subscriptions_pay_account_none">Không có</string>
+    <string name="screens_subscriptions_pay_save">Đánh dấu đã trả</string>
+</resources>

@@ -23,13 +23,16 @@ import kpt.core.model.cloudtodo.CloudTodo
 
 /**
  * MUTABLE-archetype write-path ViewModel — the reference implementation for driving
- * [kpt.core.base.store.mutation.MutationGateway] from a screen.
+ * [kpt.core.base.store.mutation.MutationGateway] from a screen, and the home of the
+ * `delete-sync` + `idempotent-submit` showcases.
  *
  * The read side is an ordinary offline-first [ScreenDataStream]; the write side demonstrates the two
  * [kpt.core.base.store.mutation.MutationPolicy] arms and surfaces the returned [MutationResult]
  * exhaustively. That exhaustiveness is the point: `MutationResult` is a sealed interface precisely so
  * a ViewModel cannot silently swallow an offline write or a conflict, and mapping every arm to a
- * rendered [MutationOutcome] is what proves it.
+ * rendered [MutationOutcome] is what proves it. The third action is the local-first delete
+ * ([CloudTodoRepository.delete], `DeleteSync`): the row leaves every read at once and the network
+ * DELETE is either confirmed or tombstoned — two more outcomes, rendered the same way.
  *
  * Spec: `idea-layer/screens/cloudtodo/{docs,ui,flow,api,tests}.yaml`.
  */
@@ -39,6 +42,12 @@ class CloudTodoViewModel(
 
     /** Read side — CACHE_FIRST_SWR stream over the read Store (shares `cloud_todos` with the write store). */
     val todo: ScreenDataStream<CloudTodo> = repository.todoStream(DEMO_TODO_ID, viewModelScope)
+
+    /**
+     * The signed-in owner's todos (`owner-scoped-store`): the store is keyed by the app's `CurrentOwner`
+     * behind the scenes, so switching the demo account on the Profile tab re-streams this list.
+     */
+    val myTodos: ScreenDataStream<List<CloudTodo>> = repository.myTodosStream(viewModelScope)
 
     private val _lastOutcome = MutableStateFlow<MutationOutcome?>(null)
 
@@ -59,6 +68,16 @@ class CloudTodoViewModel(
                 _lastOutcome.value = repository.completeOnline(action.todo).toOutcome()
             }
 
+            is CloudTodoAction.DeleteLocalFirst -> viewModelScope.launch {
+                val landed = repository.delete(action.todo)
+                _lastOutcome.value = if (landed) MutationOutcome.DeletedSynced else MutationOutcome.DeletedQueued
+            }
+
+            CloudTodoAction.Reload -> {
+                _lastOutcome.value = null
+                todo.refresh()
+            }
+
             CloudTodoAction.DismissOutcome -> _lastOutcome.value = null
         }
     }
@@ -71,6 +90,12 @@ class CloudTodoViewModel(
 
     /** Completes the todo requiring the network, so the user is told rather than silently queued. */
     fun onCompleteOnline(todo: CloudTodo) = trySendAction(CloudTodoAction.CompleteOnline(todo))
+
+    /** Deletes local-first: gone from every read now, the network DELETE synced or tombstoned. */
+    fun onDeleteLocalFirst(todo: CloudTodo) = trySendAction(CloudTodoAction.DeleteLocalFirst(todo))
+
+    /** Re-fetches the demo row after a delete (jsonplaceholder never persists one). */
+    fun onReload() = trySendAction(CloudTodoAction.Reload)
 
     /** Dismisses the outcome banner. */
     fun onDismissOutcome() = trySendAction(CloudTodoAction.DismissOutcome)
@@ -126,6 +151,12 @@ sealed interface MutationOutcome {
      * @property rolledBack whether the optimistic local write was undone. False means local and server have diverged.
      */
     data class Failed(val message: String, val rolledBack: Boolean) : MutationOutcome
+
+    /** Local row cleared AND the network DELETE confirmed by the server. */
+    data object DeletedSynced : MutationOutcome
+
+    /** Local row cleared; the network DELETE is tombstoned and retried by the sync orchestrator on reconnect. */
+    data object DeletedQueued : MutationOutcome
 }
 
 /** One-shot actions accepted by [CloudTodoViewModel]. */
@@ -143,6 +174,16 @@ sealed interface CloudTodoAction {
      * @property todo the todo to complete.
      */
     data class CompleteOnline(val todo: CloudTodo) : CloudTodoAction
+
+    /**
+     * Delete local-first through DeleteSync.
+     *
+     * @property todo the todo to delete.
+     */
+    data class DeleteLocalFirst(val todo: CloudTodo) : CloudTodoAction
+
+    /** Refresh the read stream after a delete, bringing the demo row back from the server. */
+    data object Reload : CloudTodoAction
 
     /**
      * Dismiss the outcome banner. Clears the displayed outcome only — a queued or conflicted write is untouched, so

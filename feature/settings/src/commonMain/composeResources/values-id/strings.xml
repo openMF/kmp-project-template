@@ -14,6 +14,7 @@
     <string name="feature_settings_title">Pengaturan</string>
     <string name="feature_settings_loading">Memuat…</string>
     <string name="feature_settings_privacy_policy">Kebijakan privasi</string>
+    <string name="feature_settings_privacy_system_settings">Buka pengaturan sistem</string>
     <string name="feature_settings_licenses">Lisensi</string>
     <string name="feature_settings_brand_guidelines">Panduan merek</string>
     <string name="feature_settings_feedback">Masukan</string>
@@ -75,4 +76,32 @@
     <!-- App lock (KMPPT-106) -->
     <string name="feature_settings_app_lock_row">Kunci aplikasi</string>
     <string name="feature_settings_app_lock_row_description">Kode sandi dan buka kunci biometrik</string>
+    <string name="feature_settings_privacy_integrity_title">Pemberitahuan keamanan perangkat</string>
+    <string name="feature_settings_privacy_device_compromised">Perangkat ini tampaknya di-root atau di-jailbreak. Perangkat lunak di luar aplikasi ini mungkin dapat membaca apa yang disimpannya di sini.</string>
+    <string name="feature_settings_privacy_debugger_attached">Sebuah debugger terpasang pada aplikasi ini. Apa pun yang Anda masukkan mungkin terlihat olehnya.</string>
+    <string name="feature_settings_devtools_title">Alat developer</string>
+    <string name="feature_settings_devtools_db_section">Database lokal</string>
+    <string name="feature_settings_devtools_db_integrity">Integritas</string>
+    <string name="feature_settings_devtools_db_integrity_ok">OK</string>
+    <string name="feature_settings_devtools_db_integrity_bad">Ditemukan masalah</string>
+    <string name="feature_settings_devtools_db_size">Ukuran di disk</string>
+    <string name="feature_settings_devtools_db_size_kb">%1$d KB</string>
+    <string name="feature_settings_devtools_db_schema">Versi skema</string>
+    <string name="feature_settings_devtools_db_inspect">Periksa</string>
+    <string name="feature_settings_devtools_db_optimize">Optimalkan</string>
+    <string name="feature_settings_devtools_sandbox_section">Sandbox Fineract</string>
+    <string name="feature_settings_devtools_sandbox_intro">Masuk ke sandbox publik. Kunci yang dikembalikan menjadi header Authorization pada setiap panggilan berikutnya.</string>
+    <string name="feature_settings_devtools_sandbox_username">Nama pengguna</string>
+    <string name="feature_settings_devtools_sandbox_password">Kata sandi</string>
+    <string name="feature_settings_devtools_sandbox_sign_in">Masuk</string>
+    <string name="feature_settings_devtools_sandbox_sign_out">Keluar</string>
+    <string name="feature_settings_devtools_sandbox_signed_in">Masuk sebagai %1$s · %2$d kantor</string>
+    <string name="feature_settings_devtools_sandbox_office">Kantor: %1$s</string>
+    <string name="feature_settings_devtools_working">Memproses…</string>
+    <string name="feature_settings_devtools_server_section">Server</string>
+    <string name="feature_settings_devtools_server_intro">Arahkan aplikasi ke backend lain. Perubahan berlaku pada permintaan berikutnya, tanpa build ulang.</string>
+    <string name="feature_settings_devtools_server_active">Aktif</string>
+    <string name="feature_settings_devtools_server_use">Gunakan</string>
+    <string name="feature_settings_devtools_server_reset">Setel ulang ke default</string>
+    <string name="feature_settings_sync_drafts_open">Buka</string>
 </resources>

@@ -14,6 +14,7 @@
     <string name="feature_settings_title">Cài đặt</string>
     <string name="feature_settings_loading">Đang tải…</string>
     <string name="feature_settings_privacy_policy">Chính sách quyền riêng tư</string>
+    <string name="feature_settings_privacy_system_settings">Mở cài đặt hệ thống</string>
     <string name="feature_settings_licenses">Giấy phép</string>
     <string name="feature_settings_brand_guidelines">Nguyên tắc thương hiệu</string>
     <string name="feature_settings_feedback">Phản hồi</string>
@@ -75,4 +76,32 @@
     <!-- App lock (KMPPT-106) -->
     <string name="feature_settings_app_lock_row">Khóa ứng dụng</string>
     <string name="feature_settings_app_lock_row_description">Mã khóa và mở khóa bằng sinh trắc học</string>
+    <string name="feature_settings_privacy_integrity_title">Thông báo bảo mật thiết bị</string>
+    <string name="feature_settings_privacy_device_compromised">Thiết bị này có vẻ đã root hoặc jailbreak. Phần mềm bên ngoài ứng dụng này có thể đọc được những gì ứng dụng lưu tại đây.</string>
+    <string name="feature_settings_privacy_debugger_attached">Có một trình gỡ lỗi đang gắn vào ứng dụng này. Mọi thứ bạn nhập có thể hiển thị với nó.</string>
+    <string name="feature_settings_devtools_title">Công cụ nhà phát triển</string>
+    <string name="feature_settings_devtools_db_section">Cơ sở dữ liệu cục bộ</string>
+    <string name="feature_settings_devtools_db_integrity">Tính toàn vẹn</string>
+    <string name="feature_settings_devtools_db_integrity_ok">OK</string>
+    <string name="feature_settings_devtools_db_integrity_bad">Phát hiện sự cố</string>
+    <string name="feature_settings_devtools_db_size">Dung lượng trên đĩa</string>
+    <string name="feature_settings_devtools_db_size_kb">%1$d KB</string>
+    <string name="feature_settings_devtools_db_schema">Phiên bản lược đồ</string>
+    <string name="feature_settings_devtools_db_inspect">Kiểm tra</string>
+    <string name="feature_settings_devtools_db_optimize">Tối ưu hóa</string>
+    <string name="feature_settings_devtools_sandbox_section">Sandbox Fineract</string>
+    <string name="feature_settings_devtools_sandbox_intro">Đăng nhập vào sandbox công khai. Khóa trả về sẽ trở thành tiêu đề Authorization trên mọi lệnh gọi sau đó.</string>
+    <string name="feature_settings_devtools_sandbox_username">Tên người dùng</string>
+    <string name="feature_settings_devtools_sandbox_password">Mật khẩu</string>
+    <string name="feature_settings_devtools_sandbox_sign_in">Đăng nhập</string>
+    <string name="feature_settings_devtools_sandbox_sign_out">Đăng xuất</string>
+    <string name="feature_settings_devtools_sandbox_signed_in">Đã đăng nhập với tên %1$s · %2$d văn phòng</string>
+    <string name="feature_settings_devtools_sandbox_office">Văn phòng: %1$s</string>
+    <string name="feature_settings_devtools_working">Đang xử lý…</string>
+    <string name="feature_settings_devtools_server_section">Máy chủ</string>
+    <string name="feature_settings_devtools_server_intro">Trỏ ứng dụng đến một backend khác. Thay đổi có hiệu lực ở yêu cầu tiếp theo, không cần build lại.</string>
+    <string name="feature_settings_devtools_server_active">Đang hoạt động</string>
+    <string name="feature_settings_devtools_server_use">Dùng</string>
+    <string name="feature_settings_devtools_server_reset">Đặt lại về mặc định</string>
+    <string name="feature_settings_sync_drafts_open">Mở</string>
 </resources>

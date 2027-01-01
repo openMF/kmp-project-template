@@ -26,7 +26,7 @@ import kotlin.test.assertNotNull
  * template's own schema version.
  *
  * These pin DEMO tables and the TEMPLATE's version, so they live in the demo-owned `alerts` package
- * that `remove-demo.sh` deletes. A fork has its own entities and its own `ForkDatabaseConfig.VERSION`;
+ * that `remove-showcase.sh` deletes. A fork has its own entities and its own `ForkDatabaseConfig.VERSION`;
  * the checks that hold for any schema stay in `config/AppDatabaseTest` and `di/DatabaseModuleTest`.
  */
 class DemoDatabaseTest {

@@ -14,6 +14,7 @@
     <string name="feature_settings_title">Configurações</string>
     <string name="feature_settings_loading">Carregando…</string>
     <string name="feature_settings_privacy_policy">Política de privacidade</string>
+    <string name="feature_settings_privacy_system_settings">Abrir configurações do sistema</string>
     <string name="feature_settings_licenses">Licenças</string>
     <string name="feature_settings_brand_guidelines">Diretrizes da marca</string>
     <string name="feature_settings_feedback">Feedback</string>
@@ -75,4 +76,32 @@
     <!-- App lock (KMPPT-106) -->
     <string name="feature_settings_app_lock_row">Bloqueio do app</string>
     <string name="feature_settings_app_lock_row_description">Senha e desbloqueio por biometria</string>
+    <string name="feature_settings_privacy_integrity_title">Aviso de segurança do dispositivo</string>
+    <string name="feature_settings_privacy_device_compromised">Este dispositivo parece ter root ou jailbreak. Softwares fora deste app podem conseguir ler o que ele armazena aqui.</string>
+    <string name="feature_settings_privacy_debugger_attached">Há um depurador conectado a este app. Tudo o que você digitar pode ficar visível para ele.</string>
+    <string name="feature_settings_devtools_title">Ferramentas de desenvolvedor</string>
+    <string name="feature_settings_devtools_db_section">Banco de dados local</string>
+    <string name="feature_settings_devtools_db_integrity">Integridade</string>
+    <string name="feature_settings_devtools_db_integrity_ok">OK</string>
+    <string name="feature_settings_devtools_db_integrity_bad">Problemas encontrados</string>
+    <string name="feature_settings_devtools_db_size">Tamanho em disco</string>
+    <string name="feature_settings_devtools_db_size_kb">%1$d KB</string>
+    <string name="feature_settings_devtools_db_schema">Versão do esquema</string>
+    <string name="feature_settings_devtools_db_inspect">Verificar</string>
+    <string name="feature_settings_devtools_db_optimize">Otimizar</string>
+    <string name="feature_settings_devtools_sandbox_section">Sandbox do Fineract</string>
+    <string name="feature_settings_devtools_sandbox_intro">Entre no sandbox público. A chave retornada passa a ser o cabeçalho Authorization em todas as chamadas seguintes.</string>
+    <string name="feature_settings_devtools_sandbox_username">Usuário</string>
+    <string name="feature_settings_devtools_sandbox_password">Senha</string>
+    <string name="feature_settings_devtools_sandbox_sign_in">Entrar</string>
+    <string name="feature_settings_devtools_sandbox_sign_out">Sair</string>
+    <string name="feature_settings_devtools_sandbox_signed_in">Conectado como %1$s · %2$d escritórios</string>
+    <string name="feature_settings_devtools_sandbox_office">Escritório: %1$s</string>
+    <string name="feature_settings_devtools_working">Processando…</string>
+    <string name="feature_settings_devtools_server_section">Servidor</string>
+    <string name="feature_settings_devtools_server_intro">Aponte o app para outro backend. A alteração vale na próxima requisição, sem recompilar.</string>
+    <string name="feature_settings_devtools_server_active">Ativo</string>
+    <string name="feature_settings_devtools_server_use">Usar</string>
+    <string name="feature_settings_devtools_server_reset">Redefinir para o padrão</string>
+    <string name="feature_settings_sync_drafts_open">Abrir</string>
 </resources>

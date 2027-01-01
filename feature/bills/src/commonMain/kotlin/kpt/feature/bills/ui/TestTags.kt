@@ -30,8 +30,26 @@ object TestTags {
 
     /** Tags for [BillRemindersListScreen]. */
     object BillsList {
+        /** The upcoming-bills summary hero (its amount bounces when the total changes). */
+        const val SUMMARY_HERO: String = "bills_list_summary_hero"
+
         /** Extended FAB that opens the "New bill" screen. */
         const val FAB: String = "bills_list_fab"
+
+        /** Top-bar action that enters multi-select mode. */
+        const val SELECT_MODE: String = "bills_list_select_mode"
+
+        /** Per-row checkbox while selecting — suffixed with the bill id (`bills_list_row_checkbox_<id>`). */
+        const val ROW_CHECKBOX: String = "bills_list_row_checkbox"
+
+        /** The bottom action bar shown while selecting. */
+        const val BATCH_BAR: String = "bills_list_batch_bar"
+
+        /** "Cancel" in the bottom action bar — leaves selection mode. */
+        const val CANCEL_SELECTION: String = "bills_list_cancel_selection"
+
+        /** "Mark paid" in the bottom action bar — runs the batch. */
+        const val MARK_SELECTED_PAID: String = "bills_list_mark_selected_paid"
     }
 
     /** Tags for [AddOrEditBillReminderScreen]. */

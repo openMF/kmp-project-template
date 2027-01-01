@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_goals_list_title">เป้าหมายการออม</string>
+    <string name="screens_goals_list_back_cd">ย้อนกลับ</string>
+    <string name="screens_goals_list_new_fab_text">เพิ่มเป้าหมาย</string>
+    <string name="screens_goals_list_total_saved_label">ออมทั้งหมด</string>
+    <string name="screens_goals_list_reached">สำเร็จแล้ว</string>
+    <string name="screens_goals_list_on_track">เป็นไปตามแผน · %1$s</string>
+    <string name="screens_goals_detail_back_cd">ย้อนกลับ</string>
+    <string name="screens_goals_detail_edit_cd">แก้ไขเป้าหมาย</string>
+    <string name="screens_goals_detail_delete_cd">ลบเป้าหมาย</string>
+    <string name="screens_goals_detail_contributions_title">การสมทบ</string>
+    <string name="screens_goals_detail_add_contribution">เพิ่มการสมทบ</string>
+    <string name="screens_goals_detail_of_target">จาก %1$s</string>
+    <string name="screens_goals_detail_projected">คาดการณ์ %1$s</string>
+    <string name="screens_goals_detail_delete_title">ลบเป้าหมาย?</string>
+    <string name="screens_goals_detail_delete_message">การดำเนินการนี้จะลบเป้าหมายและการสมทบทั้งหมด ไม่สามารถเลิกทำได้</string>
+    <string name="screens_goals_detail_delete_confirm">ลบ</string>
+    <string name="screens_goals_detail_delete_cancel">ยกเลิก</string>
+    <string name="screens_goals_form_add_title">เพิ่มเป้าหมาย</string>
+    <string name="screens_goals_form_edit_title">แก้ไขเป้าหมาย</string>
+    <string name="screens_goals_form_cancel_cd">ยกเลิก</string>
+    <string name="screens_goals_form_name_label">ชื่อเป้าหมาย</string>
+    <string name="screens_goals_form_target_label">จำนวนเป้าหมาย</string>
+    <string name="screens_goals_form_date_label">วันที่เป้าหมาย (ไม่บังคับ)</string>
+    <string name="screens_goals_form_save">บันทึก</string>
+    <string name="screens_goals_contribution_title">เพิ่มการสมทบ</string>
+    <string name="screens_goals_contribution_cancel_cd">ยกเลิก</string>
+    <string name="screens_goals_contribution_amount_label">จำนวน</string>
+    <string name="screens_goals_contribution_account_label">จากบัญชี (ไม่บังคับ)</string>
+    <string name="screens_goals_contribution_account_none">ไม่มี</string>
+    <string name="screens_goals_contribution_save">เพิ่ม</string>
+</resources>

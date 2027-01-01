@@ -36,6 +36,9 @@ object TestTags {
     object Comparison {
         /** Root scaffold — always rendered regardless of input state. */
         const val SCREEN: String = "calc_comparison_screen"
+
+        /** The responsive `KptGrid` of scenario cards (stacked compact, side by side on a wider window). */
+        const val SCENARIO_GRID: String = "calc_comparison_scenario_grid"
     }
 
     /** Tags for [kpt.feature.calculators.wizard.LoanCalcWizardScreen]. */

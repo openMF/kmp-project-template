@@ -78,7 +78,7 @@ object ForkFeatureRegistry {
      */
     val featureDestinations: NavGraphBuilder.(NavController) -> Unit = { navController ->
         GeneratedFeatureDestinations(navController)
-        // demo:begin — the demo graphs that link to another feature. customizer --clean strips this block.
+        // showcase:begin — the demo graphs that link to another feature. customizer --clean strips this block.
         loansGraph(
             navController = navController,
             onAmortizationClick = { loanId -> navController.navigateToAmortizationSchedule(loanId) },
@@ -87,6 +87,6 @@ object ForkFeatureRegistry {
             navController = navController,
             coinAction = { coinId -> AddToWatchlistStar(coinId = coinId) },
         )
-        // demo:end
+        // showcase:end
     }
 }

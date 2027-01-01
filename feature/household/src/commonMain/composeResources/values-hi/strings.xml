@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_household_home_title">परिवार</string>
+    <string name="screens_household_home_back_cd">वापस</string>
+    <string name="screens_household_home_fab">साझा खर्च जोड़ें</string>
+    <string name="screens_household_invite">सदस्य को आमंत्रित करें</string>
+    <string name="screens_household_home_create">परिवार बनाएँ</string>
+    <string name="screens_household_home_empty_title">अभी कोई परिवार नहीं</string>
+    <string name="screens_household_home_empty_subtitle">दूसरों के साथ खर्च बाँटने के लिए एक साझा स्थान बनाएँ.</string>
+    <string name="screens_household_balances_title">कौन किसका देनदार है</string>
+    <string name="screens_household_activity_title">हाल की गतिविधि</string>
+    <string name="screens_household_activity_empty">अभी कोई साझा खर्च नहीं.</string>
+    <string name="screens_household_paid_by">%1$s ने चुकाया</string>
+    <string name="screens_household_sync_synced">सिंक किया गया</string>
+    <string name="screens_household_sync_pending">%1$d लंबित</string>
+    <string name="screens_household_sync_conflict">%1$d टकराव</string>
+    <string name="screens_household_sync_off">सिंक बंद</string>
+    <string name="screens_household_role_owner">स्वामी</string>
+    <string name="screens_household_role_member">सदस्य</string>
+    <string name="screens_household_expense_title">साझा खर्च जोड़ें</string>
+    <string name="screens_household_expense_cancel_cd">रद्द करें</string>
+    <string name="screens_household_expense_amount">राशि</string>
+    <string name="screens_household_expense_description">विवरण</string>
+    <string name="screens_household_expense_paidby">किसने चुकाया</string>
+    <string name="screens_household_expense_split">बाँटें</string>
+    <string name="screens_household_split_equal">बराबर बाँटें</string>
+    <string name="screens_household_split_others">वे मेरे देनदार हैं</string>
+    <string name="screens_household_expense_save">जोड़ें</string>
+    <string name="screens_household_member_invite_title">सदस्य को आमंत्रित करें</string>
+    <string name="screens_household_member_invite_back_cd">वापस</string>
+    <string name="screens_household_invite_code_label">आमंत्रण कोड</string>
+    <string name="screens_household_invite_share">साझा करें</string>
+    <string name="screens_household_invite_howto">ऐप खोलें, परिवार में शामिल हों चुनें, और यह कोड दर्ज करें.</string>
+    <string name="screens_household_invite_add_member">सदस्य जोड़ें</string>
+    <string name="screens_household_invite_new_member">सदस्य %1$d</string>
+    <string name="screens_household_invite_share_message">Money Toolkit पर मेरे परिवार में शामिल हों — कोड %1$s का उपयोग करें</string>
+    <string name="screens_household_members_list_title">सदस्य</string>
+    <string name="screens_household_sync_title">क्लाउड सिंक</string>
+    <string name="screens_household_sync_cancel_cd">रद्द करें</string>
+    <string name="screens_household_sync_toggle">क्लाउड सिंक</string>
+    <string name="screens_household_sync_status">अंतिम सिंक %1$s · %2$d लंबित</string>
+    <string name="screens_household_sync_never">अभी तक सिंक नहीं हुआ</string>
+    <string name="screens_household_sync_now">अभी सिंक करें</string>
+    <string name="screens_household_conflicts_title">टकराव</string>
+    <string name="screens_household_conflict_mine">मेरा रखें (%1$s)</string>
+    <string name="screens_household_conflict_theirs">उनका रखें (%1$s)</string>
+    <string name="screens_household_sync_done">हो गया</string>
+</resources>

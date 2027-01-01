@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_insights_period_this_month">Bu ay</string>
+    <string name="screens_insights_period_3m">3A</string>
+    <string name="screens_insights_period_6m">6A</string>
+    <string name="screens_insights_period_year">Yıl</string>
+    <string name="screens_insights_overview_title">İçgörüler</string>
+    <string name="screens_insights_overview_back_cd">Geri</string>
+    <string name="screens_insights_hero_income">Gelir</string>
+    <string name="screens_insights_hero_expense">Gider</string>
+    <string name="screens_insights_hero_net">Net</string>
+    <string name="screens_insights_spending_trend_title">Harcama eğilimi</string>
+    <string name="screens_insights_categories_title">En çok harcanan kategoriler</string>
+    <string name="screens_insights_categories_subtitle">Tam dökümü gör</string>
+    <string name="screens_insights_networth_title">Net değer</string>
+    <string name="screens_insights_networth_subtitle">Zaman içindeki nakit akışını gör</string>
+    <string name="screens_insights_export">Raporu dışa aktar</string>
+    <string name="screens_insights_overview_empty">Henüz etkinlik yok — içgörüleri görmek için işlem ekle.</string>
+    <string name="screens_insights_category_title">Kategoriye göre harcama</string>
+    <string name="screens_insights_category_back_cd">Geri</string>
+    <string name="screens_insights_category_total_label">Toplam harcama</string>
+    <string name="screens_insights_category_empty">Bu dönemde harcama yok.</string>
+    <string name="screens_insights_cashflow_title">Nakit akışı</string>
+    <string name="screens_insights_cashflow_back_cd">Geri</string>
+    <string name="screens_insights_cashflow_income">Gelir</string>
+    <string name="screens_insights_cashflow_expense">Gider</string>
+    <string name="screens_insights_cashflow_net">Net</string>
+    <string name="screens_insights_cashflow_empty">Bu dönem için nakit akışı verisi yok.</string>
+    <string name="screens_insights_report_title">Raporu dışa aktar</string>
+    <string name="screens_insights_report_cancel_cd">İptal</string>
+    <string name="screens_insights_report_period_label">Dönem</string>
+    <string name="screens_insights_report_sections_label">Bölümleri dahil et</string>
+    <string name="screens_insights_report_section_summary">Özet</string>
+    <string name="screens_insights_report_section_categories">En çok harcanan kategoriler</string>
+    <string name="screens_insights_report_section_cashflow">Nakit akışı</string>
+    <string name="screens_insights_report_section_networth">Net değer</string>
+    <string name="screens_insights_report_preview_title">Önizleme</string>
+    <string name="screens_insights_report_export">Dışa aktar ve paylaş</string>
+    <string name="screens_insights_report_empty">Dışa aktarılacak veri henüz yok.</string>
+</resources>

@@ -15,8 +15,10 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.v2.runComposeUiTest
 import kpt.core.designsystem.theme.KptTheme
 import kpt.feature.home.demo.HomeDashboard
+import kpt.feature.home.demo.ToolsNav
 import kpt.feature.home.demo.ui.EmptyBillReminderRepository
 import kpt.feature.home.demo.ui.EmptyLoanRepository
+import kpt.feature.home.demo.ui.FakeAccountRepository
 import kpt.feature.home.demo.ui.FakeDashboardCurrencyRepository
 import kpt.feature.home.demo.ui.HomeViewModel
 import kpt.feature.home.demo.ui.LoadingEconomicRatesRepository
@@ -44,6 +46,7 @@ class HomeScreenUiTest {
             billReminderRepository = EmptyBillReminderRepository,
             economicRatesRepository = LoadingEconomicRatesRepository,
             currencyRepository = FakeDashboardCurrencyRepository(),
+            accountRepository = FakeAccountRepository(),
         )
         setContent {
             KptTheme {
@@ -53,18 +56,30 @@ class HomeScreenUiTest {
                     // production where cmp-navigation's ForkBackboneRegistry.homeBody supplies it.
                     homeBody = {
                         HomeDashboard(
+                            onNavigateToAccounts = {},
                             onNavigateToLoans = {},
                             onNavigateToBills = {},
                             onNavigateToRates = {},
                             onNavigateToExchangeRates = {},
-                            onNavigateToRateHistory = {},
-                            onNavigateToMacro = {},
-                            onNavigateToEmi = {},
-                            onNavigateToAffordability = {},
-                            onNavigateToAmortization = {},
-                            onNavigateToLoanComparison = {},
-                            onNavigateToLoanCalcWizard = {},
-                            onNavigateToCrypto = {},
+                            toolsNav = ToolsNav(
+                                onNavigateToTransactions = {},
+                                onNavigateToGoals = {},
+                                onNavigateToDebts = {},
+                                onNavigateToSubscriptions = {},
+                                onNavigateToInvestments = {},
+                                onNavigateToInsights = {},
+                                onNavigateToHousehold = {},
+                                onNavigateToSecurityCenter = {},
+                                onNavigateToEmi = {},
+                                onNavigateToAffordability = {},
+                                onNavigateToAmortization = {},
+                                onNavigateToLoanComparison = {},
+                                onNavigateToLoanCalcWizard = {},
+                                onNavigateToExchangeRates = {},
+                                onNavigateToRateHistory = {},
+                                onNavigateToMacro = {},
+                                onNavigateToCrypto = {},
+                            ),
                             viewModel = viewModel,
                         )
                     },
@@ -72,5 +87,7 @@ class HomeScreenUiTest {
             }
         }
         onNodeWithTag(TestTags.Home.SCREEN).assertIsDisplayed()
+        // Grid-layouts showcase: the tool tiles lay out in the responsive KptGrid (below the fold).
+        onNodeWithTag(TestTags.Home.TOOLS_GRID).assertExists()
     }
 }

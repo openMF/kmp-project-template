@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_investments_card_qty">Qtà %1$s</string>
+    <string name="screens_investments_card_no_price">—</string>
+    <string name="screens_investments_list_title">Investimenti</string>
+    <string name="screens_investments_list_back_cd">Indietro</string>
+    <string name="screens_investments_list_new_fab_text">Aggiungi posizione</string>
+    <string name="screens_investments_list_total_label">Valore del portafoglio</string>
+    <string name="screens_investments_list_today">Oggi %1$s</string>
+    <string name="screens_investments_list_stale">Prezzi al %1$s</string>
+    <string name="screens_investments_list_empty_cta">Ancora nessuna posizione. Tocca «Aggiungi posizione» per iniziare il tuo portafoglio.</string>
+    <string name="screens_investments_list_watchlist_title">Lista di controllo</string>
+    <string name="screens_investments_list_add_watch">Aggiungi</string>
+    <string name="screens_investments_detail_back_cd">Indietro</string>
+    <string name="screens_investments_detail_edit_cd">Modifica posizione</string>
+    <string name="screens_investments_detail_delete_cd">Elimina posizione</string>
+    <string name="screens_investments_detail_market_value">Valore di mercato</string>
+    <string name="screens_investments_detail_price">%1$s oggi %2$s</string>
+    <string name="screens_investments_detail_quantity">Quantità</string>
+    <string name="screens_investments_detail_cost_basis">Costo / unità</string>
+    <string name="screens_investments_detail_delete_title">Eliminare la posizione?</string>
+    <string name="screens_investments_detail_delete_message">Questa azione rimuove la posizione dal tuo portafoglio. Non può essere annullata.</string>
+    <string name="screens_investments_detail_delete_confirm">Elimina</string>
+    <string name="screens_investments_detail_delete_cancel">Annulla</string>
+    <string name="screens_investments_form_add_title">Aggiungi posizione</string>
+    <string name="screens_investments_form_edit_title">Modifica posizione</string>
+    <string name="screens_investments_form_cancel_cd">Annulla</string>
+    <string name="screens_investments_form_symbol_label">Simbolo (es. bitcoin)</string>
+    <string name="screens_investments_form_quantity_label">Quantità</string>
+    <string name="screens_investments_form_cost_label">Costo per unità</string>
+    <string name="screens_investments_form_save">Salva</string>
+    <string name="screens_investments_watch_title">Aggiungi alla lista</string>
+    <string name="screens_investments_watch_cancel_cd">Annulla</string>
+    <string name="screens_investments_watch_symbol_label">Cerca simbolo (es. ethereum)</string>
+    <string name="screens_investments_watch_save">Aggiungi alla lista</string>
+</resources>

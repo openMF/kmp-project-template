@@ -57,9 +57,11 @@ import kpt.feature.applock.generated.resources.feature_applock_confirm_body
 import kpt.feature.applock.generated.resources.feature_applock_confirm_title
 import kpt.feature.applock.generated.resources.feature_applock_create_body
 import kpt.feature.applock.generated.resources.feature_applock_create_title
+import kpt.feature.applock.generated.resources.feature_applock_data_wiped
 import kpt.feature.applock.generated.resources.feature_applock_forgot
 import kpt.feature.applock.generated.resources.feature_applock_keyboard_hint
 import kpt.feature.applock.generated.resources.feature_applock_length
+import kpt.feature.applock.generated.resources.feature_applock_locked_out
 import kpt.feature.applock.generated.resources.feature_applock_method_face_id
 import kpt.feature.applock.generated.resources.feature_applock_method_fingerprint
 import kpt.feature.applock.generated.resources.feature_applock_method_passkey
@@ -179,7 +181,7 @@ internal fun PasscodeColumn(
         FittedNumberPad(
             keySize = if (expanded) 64.dp else 72.dp,
             columnGap = if (expanded) 20.dp else 24.dp,
-            enabled = !state.signingOut,
+            enabled = state.padEnabled,
             onKey = { onAction(AppLockAction.Key(it)) },
             onBackspace = { onAction(AppLockAction.Backspace) },
             modifier = Modifier.weight(1f, fill = false),
@@ -242,6 +244,8 @@ internal fun SetPasscodeColumn(
                 )
             }
         }
+        // data_wiped: setup after the wipe threshold explains why the passcode is being set again.
+        if (state.wipedNotice && !confirming) DataWipedNotice()
         if (!confirming) PasscodeLengthChips(state.length, enabled = state.entered == 0, onAction = onAction)
         PasscodeDots(
             entered = state.entered,
@@ -252,7 +256,7 @@ internal fun SetPasscodeColumn(
         FittedNumberPad(
             keySize = if (expanded) 64.dp else 72.dp,
             columnGap = if (expanded) 20.dp else 24.dp,
-            enabled = true,
+            enabled = state.padEnabled,
             onKey = { onAction(AppLockAction.Key(it)) },
             onBackspace = { onAction(AppLockAction.Backspace) },
             modifier = Modifier.weight(1f, fill = false).padding(top = 8.dp),
@@ -435,18 +439,37 @@ private fun Headline(text: String, modifier: Modifier = Modifier, align: TextAli
     )
 }
 
+/** The line under the dots for every [PadMessage] — shared by the lock and Settings › Security pads. */
+@Composable
+internal fun padMessageText(message: PadMessage): String = when (message) {
+    PadMessage.Mismatch -> stringResource(Res.string.feature_applock_mismatch)
+    is PadMessage.Wrong -> pluralStringResource(
+        Res.plurals.feature_applock_wrong_attempts,
+        message.attemptsLeft,
+        message.attemptsLeft,
+    )
+    // locked_out: the FailedAttemptTracker delay as m:ss, re-rendered every second by the view model.
+    is PadMessage.LockedOut -> stringResource(
+        Res.string.feature_applock_locked_out,
+        formatCountdown(message.remainingSeconds),
+        message.attemptsBeforeWipe,
+    )
+}
+
+/** `m:ss` — 29 → "0:29", 300 → "5:00". */
+internal fun formatCountdown(seconds: Int): String {
+    val minutes = seconds / SECONDS_PER_MINUTE
+    val rest = seconds % SECONDS_PER_MINUTE
+    return "$minutes:${rest.toString().padStart(2, '0')}"
+}
+
+private const val SECONDS_PER_MINUTE = 60
+
 /** passcode_message in the error colour, announced politely. */
 @Composable
 private fun PadMessageText(message: PadMessage) {
     Text(
-        text = when (message) {
-            PadMessage.Mismatch -> stringResource(Res.string.feature_applock_mismatch)
-            is PadMessage.Wrong -> pluralStringResource(
-                Res.plurals.feature_applock_wrong_attempts,
-                message.attemptsLeft,
-                message.attemptsLeft,
-            )
-        },
+        text = padMessageText(message),
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.error,
         textAlign = TextAlign.Center,
@@ -484,6 +507,25 @@ private fun BiometricChangedNotice() {
             color = MaterialTheme.colorScheme.onSurface,
         )
     }
+}
+
+/**
+ * data_wiped: the error-container notice on Create after the SecureWiper ran at the wipe threshold. Same chrome as
+ * [BiometricChangedNotice] without the icon — the colour carries the severity.
+ */
+@Composable
+private fun DataWipedNotice() {
+    Text(
+        text = stringResource(Res.string.feature_applock_data_wiped),
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onErrorContainer,
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.errorContainer)
+            .padding(horizontal = 16.dp, vertical = 14.dp)
+            .semantics { liveRegion = LiveRegionMode.Polite }
+            .testTag(AppLockTestTags.DATA_WIPED),
+    )
 }
 
 /** button-primary: w-full h-10 px-6 rounded-full primary, label-lg, an optional 18dp leading icon (gap-2). */

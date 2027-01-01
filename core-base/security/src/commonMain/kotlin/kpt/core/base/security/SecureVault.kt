@@ -275,7 +275,7 @@ class SecureVault(
      */
     internal fun shred() {
         store.remove(RECORD_KEY)
-        runCatching { biometric.forget() }.onFailure { Logger.w(TAG, it) { "Biometric key not deleted" } }
+        runCatching { biometric.forget() }.onFailure { Logger.w(it, tag = TAG) { "Biometric key not deleted" } }
         forgetInMemory()
         publish()
     }

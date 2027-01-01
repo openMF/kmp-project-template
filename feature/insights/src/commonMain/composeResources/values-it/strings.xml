@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_insights_period_this_month">Questo mese</string>
+    <string name="screens_insights_period_3m">3M</string>
+    <string name="screens_insights_period_6m">6M</string>
+    <string name="screens_insights_period_year">Anno</string>
+    <string name="screens_insights_overview_title">Analisi</string>
+    <string name="screens_insights_overview_back_cd">Indietro</string>
+    <string name="screens_insights_hero_income">Entrate</string>
+    <string name="screens_insights_hero_expense">Uscite</string>
+    <string name="screens_insights_hero_net">Netto</string>
+    <string name="screens_insights_spending_trend_title">Andamento della spesa</string>
+    <string name="screens_insights_categories_title">Categorie principali</string>
+    <string name="screens_insights_categories_subtitle">Vedi la ripartizione completa</string>
+    <string name="screens_insights_networth_title">Patrimonio netto</string>
+    <string name="screens_insights_networth_subtitle">Vedi il flusso di cassa nel tempo</string>
+    <string name="screens_insights_export">Esporta report</string>
+    <string name="screens_insights_overview_empty">Ancora nessuna attività: aggiungi transazioni per vedere le analisi.</string>
+    <string name="screens_insights_category_title">Spesa per categoria</string>
+    <string name="screens_insights_category_back_cd">Indietro</string>
+    <string name="screens_insights_category_total_label">Totale speso</string>
+    <string name="screens_insights_category_empty">Nessuna spesa in questo periodo.</string>
+    <string name="screens_insights_cashflow_title">Flusso di cassa</string>
+    <string name="screens_insights_cashflow_back_cd">Indietro</string>
+    <string name="screens_insights_cashflow_income">Entrate</string>
+    <string name="screens_insights_cashflow_expense">Uscite</string>
+    <string name="screens_insights_cashflow_net">Netto</string>
+    <string name="screens_insights_cashflow_empty">Nessun dato di flusso di cassa per questo periodo.</string>
+    <string name="screens_insights_report_title">Esporta report</string>
+    <string name="screens_insights_report_cancel_cd">Annulla</string>
+    <string name="screens_insights_report_period_label">Periodo</string>
+    <string name="screens_insights_report_sections_label">Includi sezioni</string>
+    <string name="screens_insights_report_section_summary">Riepilogo</string>
+    <string name="screens_insights_report_section_categories">Categorie principali</string>
+    <string name="screens_insights_report_section_cashflow">Flusso di cassa</string>
+    <string name="screens_insights_report_section_networth">Patrimonio netto</string>
+    <string name="screens_insights_report_preview_title">Anteprima</string>
+    <string name="screens_insights_report_export">Esporta e condividi</string>
+    <string name="screens_insights_report_empty">Ancora nessun dato da esportare.</string>
+</resources>

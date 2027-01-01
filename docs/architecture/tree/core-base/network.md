@@ -138,10 +138,10 @@ network-failure retry rules), `build-logic/convention/src/test/kotlin/WebCorsCon
 (parsing, validation, migration, generated JSON), `scripts/product-health/tests/web-cors-relay-canary/`
 (the worker itself).
 
-<!-- api-docs:begin module=core-base/network sha=c499f7176f7c4ecaebdbfa33cf03ecf0cf328dfa -->
+<!-- api-docs:begin module=core-base/network sha=0465896f73139fc79b930ea2f8db79b41c4659c3 -->
 ## API reference
 
-_Generated from `core-base/network` at tree `c499f7176f7c` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core-base/network` at tree `0465896f7313` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 This module is **framework-shared and read-only to generators** (D9). Everything below is
@@ -638,16 +638,16 @@ class NetworkConfigRepository(
 ```
 The app's network configs at runtime: every access point app-profile declares, changeable, plus any added at runtime — with one of them MAIN. **Main.** App-profile marks one access point `main: true`.
 
-<details><summary>Used in the template — <code>core/network/src/commonTest/kotlin/kpt/core/network/config/NetworkConfigRepositoryTest.kt:61</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/devtools/impl/NetworkConfigServerSwitcher.kt:24</code></summary>
 
 ```kotlin
+@RepositoryBinding(binds = ServerSwitcher::class)
+class NetworkConfigServerSwitcher(
+    private val repository: NetworkConfigRepository,
+) : ServerSwitcher {
 
-    private fun repo(store: InMemoryNetworkConfigStore = InMemoryNetworkConfigStore()) =
-        NetworkConfigRepository(registry, store)
-
-    @Test
-    fun withNoChangesEveryPointUsesWhatAppProfileDeclares() {
-        val r = repo()
+    override fun servers(): List<ServerOption> {
+        val mainKind = repository.declaredMain?.kind ?: return emptyList()
 ```
 
 </details>
@@ -958,7 +958,7 @@ interface ClientService { ... }
 
 </details>
 
-<details><summary>Used in the template — <code>core/network/src/commonMain/kotlin/kpt/core/network/coingecko/api/CoinGeckoApi.kt:20</code></summary>
+<details><summary>Used in the template — <code>core/network/src/commonMain/kotlin/kpt/core/network/coingecko/api/CoinGeckoApi.kt:21</code></summary>
 
 ```kotlin
 

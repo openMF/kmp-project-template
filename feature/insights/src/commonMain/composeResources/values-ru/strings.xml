@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_insights_period_this_month">Этот месяц</string>
+    <string name="screens_insights_period_3m">3М</string>
+    <string name="screens_insights_period_6m">6М</string>
+    <string name="screens_insights_period_year">Год</string>
+    <string name="screens_insights_overview_title">Аналитика</string>
+    <string name="screens_insights_overview_back_cd">Назад</string>
+    <string name="screens_insights_hero_income">Доход</string>
+    <string name="screens_insights_hero_expense">Расход</string>
+    <string name="screens_insights_hero_net">Чистыми</string>
+    <string name="screens_insights_spending_trend_title">Тренд расходов</string>
+    <string name="screens_insights_categories_title">Основные категории</string>
+    <string name="screens_insights_categories_subtitle">Посмотреть полную разбивку</string>
+    <string name="screens_insights_networth_title">Чистая стоимость</string>
+    <string name="screens_insights_networth_subtitle">Посмотреть денежный поток во времени</string>
+    <string name="screens_insights_export">Экспорт отчёта</string>
+    <string name="screens_insights_overview_empty">Пока нет активности — добавьте транзакции, чтобы увидеть аналитику.</string>
+    <string name="screens_insights_category_title">Расходы по категориям</string>
+    <string name="screens_insights_category_back_cd">Назад</string>
+    <string name="screens_insights_category_total_label">Всего потрачено</string>
+    <string name="screens_insights_category_empty">Нет расходов за этот период.</string>
+    <string name="screens_insights_cashflow_title">Денежный поток</string>
+    <string name="screens_insights_cashflow_back_cd">Назад</string>
+    <string name="screens_insights_cashflow_income">Доход</string>
+    <string name="screens_insights_cashflow_expense">Расход</string>
+    <string name="screens_insights_cashflow_net">Чистыми</string>
+    <string name="screens_insights_cashflow_empty">Нет данных о денежном потоке за этот период.</string>
+    <string name="screens_insights_report_title">Экспорт отчёта</string>
+    <string name="screens_insights_report_cancel_cd">Отмена</string>
+    <string name="screens_insights_report_period_label">Период</string>
+    <string name="screens_insights_report_sections_label">Включить разделы</string>
+    <string name="screens_insights_report_section_summary">Сводка</string>
+    <string name="screens_insights_report_section_categories">Основные категории</string>
+    <string name="screens_insights_report_section_cashflow">Денежный поток</string>
+    <string name="screens_insights_report_section_networth">Чистая стоимость</string>
+    <string name="screens_insights_report_preview_title">Предпросмотр</string>
+    <string name="screens_insights_report_export">Экспорт и отправка</string>
+    <string name="screens_insights_report_empty">Пока нет данных для экспорта.</string>
+</resources>

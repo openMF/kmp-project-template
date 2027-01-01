@@ -14,6 +14,7 @@
     <string name="feature_settings_title">Налаштування</string>
     <string name="feature_settings_loading">Завантаження…</string>
     <string name="feature_settings_privacy_policy">Політика конфіденційності</string>
+    <string name="feature_settings_privacy_system_settings">Відкрити системні налаштування</string>
     <string name="feature_settings_licenses">Ліцензії</string>
     <string name="feature_settings_brand_guidelines">Правила бренду</string>
     <string name="feature_settings_feedback">Відгук</string>
@@ -75,4 +76,32 @@
     <!-- App lock (KMPPT-106) -->
     <string name="feature_settings_app_lock_row">Блокування застосунку</string>
     <string name="feature_settings_app_lock_row_description">Код доступу та розблокування біометрією</string>
+    <string name="feature_settings_privacy_integrity_title">Попередження про безпеку пристрою</string>
+    <string name="feature_settings_privacy_device_compromised">Схоже, на цьому пристрої є root або jailbreak. Програми поза цим застосунком можуть прочитати те, що він тут зберігає.</string>
+    <string name="feature_settings_privacy_debugger_attached">До цього застосунку підключено налагоджувач. Усе, що ви вводите, може бути йому видно.</string>
+    <string name="feature_settings_devtools_title">Інструменти розробника</string>
+    <string name="feature_settings_devtools_db_section">Локальна база даних</string>
+    <string name="feature_settings_devtools_db_integrity">Цілісність</string>
+    <string name="feature_settings_devtools_db_integrity_ok">ОК</string>
+    <string name="feature_settings_devtools_db_integrity_bad">Виявлено проблеми</string>
+    <string name="feature_settings_devtools_db_size">Розмір на диску</string>
+    <string name="feature_settings_devtools_db_size_kb">%1$d КБ</string>
+    <string name="feature_settings_devtools_db_schema">Версія схеми</string>
+    <string name="feature_settings_devtools_db_inspect">Перевірити</string>
+    <string name="feature_settings_devtools_db_optimize">Оптимізувати</string>
+    <string name="feature_settings_devtools_sandbox_section">Пісочниця Fineract</string>
+    <string name="feature_settings_devtools_sandbox_intro">Увійдіть у публічну пісочницю. Повернутий ключ стає заголовком Authorization у кожному наступному виклику.</string>
+    <string name="feature_settings_devtools_sandbox_username">Ім’я користувача</string>
+    <string name="feature_settings_devtools_sandbox_password">Пароль</string>
+    <string name="feature_settings_devtools_sandbox_sign_in">Увійти</string>
+    <string name="feature_settings_devtools_sandbox_sign_out">Вийти</string>
+    <string name="feature_settings_devtools_sandbox_signed_in">Вхід як %1$s · %2$d офісів</string>
+    <string name="feature_settings_devtools_sandbox_office">Офіс: %1$s</string>
+    <string name="feature_settings_devtools_working">Виконується…</string>
+    <string name="feature_settings_devtools_server_section">Сервер</string>
+    <string name="feature_settings_devtools_server_intro">Спрямуйте застосунок на інший бекенд. Зміна набуває чинності з наступного запиту, без перезбирання.</string>
+    <string name="feature_settings_devtools_server_active">Активний</string>
+    <string name="feature_settings_devtools_server_use">Використати</string>
+    <string name="feature_settings_devtools_server_reset">Скинути до типового</string>
+    <string name="feature_settings_sync_drafts_open">Відкрити</string>
 </resources>

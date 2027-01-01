@@ -9,8 +9,9 @@
  */
 package kpt.feature.rates.navigation
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.TrendingUp
 import androidx.compose.ui.graphics.vector.ImageVector
-import kpt.core.designsystem.icon.AppIcons
 import kpt.core.ui.navigation.FeatureTab
 import kpt.core.ui.navigation.NavigationItem
 import kpt.feature.rates.generated.resources.Res
@@ -20,7 +21,7 @@ import org.jetbrains.compose.resources.StringResource
 /**
  * The B7 Interest Rates tab — the template's showcase of `@FeatureTab`: a feature declares its own
  * bottom-nav tab HERE and `:cmp-navigation:generateFeatureTabs` folds it into `ForkTabRegistry.extraTabs`;
- * no file in the app shell is edited. `remove-demo.sh` deletes this module and the tab goes with it.
+ * no file in the app shell is edited. `remove-showcase.sh` deletes this module and the tab goes with it.
  *
  * [inlineTab] is `false`: tapping it pushes [RatesGraphRoute] on the OUTER graph (full-screen, bar
  * hidden, back returns to the previous tab). That is the variant that needs NO inner-NavHost
@@ -33,9 +34,9 @@ import org.jetbrains.compose.resources.StringResource
 @FeatureTab
 object RatesTab : NavigationItem {
     override val selectedIcon: ImageVector
-        get() = AppIcons.Finance
+        get() = Icons.AutoMirrored.Filled.TrendingUp
     override val icon: ImageVector
-        get() = AppIcons.FinanceBoarder
+        get() = Icons.AutoMirrored.Filled.TrendingUp
     override val labelRes: StringResource
         get() = Res.string.screens_rates_tab_label
     override val contentDescriptionRes: StringResource

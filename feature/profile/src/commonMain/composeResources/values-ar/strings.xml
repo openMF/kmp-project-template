@@ -11,4 +11,7 @@
 <resources>
     <string name="screens_profile_local_title">الملف الشخصي المحلي</string>
     <string name="screens_profile_local_message">يعمل %1$s بالكامل على الجهاز. لا حاجة إلى حساب.</string>
+    <string name="screens_profile_demo_account_title">حساب تجريبي</string>
+    <string name="screens_profile_demo_account_hint">تقرأ المخازن المرتبطة بالمالك هذا الحساب فقط. يعرض عرض المزامنة السحابية عناصره.</string>
+    <string name="screens_profile_demo_account_chip">الحساب %1$d</string>
 </resources>

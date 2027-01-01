@@ -14,6 +14,7 @@
     <string name="feature_settings_title">Ayarlar</string>
     <string name="feature_settings_loading">Yükleniyor…</string>
     <string name="feature_settings_privacy_policy">Gizlilik politikası</string>
+    <string name="feature_settings_privacy_system_settings">Sistem ayarlarını aç</string>
     <string name="feature_settings_licenses">Lisanslar</string>
     <string name="feature_settings_brand_guidelines">Marka kılavuzu</string>
     <string name="feature_settings_feedback">Geri bildirim</string>
@@ -75,4 +76,32 @@
     <!-- App lock (KMPPT-106) -->
     <string name="feature_settings_app_lock_row">Uygulama kilidi</string>
     <string name="feature_settings_app_lock_row_description">Şifre ve biyometrik kilit açma</string>
+    <string name="feature_settings_privacy_integrity_title">Cihaz güvenliği bildirimi</string>
+    <string name="feature_settings_privacy_device_compromised">Bu cihaz root'lu veya jailbreak'li görünüyor. Bu uygulamanın dışındaki yazılımlar burada sakladıklarını okuyabilir.</string>
+    <string name="feature_settings_privacy_debugger_attached">Bu uygulamaya bir hata ayıklayıcı bağlı. Girdiğiniz her şey ona görünür olabilir.</string>
+    <string name="feature_settings_devtools_title">Geliştirici araçları</string>
+    <string name="feature_settings_devtools_db_section">Yerel veritabanı</string>
+    <string name="feature_settings_devtools_db_integrity">Bütünlük</string>
+    <string name="feature_settings_devtools_db_integrity_ok">Tamam</string>
+    <string name="feature_settings_devtools_db_integrity_bad">Sorunlar bulundu</string>
+    <string name="feature_settings_devtools_db_size">Diskteki boyut</string>
+    <string name="feature_settings_devtools_db_size_kb">%1$d KB</string>
+    <string name="feature_settings_devtools_db_schema">Şema sürümü</string>
+    <string name="feature_settings_devtools_db_inspect">Denetle</string>
+    <string name="feature_settings_devtools_db_optimize">Optimize et</string>
+    <string name="feature_settings_devtools_sandbox_section">Fineract sanal ortamı</string>
+    <string name="feature_settings_devtools_sandbox_intro">Herkese açık sanal ortama giriş yap. Döndürülen anahtar, sonraki her çağrıda Authorization başlığı olur.</string>
+    <string name="feature_settings_devtools_sandbox_username">Kullanıcı adı</string>
+    <string name="feature_settings_devtools_sandbox_password">Parola</string>
+    <string name="feature_settings_devtools_sandbox_sign_in">Giriş yap</string>
+    <string name="feature_settings_devtools_sandbox_sign_out">Çıkış yap</string>
+    <string name="feature_settings_devtools_sandbox_signed_in">%1$s olarak giriş yapıldı · %2$d ofis</string>
+    <string name="feature_settings_devtools_sandbox_office">Ofis: %1$s</string>
+    <string name="feature_settings_devtools_working">İşleniyor…</string>
+    <string name="feature_settings_devtools_server_section">Sunucu</string>
+    <string name="feature_settings_devtools_server_intro">Uygulamayı farklı bir arka uca yönlendir. Değişiklik, yeniden derleme olmadan sonraki istekte geçerli olur.</string>
+    <string name="feature_settings_devtools_server_active">Etkin</string>
+    <string name="feature_settings_devtools_server_use">Kullan</string>
+    <string name="feature_settings_devtools_server_reset">Varsayılana sıfırla</string>
+    <string name="feature_settings_sync_drafts_open">Aç</string>
 </resources>

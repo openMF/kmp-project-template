@@ -24,6 +24,7 @@ import kpt.core.base.store.screen.ScreenState
 import kpt.core.base.store.screen.screenDataStreamForTesting
 import kpt.core.data.profile.ProfileRepository
 import kpt.core.model.profile.ProfileInfo
+import kpt.feature.profile.testing.FakeDemoAccountStore
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -39,6 +40,8 @@ import kotlin.test.assertIs
  * which collects with lifecycle awareness and wires `onRetry = stream::retry` itself. A future
  * change that re-introduces a projection layer here would duplicate state the stream already
  * holds, and these assertions are what catch it.
+ *
+ * Also locks the demo-account picker: a selection reaches the store the app's `CurrentOwner` reads.
  */
 @OptIn(ExperimentalCoroutinesApi::class, ExperimentalScreenDataStreamTestingApi::class)
 class ProfileViewModelTest {
@@ -57,6 +60,9 @@ class ProfileViewModelTest {
         }
     }
 
+    private fun vm(repo: ProfileRepository, accounts: FakeDemoAccountStore = FakeDemoAccountStore()) =
+        ProfileViewModel(repo, accounts)
+
     @BeforeTest
     fun setUp() = Dispatchers.setMain(dispatcher)
 
@@ -66,7 +72,7 @@ class ProfileViewModelTest {
     @Test
     fun exposesTheRepositoryStreamContentUnchanged() = runTest {
         val info = ProfileInfo(appDisplayName = "Kpt Test")
-        val vm = ProfileViewModel(FakeProfileRepository(MutableStateFlow(ScreenState.Content(info))))
+        val vm = vm(FakeProfileRepository(MutableStateFlow(ScreenState.Content(info))))
 
         val state = vm.profile.state.first { it != ScreenState.Loading }
         assertEquals(info, assertIs<ScreenState.Content<ProfileInfo>>(state).data)
@@ -76,7 +82,7 @@ class ProfileViewModelTest {
     fun surfacesEmptyFromTheStoreRatherThanMaskingIt() = runTest {
         // A fork whose fetcher finds no signed-in user must reach the screen's Empty slot — the VM
         // does not substitute a placeholder of its own.
-        val vm = ProfileViewModel(FakeProfileRepository(MutableStateFlow(ScreenState.Empty)))
+        val vm = vm(FakeProfileRepository(MutableStateFlow(ScreenState.Empty)))
 
         val state = vm.profile.state.first { it != ScreenState.Loading }
         assertEquals(ScreenState.Empty, state)
@@ -87,10 +93,23 @@ class ProfileViewModelTest {
         // Pass-through, not per-collection construction: a VM that rebuilt the stream on every
         // read would drop the store's cache between collectors.
         val repo = FakeProfileRepository(MutableStateFlow(ScreenState.Content(ProfileInfo("Kpt Test"))))
-        val vm = ProfileViewModel(repo)
+        val vm = vm(repo)
 
         vm.profile.state.first { it != ScreenState.Loading }
         vm.profile.state.first { it != ScreenState.Loading }
         assertEquals(1, repo.streamCalls)
+    }
+
+    @Test
+    fun selectingADemoAccountWritesTheOwnerStore() = runTest {
+        // The picked account is what the app's CurrentOwner resolves — the identity half of owner scoping.
+        val accounts = FakeDemoAccountStore(initial = 1)
+        val vm = vm(FakeProfileRepository(MutableStateFlow(ScreenState.Content(ProfileInfo("Kpt Test")))), accounts)
+        assertEquals(1, vm.demoAccountId.value)
+
+        vm.onSelectDemoAccount(3)
+
+        assertEquals(3, accounts.accountId.value)
+        assertEquals(3, vm.demoAccountId.value)
     }
 }

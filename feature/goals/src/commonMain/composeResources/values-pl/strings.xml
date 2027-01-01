@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_goals_list_title">Cele oszczędnościowe</string>
+    <string name="screens_goals_list_back_cd">Wstecz</string>
+    <string name="screens_goals_list_new_fab_text">Dodaj cel</string>
+    <string name="screens_goals_list_total_saved_label">Łącznie zaoszczędzono</string>
+    <string name="screens_goals_list_reached">Osiągnięty</string>
+    <string name="screens_goals_list_on_track">Zgodnie z planem · %1$s</string>
+    <string name="screens_goals_detail_back_cd">Wstecz</string>
+    <string name="screens_goals_detail_edit_cd">Edytuj cel</string>
+    <string name="screens_goals_detail_delete_cd">Usuń cel</string>
+    <string name="screens_goals_detail_contributions_title">Wpłaty</string>
+    <string name="screens_goals_detail_add_contribution">Dodaj wpłatę</string>
+    <string name="screens_goals_detail_of_target">z %1$s</string>
+    <string name="screens_goals_detail_projected">Prognoza %1$s</string>
+    <string name="screens_goals_detail_delete_title">Usunąć cel?</string>
+    <string name="screens_goals_detail_delete_message">Spowoduje to usunięcie celu i wszystkich jego wpłat. Nie można tego cofnąć.</string>
+    <string name="screens_goals_detail_delete_confirm">Usuń</string>
+    <string name="screens_goals_detail_delete_cancel">Anuluj</string>
+    <string name="screens_goals_form_add_title">Dodaj cel</string>
+    <string name="screens_goals_form_edit_title">Edytuj cel</string>
+    <string name="screens_goals_form_cancel_cd">Anuluj</string>
+    <string name="screens_goals_form_name_label">Nazwa celu</string>
+    <string name="screens_goals_form_target_label">Kwota docelowa</string>
+    <string name="screens_goals_form_date_label">Data docelowa (opcjonalnie)</string>
+    <string name="screens_goals_form_save">Zapisz</string>
+    <string name="screens_goals_contribution_title">Dodaj wpłatę</string>
+    <string name="screens_goals_contribution_cancel_cd">Anuluj</string>
+    <string name="screens_goals_contribution_amount_label">Kwota</string>
+    <string name="screens_goals_contribution_account_label">Z konta (opcjonalnie)</string>
+    <string name="screens_goals_contribution_account_none">Brak</string>
+    <string name="screens_goals_contribution_save">Dodaj</string>
+</resources>

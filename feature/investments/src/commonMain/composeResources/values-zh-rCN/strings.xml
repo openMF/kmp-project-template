@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_investments_card_qty">数量 %1$s</string>
+    <string name="screens_investments_card_no_price">—</string>
+    <string name="screens_investments_list_title">投资</string>
+    <string name="screens_investments_list_back_cd">返回</string>
+    <string name="screens_investments_list_new_fab_text">添加持仓</string>
+    <string name="screens_investments_list_total_label">组合价值</string>
+    <string name="screens_investments_list_today">今天 %1$s</string>
+    <string name="screens_investments_list_stale">价格截至 %1$s</string>
+    <string name="screens_investments_list_empty_cta">暂无持仓。点按"添加持仓"开始你的投资组合。</string>
+    <string name="screens_investments_list_watchlist_title">自选列表</string>
+    <string name="screens_investments_list_add_watch">添加</string>
+    <string name="screens_investments_detail_back_cd">返回</string>
+    <string name="screens_investments_detail_edit_cd">编辑持仓</string>
+    <string name="screens_investments_detail_delete_cd">删除持仓</string>
+    <string name="screens_investments_detail_market_value">市值</string>
+    <string name="screens_investments_detail_price">%1$s 今天 %2$s</string>
+    <string name="screens_investments_detail_quantity">数量</string>
+    <string name="screens_investments_detail_cost_basis">成本 / 单位</string>
+    <string name="screens_investments_detail_delete_title">删除持仓？</string>
+    <string name="screens_investments_detail_delete_message">这将从你的投资组合中删除该持仓。此操作无法撤销。</string>
+    <string name="screens_investments_detail_delete_confirm">删除</string>
+    <string name="screens_investments_detail_delete_cancel">取消</string>
+    <string name="screens_investments_form_add_title">添加持仓</string>
+    <string name="screens_investments_form_edit_title">编辑持仓</string>
+    <string name="screens_investments_form_cancel_cd">取消</string>
+    <string name="screens_investments_form_symbol_label">代码（如 bitcoin）</string>
+    <string name="screens_investments_form_quantity_label">数量</string>
+    <string name="screens_investments_form_cost_label">每单位成本</string>
+    <string name="screens_investments_form_save">保存</string>
+    <string name="screens_investments_watch_title">加入自选</string>
+    <string name="screens_investments_watch_cancel_cd">取消</string>
+    <string name="screens_investments_watch_symbol_label">搜索代码（如 ethereum）</string>
+    <string name="screens_investments_watch_save">加入自选</string>
+</resources>

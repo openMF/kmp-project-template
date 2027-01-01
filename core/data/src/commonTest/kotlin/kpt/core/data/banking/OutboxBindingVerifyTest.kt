@@ -30,7 +30,7 @@ import kotlin.test.assertTrue
  * the GENERATED [GeneratedRepositoryBindings]; this test
  * introspects that module's mappings now. The demo qualifiers themselves were relocated to
  * [AppOutboxQualifiers] in `config/`, generated from the same annotation that binds each outbox, so THIS test lives
- * in the `banking` demo package and `remove-demo.sh` deletes it with the showcase it verifies (it sat in
+ * in the `banking` demo package and `remove-showcase.sh` deletes it with the showcase it verifies (it sat in
  * `di/` until 2026-11-02, outlived the strip, and stopped a cleaned fork's tests compiling). The
  * template-owned [kpt.core.data.di.OutboxQualifiers] seam stays empty and demo-free.
  *

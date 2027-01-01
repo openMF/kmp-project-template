@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_debts_kind_loan">Préstamo</string>
+    <string name="screens_debts_kind_credit_card">Tarjeta de crédito</string>
+    <string name="screens_debts_list_title">Deudas</string>
+    <string name="screens_debts_list_back_cd">Atrás</string>
+    <string name="screens_debts_list_new_fab_text">Añadir deuda</string>
+    <string name="screens_debts_list_total_owed_label">Total adeudado</string>
+    <string name="screens_debts_list_strategy_avalanche">Avalancha</string>
+    <string name="screens_debts_list_strategy_snowball">Bola de nieve</string>
+    <string name="screens_debts_list_percent_paid">%1$d% pagado</string>
+    <string name="screens_debts_detail_back_cd">Atrás</string>
+    <string name="screens_debts_detail_edit_cd">Editar deuda</string>
+    <string name="screens_debts_detail_delete_cd">Eliminar deuda</string>
+    <string name="screens_debts_detail_payments_title">Pagos</string>
+    <string name="screens_debts_detail_add_payment">Registrar pago</string>
+    <string name="screens_debts_detail_balance_remaining">saldo restante</string>
+    <string name="screens_debts_detail_percent_paid">%1$d% pagado</string>
+    <string name="screens_debts_detail_projected">Liquidación prevista %1$s</string>
+    <string name="screens_debts_detail_delete_title">¿Eliminar deuda?</string>
+    <string name="screens_debts_detail_delete_message">Esto elimina la deuda y todos sus pagos. No se puede deshacer.</string>
+    <string name="screens_debts_detail_delete_confirm">Eliminar</string>
+    <string name="screens_debts_detail_delete_cancel">Cancelar</string>
+    <string name="screens_debts_form_add_title">Añadir deuda</string>
+    <string name="screens_debts_form_edit_title">Editar deuda</string>
+    <string name="screens_debts_form_cancel_cd">Cancelar</string>
+    <string name="screens_debts_form_name_label">Nombre de la deuda</string>
+    <string name="screens_debts_form_kind_label">Tipo</string>
+    <string name="screens_debts_form_balance_label">Saldo actual</string>
+    <string name="screens_debts_form_apr_label">TAE %</string>
+    <string name="screens_debts_form_min_label">Pago mínimo</string>
+    <string name="screens_debts_form_due_day_label">Día de vencimiento (opcional)</string>
+    <string name="screens_debts_form_save">Guardar</string>
+    <string name="screens_debts_payment_title">Registrar pago</string>
+    <string name="screens_debts_payment_cancel_cd">Cancelar</string>
+    <string name="screens_debts_payment_amount_label">Importe</string>
+    <string name="screens_debts_payment_account_label">Desde la cuenta (opcional)</string>
+    <string name="screens_debts_payment_account_none">Ninguna</string>
+    <string name="screens_debts_payment_save">Añadir</string>
+</resources>

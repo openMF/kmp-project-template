@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_debts_kind_loan">대출</string>
+    <string name="screens_debts_kind_credit_card">신용카드</string>
+    <string name="screens_debts_list_title">부채</string>
+    <string name="screens_debts_list_back_cd">뒤로</string>
+    <string name="screens_debts_list_new_fab_text">부채 추가</string>
+    <string name="screens_debts_list_total_owed_label">총 부채</string>
+    <string name="screens_debts_list_strategy_avalanche">애벌런치</string>
+    <string name="screens_debts_list_strategy_snowball">스노볼</string>
+    <string name="screens_debts_list_percent_paid">%1$d% 상환</string>
+    <string name="screens_debts_detail_back_cd">뒤로</string>
+    <string name="screens_debts_detail_edit_cd">부채 편집</string>
+    <string name="screens_debts_detail_delete_cd">부채 삭제</string>
+    <string name="screens_debts_detail_payments_title">상환 내역</string>
+    <string name="screens_debts_detail_add_payment">상환 기록</string>
+    <string name="screens_debts_detail_balance_remaining">남은 잔액</string>
+    <string name="screens_debts_detail_percent_paid">%1$d% 상환</string>
+    <string name="screens_debts_detail_projected">예상 완납 %1$s</string>
+    <string name="screens_debts_detail_delete_title">부채를 삭제할까요?</string>
+    <string name="screens_debts_detail_delete_message">부채와 모든 상환 내역이 삭제됩니다. 실행을 취소할 수 없습니다.</string>
+    <string name="screens_debts_detail_delete_confirm">삭제</string>
+    <string name="screens_debts_detail_delete_cancel">취소</string>
+    <string name="screens_debts_form_add_title">부채 추가</string>
+    <string name="screens_debts_form_edit_title">부채 편집</string>
+    <string name="screens_debts_form_cancel_cd">취소</string>
+    <string name="screens_debts_form_name_label">부채 이름</string>
+    <string name="screens_debts_form_kind_label">유형</string>
+    <string name="screens_debts_form_balance_label">현재 잔액</string>
+    <string name="screens_debts_form_apr_label">연이율 %</string>
+    <string name="screens_debts_form_min_label">최소 상환액</string>
+    <string name="screens_debts_form_due_day_label">납부일(선택)</string>
+    <string name="screens_debts_form_save">저장</string>
+    <string name="screens_debts_payment_title">상환 기록</string>
+    <string name="screens_debts_payment_cancel_cd">취소</string>
+    <string name="screens_debts_payment_amount_label">금액</string>
+    <string name="screens_debts_payment_account_label">계좌에서(선택)</string>
+    <string name="screens_debts_payment_account_none">없음</string>
+    <string name="screens_debts_payment_save">추가</string>
+</resources>

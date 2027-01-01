@@ -19,6 +19,7 @@
     <string name="screens_macro_detail_source_label">来源：%1$s</string>
     <string name="screens_macro_detail_year_by_year">逐年</string>
     <string name="screens_macro_card_empty">该指标暂无发布数据。</string>
+    <string name="screens_macro_card_empty_cta">选择其他国家/地区</string>
     <string name="screens_macro_card_captive_portal">处于强制门户后 — 请登录后继续。</string>
     <string name="screens_macro_card_offline">离线 — 请联网以获取该指标。</string>
     <string name="screens_macro_card_generic_error">无法加载该指标。</string>

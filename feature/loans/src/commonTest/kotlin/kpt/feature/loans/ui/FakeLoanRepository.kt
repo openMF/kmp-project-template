@@ -34,6 +34,11 @@ internal class FakeLoanRepository : LoanRepository {
     /** Snapshot accessor for tests. */
     val current: List<Loan> get() = state.value
 
+    /** Synchronous seed for UI tests, whose bodies are not suspend. */
+    fun seed(vararg loans: Loan) {
+        state.value = loans.toList()
+    }
+
     // NOT an interface member any more: LoanRepository dropped observeAll() (it duplicated
     // the store-backed loansStream read path). Kept as a plain test helper.
     fun observeAll(): Flow<List<Loan>> = state.map { rows ->

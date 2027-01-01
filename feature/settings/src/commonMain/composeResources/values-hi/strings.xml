@@ -14,6 +14,7 @@
     <string name="feature_settings_title">सेटिंग्स</string>
     <string name="feature_settings_loading">लोड हो रहा है…</string>
     <string name="feature_settings_privacy_policy">गोपनीयता नीति</string>
+    <string name="feature_settings_privacy_system_settings">सिस्टम सेटिंग खोलें</string>
     <string name="feature_settings_licenses">लाइसेंस</string>
     <string name="feature_settings_brand_guidelines">ब्रांड दिशानिर्देश</string>
     <string name="feature_settings_feedback">फ़ीडबैक</string>
@@ -75,4 +76,32 @@
     <!-- App lock (KMPPT-106) -->
     <string name="feature_settings_app_lock_row">ऐप लॉक</string>
     <string name="feature_settings_app_lock_row_description">पासकोड और बायोमेट्रिक अनलॉक</string>
+    <string name="feature_settings_privacy_integrity_title">डिवाइस सुरक्षा सूचना</string>
+    <string name="feature_settings_privacy_device_compromised">यह डिवाइस रूट या जेलब्रेक किया हुआ लगता है। इस ऐप के बाहर का सॉफ़्टवेयर यहाँ संग्रहित डेटा पढ़ सकता है।</string>
+    <string name="feature_settings_privacy_debugger_attached">इस ऐप से एक डीबगर जुड़ा है। आप जो भी दर्ज करें वह उसे दिखाई दे सकता है।</string>
+    <string name="feature_settings_devtools_title">डेवलपर टूल</string>
+    <string name="feature_settings_devtools_db_section">लोकल डेटाबेस</string>
+    <string name="feature_settings_devtools_db_integrity">अखंडता</string>
+    <string name="feature_settings_devtools_db_integrity_ok">ठीक है</string>
+    <string name="feature_settings_devtools_db_integrity_bad">समस्याएँ मिलीं</string>
+    <string name="feature_settings_devtools_db_size">डिस्क पर आकार</string>
+    <string name="feature_settings_devtools_db_size_kb">%1$d KB</string>
+    <string name="feature_settings_devtools_db_schema">स्कीमा संस्करण</string>
+    <string name="feature_settings_devtools_db_inspect">जाँचें</string>
+    <string name="feature_settings_devtools_db_optimize">ऑप्टिमाइज़ करें</string>
+    <string name="feature_settings_devtools_sandbox_section">Fineract सैंडबॉक्स</string>
+    <string name="feature_settings_devtools_sandbox_intro">सार्वजनिक सैंडबॉक्स में साइन इन करें. लौटाई गई कुंजी आगे हर कॉल पर Authorization हेडर बन जाती है.</string>
+    <string name="feature_settings_devtools_sandbox_username">उपयोगकर्ता नाम</string>
+    <string name="feature_settings_devtools_sandbox_password">पासवर्ड</string>
+    <string name="feature_settings_devtools_sandbox_sign_in">साइन इन करें</string>
+    <string name="feature_settings_devtools_sandbox_sign_out">साइन आउट करें</string>
+    <string name="feature_settings_devtools_sandbox_signed_in">%1$s के रूप में साइन इन · %2$d कार्यालय</string>
+    <string name="feature_settings_devtools_sandbox_office">कार्यालय: %1$s</string>
+    <string name="feature_settings_devtools_working">काम जारी है…</string>
+    <string name="feature_settings_devtools_server_section">सर्वर</string>
+    <string name="feature_settings_devtools_server_intro">ऐप को किसी अन्य बैकएंड पर इंगित करें. बदलाव अगली रिक्वेस्ट पर लागू होता है, री-बिल्ड की ज़रूरत नहीं.</string>
+    <string name="feature_settings_devtools_server_active">सक्रिय</string>
+    <string name="feature_settings_devtools_server_use">उपयोग करें</string>
+    <string name="feature_settings_devtools_server_reset">डिफ़ॉल्ट पर रीसेट करें</string>
+    <string name="feature_settings_sync_drafts_open">खोलें</string>
 </resources>

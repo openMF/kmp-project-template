@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_transactions_category_food">Makanan</string>
+    <string name="screens_transactions_category_groceries">Belanja harian</string>
+    <string name="screens_transactions_category_transport">Transportasi</string>
+    <string name="screens_transactions_category_shopping">Belanja</string>
+    <string name="screens_transactions_category_bills">Tagihan</string>
+    <string name="screens_transactions_category_entertainment">Hiburan</string>
+    <string name="screens_transactions_category_health">Kesehatan</string>
+    <string name="screens_transactions_category_salary">Gaji</string>
+    <string name="screens_transactions_category_other">Lainnya</string>
+    <string name="screens_transactions_list_title">Transaksi</string>
+    <string name="screens_transactions_list_back_cd">Kembali</string>
+    <string name="screens_transactions_list_budgets_action">Anggaran</string>
+    <string name="screens_transactions_list_new_fab_text">Tambah transaksi</string>
+    <string name="screens_transactions_list_net_label">Bersih bulan ini</string>
+    <string name="screens_transactions_list_income_label">Pemasukan</string>
+    <string name="screens_transactions_list_expense_label">Pengeluaran</string>
+    <string name="screens_transactions_list_filter_all">Semua</string>
+    <string name="screens_transactions_list_filter_income">Pemasukan</string>
+    <string name="screens_transactions_list_filter_expense">Pengeluaran</string>
+    <string name="screens_transactions_detail_title">Transaksi</string>
+    <string name="screens_transactions_detail_back_cd">Kembali</string>
+    <string name="screens_transactions_detail_edit_cd">Edit transaksi</string>
+    <string name="screens_transactions_detail_delete_cd">Hapus transaksi</string>
+    <string name="screens_transactions_detail_account_label">Akun</string>
+    <string name="screens_transactions_detail_date_label">Tanggal</string>
+    <string name="screens_transactions_detail_note_label">Catatan</string>
+    <string name="screens_transactions_detail_no_account">Tidak ada akun tertaut</string>
+    <string name="screens_transactions_detail_type_income">Pemasukan</string>
+    <string name="screens_transactions_detail_type_expense">Pengeluaran</string>
+    <string name="screens_transactions_detail_delete_title">Hapus transaksi?</string>
+    <string name="screens_transactions_detail_delete_message">Ini menghapus transaksi dan mengembalikan saldo akun tertaut.</string>
+    <string name="screens_transactions_detail_delete_confirm">Hapus</string>
+    <string name="screens_transactions_detail_delete_cancel">Batal</string>
+    <string name="screens_transactions_form_add_title">Tambah transaksi</string>
+    <string name="screens_transactions_form_edit_title">Edit transaksi</string>
+    <string name="screens_transactions_form_cancel_cd">Batal</string>
+    <string name="screens_transactions_form_type_income">Pemasukan</string>
+    <string name="screens_transactions_form_type_expense">Pengeluaran</string>
+    <string name="screens_transactions_form_amount_label">Jumlah</string>
+    <string name="screens_transactions_form_category_label">Kategori</string>
+    <string name="screens_transactions_form_account_label">Akun (opsional)</string>
+    <string name="screens_transactions_form_account_none">Tidak ada</string>
+    <string name="screens_transactions_form_note_label">Catatan (opsional)</string>
+    <string name="screens_transactions_form_save">Simpan</string>
+    <string name="screens_budgets_title">Anggaran</string>
+    <string name="screens_budgets_back_cd">Kembali</string>
+    <string name="screens_budgets_new_fab_text">Tetapkan anggaran</string>
+    <string name="screens_budgets_spent_label">Dibelanjakan bulan ini</string>
+    <string name="screens_budgets_summary_remaining">Sisa %1$s</string>
+    <string name="screens_budgets_remaining">Sisa %1$s</string>
+    <string name="screens_budgets_over_by">%1$s melebihi</string>
+    <string name="screens_budgets_no_budget">Anggaran belum ditetapkan</string>
+    <string name="screens_budgets_set_limit_hint">Ketuk untuk menetapkan batas</string>
+    <string name="screens_budget_form_add_title">Tetapkan anggaran</string>
+    <string name="screens_budget_form_edit_title">Edit anggaran</string>
+    <string name="screens_budget_form_cancel_cd">Batal</string>
+    <string name="screens_budget_form_category_label">Kategori</string>
+    <string name="screens_budget_form_amount_label">Batas bulanan</string>
+    <string name="screens_budget_form_save">Simpan</string>
+</resources>

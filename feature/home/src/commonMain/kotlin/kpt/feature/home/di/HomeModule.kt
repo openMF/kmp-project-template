@@ -18,7 +18,7 @@ import org.koin.dsl.module
  * removing the feature removes the module with it.
  */
 val HomeModule = module {
-    // demo:begin
+    // showcase:begin
     viewModelOf(::HomeViewModel)
-    // demo:end
+    // showcase:end
 }

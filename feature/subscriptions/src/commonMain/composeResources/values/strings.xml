@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright 2026 Mifos Initiative
+  ~
+  ~ This Source Code Form is subject to the terms of the Mozilla Public
+  ~ License, v. 2.0. If a copy of the MPL was not distributed with this
+  ~ file, You can obtain one at https://mozilla.org/MPL/2.0/.
+  ~
+  ~ See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+  -->
+<resources>
+    <!-- Kind chips. -->
+    <string name="screens_subscriptions_kind_bill">Bill</string>
+    <string name="screens_subscriptions_kind_subscription">Subscription</string>
+
+    <!-- Cadence toggle. -->
+    <string name="screens_subscriptions_cadence_weekly">Weekly</string>
+    <string name="screens_subscriptions_cadence_monthly">Monthly</string>
+    <string name="screens_subscriptions_cadence_yearly">Yearly</string>
+
+    <!-- Due-bucket group headers. -->
+    <string name="screens_subscriptions_group_overdue">Overdue</string>
+    <string name="screens_subscriptions_group_due_soon">Due soon</string>
+    <string name="screens_subscriptions_group_upcoming">Upcoming</string>
+
+    <!-- Item card. %1$s = next-due date, e.g. "Dec 1, 2026". -->
+    <string name="screens_subscriptions_card_next_due">Next due %1$s</string>
+
+    <!-- Bills &amp; subscriptions list (Money Toolkit F5). -->
+    <string name="screens_subscriptions_list_title">Bills &amp; subscriptions</string>
+    <string name="screens_subscriptions_list_back_cd">Back</string>
+    <string name="screens_subscriptions_list_new_fab_text">Add</string>
+    <string name="screens_subscriptions_list_month_label">Monthly cost</string>
+    <!-- %1$d = number of tracked items. -->
+    <string name="screens_subscriptions_list_count">%1$d items</string>
+
+    <!-- Item detail. -->
+    <string name="screens_subscriptions_detail_back_cd">Back</string>
+    <string name="screens_subscriptions_detail_edit_cd">Edit</string>
+    <string name="screens_subscriptions_detail_delete_cd">Delete</string>
+    <string name="screens_subscriptions_detail_mark_paid">Mark paid</string>
+    <string name="screens_subscriptions_detail_payments_title">Payments</string>
+    <!-- %1$s = next-due date. -->
+    <string name="screens_subscriptions_detail_next_due">Next due %1$s</string>
+    <!-- %1$s = category. -->
+    <string name="screens_subscriptions_detail_category">Category: %1$s</string>
+    <string name="screens_subscriptions_detail_delete_title">Delete item?</string>
+    <string name="screens_subscriptions_detail_delete_message">This removes the item and all its payments. This can't be undone.</string>
+    <string name="screens_subscriptions_detail_delete_confirm">Delete</string>
+    <string name="screens_subscriptions_detail_delete_cancel">Cancel</string>
+
+    <!-- Add / edit item. -->
+    <string name="screens_subscriptions_form_add_title">Add item</string>
+    <string name="screens_subscriptions_form_edit_title">Edit item</string>
+    <string name="screens_subscriptions_form_cancel_cd">Cancel</string>
+    <string name="screens_subscriptions_form_name_label">Name</string>
+    <string name="screens_subscriptions_form_kind_label">Type</string>
+    <string name="screens_subscriptions_form_amount_label">Amount</string>
+    <string name="screens_subscriptions_form_cadence_label">Cadence</string>
+    <string name="screens_subscriptions_form_due_label">Next due date (YYYY-MM-DD, optional)</string>
+    <string name="screens_subscriptions_form_category_label">Category (optional)</string>
+    <string name="screens_subscriptions_form_save">Save</string>
+
+    <!-- Mark paid. -->
+    <string name="screens_subscriptions_pay_title">Mark paid</string>
+    <string name="screens_subscriptions_pay_cancel_cd">Cancel</string>
+    <string name="screens_subscriptions_pay_amount_label">Amount</string>
+    <string name="screens_subscriptions_pay_account_label">From account (optional)</string>
+    <string name="screens_subscriptions_pay_account_none">None</string>
+    <string name="screens_subscriptions_pay_save">Mark paid</string>
+</resources>

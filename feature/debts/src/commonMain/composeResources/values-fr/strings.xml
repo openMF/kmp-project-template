@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_debts_kind_loan">Prêt</string>
+    <string name="screens_debts_kind_credit_card">Carte de crédit</string>
+    <string name="screens_debts_list_title">Dettes</string>
+    <string name="screens_debts_list_back_cd">Retour</string>
+    <string name="screens_debts_list_new_fab_text">Ajouter une dette</string>
+    <string name="screens_debts_list_total_owed_label">Total dû</string>
+    <string name="screens_debts_list_strategy_avalanche">Avalanche</string>
+    <string name="screens_debts_list_strategy_snowball">Boule de neige</string>
+    <string name="screens_debts_list_percent_paid">%1$d% payé</string>
+    <string name="screens_debts_detail_back_cd">Retour</string>
+    <string name="screens_debts_detail_edit_cd">Modifier la dette</string>
+    <string name="screens_debts_detail_delete_cd">Supprimer la dette</string>
+    <string name="screens_debts_detail_payments_title">Paiements</string>
+    <string name="screens_debts_detail_add_payment">Enregistrer un paiement</string>
+    <string name="screens_debts_detail_balance_remaining">solde restant</string>
+    <string name="screens_debts_detail_percent_paid">%1$d% payé</string>
+    <string name="screens_debts_detail_projected">Remboursement prévu %1$s</string>
+    <string name="screens_debts_detail_delete_title">Supprimer la dette ?</string>
+    <string name="screens_debts_detail_delete_message">Cela supprime la dette et tous ses paiements. Cette action est irréversible.</string>
+    <string name="screens_debts_detail_delete_confirm">Supprimer</string>
+    <string name="screens_debts_detail_delete_cancel">Annuler</string>
+    <string name="screens_debts_form_add_title">Ajouter une dette</string>
+    <string name="screens_debts_form_edit_title">Modifier la dette</string>
+    <string name="screens_debts_form_cancel_cd">Annuler</string>
+    <string name="screens_debts_form_name_label">Nom de la dette</string>
+    <string name="screens_debts_form_kind_label">Type</string>
+    <string name="screens_debts_form_balance_label">Solde actuel</string>
+    <string name="screens_debts_form_apr_label">TAEG %</string>
+    <string name="screens_debts_form_min_label">Paiement minimum</string>
+    <string name="screens_debts_form_due_day_label">Jour d'échéance (facultatif)</string>
+    <string name="screens_debts_form_save">Enregistrer</string>
+    <string name="screens_debts_payment_title">Enregistrer un paiement</string>
+    <string name="screens_debts_payment_cancel_cd">Annuler</string>
+    <string name="screens_debts_payment_amount_label">Montant</string>
+    <string name="screens_debts_payment_account_label">Depuis le compte (facultatif)</string>
+    <string name="screens_debts_payment_account_none">Aucun</string>
+    <string name="screens_debts_payment_save">Ajouter</string>
+</resources>

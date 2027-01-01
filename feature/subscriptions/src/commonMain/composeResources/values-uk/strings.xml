@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_subscriptions_kind_bill">Рахунок</string>
+    <string name="screens_subscriptions_kind_subscription">Підписка</string>
+    <string name="screens_subscriptions_cadence_weekly">Щотижня</string>
+    <string name="screens_subscriptions_cadence_monthly">Щомісяця</string>
+    <string name="screens_subscriptions_cadence_yearly">Щороку</string>
+    <string name="screens_subscriptions_group_overdue">Прострочені</string>
+    <string name="screens_subscriptions_group_due_soon">Скоро до сплати</string>
+    <string name="screens_subscriptions_group_upcoming">Майбутні</string>
+    <string name="screens_subscriptions_card_next_due">Наступний платіж %1$s</string>
+    <string name="screens_subscriptions_list_title">Рахунки та підписки</string>
+    <string name="screens_subscriptions_list_back_cd">Назад</string>
+    <string name="screens_subscriptions_list_new_fab_text">Додати</string>
+    <string name="screens_subscriptions_list_month_label">Щомісячна вартість</string>
+    <string name="screens_subscriptions_list_count">%1$d елементів</string>
+    <string name="screens_subscriptions_detail_back_cd">Назад</string>
+    <string name="screens_subscriptions_detail_edit_cd">Редагувати</string>
+    <string name="screens_subscriptions_detail_delete_cd">Видалити</string>
+    <string name="screens_subscriptions_detail_mark_paid">Позначити оплаченим</string>
+    <string name="screens_subscriptions_detail_payments_title">Платежі</string>
+    <string name="screens_subscriptions_detail_next_due">Наступний платіж %1$s</string>
+    <string name="screens_subscriptions_detail_category">Категорія: %1$s</string>
+    <string name="screens_subscriptions_detail_delete_title">Видалити елемент?</string>
+    <string name="screens_subscriptions_detail_delete_message">Це видалить елемент і всі його платежі. Скасувати неможливо.</string>
+    <string name="screens_subscriptions_detail_delete_confirm">Видалити</string>
+    <string name="screens_subscriptions_detail_delete_cancel">Скасувати</string>
+    <string name="screens_subscriptions_form_add_title">Додати елемент</string>
+    <string name="screens_subscriptions_form_edit_title">Редагувати елемент</string>
+    <string name="screens_subscriptions_form_cancel_cd">Скасувати</string>
+    <string name="screens_subscriptions_form_name_label">Назва</string>
+    <string name="screens_subscriptions_form_kind_label">Тип</string>
+    <string name="screens_subscriptions_form_amount_label">Сума</string>
+    <string name="screens_subscriptions_form_cadence_label">Періодичність</string>
+    <string name="screens_subscriptions_form_due_label">Наступна дата платежу (РРРР-ММ-ДД, необов’язково)</string>
+    <string name="screens_subscriptions_form_category_label">Категорія (необов’язково)</string>
+    <string name="screens_subscriptions_form_save">Зберегти</string>
+    <string name="screens_subscriptions_pay_title">Позначити оплаченим</string>
+    <string name="screens_subscriptions_pay_cancel_cd">Скасувати</string>
+    <string name="screens_subscriptions_pay_amount_label">Сума</string>
+    <string name="screens_subscriptions_pay_account_label">З рахунку (необов’язково)</string>
+    <string name="screens_subscriptions_pay_account_none">Немає</string>
+    <string name="screens_subscriptions_pay_save">Позначити оплаченим</string>
+</resources>

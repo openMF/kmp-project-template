@@ -7,6 +7,8 @@
  *
  * See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
  */
+@file:OptIn(kotlin.js.ExperimentalWasmJsInterop::class)
+
 package kpt.core.base.security
 
 /** Kotlin/Wasm — the expression stays literal in the generated module so webpack can replace it. */

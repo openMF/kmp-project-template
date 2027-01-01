@@ -19,7 +19,7 @@ import io.github.mobilebytelabs.kmptoolkit.firebase.compose.rememberAnalyticsHel
 
 /**
  * `loans` feature tracker — DEMO-SHOWCASE. It is the template's worked example of the per-feature
- * layout: shipped and synced like template code, and deleted by `remove-demo.sh --clean` along with
+ * layout: shipped and synced like template code, and deleted by `remove-showcase.sh --clean` along with
  * the `feature/loans` module it tracks. **Your fork's own `kpt/core/firebase/<feature>/` is fork-owned** —
  * undeclared IS fork, so creating the directory is the whole registration step.
  *

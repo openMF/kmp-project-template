@@ -11,4 +11,7 @@
 <resources>
     <string name="screens_profile_local_title">Lokales Profil</string>
     <string name="screens_profile_local_message">%1$s läuft vollständig auf dem Gerät. Kein Konto erforderlich.</string>
+    <string name="screens_profile_demo_account_title">Demo-Konto</string>
+    <string name="screens_profile_demo_account_hint">Besitzerbezogene Stores lesen nur dieses Konto. Die Cloud-Sync-Demo listet dessen Einträge.</string>
+    <string name="screens_profile_demo_account_chip">Konto %1$d</string>
 </resources>

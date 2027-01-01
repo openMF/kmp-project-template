@@ -58,4 +58,27 @@
     <string name="screens_home_tool_crypto_subtitle">ราคาคริปโตสดและรายการติดตาม</string>
     <string name="screens_home_money_zero">$0.00</string>
     <string name="screens_home_rates_fred_key_missing">ยังไม่ได้กำหนดค่าคีย์ FRED API</string>
+    <string name="screens_home_net_worth_label">มูลค่าสุทธิ</string>
+    <string name="screens_home_net_worth_empty">เพิ่มบัญชีเพื่อดูมูลค่าสุทธิของคุณ</string>
+    <string name="screens_home_net_worth_delta_up">+$%1$s นับตั้งแต่อัปเดตล่าสุด</string>
+    <string name="screens_home_net_worth_delta_down">−$%1$s นับตั้งแต่อัปเดตล่าสุด</string>
+    <string name="screens_home_net_worth_assets_label">สินทรัพย์</string>
+    <string name="screens_home_net_worth_liabilities_label">หนี้สิน</string>
+    <string name="screens_home_net_worth_accounts_label">บัญชี</string>
+    <string name="screens_home_tool_transactions_title">ธุรกรรม</string>
+    <string name="screens_home_tool_transactions_subtitle">บันทึกรายรับรายจ่าย ติดตามงบประมาณ</string>
+    <string name="screens_home_tool_goals_title">เป้าหมายการออม</string>
+    <string name="screens_home_tool_goals_subtitle">ออมเพื่อเป้าหมาย ติดตามความคืบหน้า</string>
+    <string name="screens_home_tool_debts_title">หนี้สินและการชำระ</string>
+    <string name="screens_home_tool_debts_subtitle">ติดตามยอดคงเหลือ วางแผนอะวาแลนช์หรือสโนว์บอล</string>
+    <string name="screens_home_tool_subscriptions_title">บิลและการสมัครสมาชิก</string>
+    <string name="screens_home_tool_subscriptions_subtitle">ค่าใช้จ่ายประจำ วันครบกำหนด ยอดรวมต่อเดือน</string>
+    <string name="screens_home_tool_investments_title">การลงทุน</string>
+    <string name="screens_home_tool_investments_subtitle">การถือครอง กำไร/ขาดทุน ราคาสด รายการเฝ้าดู</string>
+    <string name="screens_home_tool_insights_title">ข้อมูลเชิงลึกและรายงาน</string>
+    <string name="screens_home_tool_insights_subtitle">แนวโน้มการใช้จ่าย หมวดหมู่ กระแสเงินสด ส่งออก</string>
+    <string name="screens_home_tool_household_title">ครัวเรือน</string>
+    <string name="screens_home_tool_household_subtitle">ค่าใช้จ่ายร่วม สมาชิก ซิงค์คลาวด์</string>
+    <string name="screens_home_tool_security_title">ความปลอดภัยและเอกสาร</string>
+    <string name="screens_home_tool_security_subtitle">ล็อกแอป ความเป็นส่วนตัว ตู้เอกสารเข้ารหัส</string>
 </resources>

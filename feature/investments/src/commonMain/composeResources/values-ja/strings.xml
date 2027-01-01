@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_investments_card_qty">数量 %1$s</string>
+    <string name="screens_investments_card_no_price">—</string>
+    <string name="screens_investments_list_title">投資</string>
+    <string name="screens_investments_list_back_cd">戻る</string>
+    <string name="screens_investments_list_new_fab_text">保有を追加</string>
+    <string name="screens_investments_list_total_label">ポートフォリオ価値</string>
+    <string name="screens_investments_list_today">本日 %1$s</string>
+    <string name="screens_investments_list_stale">%1$s 時点の価格</string>
+    <string name="screens_investments_list_empty_cta">保有はまだありません。「保有を追加」をタップしてポートフォリオを始めましょう。</string>
+    <string name="screens_investments_list_watchlist_title">ウォッチリスト</string>
+    <string name="screens_investments_list_add_watch">追加</string>
+    <string name="screens_investments_detail_back_cd">戻る</string>
+    <string name="screens_investments_detail_edit_cd">保有を編集</string>
+    <string name="screens_investments_detail_delete_cd">保有を削除</string>
+    <string name="screens_investments_detail_market_value">時価</string>
+    <string name="screens_investments_detail_price">%1$s 本日 %2$s</string>
+    <string name="screens_investments_detail_quantity">数量</string>
+    <string name="screens_investments_detail_cost_basis">取得単価</string>
+    <string name="screens_investments_detail_delete_title">保有を削除しますか？</string>
+    <string name="screens_investments_detail_delete_message">保有がポートフォリオから削除されます。元に戻すことはできません。</string>
+    <string name="screens_investments_detail_delete_confirm">削除</string>
+    <string name="screens_investments_detail_delete_cancel">キャンセル</string>
+    <string name="screens_investments_form_add_title">保有を追加</string>
+    <string name="screens_investments_form_edit_title">保有を編集</string>
+    <string name="screens_investments_form_cancel_cd">キャンセル</string>
+    <string name="screens_investments_form_symbol_label">シンボル（例: bitcoin）</string>
+    <string name="screens_investments_form_quantity_label">数量</string>
+    <string name="screens_investments_form_cost_label">単位あたりの取得価格</string>
+    <string name="screens_investments_form_save">保存</string>
+    <string name="screens_investments_watch_title">ウォッチリストに追加</string>
+    <string name="screens_investments_watch_cancel_cd">キャンセル</string>
+    <string name="screens_investments_watch_symbol_label">シンボルを検索（例: ethereum）</string>
+    <string name="screens_investments_watch_save">ウォッチリストに追加</string>
+</resources>

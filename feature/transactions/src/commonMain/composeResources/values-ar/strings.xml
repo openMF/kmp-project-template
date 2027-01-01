@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_transactions_category_food">الطعام</string>
+    <string name="screens_transactions_category_groceries">البقالة</string>
+    <string name="screens_transactions_category_transport">النقل</string>
+    <string name="screens_transactions_category_shopping">التسوق</string>
+    <string name="screens_transactions_category_bills">الفواتير</string>
+    <string name="screens_transactions_category_entertainment">الترفيه</string>
+    <string name="screens_transactions_category_health">الصحة</string>
+    <string name="screens_transactions_category_salary">الراتب</string>
+    <string name="screens_transactions_category_other">أخرى</string>
+    <string name="screens_transactions_list_title">المعاملات</string>
+    <string name="screens_transactions_list_back_cd">رجوع</string>
+    <string name="screens_transactions_list_budgets_action">الميزانيات</string>
+    <string name="screens_transactions_list_new_fab_text">إضافة معاملة</string>
+    <string name="screens_transactions_list_net_label">الصافي هذا الشهر</string>
+    <string name="screens_transactions_list_income_label">الدخل</string>
+    <string name="screens_transactions_list_expense_label">المصروف</string>
+    <string name="screens_transactions_list_filter_all">الكل</string>
+    <string name="screens_transactions_list_filter_income">الدخل</string>
+    <string name="screens_transactions_list_filter_expense">المصروف</string>
+    <string name="screens_transactions_detail_title">معاملة</string>
+    <string name="screens_transactions_detail_back_cd">رجوع</string>
+    <string name="screens_transactions_detail_edit_cd">تعديل المعاملة</string>
+    <string name="screens_transactions_detail_delete_cd">حذف المعاملة</string>
+    <string name="screens_transactions_detail_account_label">الحساب</string>
+    <string name="screens_transactions_detail_date_label">التاريخ</string>
+    <string name="screens_transactions_detail_note_label">ملاحظة</string>
+    <string name="screens_transactions_detail_no_account">لا يوجد حساب مرتبط</string>
+    <string name="screens_transactions_detail_type_income">دخل</string>
+    <string name="screens_transactions_detail_type_expense">مصروف</string>
+    <string name="screens_transactions_detail_delete_title">حذف المعاملة؟</string>
+    <string name="screens_transactions_detail_delete_message">هذا يزيل المعاملة ويعيد رصيد الحساب المرتبط.</string>
+    <string name="screens_transactions_detail_delete_confirm">حذف</string>
+    <string name="screens_transactions_detail_delete_cancel">إلغاء</string>
+    <string name="screens_transactions_form_add_title">إضافة معاملة</string>
+    <string name="screens_transactions_form_edit_title">تعديل المعاملة</string>
+    <string name="screens_transactions_form_cancel_cd">إلغاء</string>
+    <string name="screens_transactions_form_type_income">دخل</string>
+    <string name="screens_transactions_form_type_expense">مصروف</string>
+    <string name="screens_transactions_form_amount_label">المبلغ</string>
+    <string name="screens_transactions_form_category_label">الفئة</string>
+    <string name="screens_transactions_form_account_label">الحساب (اختياري)</string>
+    <string name="screens_transactions_form_account_none">لا شيء</string>
+    <string name="screens_transactions_form_note_label">ملاحظة (اختياري)</string>
+    <string name="screens_transactions_form_save">حفظ</string>
+    <string name="screens_budgets_title">الميزانيات</string>
+    <string name="screens_budgets_back_cd">رجوع</string>
+    <string name="screens_budgets_new_fab_text">تعيين ميزانية</string>
+    <string name="screens_budgets_spent_label">المُنفَق هذا الشهر</string>
+    <string name="screens_budgets_summary_remaining">متبقٍّ %1$s</string>
+    <string name="screens_budgets_remaining">متبقٍّ %1$s</string>
+    <string name="screens_budgets_over_by">تجاوز بمقدار %1$s</string>
+    <string name="screens_budgets_no_budget">لم تُعيَّن ميزانية</string>
+    <string name="screens_budgets_set_limit_hint">انقر لتعيين حد</string>
+    <string name="screens_budget_form_add_title">تعيين ميزانية</string>
+    <string name="screens_budget_form_edit_title">تعديل الميزانية</string>
+    <string name="screens_budget_form_cancel_cd">إلغاء</string>
+    <string name="screens_budget_form_category_label">الفئة</string>
+    <string name="screens_budget_form_amount_label">الحد الشهري</string>
+    <string name="screens_budget_form_save">حفظ</string>
+</resources>

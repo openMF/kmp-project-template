@@ -2,11 +2,11 @@
 
 > **Layer:** core — fork-owned; a codegen target
 > **Corpus surface:** `CORE_MODEL.md`
-> **Measured:** 32 Kotlin files, 3 test files
+> **Measured:** 44 Kotlin files, 3 test files
 
 ## Principal types
 
-`AlertDirection`, `AmortizationBreakdown`, `AmortizationRow`, `AppLockPolicy`, `AppLockSettings`, `AppOrg`, `AppOrgLinks`, `AppPrivacyConfig`, `AppSecurityConfig`, `AuthState`, `AutoLockTimer`, `BillCategory`, `BillReminder`, `BiometricMethod`  …and 28 more
+`Account`, `AccountKind`, `AlertDirection`, `AmortizationBreakdown`, `AmortizationRow`, `AppLockPolicy`, `AppLockSettings`, `AppOrg`, `AppOrgLinks`, `AppPrivacyConfig`, `AppSecurityConfig`, `AuthState`, `AutoLockTimer`, `BalanceSnapshot`  …and 76 more
 
 <!-- scaffold:end -->
 
@@ -14,10 +14,10 @@
 
 _Authored prose below this marker is preserved by the scaffolder._
 
-<!-- api-docs:begin module=core/model sha=f4dbe67f8ea1331a2ee48906868aa43467067e6d -->
+<!-- api-docs:begin module=core/model sha=bf7cd5e14e988a0559cad8ac4e0d478ac1156e5a -->
 ## API reference
 
-_Generated from `core/model` at tree `f4dbe67f8ea1` by `scripts/docs/api-docs-gen.sh`._
+_Generated from `core/model` at tree `bf7cd5e14e98` by `scripts/docs/api-docs-gen.sh`._
 _Do not hand-edit inside this block — re-run the generator. Authored prose belongs outside it._
 
 ### `core/model/src/commonMain/kotlin/kpt/core/model/alerts/PriceAlert.kt`
@@ -100,7 +100,7 @@ object AppLockPolicy
 ```
 The app-lock policy. A fork (or, later, a server field) may set a stricter limit; the stricter one wins over the user's choice.
 
-<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/AppLockState.kt:103</code></summary>
+<details><summary>Used in the template — <code>feature/applock/src/commonMain/kotlin/kpt/feature/applock/ui/AppLockState.kt:114</code></summary>
 
 ```kotlin
     val step: LockStep,
@@ -125,7 +125,7 @@ data class AppLockSettings(
 ```
 The app lock's non-secret settings. The passcode itself is NEVER here (the template-managed `kpt.core.base.security.SecureVault` holds the passcode-wrapped data key); this is only the prefs the UI reads.
 
-<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/applock/AppLockController.kt:78</code></summary>
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/applock/AppLockController.kt:117</code></summary>
 
 ```kotlin
 
@@ -204,10 +204,10 @@ enum class BillCategory
 ```
 Coarse spending category — drives icons and dashboard grouping.
 
-<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/AddOrEditBillReminderScreen.kt:357</code></summary>
+<details><summary>Used in the template — <code>feature/bills/src/commonMain/kotlin/kpt/feature/bills/ui/AddOrEditBillReminderScreen.kt:355</code></summary>
 
 ```kotlin
-@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+
 @Composable
 internal fun CategorySection(selected: BillCategory, isSubmitting: Boolean, onChange: (BillCategory) -> Unit) {
     val sp = MaterialTheme.spacing
@@ -225,16 +225,16 @@ data class Loan(
 ```
 A personal loan tracked by the user — purely local, no remote sync.
 
-<details><summary>Used in the template — <code>feature/amortization/src/commonMain/kotlin/kpt/feature/amortization/ui/AmortizationScheduleViewModel.kt:67</code></summary>
+<details><summary>Used in the template — <code>feature/accounts/src/commonMain/kotlin/kpt/feature/accounts/ui/AccountsListScreenPreview.kt:54</code></summary>
 
 ```kotlin
- * Zero-interest edge case: all of each payment is principal, balance reduces linearly.
- */
-internal fun computeSchedule(loan: Loan): List<AmortizationRow> {
-    val monthlyRate = loan.annualRatePercent / 100.0 / 12.0
-    val emi = loan.monthlyPayment
-    var balance = loan.principalRemaining
-    return buildList {
+    previewAccount(id = "acct-2", name = "Cash Wallet", kind = AccountKind.CASH, currentBalance = 420.0),
+    previewAccount(id = "acct-3", name = "Rainy-day Fund", kind = AccountKind.SAVINGS, currentBalance = 8_500.0),
+    previewAccount(id = "acct-4", name = "Car Loan", kind = AccountKind.LOAN, currentBalance = 14_200.0),
+)
+
+private fun previewUiState(accounts: List<Account>) = AccountsListUiState(
+    accounts = accounts,
 ```
 
 </details>
@@ -307,7 +307,7 @@ data class CloudTodo(
 ```
 A cloud-synced todo — the toolkit's MUTABLE (offline-write) Store5 archetype showcase.
 
-<details><summary>Used in the template — <code>feature/cloudtodo/src/commonMain/kotlin/kpt/feature/cloudtodo/ui/CloudTodoScreen.kt:92</code></summary>
+<details><summary>Used in the template — <code>feature/cloudtodo/src/commonMain/kotlin/kpt/feature/cloudtodo/ui/CloudTodoScreen.kt:100</code></summary>
 
 ```kotlin
         onNavigationIconClick = onBackClick,
@@ -527,7 +527,7 @@ data class ExchangeRates(
 ```
 FX rates for one base currency on one day — the `rates` map is quote-code → rate.
 
-<details><summary>Used in the template — <code>feature/currency-rates/src/commonMain/kotlin/kpt/feature/currencyrates/ui/CurrencyRatesScreen.kt:182</code></summary>
+<details><summary>Used in the template — <code>feature/currency-rates/src/commonMain/kotlin/kpt/feature/currencyrates/ui/CurrencyRatesScreen.kt:193</code></summary>
 
 ```kotlin
     amount: String,
@@ -565,7 +565,7 @@ data class RateHistory(
 ```
 A historical FX series for one pair over a date range.
 
-<details><summary>Used in the template — <code>feature/currency-rates/src/commonMain/kotlin/kpt/feature/currencyrates/ui/RateHistoryScreen.kt:81</code></summary>
+<details><summary>Used in the template — <code>feature/currency-rates/src/commonMain/kotlin/kpt/feature/currencyrates/ui/RateHistoryScreen.kt:80</code></summary>
 
 ```kotlin
 
@@ -595,6 +595,110 @@ One (date, rate) sample within a `RateHistory`.
 
 </details>
 
+### `core/model/src/commonMain/kotlin/kpt/core/model/debts/Debt.kt`
+
+```kotlin
+enum class DebtKind
+```
+What kind of debt this is — drives the card chip + grouping.
+
+<details><summary>Used in the template — <code>feature/debts/src/commonMain/kotlin/kpt/feature/debts/ui/AddOrEditDebtScreen.kt:135</code></summary>
+
+```kotlin
+                ) {
+                    SegmentedButton(
+                        selected = viewModel.kind == DebtKind.LOAN,
+                        onClick = { viewModel.onKindChange(DebtKind.LOAN) },
+                        shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
+                    ) { Text(stringResource(Res.string.screens_debts_kind_loan)) }
+                    SegmentedButton(
+```
+
+</details>
+
+```kotlin
+enum class PayoffStrategy
+```
+Payoff strategy ordering for the debts list (F4).
+
+<details><summary>Used in the template — <code>feature/debts/src/commonMain/kotlin/kpt/feature/debts/ui/DebtsListScreen.kt:174</code></summary>
+
+```kotlin
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun StrategyToggle(selected: PayoffStrategy, onSelect: (PayoffStrategy) -> Unit) {
+    SingleChoiceSegmentedButtonRow(
+        modifier = Modifier.fillMaxWidth().testTag(TestTags.DebtsList.STRATEGY),
+    ) {
+        SegmentedButton(
+```
+
+</details>
+
+```kotlin
+data class Debt(
+```
+A debt the user is paying down (F4 Money Toolkit). Purely local, no remote sync.
+
+<details><summary>Used in the template — <code>feature/debts/src/commonMain/kotlin/kpt/feature/debts/ui/DebtDetailViewModel.kt:68</code></summary>
+
+```kotlin
+data class DebtDetailUiState(
+    /** The debt being shown. */
+    val debt: Debt,
+)
+```
+
+</details>
+
+```kotlin
+data class DebtPayment(
+```
+One payment toward a `Debt`. Purely local.
+
+<details><summary>Used in the template — <code>feature/debts/src/commonMain/kotlin/kpt/feature/debts/ui/AddPaymentViewModel.kt:57</code></summary>
+
+```kotlin
+
+    /** Write side. */
+    val saveSubmit: SubmitHandler<DebtPayment> = viewModelScope.submitHandler()
+
+    /** Update the amount field. */
+    fun onAmountChange(value: String) {
+        amountText = value
+```
+
+</details>
+
+```kotlin
+data class DebtPayoff(
+```
+Computed payoff state for one debt — the list + detail read model. Not persisted; folded from the `Debt` alone (balance vs original) plus a minimum-payment projection.
+
+<details><summary>Used in the template — <code>feature/debts/src/commonMain/kotlin/kpt/feature/debts/ui/DebtCard.kt:46</code></summary>
+
+```kotlin
+@Composable
+internal fun DebtCard(
+    payoff: DebtPayoff,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val sp = MaterialTheme.spacing
+```
+
+</details>
+
+```kotlin
+fun debtPayoffOf(debt: Debt, nowMs: Long): DebtPayoff
+```
+Build a `DebtPayoff`, projecting the payoff instant from the minimum payment (interest-free approximation: months = ceil(balance / minimumPayment)). Pure — callers pass `nowMs`.
+
+```kotlin
+fun orderByStrategy(debts: List<Debt>, strategy: PayoffStrategy): List<Debt>
+```
+Order debts by the chosen `PayoffStrategy`: AVALANCHE = highest APR first, SNOWBALL = smallest balance first. Pure, stable. Paid-off debts sink to the end.
+
 ### `core/model/src/commonMain/kotlin/kpt/core/model/economic/Country.kt`
 
 ```kotlin
@@ -623,7 +727,7 @@ class FredApiKeyMissingException : IllegalStateException(
 ```
 The build has no FRED developer key, so no interest-rate series can be fetched. A setup gap, not a failure: retrying cannot succeed, so screens render it as an explicit "not configured" notice rather than a generic error with a retry button.
 
-<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:570</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonMain/kotlin/kpt/feature/home/demo/HomeDashboard.kt:859</code></summary>
 
 ```kotlin
             error = { error ->
@@ -644,7 +748,7 @@ data class InterestRateSeries(
 ```
 Domain representation of an interest-rate time series sourced from FRED (Federal Reserve Economic Data). The default consumer is the Banking Utility Toolkit's "B7 Interest Rate Tracker" screen.
 
-<details><summary>Used in the template — <code>feature/home/src/commonTest/kotlin/kpt/feature/home/demo/ui/HomeDashboardUiTest.kt:91</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonTest/kotlin/kpt/feature/home/demo/ui/HomeDashboardUiTest.kt:113</code></summary>
 
 ```kotlin
         key: InterestRateSeriesKey,
@@ -662,7 +766,7 @@ data class RateObservation(
 ```
 Single observation in an interest-rate time series.
 
-<details><summary>Used in the template — <code>feature/home/src/commonTest/kotlin/kpt/feature/home/demo/ui/HomeViewModelTest.kt:368</code></summary>
+<details><summary>Used in the template — <code>feature/home/src/commonTest/kotlin/kpt/feature/home/demo/ui/HomeViewModelTest.kt:370</code></summary>
 
 ```kotlin
         current = current,
@@ -741,7 +845,7 @@ data class EmiResult(
 ```
 Output of an EMI calculation: the monthly instalment plus the totals it implies.
 
-<details><summary>Used in the template — <code>feature/calculators/src/commonMain/kotlin/kpt/feature/calculators/comparison/LoanComparisonScreen.kt:193</code></summary>
+<details><summary>Used in the template — <code>feature/calculators/src/commonMain/kotlin/kpt/feature/calculators/comparison/LoanComparisonScreen.kt:207</code></summary>
 
 ```kotlin
     index: Int,
@@ -749,8 +853,755 @@ Output of an EMI calculation: the monthly instalment plus the totals it implies.
     result: EmiResult?,
     isCheapest: Boolean,
     onChange: (LoanScenario) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+```
+
+</details>
+
+### `core/model/src/commonMain/kotlin/kpt/core/model/goals/Goal.kt`
+
+```kotlin
+data class Goal(
+```
+A named savings goal the user works toward (F3 Money Toolkit). Purely local, no remote sync.
+
+<details><summary>Used in the template — <code>feature/goals/src/commonMain/kotlin/kpt/feature/goals/ui/EditGoalViewModel.kt:64</code></summary>
+
+```kotlin
+        private set
+
+    private var existing: Goal? = null
+
+    /** Update the name field. */
+    fun onNameChange(value: String) {
+        nameText = value
+```
+
+</details>
+
+```kotlin
+data class GoalContribution(
+```
+One contribution toward a `Goal`. Purely local.
+
+<details><summary>Used in the template — <code>feature/goals/src/commonMain/kotlin/kpt/feature/goals/ui/AddContributionViewModel.kt:60</code></summary>
+
+```kotlin
+
+    /** Write side — its `state` is the SubmitState the Add button + screen surface. */
+    val saveSubmit: SubmitHandler<GoalContribution> = viewModelScope.submitHandler()
+
+    /** Update the amount field. */
+    fun onAmountChange(value: String) {
+        amountText = value
+```
+
+</details>
+
+```kotlin
+data class GoalProgress(
+```
+Computed progress for one goal — the goals list + detail read model. Not persisted; folded at the repository/VM layer from a `Goal` and its summed contributions.
+
+<details><summary>Used in the template — <code>feature/goals/src/commonMain/kotlin/kpt/feature/goals/ui/GoalCard.kt:45</code></summary>
+
+```kotlin
+@Composable
+internal fun GoalCard(
+    progress: GoalProgress,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val sp = MaterialTheme.spacing
+```
+
+</details>
+
+```kotlin
+fun goalProgressOf(goal: Goal, saved: Double, nowMs: Long): GoalProgress
+```
+Build a `GoalProgress`, computing the projected completion instant from the goal's funding pace (saved so far over elapsed time since creation, extrapolated to the remaining amount).
+
+### `core/model/src/commonMain/kotlin/kpt/core/model/household/Household.kt`
+
+```kotlin
+data class Household(
+```
+A shared household — local-first, with optional cloud sync (F8).
+
+<details><summary>Used in the template — <code>feature/household/src/commonMain/kotlin/kpt/feature/household/ui/HouseholdHomeScreen.kt:131</code></summary>
+
+```kotlin
+            if (home.household == null) {
+                EmptyHousehold(
+                    onCreate = { viewModel.createHousehold(defaultName) },
+                    modifier = Modifier.fillMaxSize().padding(horizontal = sp.lg),
+                )
+            } else {
+                Populated(
+```
+
+</details>
+
+```kotlin
+data class HouseholdMember(
+```
+A member of a `Household` (F8).
+
+<details><summary>Used in the template — <code>feature/household/src/commonMain/kotlin/kpt/feature/household/ui/AddSharedExpenseViewModel.kt:36</code></summary>
+
+```kotlin
+
+    /** Members of the current household (the paid-by options). */
+    val members: StateFlow<List<HouseholdMember>> =
+        householdRepository.members(viewModelScope)
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), emptyList())
+
+    /** Amount as typed. */
+```
+
+</details>
+
+```kotlin
+enum class MemberRole
+```
+A member's role in a household (F8).
+
+<details><summary>Used in the template — <code>feature/household/src/commonMain/kotlin/kpt/feature/household/ui/MemberInviteScreen.kt:172</code></summary>
+
+```kotlin
+private fun MemberRow(member: HouseholdMember) {
+    val roleLabel = when (member.role) {
+        MemberRole.OWNER -> stringResource(Res.string.screens_household_role_owner)
+        MemberRole.MEMBER -> stringResource(Res.string.screens_household_role_member)
+    }
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+```
+
+</details>
+
+```kotlin
+enum class SplitKind
+```
+How a `SharedExpense` is divided among members (F8).
+
+<details><summary>Used in the template — <code>feature/household/src/commonMain/kotlin/kpt/feature/household/ui/AddSharedExpenseScreen.kt:144</code></summary>
+
+```kotlin
+                ) {
+                    SegmentedButton(
+                        selected = viewModel.split == SplitKind.EQUAL,
+                        onClick = { viewModel.onSplitChange(SplitKind.EQUAL) },
+                        shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
+                    ) { Text(stringResource(Res.string.screens_household_split_equal)) }
+                    SegmentedButton(
+```
+
+</details>
+
+```kotlin
+enum class SyncState
+```
+The sync state of a single `SharedExpense` write (F8).
+
+<details><summary>Used in the template — <code>feature/household/src/commonTest/kotlin/kpt/feature/household/ui/HouseholdCalculatorsTest.kt:52</code></summary>
+
+```kotlin
+    fun syncStatusCountsPendingAndConflicts() {
+        val expenses = listOf(
+            HouseholdFixtures.expense(id = "a", syncState = SyncState.PENDING),
+            HouseholdFixtures.expense(id = "b", syncState = SyncState.CONFLICT),
+            HouseholdFixtures.expense(id = "c", syncState = SyncState.SYNCED),
+        )
+        val status = syncStatusOf(cloudSyncEnabled = true, expenses = expenses, lastSyncedMs = 123L)
+```
+
+</details>
+
+```kotlin
+data class SharedExpense(
+```
+A shared expense logged against a household (F8). The MUTABLE write-sync archetype's payload.
+
+<details><summary>Used in the template — <code>feature/household/src/commonMain/kotlin/kpt/feature/household/ui/AddSharedExpenseViewModel.kt:91</code></summary>
+
+```kotlin
+        if (!canSave || amount == null || payer == null) return
+        saveSubmit.submit {
+            householdRepository.addSharedExpense(
+                description = description.trim(),
+                amount = amount,
+                paidByMemberId = payer,
+                split = split,
+```
+
+</details>
+
+```kotlin
+data class MemberBalance(
+```
+A member's net position in the household: positive = owed to them, negative = they owe (F8).
+
+<details><summary>Used in the template — <code>feature/household/src/commonMain/kotlin/kpt/feature/household/ui/HouseholdHomeScreen.kt:240</code></summary>
+
+```kotlin
+
+@Composable
+private fun BalancesSection(balances: List<MemberBalance>) {
+    val sp = MaterialTheme.spacing
+    AppCard {
+        Column(verticalArrangement = Arrangement.spacedBy(sp.sm)) {
+            Text(
+```
+
+</details>
+
+```kotlin
+data class SyncStatus(
+```
+The household sync surface shown in the status chip + sync-settings (F8).
+
+<details><summary>Used in the template — <code>feature/household/src/commonMain/kotlin/kpt/feature/household/ui/HouseholdHomeScreen.kt:217</code></summary>
+
+```kotlin
+
+@Composable
+private fun SyncChip(status: SyncStatus, onClick: () -> Unit) {
+    val sp = MaterialTheme.spacing
+    val label = when {
+        !status.enabled -> stringResource(Res.string.screens_household_sync_off)
+        status.conflictCount > 0 -> stringResource(Res.string.screens_household_sync_conflict, status.conflictCount)
+```
+
+</details>
+
+```kotlin
+data class HouseholdHome(
+```
+The composed read-model the household home screen renders (F8). A null `household` is the "no household yet" state (the Create / Join empty surface); otherwise the shared space is populated.
+
+<details><summary>Used in the template — <code>feature/household/src/commonMain/kotlin/kpt/feature/household/ui/HouseholdHomeScreen.kt:172</code></summary>
+
+```kotlin
+@Composable
+private fun Populated(
+    home: HouseholdHome,
+    onSyncClick: () -> Unit,
+    onInviteClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+```
+
+</details>
+
+```kotlin
+data class SharedExpenseConflict(
+```
+One unresolved field-level divergence between the local and remote copy of an expense (F8).
+
+<details><summary>Used in the template — <code>feature/household/src/commonMain/kotlin/kpt/feature/household/ui/SyncSettingsScreen.kt:75</code></summary>
+
+```kotlin
+    val sp = MaterialTheme.spacing
+    val conflictsState by viewModel.conflicts.state.collectAsStateWithLifecycle(ScreenState.Loading)
+    val conflicts = (conflictsState as? ScreenState.Content<List<SharedExpenseConflict>>)?.data.orEmpty()
+
+    Scaffold(
+        modifier = modifier.testTag(TestTags.SyncSettings.SCAFFOLD),
+        topBar = {
+```
+
+</details>
+
+```kotlin
+fun memberBalancesOf(members: List<HouseholdMember>, expenses: List<SharedExpense>): List<MemberBalance>
+```
+Net balance per member across `expenses`, under each expense's `SplitKind`. Pure. EQUAL: the amount splits across every member (payer included). OTHERS: it splits across everyone but the payer (who fronted it).
+
+```kotlin
+fun totalSharedSpendOf(expenses: List<SharedExpense>): Double = expenses.sumOf { it.amount }
+```
+Total shared spending across `expenses`. Pure.
+
+```kotlin
+fun syncStatusOf(cloudSyncEnabled: Boolean, expenses: List<SharedExpense>, lastSyncedMs: Long?): SyncStatus =
+```
+The sync status folded from a household's cloud-sync flag + its expenses' sync states. Pure.
+
+### `core/model/src/commonMain/kotlin/kpt/core/model/insights/Insight.kt`
+
+```kotlin
+enum class InsightsPeriod(
+```
+The analytics period the Insights screen scopes every projection to (F7).
+
+<details><summary>Used in the template — <code>feature/insights/src/commonMain/kotlin/kpt/feature/insights/di/InsightsModule.kt:31</code></summary>
+
+```kotlin
+    viewModel { InsightsOverviewViewModel(insightsRepository = get()) }
+    viewModel { params ->
+        SpendingByCategoryViewModel(insightsRepository = get(), period = params.get<InsightsPeriod>())
+    }
+    viewModel { params ->
+        CashflowTrendViewModel(insightsRepository = get(), period = params.get<InsightsPeriod>())
+    }
+```
+
+</details>
+
+```kotlin
+data class PeriodSummary(
+```
+Income / expense / net rolled up across a period (F7).
+
+<details><summary>Used in the template — <code>feature/insights/src/commonMain/kotlin/kpt/feature/insights/ui/InsightsOverviewScreen.kt:197</code></summary>
+
+```kotlin
+
+@Composable
+private fun SummaryHero(summary: PeriodSummary) {
+    val sp = MaterialTheme.spacing
+    HeroCard(modifier = Modifier.testTag(TestTags.Overview.HERO)) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+```
+
+</details>
+
+```kotlin
+data class CategorySpend(
+```
+One expense category's share of period spending (F7).
+
+<details><summary>Used in the template — <code>feature/insights/src/commonMain/kotlin/kpt/feature/insights/ui/SpendingByCategoryScreen.kt:129</code></summary>
+
+```kotlin
+
+@Composable
+private fun DonutHeader(categories: List<CategorySpend>, total: Double) {
+    val sp = MaterialTheme.spacing
+    HeroCard {
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+```
+
+</details>
+
+```kotlin
+data class CategoryBreakdown(
+```
+Period spending split by category, sorted highest-first (F7).
+
+<details><summary>Used in the template — <code>feature/insights/src/commonMain/kotlin/kpt/feature/insights/ui/SpendingByCategoryViewModel.kt:30</code></summary>
+
+```kotlin
+
+    /** The per-category spend breakdown for the fixed period, highest-first. */
+    val breakdown: ScreenDataStream<CategoryBreakdown> =
+        insightsRepository.categoryBreakdown(flowOf(period), viewModelScope)
+
+    override fun handleAction(action: Nothing) = Unit
+}
+```
+
+</details>
+
+```kotlin
+data class CashflowMonth(
+```
+One month's income / expense / net in the cash-flow series (F7).
+
+<details><summary>Used in the template — <code>feature/insights/src/commonMain/kotlin/kpt/feature/insights/ui/CashflowTrendScreen.kt:143</code></summary>
+
+```kotlin
+
+@Composable
+private fun MonthRow(month: CashflowMonth, modifier: Modifier = Modifier) {
+    val sp = MaterialTheme.spacing
+    AppCard(modifier = modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+```
+
+</details>
+
+```kotlin
+data class CashflowSeries(
+```
+Income vs expense across the period's months, oldest-first (F7).
+
+<details><summary>Used in the template — <code>feature/insights/src/commonMain/kotlin/kpt/feature/insights/ui/CashflowTrendViewModel.kt:30</code></summary>
+
+```kotlin
+
+    /** Per-month income / expense / net across the fixed period, oldest-first. */
+    val series: ScreenDataStream<CashflowSeries> =
+        insightsRepository.cashflow(flowOf(period), viewModelScope)
+
+    override fun handleAction(action: Nothing) = Unit
+}
+```
+
+</details>
+
+```kotlin
+data class InsightsOverview(
+```
+The composed read-model the Insights overview screen renders — a single projection folded from the period's transactions, month summaries and the net-worth trend (F7).
+
+<details><summary>Used in the template — <code>feature/insights/src/commonMain/kotlin/kpt/feature/insights/ui/InsightsOverviewViewModel.kt:37</code></summary>
+
+```kotlin
+
+    /** The composed overview projection for [period] — summary, spending trend, top categories, net worth. */
+    val overview: ScreenDataStream<InsightsOverview> =
+        insightsRepository.overview(periodFlow, viewModelScope)
+
+    /** Change the analytics period; the overview re-folds automatically. */
+    fun setPeriod(value: InsightsPeriod) {
+```
+
+</details>
+
+```kotlin
+fun periodSummaryOf(monthSummaries: List<MonthSummary>): PeriodSummary = PeriodSummary(
+```
+Fold a list of per-month `MonthSummary` into a `PeriodSummary`. Pure.
+
+```kotlin
+fun categoryBreakdownOf(transactions: List<Transaction>): CategoryBreakdown
+```
+Break period `transactions` into per-category expense shares, highest-first. Income categories and income transactions are excluded (this is a SPENDING breakdown). Pure, stable.
+
+```kotlin
+fun cashflowSeriesOf(monthsOldestFirst: List<Pair<String, MonthSummary>>): CashflowSeries = CashflowSeries(
+```
+Build a cash-flow series from oldest-first `(yearMonth, MonthSummary)` pairs. Pure.
+
+```kotlin
+fun spendingTrendOf(monthsOldestFirst: List<Pair<String, MonthSummary>>): List<Double> =
+```
+Per-month expense totals, oldest-first — the overview spending-trend sparkline. Pure.
+
+```kotlin
+fun recentYearMonths(nowMs: Long, count: Int): List<String>
+```
+The last `count` calendar months as `YYYY-MM` strings, oldest-first, ending at `nowMs`'s month. Pure (caller passes the clock).
+
+### `core/model/src/commonMain/kotlin/kpt/core/model/investments/Investment.kt`
+
+```kotlin
+data class Holding(
+```
+A holding in the user's portfolio (F6 Money Toolkit). Local; the live price comes from the networked `Quote` feed. `symbol` is the price-feed id (CoinGecko coin id, e.g. "bitcoin").
+
+<details><summary>Used in the template — <code>feature/investments/src/commonMain/kotlin/kpt/feature/investments/ui/EditHoldingViewModel.kt:56</code></summary>
+
+```kotlin
+        private set
+
+    private var existing: Holding? = null
+
+    /** Write side. */
+    val saveSubmit: SubmitHandler<Holding> = viewModelScope.submitHandler()
+```
+
+</details>
+
+```kotlin
+data class WatchSymbol(
+```
+A symbol on the watchlist — tracked for its price, with no position. Local.
+
+<details><summary>Used in the template — <code>feature/investments/src/commonMain/kotlin/kpt/feature/investments/ui/AddWatchSymbolViewModel.kt:42</code></summary>
+
+```kotlin
+
+    /** Write side. */
+    val saveSubmit: SubmitHandler<WatchSymbol> = viewModelScope.submitHandler()
+
+    /** Update the symbol field. */
+    fun onSymbolChange(value: String) {
+        symbolText = value
+```
+
+</details>
+
+```kotlin
+data class Quote(
+```
+A live (or last-cached) price for one `symbol`, from the networked feed.
+
+<details><summary>Used in the template — <code>feature/investments/src/commonMain/kotlin/kpt/feature/investments/ui/HoldingCard.kt:74</code></summary>
+
+```kotlin
+            }
+            Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(sp.xs)) {
+                if (position.hasQuote) {
+                    MoneyText(
+                        text = formatMoney(position.marketValue),
+                        tone = MoneyTone.Neutral,
+                        style = MaterialTheme.typography.titleSmall,
+```
+
+</details>
+
+```kotlin
+data class PositionValue(
+```
+Computed value of one holding against its `quote` — the list/detail read model. Not persisted.
+
+<details><summary>Used in the template — <code>feature/investments/src/commonMain/kotlin/kpt/feature/investments/ui/HoldingCard.kt:46</code></summary>
+
+```kotlin
+@Composable
+internal fun HoldingCard(
+    position: PositionValue,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val sp = MaterialTheme.spacing
+```
+
+</details>
+
+```kotlin
+data class PortfolioSummary(
+```
+Portfolio roll-up across every `PositionValue` — the list hero. Pure projection.
+
+<details><summary>Used in the template — <code>feature/investments/src/commonMain/kotlin/kpt/feature/investments/ui/PortfolioListScreen.kt:161</code></summary>
+
+```kotlin
+
+@Composable
+private fun PortfolioHero(summary: PortfolioSummary, asOfMs: Long?) {
+    val sp = MaterialTheme.spacing
+    HeroCard(modifier = Modifier.testTag(TestTags.PortfolioList.HERO)) {
+        Column(verticalArrangement = Arrangement.spacedBy(sp.xs)) {
+            Text(
+```
+
+</details>
+
+```kotlin
+fun positionValueOf(holding: Holding, quote: Quote?): PositionValue = PositionValue(holding, quote)
+```
+Build a `PositionValue` from a holding and the latest quote for its symbol. Pure.
+
+```kotlin
+fun portfolioSummaryOf(positions: List<PositionValue>): PortfolioSummary
+```
+Fold a list of positions into a `PortfolioSummary`. Pure, stable.
+
+### `core/model/src/commonMain/kotlin/kpt/core/model/ledger/Budget.kt`
+
+```kotlin
+data class Budget(
+```
+A monthly spend limit for one `TransactionCategory` — purely local, no remote sync. Backs the budgets half of F2.
+
+<details><summary>Used in the template — <code>feature/transactions/src/commonMain/kotlin/kpt/feature/transactions/ui/CategorySpendCard.kt:125</code></summary>
+
+```kotlin
+                )
+            } else {
+                val noBudget = stringResource(Res.string.screens_budgets_no_budget)
+                val hint = stringResource(Res.string.screens_budgets_set_limit_hint)
+                Text(
+                    text = "$noBudget · $hint",
+                    style = MaterialTheme.typography.labelMedium,
+```
+
+</details>
+
+```kotlin
+data class CategorySpend(
+```
+Computed budget-vs-actual row for one category in a month — the budgets screen's read model. Joins a `Budget` (the limit) with the summed expense transactions of the same category + month (the `spent`).
+
+<details><summary>Used in the template — <code>feature/insights/src/commonMain/kotlin/kpt/feature/insights/ui/SpendingByCategoryScreen.kt:129</code></summary>
+
+```kotlin
+
+@Composable
+private fun DonutHeader(categories: List<CategorySpend>, total: Double) {
+    val sp = MaterialTheme.spacing
+    HeroCard {
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+```
+
+</details>
+
+```kotlin
+data class BudgetSummary(
+```
+Total-budgeted vs total-spent for one month — the budgets screen header.
+
+<details><summary>Used in the template — <code>feature/transactions/src/commonMain/kotlin/kpt/feature/transactions/ui/BudgetsScreen.kt:149</code></summary>
+
+```kotlin
+
+@Composable
+private fun BudgetSummaryHero(summary: BudgetSummary) {
+    val sp = MaterialTheme.spacing
+    HeroCard(modifier = Modifier.testTag(TestTags.Budgets.SUMMARY)) {
+        Column(verticalArrangement = Arrangement.spacedBy(sp.sm)) {
+            Text(
+```
+
+</details>
+
+```kotlin
+data class MonthSummary(
+```
+Income / expense / net totals for one month — the transactions list header.
+
+<details><summary>Used in the template — <code>feature/insights/src/commonTest/kotlin/kpt/feature/insights/ui/CashflowTrendViewModelTest.kt:57</code></summary>
+
+```kotlin
+        val series = cashflowSeriesOf(
+            listOf(
+                "2026-11" to MonthSummary(income = 3000.0, expense = 1800.0),
+                "2026-12" to MonthSummary(income = 3200.0, expense = 2100.0),
+            ),
+        )
+        assertEquals(listOf("2026-11", "2026-12"), series.months.map { it.yearMonth })
+```
+
+</details>
+
+### `core/model/src/commonMain/kotlin/kpt/core/model/ledger/Transaction.kt`
+
+```kotlin
+data class Transaction(
+```
+One income or expense entry in the user's money ledger — purely local, no remote sync. Backs the F2 Transactions & budgets feature (Money Toolkit).
+
+<details><summary>Used in the template — <code>feature/insights/src/commonTest/kotlin/kpt/feature/insights/ui/SpendingByCategoryViewModelTest.kt:71</code></summary>
+
+```kotlin
+    }
+
+    private fun expense(category: TransactionCategory, amount: Double) = Transaction(
+        id = "e-${category.name}-$amount",
+        type = TransactionType.EXPENSE,
+        amount = amount,
+        category = category,
+```
+
+</details>
+
+```kotlin
+enum class TransactionType
+```
+Whether a transaction brings money in or takes it out.
+
+<details><summary>Used in the template — <code>feature/insights/src/commonTest/kotlin/kpt/feature/insights/ui/SpendingByCategoryViewModelTest.kt:73</code></summary>
+
+```kotlin
+    private fun expense(category: TransactionCategory, amount: Double) = Transaction(
+        id = "e-${category.name}-$amount",
+        type = TransactionType.EXPENSE,
+        amount = amount,
+        category = category,
+        accountId = null,
+        note = null,
+```
+
+</details>
+
+```kotlin
+enum class TransactionCategory(val isIncome: Boolean = false)
+```
+High-level category for a `Transaction` — drives grouping, icons, the budget rows, and analytics.
+
+<details><summary>Used in the template — <code>feature/insights/src/commonMain/kotlin/kpt/feature/insights/ui/InsightLabels.kt:64</code></summary>
+
+```kotlin
+
+/** Human-readable category label — Title-case of the enum name (FOOD → "Food", GROCERIES → "Groceries"). */
+internal fun categoryLabel(category: TransactionCategory): String =
+    category.name.lowercase().replaceFirstChar { it.uppercase() }
+
+private val MONTH_ABBREV = listOf(
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+```
+
+</details>
+
+### `core/model/src/commonMain/kotlin/kpt/core/model/ledger/YearMonth.kt`
+
+```kotlin
+fun yearMonthOf(epochMs: Long): String
+```
+The ISO `YYYY-MM` month bucket of an epoch-millis instant, in the device's current time zone.
+
+```kotlin
+fun currentYearMonth(): String = yearMonthOf(Clock.System.now().toEpochMilliseconds())
+```
+The current `YYYY-MM` in the device's time zone — the month the F2 screens default to.
+
+### `core/model/src/commonMain/kotlin/kpt/core/model/money/Account.kt`
+
+```kotlin
+data class Account(
+```
+A manual financial account the user keeps by hand — purely local, no remote sync. Backs the F1 Accounts & net worth feature (Money Toolkit). Each account has a `kind`, a `currencyCode` and a `currentBalance` (the latest recorded figure).
+
+<details><summary>Used in the template — <code>feature/accounts/src/commonMain/kotlin/kpt/feature/accounts/ui/AccountDetailScreen.kt:159</code></summary>
+
+```kotlin
+) {
+    val account by stream.account.state.collectAsStateWithLifecycle(initialValue = ScreenState.Loading)
+    val title = (account as? ScreenState.Content<Account>)?.data?.name.orEmpty()
+    TopAppBar(
+        title = {
+            Text(
+                title,
+```
+
+</details>
+
+```kotlin
+enum class AccountKind
+```
+High-level account category used for grouping, icons, analytics, and the liability rule.
+
+<details><summary>Used in the template — <code>feature/accounts/src/commonMain/kotlin/kpt/feature/accounts/ui/AccountLabels.kt:33</code></summary>
+
+```kotlin
+
+/** The localized string resource for an [AccountKind]'s label. */
+internal fun accountKindLabelRes(kind: AccountKind): StringResource = when (kind) {
+    AccountKind.CASH -> Res.string.screens_accounts_kind_cash
+    AccountKind.BANK -> Res.string.screens_accounts_kind_bank
+    AccountKind.MOBILE_WALLET -> Res.string.screens_accounts_kind_mobile_wallet
+    AccountKind.SAVINGS -> Res.string.screens_accounts_kind_savings
+```
+
+</details>
+
+### `core/model/src/commonMain/kotlin/kpt/core/model/money/BalanceSnapshot.kt`
+
+```kotlin
+data class BalanceSnapshot(
+```
+One recorded balance for an `Account` at a point in time — purely local. Snapshots are append-only history: recording a new balance inserts a row and updates `Account.currentBalance`.
+
+<details><summary>Used in the template — <code>feature/accounts/src/commonMain/kotlin/kpt/feature/accounts/ui/AccountDetailScreen.kt:199</code></summary>
+
+```kotlin
+private fun AccountDetailContent(
+    account: Account,
+    snapshots: List<BalanceSnapshot>,
+    onUpdateBalanceClick: () -> Unit,
+) {
+    val sp = MaterialTheme.spacing
+    LazyColumn(
 ```
 
 </details>
@@ -762,19 +1613,222 @@ data class ProfileInfo(
 ```
 What the profile screen displays. In the template this carries only the app's display name — the demo profile is a local, signed-out placeholder.
 
-<details><summary>Used in the template — <code>feature/profile/src/commonMain/kotlin/kpt/feature/profile/demo/ProfileDemoBody.kt:66</code></summary>
+<details><summary>Used in the template — <code>feature/profile/src/commonMain/kotlin/kpt/feature/profile/demo/ProfileDemoBody.kt:86</code></summary>
 
 ```kotlin
 @Composable
 private fun ProfileDemoContent(
     profile: ProfileInfo,
+    demoAccountIds: IntRange,
+    demoAccountId: Int,
+    onSelectDemoAccount: (Int) -> Unit,
     modifier: Modifier = Modifier,
-) {
-    val sp = MaterialTheme.spacing
-    Column(
 ```
 
 </details>
+
+### `core/model/src/commonMain/kotlin/kpt/core/model/security/Vault.kt`
+
+```kotlin
+enum class DocumentType
+```
+The kind of document kept in the vault (F9).
+
+<details><summary>Used in the template — <code>feature/security/src/commonMain/kotlin/kpt/feature/security/ui/AddDocumentScreen.kt:129</code></summary>
+
+```kotlin
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                val types = DocumentType.entries
+                SingleChoiceSegmentedButtonRow(
+                    modifier = Modifier.fillMaxWidth().testTag(TestTags.AddDocument.TYPE),
+                ) {
+                    types.forEachIndexed { index, docType ->
+```
+
+</details>
+
+```kotlin
+data class VaultDocument(
+```
+A document in the local encrypted vault (F9). The template demo stores METADATA only (the bytes are represented by `sizeBytes`); a fork wires the real secure-storage seam to keep the content.
+
+<details><summary>Used in the template — <code>feature/security/src/commonMain/kotlin/kpt/feature/security/ui/DocumentVaultScreen.kt:137</code></summary>
+
+```kotlin
+
+@Composable
+private fun DocumentRow(document: VaultDocument, modifier: Modifier = Modifier) {
+    val sp = MaterialTheme.spacing
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(16.dp),
+```
+
+</details>
+
+```kotlin
+data class VaultSummary(
+```
+Roll-up of the vault contents — the entry card on the security home (F9).
+
+<details><summary>Used in the template — <code>feature/security/src/commonMain/kotlin/kpt/feature/security/ui/SecurityHomeViewModel.kt:31</code></summary>
+
+```kotlin
+
+    /** Vault roll-up (count + total size) for the entry card. */
+    val summary: StateFlow<VaultSummary> = vaultRepository.summary()
+        .stateIn(
+            viewModelScope,
+            SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS),
+            VaultSummary(count = 0, totalBytes = 0L),
+```
+
+</details>
+
+```kotlin
+data class SecuritySettings(
+```
+Net-new local security settings (F9) — app-lock/biometric/auto-lock live in the app-lock feature.
+
+<details><summary>Used in the template — <code>core/data/src/commonMain/kotlin/kpt/core/data/security/impl/VaultRepositoryImpl.kt:52</code></summary>
+
+```kotlin
+    @FromStore(AppStoreIds.VaultDocumentsMutable) private val documentWriteStore: MutableStore<String, VaultDocument>,
+    @FromStore(AppStoreIds.SecuritySettingsMutable)
+    private val settingsWriteStore: MutableStore<String, SecuritySettings>,
+    private val vaultDao: VaultDocumentDao,
+    private val settingsDao: SecuritySettingsDao,
+) : VaultRepository {
+```
+
+</details>
+
+```kotlin
+fun vaultSummaryOf(documents: List<VaultDocument>): VaultSummary =
+```
+Fold the vault documents into a `VaultSummary`. Pure.
+
+### `core/model/src/commonMain/kotlin/kpt/core/model/subscriptions/Subscription.kt`
+
+```kotlin
+enum class SubscriptionKind
+```
+Whether a recurring item is a bill or a subscription — drives the card chip + grouping (F5).
+
+<details><summary>Used in the template — <code>feature/subscriptions/src/commonMain/kotlin/kpt/feature/subscriptions/ui/AddOrEditSubscriptionScreen.kt:139</code></summary>
+
+```kotlin
+                ) {
+                    SegmentedButton(
+                        selected = viewModel.kind == SubscriptionKind.BILL,
+                        onClick = { viewModel.onKindChange(SubscriptionKind.BILL) },
+                        shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
+                    ) { Text(stringResource(Res.string.screens_subscriptions_kind_bill)) }
+                    SegmentedButton(
+```
+
+</details>
+
+```kotlin
+enum class Cadence
+```
+How often a recurring item charges — drives the monthly-cost roll-up + next-due advance (F5).
+
+<details><summary>Used in the template — <code>feature/subscriptions/src/commonMain/kotlin/kpt/feature/subscriptions/ui/AddOrEditSubscriptionScreen.kt:168</code></summary>
+
+```kotlin
+                ) {
+                    SegmentedButton(
+                        selected = viewModel.cadence == Cadence.WEEKLY,
+                        onClick = { viewModel.onCadenceChange(Cadence.WEEKLY) },
+                        shape = SegmentedButtonDefaults.itemShape(index = 0, count = 3),
+                    ) { Text(stringResource(Res.string.screens_subscriptions_cadence_weekly)) }
+                    SegmentedButton(
+```
+
+</details>
+
+```kotlin
+enum class DueBucket
+```
+Where an item sits relative to now — the list groups by this (F5).
+
+<details><summary>Used in the template — <code>feature/subscriptions/src/commonMain/kotlin/kpt/feature/subscriptions/ui/SubscriptionDetailScreen.kt:134</code></summary>
+
+```kotlin
+            modifier = Modifier.fillMaxSize().padding(padding),
+        ) { ui, _ ->
+            val overdue = dueBucketOf(ui.subscription.nextDueMs, viewModel.nowMs()) == DueBucket.OVERDUE
+            LazyColumn(
+                modifier = Modifier.fillMaxSize().padding(horizontal = sp.lg),
+                contentPadding = PaddingValues(top = sp.sm, bottom = sp.xxl),
+                verticalArrangement = Arrangement.spacedBy(sp.lg),
+```
+
+</details>
+
+```kotlin
+data class Subscription(
+```
+A recurring bill or subscription the user tracks (F5 Money Toolkit). Purely local, no remote sync.
+
+<details><summary>Used in the template — <code>feature/subscriptions/src/commonMain/kotlin/kpt/feature/subscriptions/ui/EditSubscriptionViewModel.kt:71</code></summary>
+
+```kotlin
+        private set
+
+    private var existing: Subscription? = null
+
+    /** Write side. */
+    val saveSubmit: SubmitHandler<Subscription> = viewModelScope.submitHandler()
+```
+
+</details>
+
+```kotlin
+data class SubscriptionPayment(
+```
+One payment toward a `Subscription`. Purely local; append-only history.
+
+<details><summary>Used in the template — <code>feature/subscriptions/src/commonMain/kotlin/kpt/feature/subscriptions/ui/MarkPaidViewModel.kt:62</code></summary>
+
+```kotlin
+
+    /** Write side. */
+    val saveSubmit: SubmitHandler<SubscriptionPayment> = viewModelScope.submitHandler()
+
+    init {
+        viewModelScope.launch {
+            val settled = subscriptionRepository.subscriptionDetail(subscriptionId, viewModelScope).state
+```
+
+</details>
+
+```kotlin
+fun Subscription.monthlyCost(): Double = when (cadence)
+```
+The `Subscription.amount` normalized to a per-month cost (weekly ×4.35, yearly ÷12).
+
+```kotlin
+fun totalMonthlyCostOf(items: List<Subscription>): Double = items.sumOf { it.monthlyCost() }
+```
+Sum of every item's normalized `monthlyCost` — the list hero roll-up. Pure.
+
+```kotlin
+fun dueBucketOf(nextDueMs: Long, nowMs: Long): DueBucket = when
+```
+Which `DueBucket` an item falls in, given `nowMs`. Pure.
+
+```kotlin
+fun advanceDue(nextDueMs: Long, cadence: Cadence): Long = nextDueMs + when (cadence)
+```
+The next due instant after a payment — advances `nextDueMs` by one `cadence` period. Pure.
+
+```kotlin
+fun bucketByDue(items: List<Subscription>, nowMs: Long): Map<DueBucket, List<Subscription>>
+```
+Group items into the three due buckets, each inner list ordered by soonest-due first. Pure, stable. Buckets with no items are still present (empty) so the screen can decide whether to render a header.
 
 ### `core/model/src/commonMain/kotlin/kpt/core/model/user/AuthState.kt`
 
@@ -895,5 +1949,5 @@ Domain model for a personal-watchlist row (the `read_local_list` demo).
 
 ---
 
-_43 type(s), 37 function(s)/property(ies); 72 carry KDoc at source; 1 authored example(s); 40 live call site(s)._
+_92 type(s), 58 function(s)/property(ies); 142 carry KDoc at source; 1 authored example(s); 89 live call site(s)._
 <!-- api-docs:end -->

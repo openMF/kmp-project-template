@@ -10,9 +10,13 @@
 package kpt.feature.rates.ui
 
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.v2.runComposeUiTest
+import kpt.core.base.store.freshness.FreshnessSignal
 import kpt.core.designsystem.theme.KptTheme
 import kotlin.test.Test
 
@@ -44,5 +48,24 @@ class InterestRatesScreenUiTest {
             }
         }
         onNodeWithTag(TestTags.Rates.RATES_SCROLL).assertIsDisplayed()
+    }
+
+    /**
+     * Data-freshness-indicator showcase: while the aggregate signal reports an in-flight refresh,
+     * ONE "Refreshing" banner renders at the top of the list (the per-card banners are suppressed).
+     */
+    @Test
+    fun anInFlightRefreshShowsOneAggregateBanner() = runComposeUiTest {
+        val repository = FakeEconomicRatesRepository()
+        repository.freshness.value = FreshnessSignal.initial().copy(isRefreshing = true)
+        val viewModel = InterestRatesViewModel(repository)
+        setContent {
+            KptTheme {
+                InterestRatesScreen(onBackClick = {}, onSeriesClick = {}, viewModel = viewModel)
+            }
+        }
+        onNodeWithTag(TestTags.Rates.REFRESHING_BANNER).assertIsDisplayed()
+        onNodeWithText("Refreshing", substring = true).assertIsDisplayed()
+        onAllNodesWithText("Refreshing", substring = true).assertCountEquals(1)
     }
 }

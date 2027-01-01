@@ -16,4 +16,7 @@
 
     <string name="screens_profile_local_title">Local profile</string>
     <string name="screens_profile_local_message">%1$s runs entirely on-device. No account required.</string>
+    <string name="screens_profile_demo_account_title">Demo account</string>
+    <string name="screens_profile_demo_account_hint">Owner-scoped stores read only this account. The cloud sync demo lists its items.</string>
+    <string name="screens_profile_demo_account_chip">Account %1$d</string>
 </resources>

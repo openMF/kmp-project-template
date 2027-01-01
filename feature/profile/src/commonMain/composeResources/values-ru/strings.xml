@@ -11,4 +11,7 @@
 <resources>
     <string name="screens_profile_local_title">Локальный профиль</string>
     <string name="screens_profile_local_message">%1$s работает полностью на устройстве. Учётная запись не требуется.</string>
+    <string name="screens_profile_demo_account_title">Демо-аккаунт</string>
+    <string name="screens_profile_demo_account_hint">Хранилища с привязкой к владельцу читают только этот аккаунт. Демо облачной синхронизации показывает его элементы.</string>
+    <string name="screens_profile_demo_account_chip">Аккаунт %1$d</string>
 </resources>

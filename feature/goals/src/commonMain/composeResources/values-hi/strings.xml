@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_goals_list_title">बचत लक्ष्य</string>
+    <string name="screens_goals_list_back_cd">वापस</string>
+    <string name="screens_goals_list_new_fab_text">लक्ष्य जोड़ें</string>
+    <string name="screens_goals_list_total_saved_label">कुल बचत</string>
+    <string name="screens_goals_list_reached">पूरा हुआ</string>
+    <string name="screens_goals_list_on_track">सही राह पर · %1$s</string>
+    <string name="screens_goals_detail_back_cd">वापस</string>
+    <string name="screens_goals_detail_edit_cd">लक्ष्य संपादित करें</string>
+    <string name="screens_goals_detail_delete_cd">लक्ष्य हटाएँ</string>
+    <string name="screens_goals_detail_contributions_title">योगदान</string>
+    <string name="screens_goals_detail_add_contribution">योगदान जोड़ें</string>
+    <string name="screens_goals_detail_of_target">%1$s में से</string>
+    <string name="screens_goals_detail_projected">अनुमानित %1$s</string>
+    <string name="screens_goals_detail_delete_title">लक्ष्य हटाएँ?</string>
+    <string name="screens_goals_detail_delete_message">इससे लक्ष्य और उसके सभी योगदान हट जाते हैं. इसे पूर्ववत नहीं किया जा सकता.</string>
+    <string name="screens_goals_detail_delete_confirm">हटाएँ</string>
+    <string name="screens_goals_detail_delete_cancel">रद्द करें</string>
+    <string name="screens_goals_form_add_title">लक्ष्य जोड़ें</string>
+    <string name="screens_goals_form_edit_title">लक्ष्य संपादित करें</string>
+    <string name="screens_goals_form_cancel_cd">रद्द करें</string>
+    <string name="screens_goals_form_name_label">लक्ष्य का नाम</string>
+    <string name="screens_goals_form_target_label">लक्ष्य राशि</string>
+    <string name="screens_goals_form_date_label">लक्ष्य तिथि (वैकल्पिक)</string>
+    <string name="screens_goals_form_save">सहेजें</string>
+    <string name="screens_goals_contribution_title">योगदान जोड़ें</string>
+    <string name="screens_goals_contribution_cancel_cd">रद्द करें</string>
+    <string name="screens_goals_contribution_amount_label">राशि</string>
+    <string name="screens_goals_contribution_account_label">खाते से (वैकल्पिक)</string>
+    <string name="screens_goals_contribution_account_none">कोई नहीं</string>
+    <string name="screens_goals_contribution_save">जोड़ें</string>
+</resources>

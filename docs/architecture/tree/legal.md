@@ -95,6 +95,6 @@ collected" for an app that sends analytics once the user agrees.
 
 Write only what the app does today. Add a security control when the code that implements it is
 merged, not before — PI-7 refuses a claim whose evidence is not in the repository. The demo's rows sit
-inside `# demo:begin … # demo:end`, so `scripts/remove-demo.sh` strips them with the demo.
+inside `# showcase:begin … # showcase:end`, so `scripts/remove-showcase.sh` strips them with the demo.
 
 The generated text is a template, not legal advice: have it reviewed for the places you publish in.

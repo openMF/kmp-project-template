@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_household_home_title">Rumah tangga</string>
+    <string name="screens_household_home_back_cd">Kembali</string>
+    <string name="screens_household_home_fab">Tambah pengeluaran bersama</string>
+    <string name="screens_household_invite">Undang anggota</string>
+    <string name="screens_household_home_create">Buat rumah tangga</string>
+    <string name="screens_household_home_empty_title">Belum ada rumah tangga</string>
+    <string name="screens_household_home_empty_subtitle">Buat ruang bersama untuk membagi pengeluaran dengan orang lain.</string>
+    <string name="screens_household_balances_title">Siapa berutang kepada siapa</string>
+    <string name="screens_household_activity_title">Aktivitas terbaru</string>
+    <string name="screens_household_activity_empty">Belum ada pengeluaran bersama.</string>
+    <string name="screens_household_paid_by">Dibayar oleh %1$s</string>
+    <string name="screens_household_sync_synced">Tersinkron</string>
+    <string name="screens_household_sync_pending">%1$d tertunda</string>
+    <string name="screens_household_sync_conflict">%1$d konflik</string>
+    <string name="screens_household_sync_off">Sinkronisasi nonaktif</string>
+    <string name="screens_household_role_owner">Pemilik</string>
+    <string name="screens_household_role_member">Anggota</string>
+    <string name="screens_household_expense_title">Tambah pengeluaran bersama</string>
+    <string name="screens_household_expense_cancel_cd">Batal</string>
+    <string name="screens_household_expense_amount">Jumlah</string>
+    <string name="screens_household_expense_description">Deskripsi</string>
+    <string name="screens_household_expense_paidby">Dibayar oleh</string>
+    <string name="screens_household_expense_split">Bagi</string>
+    <string name="screens_household_split_equal">Bagi rata</string>
+    <string name="screens_household_split_others">Mereka berutang kepada saya</string>
+    <string name="screens_household_expense_save">Tambah</string>
+    <string name="screens_household_member_invite_title">Undang anggota</string>
+    <string name="screens_household_member_invite_back_cd">Kembali</string>
+    <string name="screens_household_invite_code_label">Kode undangan</string>
+    <string name="screens_household_invite_share">Bagikan</string>
+    <string name="screens_household_invite_howto">Buka aplikasi, pilih Gabung rumah tangga, dan masukkan kode ini.</string>
+    <string name="screens_household_invite_add_member">Tambah anggota</string>
+    <string name="screens_household_invite_new_member">Anggota %1$d</string>
+    <string name="screens_household_invite_share_message">Gabung rumah tangga saya di Money Toolkit — gunakan kode %1$s</string>
+    <string name="screens_household_members_list_title">Anggota</string>
+    <string name="screens_household_sync_title">Sinkronisasi cloud</string>
+    <string name="screens_household_sync_cancel_cd">Batal</string>
+    <string name="screens_household_sync_toggle">Sinkronisasi cloud</string>
+    <string name="screens_household_sync_status">Terakhir disinkron %1$s · %2$d tertunda</string>
+    <string name="screens_household_sync_never">Belum disinkron</string>
+    <string name="screens_household_sync_now">Sinkronkan sekarang</string>
+    <string name="screens_household_conflicts_title">Konflik</string>
+    <string name="screens_household_conflict_mine">Simpan milik saya (%1$s)</string>
+    <string name="screens_household_conflict_theirs">Simpan milik mereka (%1$s)</string>
+    <string name="screens_household_sync_done">Selesai</string>
+</resources>

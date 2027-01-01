@@ -162,6 +162,52 @@ class CloudTodoScreenUiTest {
         assertEquals(1, resolves)
     }
 
+    /** action_contract: delete_local_first → writes_to CloudTodoRepository.delete (DeleteSync) */
+    @Test
+    fun deleteLocalFirstReachesTheRepositoryAndOffersReload() = runComposeUiTest {
+        val repo = FakeCloudTodoRepository()
+        repo.nextDeleteLanded = false
+        setContent {
+            KptTheme {
+                CloudTodoScreen(
+                    onBackClick = {},
+                    onResolveConflict = {},
+                    viewModel = CloudTodoViewModel(repo),
+                )
+            }
+        }
+        onNodeWithTag(TestTags.CloudTodo.DELETE_LOCAL_FIRST).performClick()
+        waitUntil { onAllNodesWithTag(TestTags.CloudTodo.OUTCOME).fetchSemanticsNodes().isNotEmpty() }
+        assertEquals(listOf(todo), repo.deleted)
+        // The queued arm must be VISIBLE, and the deleted outcomes carry the reload affordance.
+        onNodeWithTag(TestTags.CloudTodo.OUTCOME).assertIsDisplayed()
+        onNodeWithTag(TestTags.CloudTodo.OUTCOME_RELOAD).assertIsDisplayed()
+        // Local-first: the row left the read stream before the network answered, so the actions are gone.
+        onNodeWithTag(TestTags.CloudTodo.DELETE_LOCAL_FIRST).assertDoesNotExist()
+
+        onNodeWithTag(TestTags.CloudTodo.OUTCOME_RELOAD).performClick()
+        waitUntil { onAllNodesWithTag(TestTags.CloudTodo.OUTCOME).fetchSemanticsNodes().isEmpty() }
+    }
+
+    /** owner-scoped-store: the "My todos" list renders the signed-in owner's rows from its own stream. */
+    @Test
+    fun myTodosRendersTheOwnerScopedList() = runComposeUiTest {
+        val repo = FakeCloudTodoRepository()
+        setContent {
+            KptTheme {
+                CloudTodoScreen(
+                    onBackClick = {},
+                    onResolveConflict = {},
+                    viewModel = CloudTodoViewModel(repo),
+                )
+            }
+        }
+        onNodeWithTag(TestTags.CloudTodo.MY_TODOS).assertIsDisplayed()
+        waitUntil { onAllNodesWithTag(TestTags.CloudTodo.MY_TODO_PREFIX + "10").fetchSemanticsNodes().isNotEmpty() }
+        onNodeWithTag(TestTags.CloudTodo.MY_TODO_PREFIX + "10").assertIsDisplayed()
+        onNodeWithTag(TestTags.CloudTodo.MY_TODO_PREFIX + "11").assertIsDisplayed()
+    }
+
     @Test
     fun resolveActionIsAbsentOnNonConflictOutcomes() = runComposeUiTest {
         // Guards against offering "Resolve conflict" when there is no conflict to resolve.

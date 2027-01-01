@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_subscriptions_kind_bill">बिल</string>
+    <string name="screens_subscriptions_kind_subscription">सदस्यता</string>
+    <string name="screens_subscriptions_cadence_weekly">साप्ताहिक</string>
+    <string name="screens_subscriptions_cadence_monthly">मासिक</string>
+    <string name="screens_subscriptions_cadence_yearly">वार्षिक</string>
+    <string name="screens_subscriptions_group_overdue">बकाया</string>
+    <string name="screens_subscriptions_group_due_soon">जल्द देय</string>
+    <string name="screens_subscriptions_group_upcoming">आगामी</string>
+    <string name="screens_subscriptions_card_next_due">अगली देय तिथि %1$s</string>
+    <string name="screens_subscriptions_list_title">बिल और सदस्यताएँ</string>
+    <string name="screens_subscriptions_list_back_cd">वापस</string>
+    <string name="screens_subscriptions_list_new_fab_text">जोड़ें</string>
+    <string name="screens_subscriptions_list_month_label">मासिक लागत</string>
+    <string name="screens_subscriptions_list_count">%1$d आइटम</string>
+    <string name="screens_subscriptions_detail_back_cd">वापस</string>
+    <string name="screens_subscriptions_detail_edit_cd">संपादित करें</string>
+    <string name="screens_subscriptions_detail_delete_cd">हटाएँ</string>
+    <string name="screens_subscriptions_detail_mark_paid">भुगतान किया चिह्नित करें</string>
+    <string name="screens_subscriptions_detail_payments_title">भुगतान</string>
+    <string name="screens_subscriptions_detail_next_due">अगली देय तिथि %1$s</string>
+    <string name="screens_subscriptions_detail_category">श्रेणी: %1$s</string>
+    <string name="screens_subscriptions_detail_delete_title">आइटम हटाएँ?</string>
+    <string name="screens_subscriptions_detail_delete_message">इससे आइटम और उसके सभी भुगतान हट जाते हैं. इसे पूर्ववत नहीं किया जा सकता.</string>
+    <string name="screens_subscriptions_detail_delete_confirm">हटाएँ</string>
+    <string name="screens_subscriptions_detail_delete_cancel">रद्द करें</string>
+    <string name="screens_subscriptions_form_add_title">आइटम जोड़ें</string>
+    <string name="screens_subscriptions_form_edit_title">आइटम संपादित करें</string>
+    <string name="screens_subscriptions_form_cancel_cd">रद्द करें</string>
+    <string name="screens_subscriptions_form_name_label">नाम</string>
+    <string name="screens_subscriptions_form_kind_label">प्रकार</string>
+    <string name="screens_subscriptions_form_amount_label">राशि</string>
+    <string name="screens_subscriptions_form_cadence_label">आवृत्ति</string>
+    <string name="screens_subscriptions_form_due_label">अगली देय तिथि (YYYY-MM-DD, वैकल्पिक)</string>
+    <string name="screens_subscriptions_form_category_label">श्रेणी (वैकल्पिक)</string>
+    <string name="screens_subscriptions_form_save">सहेजें</string>
+    <string name="screens_subscriptions_pay_title">भुगतान किया चिह्नित करें</string>
+    <string name="screens_subscriptions_pay_cancel_cd">रद्द करें</string>
+    <string name="screens_subscriptions_pay_amount_label">राशि</string>
+    <string name="screens_subscriptions_pay_account_label">खाते से (वैकल्पिक)</string>
+    <string name="screens_subscriptions_pay_account_none">कोई नहीं</string>
+    <string name="screens_subscriptions_pay_save">भुगतान किया चिह्नित करें</string>
+</resources>

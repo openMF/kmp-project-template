@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_goals_list_title">Birikim hedefleri</string>
+    <string name="screens_goals_list_back_cd">Geri</string>
+    <string name="screens_goals_list_new_fab_text">Hedef ekle</string>
+    <string name="screens_goals_list_total_saved_label">Toplam biriktirilen</string>
+    <string name="screens_goals_list_reached">Ulaşıldı</string>
+    <string name="screens_goals_list_on_track">Yolunda · %1$s</string>
+    <string name="screens_goals_detail_back_cd">Geri</string>
+    <string name="screens_goals_detail_edit_cd">Hedefi düzenle</string>
+    <string name="screens_goals_detail_delete_cd">Hedefi sil</string>
+    <string name="screens_goals_detail_contributions_title">Katkılar</string>
+    <string name="screens_goals_detail_add_contribution">Katkı ekle</string>
+    <string name="screens_goals_detail_of_target">/ %1$s</string>
+    <string name="screens_goals_detail_projected">Öngörülen %1$s</string>
+    <string name="screens_goals_detail_delete_title">Hedef silinsin mi?</string>
+    <string name="screens_goals_detail_delete_message">Bu, hedefi ve tüm katkılarını kaldırır. Geri alınamaz.</string>
+    <string name="screens_goals_detail_delete_confirm">Sil</string>
+    <string name="screens_goals_detail_delete_cancel">İptal</string>
+    <string name="screens_goals_form_add_title">Hedef ekle</string>
+    <string name="screens_goals_form_edit_title">Hedefi düzenle</string>
+    <string name="screens_goals_form_cancel_cd">İptal</string>
+    <string name="screens_goals_form_name_label">Hedef adı</string>
+    <string name="screens_goals_form_target_label">Hedef tutar</string>
+    <string name="screens_goals_form_date_label">Hedef tarih (isteğe bağlı)</string>
+    <string name="screens_goals_form_save">Kaydet</string>
+    <string name="screens_goals_contribution_title">Katkı ekle</string>
+    <string name="screens_goals_contribution_cancel_cd">İptal</string>
+    <string name="screens_goals_contribution_amount_label">Tutar</string>
+    <string name="screens_goals_contribution_account_label">Hesaptan (isteğe bağlı)</string>
+    <string name="screens_goals_contribution_account_none">Yok</string>
+    <string name="screens_goals_contribution_save">Ekle</string>
+</resources>

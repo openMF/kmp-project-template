@@ -14,6 +14,7 @@
     <string name="feature_settings_title">設定</string>
     <string name="feature_settings_loading">載入中…</string>
     <string name="feature_settings_privacy_policy">隱私權政策</string>
+    <string name="feature_settings_privacy_system_settings">開啟系統設定</string>
     <string name="feature_settings_licenses">授權</string>
     <string name="feature_settings_brand_guidelines">品牌準則</string>
     <string name="feature_settings_feedback">意見回饋</string>
@@ -75,4 +76,32 @@
     <!-- App lock (KMPPT-106) -->
     <string name="feature_settings_app_lock_row">應用程式鎖定</string>
     <string name="feature_settings_app_lock_row_description">密碼和生物辨識解鎖</string>
+    <string name="feature_settings_privacy_integrity_title">裝置安全提示</string>
+    <string name="feature_settings_privacy_device_compromised">此裝置似乎已 root 或越獄。此應用程式之外的軟體可能讀取它在此儲存的內容。</string>
+    <string name="feature_settings_privacy_debugger_attached">此應用程式已連接偵錯工具。您輸入的任何內容都可能對其可見。</string>
+    <string name="feature_settings_devtools_title">開發者工具</string>
+    <string name="feature_settings_devtools_db_section">本機資料庫</string>
+    <string name="feature_settings_devtools_db_integrity">完整性</string>
+    <string name="feature_settings_devtools_db_integrity_ok">正常</string>
+    <string name="feature_settings_devtools_db_integrity_bad">發現問題</string>
+    <string name="feature_settings_devtools_db_size">磁碟占用</string>
+    <string name="feature_settings_devtools_db_size_kb">%1$d KB</string>
+    <string name="feature_settings_devtools_db_schema">結構描述版本</string>
+    <string name="feature_settings_devtools_db_inspect">檢查</string>
+    <string name="feature_settings_devtools_db_optimize">最佳化</string>
+    <string name="feature_settings_devtools_sandbox_section">Fineract 沙箱</string>
+    <string name="feature_settings_devtools_sandbox_intro">登入公用沙箱。傳回的金鑰將成為之後每次呼叫的 Authorization 標頭。</string>
+    <string name="feature_settings_devtools_sandbox_username">使用者名稱</string>
+    <string name="feature_settings_devtools_sandbox_password">密碼</string>
+    <string name="feature_settings_devtools_sandbox_sign_in">登入</string>
+    <string name="feature_settings_devtools_sandbox_sign_out">登出</string>
+    <string name="feature_settings_devtools_sandbox_signed_in">已登入為 %1$s · %2$d 個辦事處</string>
+    <string name="feature_settings_devtools_sandbox_office">辦事處：%1$s</string>
+    <string name="feature_settings_devtools_working">處理中…</string>
+    <string name="feature_settings_devtools_server_section">伺服器</string>
+    <string name="feature_settings_devtools_server_intro">將應用程式指向其他後端。變更在下次請求時生效，無需重新建置。</string>
+    <string name="feature_settings_devtools_server_active">使用中</string>
+    <string name="feature_settings_devtools_server_use">使用</string>
+    <string name="feature_settings_devtools_server_reset">重設為預設</string>
+    <string name="feature_settings_sync_drafts_open">開啟</string>
 </resources>

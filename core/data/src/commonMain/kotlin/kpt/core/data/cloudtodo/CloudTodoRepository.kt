@@ -27,6 +27,15 @@ interface CloudTodoRepository {
      */
     fun todoStream(id: Int, scope: CoroutineScope): ScreenDataStream<CloudTodo>
 
+    /**
+     * The signed-in owner's todos — an OWNER-SCOPED read (`owner-scoped-store`): the store is keyed by
+     * the app's `CurrentOwner` behind the scenes, so this stream re-emits for the new owner when the
+     * demo account changes and never carries another owner's rows.
+     *
+     * @param scope scope the underlying Store shares — usually the ViewModel's.
+     */
+    fun myTodosStream(scope: CoroutineScope): ScreenDataStream<List<CloudTodo>>
+
     /** Flips `completed` and writes back through the MutableStore (Updater → server; Bookkeeper on failure). */
     suspend fun toggleCompleted(todo: CloudTodo)
 
@@ -37,4 +46,14 @@ interface CloudTodoRepository {
      * network-first mutations that must not show an unconfirmed local state (payments, approvals).
      */
     suspend fun completeOnline(todo: CloudTodo): kpt.core.base.store.mutation.MutationResult<CloudTodo>
+
+    /**
+     * Local-first delete through [kpt.core.base.store.mutation.delete.DeleteSync]: the row is cleared
+     * from the Store (so every read over `cloud_todos` drops it at once), then the network `DELETE` is
+     * synced. Offline or on failure the key is tombstoned and retried by the sync orchestrator on
+     * reconnect.
+     *
+     * @return true when the network DELETE landed, false when it was tombstoned for retry.
+     */
+    suspend fun delete(todo: CloudTodo): Boolean
 }

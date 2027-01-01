@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_vault_type_statement">Выписка</string>
+    <string name="screens_vault_type_receipt">Чек</string>
+    <string name="screens_vault_type_other">Другое</string>
+    <string name="screens_security_home_title">Безопасность</string>
+    <string name="screens_security_home_back_cd">Назад</string>
+    <string name="screens_security_app_lock_title">Блокировка приложения</string>
+    <string name="screens_security_app_lock_subtitle">Код-пароль и биометрическая разблокировка</string>
+    <string name="screens_security_analytics">Делиться анонимной аналитикой</string>
+    <string name="screens_security_vault_title">Хранилище документов</string>
+    <string name="screens_security_vault_subtitle">Документов: %1$d · %2$s</string>
+    <string name="screens_security_data_title">Ваши данные</string>
+    <string name="screens_security_export">Экспортировать мои данные</string>
+    <string name="screens_security_wipe">Удалить все данные</string>
+    <string name="screens_security_wipe_dialog_title">Удалить все данные?</string>
+    <string name="screens_security_wipe_dialog_message">Это навсегда удалит все документы и настройки безопасности на этом устройстве. Отменить нельзя.</string>
+    <string name="screens_security_wipe_confirm">Удалить</string>
+    <string name="screens_security_wipe_cancel">Отмена</string>
+    <string name="screens_vault_title">Хранилище документов</string>
+    <string name="screens_vault_back_cd">Назад</string>
+    <string name="screens_vault_fab">Добавить документ</string>
+    <string name="screens_vault_empty">Пока нет документов. Добавьте первый документ.</string>
+    <string name="screens_document_title_screen">Добавить документ</string>
+    <string name="screens_document_cancel_cd">Отмена</string>
+    <string name="screens_document_pick">Выбрать файл или фото</string>
+    <string name="screens_document_picked">Выбрано · %1$s</string>
+    <string name="screens_document_title_label">Название</string>
+    <string name="screens_document_type_label">Тип</string>
+    <string name="screens_document_save">Сохранить</string>
+</resources>

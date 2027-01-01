@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_household_home_title">ครัวเรือน</string>
+    <string name="screens_household_home_back_cd">ย้อนกลับ</string>
+    <string name="screens_household_home_fab">เพิ่มค่าใช้จ่ายร่วม</string>
+    <string name="screens_household_invite">เชิญสมาชิก</string>
+    <string name="screens_household_home_create">สร้างครัวเรือน</string>
+    <string name="screens_household_home_empty_title">ยังไม่มีครัวเรือน</string>
+    <string name="screens_household_home_empty_subtitle">สร้างพื้นที่ร่วมเพื่อแบ่งค่าใช้จ่ายกับผู้อื่น</string>
+    <string name="screens_household_balances_title">ใครเป็นหนี้ใคร</string>
+    <string name="screens_household_activity_title">กิจกรรมล่าสุด</string>
+    <string name="screens_household_activity_empty">ยังไม่มีค่าใช้จ่ายร่วม</string>
+    <string name="screens_household_paid_by">จ่ายโดย %1$s</string>
+    <string name="screens_household_sync_synced">ซิงค์แล้ว</string>
+    <string name="screens_household_sync_pending">รอ %1$d รายการ</string>
+    <string name="screens_household_sync_conflict">ขัดแย้ง %1$d รายการ</string>
+    <string name="screens_household_sync_off">ปิดการซิงค์</string>
+    <string name="screens_household_role_owner">เจ้าของ</string>
+    <string name="screens_household_role_member">สมาชิก</string>
+    <string name="screens_household_expense_title">เพิ่มค่าใช้จ่ายร่วม</string>
+    <string name="screens_household_expense_cancel_cd">ยกเลิก</string>
+    <string name="screens_household_expense_amount">จำนวน</string>
+    <string name="screens_household_expense_description">คำอธิบาย</string>
+    <string name="screens_household_expense_paidby">จ่ายโดย</string>
+    <string name="screens_household_expense_split">แบ่ง</string>
+    <string name="screens_household_split_equal">แบ่งเท่า ๆ กัน</string>
+    <string name="screens_household_split_others">พวกเขาเป็นหนี้ฉัน</string>
+    <string name="screens_household_expense_save">เพิ่ม</string>
+    <string name="screens_household_member_invite_title">เชิญสมาชิก</string>
+    <string name="screens_household_member_invite_back_cd">ย้อนกลับ</string>
+    <string name="screens_household_invite_code_label">รหัสเชิญ</string>
+    <string name="screens_household_invite_share">แชร์</string>
+    <string name="screens_household_invite_howto">เปิดแอป เลือกเข้าร่วมครัวเรือน และป้อนรหัสนี้</string>
+    <string name="screens_household_invite_add_member">เพิ่มสมาชิก</string>
+    <string name="screens_household_invite_new_member">สมาชิก %1$d</string>
+    <string name="screens_household_invite_share_message">เข้าร่วมครัวเรือนของฉันบน Money Toolkit — ใช้รหัส %1$s</string>
+    <string name="screens_household_members_list_title">สมาชิก</string>
+    <string name="screens_household_sync_title">ซิงค์คลาวด์</string>
+    <string name="screens_household_sync_cancel_cd">ยกเลิก</string>
+    <string name="screens_household_sync_toggle">ซิงค์คลาวด์</string>
+    <string name="screens_household_sync_status">ซิงค์ล่าสุด %1$s · รอ %2$d รายการ</string>
+    <string name="screens_household_sync_never">ยังไม่ได้ซิงค์</string>
+    <string name="screens_household_sync_now">ซิงค์เดี๋ยวนี้</string>
+    <string name="screens_household_conflicts_title">ความขัดแย้ง</string>
+    <string name="screens_household_conflict_mine">เก็บของฉัน (%1$s)</string>
+    <string name="screens_household_conflict_theirs">เก็บของเขา (%1$s)</string>
+    <string name="screens_household_sync_done">เสร็จ</string>
+</resources>

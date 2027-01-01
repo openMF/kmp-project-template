@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_subscriptions_kind_bill">Счёт</string>
+    <string name="screens_subscriptions_kind_subscription">Подписка</string>
+    <string name="screens_subscriptions_cadence_weekly">Еженедельно</string>
+    <string name="screens_subscriptions_cadence_monthly">Ежемесячно</string>
+    <string name="screens_subscriptions_cadence_yearly">Ежегодно</string>
+    <string name="screens_subscriptions_group_overdue">Просрочено</string>
+    <string name="screens_subscriptions_group_due_soon">Скоро к оплате</string>
+    <string name="screens_subscriptions_group_upcoming">Предстоящие</string>
+    <string name="screens_subscriptions_card_next_due">Следующий платёж %1$s</string>
+    <string name="screens_subscriptions_list_title">Счета и подписки</string>
+    <string name="screens_subscriptions_list_back_cd">Назад</string>
+    <string name="screens_subscriptions_list_new_fab_text">Добавить</string>
+    <string name="screens_subscriptions_list_month_label">Ежемесячная стоимость</string>
+    <string name="screens_subscriptions_list_count">%1$d элементов</string>
+    <string name="screens_subscriptions_detail_back_cd">Назад</string>
+    <string name="screens_subscriptions_detail_edit_cd">Изменить</string>
+    <string name="screens_subscriptions_detail_delete_cd">Удалить</string>
+    <string name="screens_subscriptions_detail_mark_paid">Отметить оплаченным</string>
+    <string name="screens_subscriptions_detail_payments_title">Платежи</string>
+    <string name="screens_subscriptions_detail_next_due">Следующий платёж %1$s</string>
+    <string name="screens_subscriptions_detail_category">Категория: %1$s</string>
+    <string name="screens_subscriptions_detail_delete_title">Удалить элемент?</string>
+    <string name="screens_subscriptions_detail_delete_message">Это удалит элемент и все его платежи. Отменить нельзя.</string>
+    <string name="screens_subscriptions_detail_delete_confirm">Удалить</string>
+    <string name="screens_subscriptions_detail_delete_cancel">Отмена</string>
+    <string name="screens_subscriptions_form_add_title">Добавить элемент</string>
+    <string name="screens_subscriptions_form_edit_title">Изменить элемент</string>
+    <string name="screens_subscriptions_form_cancel_cd">Отмена</string>
+    <string name="screens_subscriptions_form_name_label">Название</string>
+    <string name="screens_subscriptions_form_kind_label">Тип</string>
+    <string name="screens_subscriptions_form_amount_label">Сумма</string>
+    <string name="screens_subscriptions_form_cadence_label">Периодичность</string>
+    <string name="screens_subscriptions_form_due_label">Следующая дата платежа (ГГГГ-ММ-ДД, необязательно)</string>
+    <string name="screens_subscriptions_form_category_label">Категория (необязательно)</string>
+    <string name="screens_subscriptions_form_save">Сохранить</string>
+    <string name="screens_subscriptions_pay_title">Отметить оплаченным</string>
+    <string name="screens_subscriptions_pay_cancel_cd">Отмена</string>
+    <string name="screens_subscriptions_pay_amount_label">Сумма</string>
+    <string name="screens_subscriptions_pay_account_label">Со счёта (необязательно)</string>
+    <string name="screens_subscriptions_pay_account_none">Нет</string>
+    <string name="screens_subscriptions_pay_save">Отметить оплаченным</string>
+</resources>

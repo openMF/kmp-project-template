@@ -38,8 +38,11 @@
     <string name="screens_loans_addedit_draft_resume_resume">Продолжить редактирование</string>
     <string name="screens_loans_addedit_draft_resume_discard">Удалить черновик</string>
     <string name="screens_loans_addedit_draft_resume_start_fresh">Начать заново</string>
+    <string name="screens_loans_addedit_save_exit">Сохранить и выйти</string>
+    <string name="screens_loans_addedit_draft_untitled">Новый кредит</string>
     <string name="screens_loans_detail_title">Сведения о кредите</string>
     <string name="screens_loans_detail_back_cd">Назад</string>
+    <string name="screens_loans_detail_share_cd">Поделиться этим кредитом</string>
     <string name="screens_loans_detail_delete_dialog_title">Удалить кредит?</string>
     <string name="screens_loans_detail_delete_dialog_message">Этот кредит и история его отслеживания будут удалены.</string>
     <string name="screens_loans_detail_delete_confirm">Удалить</string>
@@ -60,6 +63,7 @@
     <string name="screens_loans_detail_schedule_button">График</string>
     <string name="screens_loans_detail_delete_button">Удалить</string>
     <string name="screens_loans_list_title">Личные кредиты</string>
+    <string name="screens_loans_list_select_prompt">Выберите кредит, чтобы увидеть детали</string>
     <string name="screens_loans_list_back_cd">Назад</string>
     <string name="screens_loans_list_new_fab_text">Новый кредит</string>
     <string name="screens_loans_list_delete_dialog_title">Удалить кредит?</string>

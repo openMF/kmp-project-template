@@ -13,4 +13,8 @@
     <string name="screens_watchlist_back_cd">Indietro</string>
     <string name="screens_watchlist_remove_cd">Rimuovi dalla watchlist</string>
     <string name="screens_watchlist_empty">La tua watchlist è vuota</string>
+    <string name="screens_watchlist_remove_failed">Impossibile rimuovere %1$s</string>
+    <string name="screens_watchlist_remove_retry">Riprova</string>
+    <string name="screens_watchlist_remove_dismiss">Ignora</string>
+    <string name="screens_watchlist_removing_cd">Rimozione di %1$s</string>
 </resources>

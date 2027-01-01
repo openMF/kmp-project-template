@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_debts_kind_loan">Pinjaman</string>
+    <string name="screens_debts_kind_credit_card">Kartu kredit</string>
+    <string name="screens_debts_list_title">Utang</string>
+    <string name="screens_debts_list_back_cd">Kembali</string>
+    <string name="screens_debts_list_new_fab_text">Tambah utang</string>
+    <string name="screens_debts_list_total_owed_label">Total utang</string>
+    <string name="screens_debts_list_strategy_avalanche">Longsoran</string>
+    <string name="screens_debts_list_strategy_snowball">Bola salju</string>
+    <string name="screens_debts_list_percent_paid">%1$d% lunas</string>
+    <string name="screens_debts_detail_back_cd">Kembali</string>
+    <string name="screens_debts_detail_edit_cd">Edit utang</string>
+    <string name="screens_debts_detail_delete_cd">Hapus utang</string>
+    <string name="screens_debts_detail_payments_title">Pembayaran</string>
+    <string name="screens_debts_detail_add_payment">Catat pembayaran</string>
+    <string name="screens_debts_detail_balance_remaining">sisa saldo</string>
+    <string name="screens_debts_detail_percent_paid">%1$d% lunas</string>
+    <string name="screens_debts_detail_projected">Perkiraan pelunasan %1$s</string>
+    <string name="screens_debts_detail_delete_title">Hapus utang?</string>
+    <string name="screens_debts_detail_delete_message">Ini menghapus utang dan semua pembayarannya. Tindakan ini tidak dapat dibatalkan.</string>
+    <string name="screens_debts_detail_delete_confirm">Hapus</string>
+    <string name="screens_debts_detail_delete_cancel">Batal</string>
+    <string name="screens_debts_form_add_title">Tambah utang</string>
+    <string name="screens_debts_form_edit_title">Edit utang</string>
+    <string name="screens_debts_form_cancel_cd">Batal</string>
+    <string name="screens_debts_form_name_label">Nama utang</string>
+    <string name="screens_debts_form_kind_label">Jenis</string>
+    <string name="screens_debts_form_balance_label">Saldo saat ini</string>
+    <string name="screens_debts_form_apr_label">Bunga tahunan %</string>
+    <string name="screens_debts_form_min_label">Pembayaran minimum</string>
+    <string name="screens_debts_form_due_day_label">Hari jatuh tempo (opsional)</string>
+    <string name="screens_debts_form_save">Simpan</string>
+    <string name="screens_debts_payment_title">Catat pembayaran</string>
+    <string name="screens_debts_payment_cancel_cd">Batal</string>
+    <string name="screens_debts_payment_amount_label">Jumlah</string>
+    <string name="screens_debts_payment_account_label">Dari akun (opsional)</string>
+    <string name="screens_debts_payment_account_none">Tidak ada</string>
+    <string name="screens_debts_payment_save">Tambah</string>
+</resources>

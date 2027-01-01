@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_insights_period_this_month">Este mês</string>
+    <string name="screens_insights_period_3m">3M</string>
+    <string name="screens_insights_period_6m">6M</string>
+    <string name="screens_insights_period_year">Ano</string>
+    <string name="screens_insights_overview_title">Insights</string>
+    <string name="screens_insights_overview_back_cd">Voltar</string>
+    <string name="screens_insights_hero_income">Receita</string>
+    <string name="screens_insights_hero_expense">Despesa</string>
+    <string name="screens_insights_hero_net">Líquido</string>
+    <string name="screens_insights_spending_trend_title">Tendência de gastos</string>
+    <string name="screens_insights_categories_title">Principais categorias</string>
+    <string name="screens_insights_categories_subtitle">Ver o detalhamento completo</string>
+    <string name="screens_insights_networth_title">Patrimônio líquido</string>
+    <string name="screens_insights_networth_subtitle">Ver o fluxo de caixa ao longo do tempo</string>
+    <string name="screens_insights_export">Exportar relatório</string>
+    <string name="screens_insights_overview_empty">Ainda sem atividade — adicione transações para ver insights.</string>
+    <string name="screens_insights_category_title">Gastos por categoria</string>
+    <string name="screens_insights_category_back_cd">Voltar</string>
+    <string name="screens_insights_category_total_label">Total gasto</string>
+    <string name="screens_insights_category_empty">Sem gastos neste período.</string>
+    <string name="screens_insights_cashflow_title">Fluxo de caixa</string>
+    <string name="screens_insights_cashflow_back_cd">Voltar</string>
+    <string name="screens_insights_cashflow_income">Receita</string>
+    <string name="screens_insights_cashflow_expense">Despesa</string>
+    <string name="screens_insights_cashflow_net">Líquido</string>
+    <string name="screens_insights_cashflow_empty">Sem dados de fluxo de caixa para este período.</string>
+    <string name="screens_insights_report_title">Exportar relatório</string>
+    <string name="screens_insights_report_cancel_cd">Cancelar</string>
+    <string name="screens_insights_report_period_label">Período</string>
+    <string name="screens_insights_report_sections_label">Incluir seções</string>
+    <string name="screens_insights_report_section_summary">Resumo</string>
+    <string name="screens_insights_report_section_categories">Principais categorias</string>
+    <string name="screens_insights_report_section_cashflow">Fluxo de caixa</string>
+    <string name="screens_insights_report_section_networth">Patrimônio líquido</string>
+    <string name="screens_insights_report_preview_title">Prévia</string>
+    <string name="screens_insights_report_export">Exportar e compartilhar</string>
+    <string name="screens_insights_report_empty">Ainda não há dados para exportar.</string>
+</resources>

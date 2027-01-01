@@ -65,6 +65,23 @@ Writes add `core/domain` (pure calc on inputs) and, for offline/remote writes, a
 | **MEMORY_ONLY** | `StoreFactory.createMemoryStore(fetcher)` | DTO → [core/network](core/network/CONSUMPTION.md) (`Fetcher`) → [core/store](core/store/CONSUMPTION.md) `createMemoryStore` (in-memory, no SoT) → [core/data](core/data/CONSUMPTION.md) `asScreenStream` → ViewModel → `ScreenContent` ([core/ui](core/ui/CONSUMPTION.md)) |
 | **LOAD_ONCE** | `StoreFactory.createStore(...)` + `asLoadOnceStream` | [core/model](core/model/CONSUMPTION.md) / DTO → [core/network](core/network/CONSUMPTION.md) or [core/domain](core/domain/CONSUMPTION.md) → [core/store](core/store/CONSUMPTION.md) `createStore` → [core/data](core/data/CONSUMPTION.md) `store.asLoadOnceStream(...)` (fetch once, no live refresh) → ViewModel → `ScreenContent` ([core/ui](core/ui/CONSUMPTION.md)) |
 
+## Cross-cutting recipes (beyond the read path)
+
+Patterns that span the module chain, each with the framework symbol that owns it and the shipped demo
+that proves it. Compose these onto the read path above — do not re-implement them
+(`feature-layer-boundary.sh` fails a feature that does).
+
+| Recipe | API (module · symbol) | Shipped demo |
+|---|---|---|
+| **Submit a mutation** (optimistic write, retry) | [core-base/store](core-base/store/CONSUMPTION.md) · `SubmitHandler` + `MutationScreenContent` | `feature/loans` detail (`LoanDetailViewModel`) |
+| **Offline-resilient form** (part-filled draft survives process death, resumes anywhere) | [core-base/store](core-base/store/CONSUMPTION.md) · `DraftSubmitHandler` | `feature/loans` edit (`EditLoanViewModel`) · `feature/calculators` wizard (`LoanCalcWizardViewModel`) |
+| **Batch submit** (one action drains many pending drafts) | [core-base/store](core-base/store/CONSUMPTION.md) · `BatchSubmitHandler` | `feature/bills` list (`BillRemindersListViewModel`) |
+| **Sync conflicts** (server-vs-local, a resolve inbox) | [core-base/store](core-base/store/CONSUMPTION.md) · `ConflictInbox` | `feature/settings` Sync & drafts (`ConflictInboxViewModel`) |
+| **Owner-scoped cache** (partition cached rows by signed-in owner; logout / profile-switch purges only that owner) | [core-base/store](core-base/store/CONSUMPTION.md) · `OwnerScopedStore` | `core/data` owner providers (`DemoCurrentOwnerProviders`) |
+| **Realtime push into a store** (WebSocket / SSE / FCM-data merge) | [core-base/store](core-base/store/CONSUMPTION.md) · `PushStoreAdapter` | pending — `push-store` is `api-only` (KMPPT-136, no live source yet); the API is ready for a fork |
+| **Adaptive list-detail panes** (one pane < 840dp, two from 840dp) | [core-base/designsystem](core-base/designsystem/CONSUMPTION.md) · `AdaptiveListDetailPaneScaffold` | `feature/loans` (`PersonalLoansListScreen`) |
+| **On-device security / app lock** (passcode lockout ladder, biometric unlock, secure wipe, tamper notice) | [core-base/security](core-base/security/CONSUMPTION.md) · `SecureVault` + `FailedAttemptTracker` + `SecureAuthManager` + `SecureWiper` | `feature/applock` (`AppLockController` in `core/data`) · Settings → Privacy device-security notice (`DeviceIntegrity`) |
+
 ## Pure-compute features (no store)
 
 A calculator/tool feature with no persisted or remote data skips the store chain entirely:

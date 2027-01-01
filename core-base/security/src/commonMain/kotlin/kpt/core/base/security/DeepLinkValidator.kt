@@ -54,7 +54,7 @@ class DeepLinkValidator(
      */
     fun isValid(uri: String): Boolean {
         val reason = rejection(uri) ?: return true
-        Logger.w("DeepLinkValidator") { "Rejected deep link: $reason" }
+        Logger.w(tag = "DeepLinkValidator") { "Rejected deep link: $reason" }
         return false
     }
 

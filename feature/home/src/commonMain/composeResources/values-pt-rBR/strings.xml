@@ -58,4 +58,27 @@
     <string name="screens_home_tool_crypto_subtitle">Preços de cripto ao vivo e lista de acompanhamento</string>
     <string name="screens_home_money_zero">$0.00</string>
     <string name="screens_home_rates_fred_key_missing">Chave de API do FRED não configurada</string>
+    <string name="screens_home_net_worth_label">Patrimônio líquido</string>
+    <string name="screens_home_net_worth_empty">Adicione contas para ver seu patrimônio líquido.</string>
+    <string name="screens_home_net_worth_delta_up">+$%1$s desde a última atualização</string>
+    <string name="screens_home_net_worth_delta_down">−$%1$s desde a última atualização</string>
+    <string name="screens_home_net_worth_assets_label">Ativos</string>
+    <string name="screens_home_net_worth_liabilities_label">Passivos</string>
+    <string name="screens_home_net_worth_accounts_label">Contas</string>
+    <string name="screens_home_tool_transactions_title">Transações</string>
+    <string name="screens_home_tool_transactions_subtitle">Registre receitas e despesas, acompanhe orçamentos</string>
+    <string name="screens_home_tool_goals_title">Metas de poupança</string>
+    <string name="screens_home_tool_goals_subtitle">Poupe rumo a objetivos, acompanhe o progresso</string>
+    <string name="screens_home_tool_debts_title">Dívidas e quitação</string>
+    <string name="screens_home_tool_debts_subtitle">Acompanhe saldos, planeje avalanche ou bola de neve</string>
+    <string name="screens_home_tool_subscriptions_title">Contas e assinaturas</string>
+    <string name="screens_home_tool_subscriptions_subtitle">Custos recorrentes, vencimentos, total mensal</string>
+    <string name="screens_home_tool_investments_title">Investimentos</string>
+    <string name="screens_home_tool_investments_subtitle">Posições, ganho/perda, preços ao vivo, lista de observação</string>
+    <string name="screens_home_tool_insights_title">Insights e relatórios</string>
+    <string name="screens_home_tool_insights_subtitle">Tendências de gastos, categorias, fluxo de caixa, exportar</string>
+    <string name="screens_home_tool_household_title">Casa</string>
+    <string name="screens_home_tool_household_subtitle">Despesas compartilhadas, membros, sincronização na nuvem</string>
+    <string name="screens_home_tool_security_title">Segurança e documentos</string>
+    <string name="screens_home_tool_security_subtitle">Bloqueio do app, privacidade, cofre de documentos criptografado</string>
 </resources>

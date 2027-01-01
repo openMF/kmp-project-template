@@ -28,6 +28,7 @@ import kpt.core.model.economic.FredApiKeyMissingException
 import kpt.core.model.economic.InterestRateSeries
 import kpt.core.store.economic.impl.InterestRateSeriesKey
 import kpt.feature.home.demo.HomeDashboard
+import kpt.feature.home.demo.ToolsNav
 import kpt.feature.home.ui.TestTags
 import kotlin.test.Test
 
@@ -48,6 +49,14 @@ class HomeDashboardUiTest {
     }
 
     @Test
+    fun netWorthCardIsDisplayed() = runComposeUiTest {
+        // The F1 net-worth headline hero renders on the dashboard regardless of the rate streams'
+        // state — its own accounts slot drives it. Proves the card is wired in + tap-targetable.
+        setDashboard(LoadingEconomicRatesRepository)
+        onNodeWithTag(TestTags.Home.NET_WORTH_CARD).assertIsDisplayed()
+    }
+
+    @Test
     fun missingFredKeyShowsSetupNoticeOnRatesCard() = runComposeUiTest {
         setDashboard(FredKeyMissingEconomicRatesRepository)
         onNodeWithTag(TestTags.Home.RATES_FRED_KEY_MISSING).assertExists()
@@ -59,22 +68,35 @@ class HomeDashboardUiTest {
             billReminderRepository = EmptyBillReminderRepository,
             economicRatesRepository = rates,
             currencyRepository = FakeDashboardCurrencyRepository(),
+            accountRepository = FakeAccountRepository(),
         )
         setContent {
             KptTheme {
                 HomeDashboard(
+                    onNavigateToAccounts = {},
                     onNavigateToLoans = {},
                     onNavigateToBills = {},
                     onNavigateToRates = {},
                     onNavigateToExchangeRates = {},
-                    onNavigateToRateHistory = {},
-                    onNavigateToMacro = {},
-                    onNavigateToEmi = {},
-                    onNavigateToAffordability = {},
-                    onNavigateToAmortization = {},
-                    onNavigateToLoanComparison = {},
-                    onNavigateToLoanCalcWizard = {},
-                    onNavigateToCrypto = {},
+                    toolsNav = ToolsNav(
+                        onNavigateToTransactions = {},
+                        onNavigateToGoals = {},
+                        onNavigateToDebts = {},
+                        onNavigateToSubscriptions = {},
+                        onNavigateToInvestments = {},
+                        onNavigateToInsights = {},
+                        onNavigateToHousehold = {},
+                        onNavigateToSecurityCenter = {},
+                        onNavigateToEmi = {},
+                        onNavigateToAffordability = {},
+                        onNavigateToAmortization = {},
+                        onNavigateToLoanComparison = {},
+                        onNavigateToLoanCalcWizard = {},
+                        onNavigateToExchangeRates = {},
+                        onNavigateToRateHistory = {},
+                        onNavigateToMacro = {},
+                        onNavigateToCrypto = {},
+                    ),
                     viewModel = viewModel,
                 )
             }

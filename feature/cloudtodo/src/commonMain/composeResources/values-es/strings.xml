@@ -36,4 +36,11 @@
     <string name="screens_cloudtodo_conflicts_empty_text">No hay conflictos sin resolver.</string>
     <string name="screens_cloudtodo_conflict_accept_server_text">Conservar versión del servidor</string>
     <string name="screens_cloudtodo_conflict_retry_local_text">Reintentar mi versión</string>
+    <string name="screens_cloudtodo_delete_text">Eliminar (local primero)</string>
+    <string name="screens_cloudtodo_outcome_deleted_synced_title">Eliminado · sincronizado</string>
+    <string name="screens_cloudtodo_outcome_deleted_synced_body">Desapareció de toda lectura local al instante; el servidor confirmó la eliminación. jsonplaceholder nunca persiste, así que recargar devuelve la fila de demostración.</string>
+    <string name="screens_cloudtodo_outcome_deleted_queued_title">Eliminado · en cola</string>
+    <string name="screens_cloudtodo_outcome_deleted_queued_body">Desapareció de toda lectura local al instante; la eliminación en red queda marcada y se reintenta cuando vuelve la conectividad.</string>
+    <string name="screens_cloudtodo_outcome_reload_text">Recargar del servidor</string>
+    <string name="screens_cloudtodo_my_todos_title">Mis tareas (por propietario)</string>
 </resources>

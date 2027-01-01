@@ -11,4 +11,7 @@
 <resources>
     <string name="screens_profile_local_title">本機個人資料</string>
     <string name="screens_profile_local_message">%1$s 完全在裝置上執行，無需帳戶。</string>
+    <string name="screens_profile_demo_account_title">示範帳戶</string>
+    <string name="screens_profile_demo_account_hint">依擁有者劃分的儲存只讀取此帳戶。雲端同步示範會列出它的項目。</string>
+    <string name="screens_profile_demo_account_chip">帳戶 %1$d</string>
 </resources>

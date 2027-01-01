@@ -14,6 +14,7 @@
     <string name="feature_settings_title">الإعدادات</string>
     <string name="feature_settings_loading">جارٍ التحميل…</string>
     <string name="feature_settings_privacy_policy">سياسة الخصوصية</string>
+    <string name="feature_settings_privacy_system_settings">فتح إعدادات النظام</string>
     <string name="feature_settings_licenses">التراخيص</string>
     <string name="feature_settings_brand_guidelines">إرشادات العلامة التجارية</string>
     <string name="feature_settings_feedback">ملاحظات</string>
@@ -75,4 +76,32 @@
     <!-- App lock (KMPPT-106) -->
     <string name="feature_settings_app_lock_row">قفل التطبيق</string>
     <string name="feature_settings_app_lock_row_description">رمز المرور وفتح القفل بالقياسات الحيوية</string>
+    <string name="feature_settings_privacy_integrity_title">تنبيه أمان الجهاز</string>
+    <string name="feature_settings_privacy_device_compromised">يبدو أن هذا الجهاز يعمل بصلاحيات الروت أو الجيلبريك. قد تتمكن برامج خارج هذا التطبيق من قراءة ما يخزّنه هنا.</string>
+    <string name="feature_settings_privacy_debugger_attached">هناك مصحّح أخطاء متصل بهذا التطبيق. قد يكون كل ما تدخله مرئيًا له.</string>
+    <string name="feature_settings_devtools_title">أدوات المطوّر</string>
+    <string name="feature_settings_devtools_db_section">قاعدة البيانات المحلية</string>
+    <string name="feature_settings_devtools_db_integrity">السلامة</string>
+    <string name="feature_settings_devtools_db_integrity_ok">سليمة</string>
+    <string name="feature_settings_devtools_db_integrity_bad">تم العثور على مشكلات</string>
+    <string name="feature_settings_devtools_db_size">الحجم على القرص</string>
+    <string name="feature_settings_devtools_db_size_kb">%1$d كيلوبايت</string>
+    <string name="feature_settings_devtools_db_schema">إصدار المخطط</string>
+    <string name="feature_settings_devtools_db_inspect">فحص</string>
+    <string name="feature_settings_devtools_db_optimize">تحسين</string>
+    <string name="feature_settings_devtools_sandbox_section">بيئة اختبار Fineract</string>
+    <string name="feature_settings_devtools_sandbox_intro">سجّل الدخول إلى بيئة الاختبار العامة. يصبح المفتاح المُعاد ترويسة Authorization في كل استدعاء لاحق.</string>
+    <string name="feature_settings_devtools_sandbox_username">اسم المستخدم</string>
+    <string name="feature_settings_devtools_sandbox_password">كلمة المرور</string>
+    <string name="feature_settings_devtools_sandbox_sign_in">تسجيل الدخول</string>
+    <string name="feature_settings_devtools_sandbox_sign_out">تسجيل الخروج</string>
+    <string name="feature_settings_devtools_sandbox_signed_in">مسجّل الدخول باسم %1$s · %2$d مكاتب</string>
+    <string name="feature_settings_devtools_sandbox_office">المكتب: %1$s</string>
+    <string name="feature_settings_devtools_working">جارٍ العمل…</string>
+    <string name="feature_settings_devtools_server_section">الخادم</string>
+    <string name="feature_settings_devtools_server_intro">وجّه التطبيق إلى خادم خلفي آخر. يسري التغيير في الطلب التالي، دون إعادة بناء.</string>
+    <string name="feature_settings_devtools_server_active">نشط</string>
+    <string name="feature_settings_devtools_server_use">استخدام</string>
+    <string name="feature_settings_devtools_server_reset">إعادة التعيين إلى الافتراضي</string>
+    <string name="feature_settings_sync_drafts_open">فتح</string>
 </resources>

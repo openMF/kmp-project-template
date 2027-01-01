@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <!-- ============================================================
+         Money Toolkit F9 — feature/security i18n surface (English base).
+         RULE-IMPL-NO-HARDCODED-STRING-001. All 20 locales batched at F10.
+         ============================================================ -->
+
+    <!-- ===== Document types (shared) ===== -->
+    <string name="screens_vault_type_statement">Statement</string>
+    <string name="screens_vault_type_receipt">Receipt</string>
+    <string name="screens_vault_type_other">Other</string>
+
+    <!-- ===== SecurityHomeScreen ===== -->
+    <string name="screens_security_home_title">Security</string>
+    <string name="screens_security_home_back_cd">Back</string>
+    <string name="screens_security_app_lock_title">App lock</string>
+    <string name="screens_security_app_lock_subtitle">Passcode &amp; biometric unlock</string>
+    <string name="screens_security_analytics">Share anonymous analytics</string>
+    <string name="screens_security_vault_title">Document vault</string>
+    <string name="screens_security_vault_subtitle">%1$d documents · %2$s</string>
+    <string name="screens_security_data_title">Your data</string>
+    <string name="screens_security_export">Export my data</string>
+    <string name="screens_security_wipe">Wipe all data</string>
+    <string name="screens_security_wipe_dialog_title">Wipe all data?</string>
+    <string name="screens_security_wipe_dialog_message">This permanently deletes every document and security setting on this device. It cannot be undone.</string>
+    <string name="screens_security_wipe_confirm">Wipe</string>
+    <string name="screens_security_wipe_cancel">Cancel</string>
+
+    <!-- ===== DocumentVaultScreen ===== -->
+    <string name="screens_vault_title">Document vault</string>
+    <string name="screens_vault_back_cd">Back</string>
+    <string name="screens_vault_fab">Add document</string>
+    <string name="screens_vault_empty">No documents yet. Add your first document.</string>
+
+    <!-- ===== AddDocumentScreen ===== -->
+    <string name="screens_document_title_screen">Add document</string>
+    <string name="screens_document_cancel_cd">Cancel</string>
+    <string name="screens_document_pick">Choose file or photo</string>
+    <string name="screens_document_picked">Selected · %1$s</string>
+    <string name="screens_document_title_label">Title</string>
+    <string name="screens_document_type_label">Type</string>
+    <string name="screens_document_save">Save</string>
+</resources>

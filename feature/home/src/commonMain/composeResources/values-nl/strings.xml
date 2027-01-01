@@ -58,4 +58,27 @@
     <string name="screens_home_tool_crypto_subtitle">Live cryptoprijzen en volglijst</string>
     <string name="screens_home_money_zero">$0.00</string>
     <string name="screens_home_rates_fred_key_missing">FRED API-sleutel niet geconfigureerd</string>
+    <string name="screens_home_net_worth_label">Nettowaarde</string>
+    <string name="screens_home_net_worth_empty">Voeg rekeningen toe om je nettowaarde te zien.</string>
+    <string name="screens_home_net_worth_delta_up">+$%1$s sinds de laatste update</string>
+    <string name="screens_home_net_worth_delta_down">−$%1$s sinds de laatste update</string>
+    <string name="screens_home_net_worth_assets_label">Activa</string>
+    <string name="screens_home_net_worth_liabilities_label">Passiva</string>
+    <string name="screens_home_net_worth_accounts_label">Rekeningen</string>
+    <string name="screens_home_tool_transactions_title">Transacties</string>
+    <string name="screens_home_tool_transactions_subtitle">Leg inkomsten en uitgaven vast, volg budgetten</string>
+    <string name="screens_home_tool_goals_title">Spaardoelen</string>
+    <string name="screens_home_tool_goals_subtitle">Spaar naar doelen, volg de voortgang</string>
+    <string name="screens_home_tool_debts_title">Schulden &amp; aflossing</string>
+    <string name="screens_home_tool_debts_subtitle">Volg saldi, plan lawine of sneeuwbal</string>
+    <string name="screens_home_tool_subscriptions_title">Rekeningen &amp; abonnementen</string>
+    <string name="screens_home_tool_subscriptions_subtitle">Terugkerende kosten, vervaldata, maandtotaal</string>
+    <string name="screens_home_tool_investments_title">Beleggingen</string>
+    <string name="screens_home_tool_investments_subtitle">Posities, winst/verlies, live koersen, volglijst</string>
+    <string name="screens_home_tool_insights_title">Inzichten &amp; rapporten</string>
+    <string name="screens_home_tool_insights_subtitle">Uitgaventrends, categorieën, kasstroom, export</string>
+    <string name="screens_home_tool_household_title">Huishouden</string>
+    <string name="screens_home_tool_household_subtitle">Gedeelde uitgaven, leden, cloudsynchronisatie</string>
+    <string name="screens_home_tool_security_title">Beveiliging &amp; documenten</string>
+    <string name="screens_home_tool_security_subtitle">App-vergrendeling, privacy, versleutelde documentkluis</string>
 </resources>

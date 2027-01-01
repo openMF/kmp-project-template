@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_household_home_title">가구</string>
+    <string name="screens_household_home_back_cd">뒤로</string>
+    <string name="screens_household_home_fab">공유 지출 추가</string>
+    <string name="screens_household_invite">멤버 초대</string>
+    <string name="screens_household_home_create">가구 만들기</string>
+    <string name="screens_household_home_empty_title">아직 가구가 없습니다</string>
+    <string name="screens_household_home_empty_subtitle">공유 공간을 만들어 다른 사람과 지출을 나누세요.</string>
+    <string name="screens_household_balances_title">누가 누구에게 빚졌나</string>
+    <string name="screens_household_activity_title">최근 활동</string>
+    <string name="screens_household_activity_empty">아직 공유 지출이 없습니다.</string>
+    <string name="screens_household_paid_by">%1$s 결제</string>
+    <string name="screens_household_sync_synced">동기화됨</string>
+    <string name="screens_household_sync_pending">%1$d개 대기 중</string>
+    <string name="screens_household_sync_conflict">충돌 %1$d개</string>
+    <string name="screens_household_sync_off">동기화 꺼짐</string>
+    <string name="screens_household_role_owner">소유자</string>
+    <string name="screens_household_role_member">멤버</string>
+    <string name="screens_household_expense_title">공유 지출 추가</string>
+    <string name="screens_household_expense_cancel_cd">취소</string>
+    <string name="screens_household_expense_amount">금액</string>
+    <string name="screens_household_expense_description">설명</string>
+    <string name="screens_household_expense_paidby">결제자</string>
+    <string name="screens_household_expense_split">나누기</string>
+    <string name="screens_household_split_equal">균등 분할</string>
+    <string name="screens_household_split_others">상대가 나에게 빚짐</string>
+    <string name="screens_household_expense_save">추가</string>
+    <string name="screens_household_member_invite_title">멤버 초대</string>
+    <string name="screens_household_member_invite_back_cd">뒤로</string>
+    <string name="screens_household_invite_code_label">초대 코드</string>
+    <string name="screens_household_invite_share">공유</string>
+    <string name="screens_household_invite_howto">앱을 열고 가구 참여를 선택한 뒤 이 코드를 입력하세요.</string>
+    <string name="screens_household_invite_add_member">멤버 추가</string>
+    <string name="screens_household_invite_new_member">멤버 %1$d</string>
+    <string name="screens_household_invite_share_message">Money Toolkit에서 내 가구에 참여하세요 — 코드 %1$s</string>
+    <string name="screens_household_members_list_title">멤버</string>
+    <string name="screens_household_sync_title">클라우드 동기화</string>
+    <string name="screens_household_sync_cancel_cd">취소</string>
+    <string name="screens_household_sync_toggle">클라우드 동기화</string>
+    <string name="screens_household_sync_status">마지막 동기화 %1$s · %2$d개 대기 중</string>
+    <string name="screens_household_sync_never">아직 동기화되지 않음</string>
+    <string name="screens_household_sync_now">지금 동기화</string>
+    <string name="screens_household_conflicts_title">충돌</string>
+    <string name="screens_household_conflict_mine">내 것 유지 (%1$s)</string>
+    <string name="screens_household_conflict_theirs">상대 것 유지 (%1$s)</string>
+    <string name="screens_household_sync_done">완료</string>
+</resources>

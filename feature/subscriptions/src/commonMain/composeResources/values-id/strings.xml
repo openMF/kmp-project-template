@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_subscriptions_kind_bill">Tagihan</string>
+    <string name="screens_subscriptions_kind_subscription">Langganan</string>
+    <string name="screens_subscriptions_cadence_weekly">Mingguan</string>
+    <string name="screens_subscriptions_cadence_monthly">Bulanan</string>
+    <string name="screens_subscriptions_cadence_yearly">Tahunan</string>
+    <string name="screens_subscriptions_group_overdue">Terlambat</string>
+    <string name="screens_subscriptions_group_due_soon">Segera jatuh tempo</string>
+    <string name="screens_subscriptions_group_upcoming">Mendatang</string>
+    <string name="screens_subscriptions_card_next_due">Jatuh tempo berikutnya %1$s</string>
+    <string name="screens_subscriptions_list_title">Tagihan &amp; langganan</string>
+    <string name="screens_subscriptions_list_back_cd">Kembali</string>
+    <string name="screens_subscriptions_list_new_fab_text">Tambah</string>
+    <string name="screens_subscriptions_list_month_label">Biaya bulanan</string>
+    <string name="screens_subscriptions_list_count">%1$d item</string>
+    <string name="screens_subscriptions_detail_back_cd">Kembali</string>
+    <string name="screens_subscriptions_detail_edit_cd">Edit</string>
+    <string name="screens_subscriptions_detail_delete_cd">Hapus</string>
+    <string name="screens_subscriptions_detail_mark_paid">Tandai lunas</string>
+    <string name="screens_subscriptions_detail_payments_title">Pembayaran</string>
+    <string name="screens_subscriptions_detail_next_due">Jatuh tempo berikutnya %1$s</string>
+    <string name="screens_subscriptions_detail_category">Kategori: %1$s</string>
+    <string name="screens_subscriptions_detail_delete_title">Hapus item?</string>
+    <string name="screens_subscriptions_detail_delete_message">Ini menghapus item dan semua pembayarannya. Tindakan ini tidak dapat dibatalkan.</string>
+    <string name="screens_subscriptions_detail_delete_confirm">Hapus</string>
+    <string name="screens_subscriptions_detail_delete_cancel">Batal</string>
+    <string name="screens_subscriptions_form_add_title">Tambah item</string>
+    <string name="screens_subscriptions_form_edit_title">Edit item</string>
+    <string name="screens_subscriptions_form_cancel_cd">Batal</string>
+    <string name="screens_subscriptions_form_name_label">Nama</string>
+    <string name="screens_subscriptions_form_kind_label">Jenis</string>
+    <string name="screens_subscriptions_form_amount_label">Jumlah</string>
+    <string name="screens_subscriptions_form_cadence_label">Frekuensi</string>
+    <string name="screens_subscriptions_form_due_label">Tanggal jatuh tempo berikutnya (YYYY-MM-DD, opsional)</string>
+    <string name="screens_subscriptions_form_category_label">Kategori (opsional)</string>
+    <string name="screens_subscriptions_form_save">Simpan</string>
+    <string name="screens_subscriptions_pay_title">Tandai lunas</string>
+    <string name="screens_subscriptions_pay_cancel_cd">Batal</string>
+    <string name="screens_subscriptions_pay_amount_label">Jumlah</string>
+    <string name="screens_subscriptions_pay_account_label">Dari akun (opsional)</string>
+    <string name="screens_subscriptions_pay_account_none">Tidak ada</string>
+    <string name="screens_subscriptions_pay_save">Tandai lunas</string>
+</resources>

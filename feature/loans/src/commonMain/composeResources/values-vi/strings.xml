@@ -38,8 +38,11 @@
     <string name="screens_loans_addedit_draft_resume_resume">Tiếp tục chỉnh sửa</string>
     <string name="screens_loans_addedit_draft_resume_discard">Bỏ bản nháp</string>
     <string name="screens_loans_addedit_draft_resume_start_fresh">Bắt đầu lại</string>
+    <string name="screens_loans_addedit_save_exit">Lưu và thoát</string>
+    <string name="screens_loans_addedit_draft_untitled">Khoản vay mới</string>
     <string name="screens_loans_detail_title">Chi tiết khoản vay</string>
     <string name="screens_loans_detail_back_cd">Quay lại</string>
+    <string name="screens_loans_detail_share_cd">Chia sẻ khoản vay này</string>
     <string name="screens_loans_detail_delete_dialog_title">Xóa khoản vay?</string>
     <string name="screens_loans_detail_delete_dialog_message">Khoản vay này và lịch sử theo dõi sẽ bị xóa.</string>
     <string name="screens_loans_detail_delete_confirm">Xóa</string>
@@ -60,6 +63,7 @@
     <string name="screens_loans_detail_schedule_button">Lịch trả</string>
     <string name="screens_loans_detail_delete_button">Xóa</string>
     <string name="screens_loans_list_title">Khoản vay cá nhân</string>
+    <string name="screens_loans_list_select_prompt">Chọn một khoản vay để xem chi tiết</string>
     <string name="screens_loans_list_back_cd">Quay lại</string>
     <string name="screens_loans_list_new_fab_text">Khoản vay mới</string>
     <string name="screens_loans_list_delete_dialog_title">Xóa khoản vay?</string>

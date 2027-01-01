@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_subscriptions_kind_bill">帳單</string>
+    <string name="screens_subscriptions_kind_subscription">訂閱</string>
+    <string name="screens_subscriptions_cadence_weekly">每週</string>
+    <string name="screens_subscriptions_cadence_monthly">每月</string>
+    <string name="screens_subscriptions_cadence_yearly">每年</string>
+    <string name="screens_subscriptions_group_overdue">逾期</string>
+    <string name="screens_subscriptions_group_due_soon">即將到期</string>
+    <string name="screens_subscriptions_group_upcoming">即將到來</string>
+    <string name="screens_subscriptions_card_next_due">下次到期 %1$s</string>
+    <string name="screens_subscriptions_list_title">帳單與訂閱</string>
+    <string name="screens_subscriptions_list_back_cd">返回</string>
+    <string name="screens_subscriptions_list_new_fab_text">新增</string>
+    <string name="screens_subscriptions_list_month_label">每月費用</string>
+    <string name="screens_subscriptions_list_count">%1$d 項</string>
+    <string name="screens_subscriptions_detail_back_cd">返回</string>
+    <string name="screens_subscriptions_detail_edit_cd">編輯</string>
+    <string name="screens_subscriptions_detail_delete_cd">刪除</string>
+    <string name="screens_subscriptions_detail_mark_paid">標記為已付</string>
+    <string name="screens_subscriptions_detail_payments_title">付款</string>
+    <string name="screens_subscriptions_detail_next_due">下次到期 %1$s</string>
+    <string name="screens_subscriptions_detail_category">類別：%1$s</string>
+    <string name="screens_subscriptions_detail_delete_title">刪除此項？</string>
+    <string name="screens_subscriptions_detail_delete_message">這將刪除該項及其所有付款記錄。此操作無法復原。</string>
+    <string name="screens_subscriptions_detail_delete_confirm">刪除</string>
+    <string name="screens_subscriptions_detail_delete_cancel">取消</string>
+    <string name="screens_subscriptions_form_add_title">新增項目</string>
+    <string name="screens_subscriptions_form_edit_title">編輯項目</string>
+    <string name="screens_subscriptions_form_cancel_cd">取消</string>
+    <string name="screens_subscriptions_form_name_label">名稱</string>
+    <string name="screens_subscriptions_form_kind_label">類型</string>
+    <string name="screens_subscriptions_form_amount_label">金額</string>
+    <string name="screens_subscriptions_form_cadence_label">週期</string>
+    <string name="screens_subscriptions_form_due_label">下次到期日（YYYY-MM-DD，選填）</string>
+    <string name="screens_subscriptions_form_category_label">類別（選填）</string>
+    <string name="screens_subscriptions_form_save">儲存</string>
+    <string name="screens_subscriptions_pay_title">標記為已付</string>
+    <string name="screens_subscriptions_pay_cancel_cd">取消</string>
+    <string name="screens_subscriptions_pay_amount_label">金額</string>
+    <string name="screens_subscriptions_pay_account_label">從帳戶（選填）</string>
+    <string name="screens_subscriptions_pay_account_none">無</string>
+    <string name="screens_subscriptions_pay_save">標記為已付</string>
+</resources>

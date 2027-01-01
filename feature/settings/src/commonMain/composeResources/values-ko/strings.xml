@@ -14,6 +14,7 @@
     <string name="feature_settings_title">설정</string>
     <string name="feature_settings_loading">불러오는 중…</string>
     <string name="feature_settings_privacy_policy">개인정보 처리방침</string>
+    <string name="feature_settings_privacy_system_settings">시스템 설정 열기</string>
     <string name="feature_settings_licenses">라이선스</string>
     <string name="feature_settings_brand_guidelines">브랜드 가이드라인</string>
     <string name="feature_settings_feedback">피드백</string>
@@ -75,4 +76,32 @@
     <!-- App lock (KMPPT-106) -->
     <string name="feature_settings_app_lock_row">앱 잠금</string>
     <string name="feature_settings_app_lock_row_description">비밀번호 및 생체 인식 잠금 해제</string>
+    <string name="feature_settings_privacy_integrity_title">기기 보안 알림</string>
+    <string name="feature_settings_privacy_device_compromised">이 기기는 루팅 또는 탈옥된 것으로 보입니다. 이 앱 외부의 소프트웨어가 여기에 저장된 내용을 읽을 수 있습니다.</string>
+    <string name="feature_settings_privacy_debugger_attached">이 앱에 디버거가 연결되어 있습니다. 입력하는 모든 내용이 디버거에 노출될 수 있습니다.</string>
+    <string name="feature_settings_devtools_title">개발자 도구</string>
+    <string name="feature_settings_devtools_db_section">로컬 데이터베이스</string>
+    <string name="feature_settings_devtools_db_integrity">무결성</string>
+    <string name="feature_settings_devtools_db_integrity_ok">정상</string>
+    <string name="feature_settings_devtools_db_integrity_bad">문제 발견됨</string>
+    <string name="feature_settings_devtools_db_size">디스크 사용량</string>
+    <string name="feature_settings_devtools_db_size_kb">%1$d KB</string>
+    <string name="feature_settings_devtools_db_schema">스키마 버전</string>
+    <string name="feature_settings_devtools_db_inspect">확인</string>
+    <string name="feature_settings_devtools_db_optimize">최적화</string>
+    <string name="feature_settings_devtools_sandbox_section">Fineract 샌드박스</string>
+    <string name="feature_settings_devtools_sandbox_intro">공개 샌드박스에 로그인하세요. 반환된 키는 이후 모든 호출에서 Authorization 헤더가 됩니다.</string>
+    <string name="feature_settings_devtools_sandbox_username">사용자 이름</string>
+    <string name="feature_settings_devtools_sandbox_password">비밀번호</string>
+    <string name="feature_settings_devtools_sandbox_sign_in">로그인</string>
+    <string name="feature_settings_devtools_sandbox_sign_out">로그아웃</string>
+    <string name="feature_settings_devtools_sandbox_signed_in">%1$s(으)로 로그인됨 · 사무소 %2$d곳</string>
+    <string name="feature_settings_devtools_sandbox_office">사무소: %1$s</string>
+    <string name="feature_settings_devtools_working">처리 중…</string>
+    <string name="feature_settings_devtools_server_section">서버</string>
+    <string name="feature_settings_devtools_server_intro">앱을 다른 백엔드로 지정하세요. 변경 사항은 다음 요청부터 적용되며 다시 빌드할 필요가 없습니다.</string>
+    <string name="feature_settings_devtools_server_active">활성</string>
+    <string name="feature_settings_devtools_server_use">사용</string>
+    <string name="feature_settings_devtools_server_reset">기본값으로 재설정</string>
+    <string name="feature_settings_sync_drafts_open">열기</string>
 </resources>

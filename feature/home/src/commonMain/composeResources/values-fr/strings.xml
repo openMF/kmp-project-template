@@ -58,4 +58,27 @@
     <string name="screens_home_tool_crypto_subtitle">Cours crypto en direct et liste de suivi</string>
     <string name="screens_home_money_zero">$0.00</string>
     <string name="screens_home_rates_fred_key_missing">Clé API FRED non configurée</string>
+    <string name="screens_home_net_worth_label">Valeur nette</string>
+    <string name="screens_home_net_worth_empty">Ajoutez des comptes pour voir votre valeur nette.</string>
+    <string name="screens_home_net_worth_delta_up">+$%1$s depuis la dernière mise à jour</string>
+    <string name="screens_home_net_worth_delta_down">−$%1$s depuis la dernière mise à jour</string>
+    <string name="screens_home_net_worth_assets_label">Actifs</string>
+    <string name="screens_home_net_worth_liabilities_label">Passifs</string>
+    <string name="screens_home_net_worth_accounts_label">Comptes</string>
+    <string name="screens_home_tool_transactions_title">Transactions</string>
+    <string name="screens_home_tool_transactions_subtitle">Enregistrez revenus et dépenses, suivez les budgets</string>
+    <string name="screens_home_tool_goals_title">Objectifs d'épargne</string>
+    <string name="screens_home_tool_goals_subtitle">Épargnez vers des objectifs, suivez la progression</string>
+    <string name="screens_home_tool_debts_title">Dettes et remboursement</string>
+    <string name="screens_home_tool_debts_subtitle">Suivez les soldes, planifiez avalanche ou boule de neige</string>
+    <string name="screens_home_tool_subscriptions_title">Factures et abonnements</string>
+    <string name="screens_home_tool_subscriptions_subtitle">Coûts récurrents, échéances, total mensuel</string>
+    <string name="screens_home_tool_investments_title">Investissements</string>
+    <string name="screens_home_tool_investments_subtitle">Positions, gains/pertes, cours en direct, liste de suivi</string>
+    <string name="screens_home_tool_insights_title">Analyses et rapports</string>
+    <string name="screens_home_tool_insights_subtitle">Tendances de dépenses, catégories, flux de trésorerie, export</string>
+    <string name="screens_home_tool_household_title">Foyer</string>
+    <string name="screens_home_tool_household_subtitle">Dépenses partagées, membres, synchronisation cloud</string>
+    <string name="screens_home_tool_security_title">Sécurité et documents</string>
+    <string name="screens_home_tool_security_subtitle">Verrouillage de l'app, confidentialité, coffre de documents chiffré</string>
 </resources>

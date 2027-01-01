@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_transactions_category_food">Essen</string>
+    <string name="screens_transactions_category_groceries">Lebensmittel</string>
+    <string name="screens_transactions_category_transport">Transport</string>
+    <string name="screens_transactions_category_shopping">Einkaufen</string>
+    <string name="screens_transactions_category_bills">Rechnungen</string>
+    <string name="screens_transactions_category_entertainment">Unterhaltung</string>
+    <string name="screens_transactions_category_health">Gesundheit</string>
+    <string name="screens_transactions_category_salary">Gehalt</string>
+    <string name="screens_transactions_category_other">Sonstiges</string>
+    <string name="screens_transactions_list_title">Transaktionen</string>
+    <string name="screens_transactions_list_back_cd">Zurück</string>
+    <string name="screens_transactions_list_budgets_action">Budgets</string>
+    <string name="screens_transactions_list_new_fab_text">Transaktion hinzufügen</string>
+    <string name="screens_transactions_list_net_label">Netto diesen Monat</string>
+    <string name="screens_transactions_list_income_label">Einnahmen</string>
+    <string name="screens_transactions_list_expense_label">Ausgaben</string>
+    <string name="screens_transactions_list_filter_all">Alle</string>
+    <string name="screens_transactions_list_filter_income">Einnahmen</string>
+    <string name="screens_transactions_list_filter_expense">Ausgaben</string>
+    <string name="screens_transactions_detail_title">Transaktion</string>
+    <string name="screens_transactions_detail_back_cd">Zurück</string>
+    <string name="screens_transactions_detail_edit_cd">Transaktion bearbeiten</string>
+    <string name="screens_transactions_detail_delete_cd">Transaktion löschen</string>
+    <string name="screens_transactions_detail_account_label">Konto</string>
+    <string name="screens_transactions_detail_date_label">Datum</string>
+    <string name="screens_transactions_detail_note_label">Notiz</string>
+    <string name="screens_transactions_detail_no_account">Kein Konto verknüpft</string>
+    <string name="screens_transactions_detail_type_income">Einnahme</string>
+    <string name="screens_transactions_detail_type_expense">Ausgabe</string>
+    <string name="screens_transactions_detail_delete_title">Transaktion löschen?</string>
+    <string name="screens_transactions_detail_delete_message">Dadurch wird die Transaktion entfernt und der verknüpfte Kontostand zurückgesetzt.</string>
+    <string name="screens_transactions_detail_delete_confirm">Löschen</string>
+    <string name="screens_transactions_detail_delete_cancel">Abbrechen</string>
+    <string name="screens_transactions_form_add_title">Transaktion hinzufügen</string>
+    <string name="screens_transactions_form_edit_title">Transaktion bearbeiten</string>
+    <string name="screens_transactions_form_cancel_cd">Abbrechen</string>
+    <string name="screens_transactions_form_type_income">Einnahme</string>
+    <string name="screens_transactions_form_type_expense">Ausgabe</string>
+    <string name="screens_transactions_form_amount_label">Betrag</string>
+    <string name="screens_transactions_form_category_label">Kategorie</string>
+    <string name="screens_transactions_form_account_label">Konto (optional)</string>
+    <string name="screens_transactions_form_account_none">Keins</string>
+    <string name="screens_transactions_form_note_label">Notiz (optional)</string>
+    <string name="screens_transactions_form_save">Speichern</string>
+    <string name="screens_budgets_title">Budgets</string>
+    <string name="screens_budgets_back_cd">Zurück</string>
+    <string name="screens_budgets_new_fab_text">Budget festlegen</string>
+    <string name="screens_budgets_spent_label">Diesen Monat ausgegeben</string>
+    <string name="screens_budgets_summary_remaining">%1$s übrig</string>
+    <string name="screens_budgets_remaining">%1$s übrig</string>
+    <string name="screens_budgets_over_by">%1$s drüber</string>
+    <string name="screens_budgets_no_budget">Kein Budget festgelegt</string>
+    <string name="screens_budgets_set_limit_hint">Tippen, um ein Limit festzulegen</string>
+    <string name="screens_budget_form_add_title">Budget festlegen</string>
+    <string name="screens_budget_form_edit_title">Budget bearbeiten</string>
+    <string name="screens_budget_form_cancel_cd">Abbrechen</string>
+    <string name="screens_budget_form_category_label">Kategorie</string>
+    <string name="screens_budget_form_amount_label">Monatslimit</string>
+    <string name="screens_budget_form_save">Speichern</string>
+</resources>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_investments_card_qty">SL %1$s</string>
+    <string name="screens_investments_card_no_price">—</string>
+    <string name="screens_investments_list_title">Đầu tư</string>
+    <string name="screens_investments_list_back_cd">Quay lại</string>
+    <string name="screens_investments_list_new_fab_text">Thêm khoản nắm giữ</string>
+    <string name="screens_investments_list_total_label">Giá trị danh mục</string>
+    <string name="screens_investments_list_today">Hôm nay %1$s</string>
+    <string name="screens_investments_list_stale">Giá tính đến %1$s</string>
+    <string name="screens_investments_list_empty_cta">Chưa có khoản nắm giữ nào. Chạm "Thêm khoản nắm giữ" để bắt đầu danh mục của bạn.</string>
+    <string name="screens_investments_list_watchlist_title">Danh sách theo dõi</string>
+    <string name="screens_investments_list_add_watch">Thêm</string>
+    <string name="screens_investments_detail_back_cd">Quay lại</string>
+    <string name="screens_investments_detail_edit_cd">Sửa khoản nắm giữ</string>
+    <string name="screens_investments_detail_delete_cd">Xóa khoản nắm giữ</string>
+    <string name="screens_investments_detail_market_value">Giá trị thị trường</string>
+    <string name="screens_investments_detail_price">%1$s hôm nay %2$s</string>
+    <string name="screens_investments_detail_quantity">Số lượng</string>
+    <string name="screens_investments_detail_cost_basis">Giá vốn / đơn vị</string>
+    <string name="screens_investments_detail_delete_title">Xóa khoản nắm giữ?</string>
+    <string name="screens_investments_detail_delete_message">Thao tác này xóa khoản nắm giữ khỏi danh mục của bạn. Không thể hoàn tác.</string>
+    <string name="screens_investments_detail_delete_confirm">Xóa</string>
+    <string name="screens_investments_detail_delete_cancel">Hủy</string>
+    <string name="screens_investments_form_add_title">Thêm khoản nắm giữ</string>
+    <string name="screens_investments_form_edit_title">Sửa khoản nắm giữ</string>
+    <string name="screens_investments_form_cancel_cd">Hủy</string>
+    <string name="screens_investments_form_symbol_label">Mã (vd. bitcoin)</string>
+    <string name="screens_investments_form_quantity_label">Số lượng</string>
+    <string name="screens_investments_form_cost_label">Giá vốn mỗi đơn vị</string>
+    <string name="screens_investments_form_save">Lưu</string>
+    <string name="screens_investments_watch_title">Thêm vào danh sách theo dõi</string>
+    <string name="screens_investments_watch_cancel_cd">Hủy</string>
+    <string name="screens_investments_watch_symbol_label">Tìm mã (vd. ethereum)</string>
+    <string name="screens_investments_watch_save">Thêm vào danh sách theo dõi</string>
+</resources>

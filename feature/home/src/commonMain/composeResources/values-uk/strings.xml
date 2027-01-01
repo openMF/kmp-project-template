@@ -58,4 +58,27 @@
     <string name="screens_home_tool_crypto_subtitle">Ціни криптовалют у реальному часі та список стеження</string>
     <string name="screens_home_money_zero">$0.00</string>
     <string name="screens_home_rates_fred_key_missing">Ключ API FRED не налаштовано</string>
+    <string name="screens_home_net_worth_label">Чиста вартість</string>
+    <string name="screens_home_net_worth_empty">Додайте рахунки, щоб побачити чисту вартість.</string>
+    <string name="screens_home_net_worth_delta_up">+$%1$s з останнього оновлення</string>
+    <string name="screens_home_net_worth_delta_down">−$%1$s з останнього оновлення</string>
+    <string name="screens_home_net_worth_assets_label">Активи</string>
+    <string name="screens_home_net_worth_liabilities_label">Зобов’язання</string>
+    <string name="screens_home_net_worth_accounts_label">Рахунки</string>
+    <string name="screens_home_tool_transactions_title">Транзакції</string>
+    <string name="screens_home_tool_transactions_subtitle">Записуйте доходи й витрати, стежте за бюджетами</string>
+    <string name="screens_home_tool_goals_title">Цілі заощаджень</string>
+    <string name="screens_home_tool_goals_subtitle">Заощаджуйте на цілі, стежте за прогресом</string>
+    <string name="screens_home_tool_debts_title">Борги та погашення</string>
+    <string name="screens_home_tool_debts_subtitle">Стежте за залишками, плануйте лавину або снігову кулю</string>
+    <string name="screens_home_tool_subscriptions_title">Рахунки та підписки</string>
+    <string name="screens_home_tool_subscriptions_subtitle">Регулярні витрати, терміни, місячний підсумок</string>
+    <string name="screens_home_tool_investments_title">Інвестиції</string>
+    <string name="screens_home_tool_investments_subtitle">Активи, прибуток/збиток, живі ціни, список спостереження</string>
+    <string name="screens_home_tool_insights_title">Аналітика та звіти</string>
+    <string name="screens_home_tool_insights_subtitle">Тренди витрат, категорії, грошовий потік, експорт</string>
+    <string name="screens_home_tool_household_title">Домогосподарство</string>
+    <string name="screens_home_tool_household_subtitle">Спільні витрати, учасники, хмарна синхронізація</string>
+    <string name="screens_home_tool_security_title">Безпека та документи</string>
+    <string name="screens_home_tool_security_subtitle">Блокування застосунку, приватність, зашифроване сховище документів</string>
 </resources>

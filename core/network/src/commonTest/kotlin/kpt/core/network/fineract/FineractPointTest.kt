@@ -30,7 +30,7 @@ import kotlin.test.assertNull
  * its sandbox origin, its static tenant header and its derived Basic-auth header, end to end.
  *
  * These assertions pin demo VALUES, so they live in the demo-owned `fineract` package that
- * `remove-demo.sh` deletes together with the point. The value-free invariants that hold for every
+ * `remove-showcase.sh` deletes together with the point. The value-free invariants that hold for every
  * fork's points stay in `config/` (`AuthSchemeTest`, `RuntimeHeaderTest`).
  */
 class FineractPointTest {

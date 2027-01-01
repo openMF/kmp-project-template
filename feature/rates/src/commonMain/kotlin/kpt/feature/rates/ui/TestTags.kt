@@ -36,6 +36,12 @@ object TestTags {
          * as the stable root assertion node in Compose UI tests.
          */
         const val RATES_SCROLL: String = "rates_scroll"
+
+        /**
+         * Box around the aggregate `DataFreshnessIndicator` at the top of the list — the banner inside
+         * is visible only while the worst-of-4 freshness signal reports an in-flight refresh.
+         */
+        const val REFRESHING_BANNER: String = "rates_refreshing_banner"
     }
 
     /** Tags for [InterestRateDetailScreen] (the per-series detail screen). */

@@ -156,6 +156,45 @@ class CloudTodoViewModelTest {
     }
 
     @Test
+    fun deleteLocalFirst_landedMapsToDeletedSynced() = runTest {
+        val repo = FakeCloudTodoRepository()
+        repo.nextDeleteLanded = true
+        val viewModel = vm(repo)
+
+        viewModel.onDeleteLocalFirst(todo)
+        dispatcher.scheduler.advanceUntilIdle()
+
+        assertEquals(listOf(todo), repo.deleted, "the delete must reach the repository's DeleteSync")
+        assertEquals(MutationOutcome.DeletedSynced, viewModel.lastOutcome.value)
+    }
+
+    @Test
+    fun deleteLocalFirst_tombstonedMapsToDeletedQueued() = runTest {
+        // Offline the row is still gone locally — only the network leg is pending. The outcome must say so.
+        val repo = FakeCloudTodoRepository()
+        repo.nextDeleteLanded = false
+        val viewModel = vm(repo)
+
+        viewModel.onDeleteLocalFirst(todo)
+        dispatcher.scheduler.advanceUntilIdle()
+
+        assertEquals(MutationOutcome.DeletedQueued, viewModel.lastOutcome.value)
+    }
+
+    @Test
+    fun reloadClearsTheOutcome() = runTest {
+        val repo = FakeCloudTodoRepository()
+        val viewModel = vm(repo)
+        viewModel.onDeleteLocalFirst(todo)
+        dispatcher.scheduler.advanceUntilIdle()
+
+        viewModel.onReload()
+        dispatcher.scheduler.advanceUntilIdle()
+
+        assertNull(viewModel.lastOutcome.value)
+    }
+
+    @Test
     fun dismissClearsTheOutcome() = runTest {
         val repo = FakeCloudTodoRepository()
         val viewModel = vm(repo)

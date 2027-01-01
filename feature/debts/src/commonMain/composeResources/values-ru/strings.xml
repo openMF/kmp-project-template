@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_debts_kind_loan">Кредит</string>
+    <string name="screens_debts_kind_credit_card">Кредитная карта</string>
+    <string name="screens_debts_list_title">Долги</string>
+    <string name="screens_debts_list_back_cd">Назад</string>
+    <string name="screens_debts_list_new_fab_text">Добавить долг</string>
+    <string name="screens_debts_list_total_owed_label">Общий долг</string>
+    <string name="screens_debts_list_strategy_avalanche">Лавина</string>
+    <string name="screens_debts_list_strategy_snowball">Снежный ком</string>
+    <string name="screens_debts_list_percent_paid">%1$d% выплачено</string>
+    <string name="screens_debts_detail_back_cd">Назад</string>
+    <string name="screens_debts_detail_edit_cd">Изменить долг</string>
+    <string name="screens_debts_detail_delete_cd">Удалить долг</string>
+    <string name="screens_debts_detail_payments_title">Платежи</string>
+    <string name="screens_debts_detail_add_payment">Записать платёж</string>
+    <string name="screens_debts_detail_balance_remaining">остаток долга</string>
+    <string name="screens_debts_detail_percent_paid">%1$d% выплачено</string>
+    <string name="screens_debts_detail_projected">Прогноз погашения %1$s</string>
+    <string name="screens_debts_detail_delete_title">Удалить долг?</string>
+    <string name="screens_debts_detail_delete_message">Это удалит долг и все его платежи. Отменить нельзя.</string>
+    <string name="screens_debts_detail_delete_confirm">Удалить</string>
+    <string name="screens_debts_detail_delete_cancel">Отмена</string>
+    <string name="screens_debts_form_add_title">Добавить долг</string>
+    <string name="screens_debts_form_edit_title">Изменить долг</string>
+    <string name="screens_debts_form_cancel_cd">Отмена</string>
+    <string name="screens_debts_form_name_label">Название долга</string>
+    <string name="screens_debts_form_kind_label">Тип</string>
+    <string name="screens_debts_form_balance_label">Текущий остаток</string>
+    <string name="screens_debts_form_apr_label">Годовая ставка %</string>
+    <string name="screens_debts_form_min_label">Минимальный платёж</string>
+    <string name="screens_debts_form_due_day_label">День платежа (необязательно)</string>
+    <string name="screens_debts_form_save">Сохранить</string>
+    <string name="screens_debts_payment_title">Записать платёж</string>
+    <string name="screens_debts_payment_cancel_cd">Отмена</string>
+    <string name="screens_debts_payment_amount_label">Сумма</string>
+    <string name="screens_debts_payment_account_label">Со счёта (необязательно)</string>
+    <string name="screens_debts_payment_account_none">Нет</string>
+    <string name="screens_debts_payment_save">Добавить</string>
+</resources>

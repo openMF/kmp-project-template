@@ -43,6 +43,7 @@ import kpt.core.base.designsystem.component.AppCard
 import kpt.core.base.store.freshness.FreshnessSignal
 import kpt.core.base.store.screen.ScreenState
 import kpt.core.base.ui.freshness.FreshnessIndicator
+import kpt.core.base.ui.screen.RefreshableScreenContent
 import kpt.core.base.ui.screen.ScreenContent
 import kpt.core.common.format.formatDecimal
 import kpt.core.designsystem.theme.spacing
@@ -118,11 +119,17 @@ fun CurrencyRatesScreen(
                     .padding(horizontal = sp.lg, vertical = sp.sm)
                     .testTag(TestTags.CurrencyRates.CONVERTER),
             )
-            ScreenContent(
+            // Refreshable-screen showcase: the list owns its own pull gesture. A pull calls
+            // RatesAction.Refresh (a forced re-fetch); the M3 indicator tracks the stream's
+            // FreshnessSignal.isRefreshing while the cached rates stay on screen, so the
+            // toolbar FreshnessIndicator (tap → retry) and the gesture never double-render.
+            RefreshableScreenContent(
                 stream = viewModel.rates,
+                onRefresh = viewModel::onRefresh,
                 modifier = Modifier
                     .fillMaxSize()
-                    .weight(1f),
+                    .weight(1f)
+                    .testTag(TestTags.CurrencyRates.REFRESHABLE),
             ) { data, _ ->
                 Column(modifier = Modifier.fillMaxSize()) {
                     Column(
@@ -153,7 +160,11 @@ fun CurrencyRatesScreen(
                             modifier = Modifier.padding(top = sp.xs),
                         )
                     }
-                    LazyColumn(modifier = Modifier.weight(1f)) {
+                    LazyColumn(
+                        modifier = Modifier
+                            .weight(1f)
+                            .testTag(TestTags.CurrencyRates.RATES_LIST),
+                    ) {
                         items(data.rates.entries.toList()) { (code, rate) ->
                             RateItem(code = code, rate = rate)
                             HorizontalDivider()

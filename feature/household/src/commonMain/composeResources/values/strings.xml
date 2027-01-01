@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <!-- ============================================================
+         Money Toolkit F8 — feature/household i18n surface (English base).
+         RULE-IMPL-NO-HARDCODED-STRING-001. All 20 locales batched at F10.
+         ============================================================ -->
+
+    <!-- ===== HouseholdHomeScreen ===== -->
+    <string name="screens_household_home_title">Household</string>
+    <string name="screens_household_home_back_cd">Back</string>
+    <string name="screens_household_home_fab">Add shared expense</string>
+    <string name="screens_household_invite">Invite member</string>
+    <string name="screens_household_home_create">Create household</string>
+    <string name="screens_household_home_empty_title">No household yet</string>
+    <string name="screens_household_home_empty_subtitle">Create a shared space to split expenses with others.</string>
+    <string name="screens_household_balances_title">Who owes whom</string>
+    <string name="screens_household_activity_title">Recent activity</string>
+    <string name="screens_household_activity_empty">No shared expenses yet.</string>
+    <string name="screens_household_paid_by">Paid by %1$s</string>
+
+    <!-- ===== Sync status chip ===== -->
+    <string name="screens_household_sync_synced">Synced</string>
+    <string name="screens_household_sync_pending">%1$d pending</string>
+    <string name="screens_household_sync_conflict">%1$d conflict</string>
+    <string name="screens_household_sync_off">Sync off</string>
+
+    <!-- ===== Member roles ===== -->
+    <string name="screens_household_role_owner">Owner</string>
+    <string name="screens_household_role_member">Member</string>
+
+    <!-- ===== AddSharedExpenseScreen ===== -->
+    <string name="screens_household_expense_title">Add shared expense</string>
+    <string name="screens_household_expense_cancel_cd">Cancel</string>
+    <string name="screens_household_expense_amount">Amount</string>
+    <string name="screens_household_expense_description">Description</string>
+    <string name="screens_household_expense_paidby">Paid by</string>
+    <string name="screens_household_expense_split">Split</string>
+    <string name="screens_household_split_equal">Split equally</string>
+    <string name="screens_household_split_others">They owe me</string>
+    <string name="screens_household_expense_save">Add</string>
+
+    <!-- ===== MemberInviteScreen ===== -->
+    <string name="screens_household_member_invite_title">Invite member</string>
+    <string name="screens_household_member_invite_back_cd">Back</string>
+    <string name="screens_household_invite_code_label">Invite code</string>
+    <string name="screens_household_invite_share">Share</string>
+    <string name="screens_household_invite_howto">Open the app, choose Join household, and enter this code.</string>
+    <string name="screens_household_invite_add_member">Add a member</string>
+    <string name="screens_household_invite_new_member">Member %1$d</string>
+    <string name="screens_household_invite_share_message">Join my household on the Money Toolkit — use code %1$s</string>
+    <string name="screens_household_members_list_title">Members</string>
+
+    <!-- ===== SyncSettingsScreen ===== -->
+    <string name="screens_household_sync_title">Cloud sync</string>
+    <string name="screens_household_sync_cancel_cd">Cancel</string>
+    <string name="screens_household_sync_toggle">Cloud sync</string>
+    <string name="screens_household_sync_status">Last synced %1$s · %2$d pending</string>
+    <string name="screens_household_sync_never">Not synced yet</string>
+    <string name="screens_household_sync_now">Sync now</string>
+    <string name="screens_household_conflicts_title">Conflicts</string>
+    <string name="screens_household_conflict_mine">Keep mine (%1$s)</string>
+    <string name="screens_household_conflict_theirs">Keep theirs (%1$s)</string>
+    <string name="screens_household_sync_done">Done</string>
+</resources>

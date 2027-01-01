@@ -36,4 +36,11 @@
     <string name="screens_cloudtodo_conflicts_empty_text">لا توجد تعارضات دون حل.</string>
     <string name="screens_cloudtodo_conflict_accept_server_text">الاحتفاظ بنسخة الخادم</string>
     <string name="screens_cloudtodo_conflict_retry_local_text">إعادة محاولة نسختي</string>
+    <string name="screens_cloudtodo_delete_text">حذف (محليًا أولًا)</string>
+    <string name="screens_cloudtodo_outcome_deleted_synced_title">تم الحذف · متزامن</string>
+    <string name="screens_cloudtodo_outcome_deleted_synced_body">أُزيل فورًا من كل قراءة محلية؛ وأكد الخادم الحذف. لا يحفظ jsonplaceholder شيئًا، لذا تعيد إعادة التحميل صف العرض.</string>
+    <string name="screens_cloudtodo_outcome_deleted_queued_title">تم الحذف · في قائمة الانتظار</string>
+    <string name="screens_cloudtodo_outcome_deleted_queued_body">أُزيل فورًا من كل قراءة محلية؛ حذف الشبكة مسجّل وسيُعاد عند عودة الاتصال.</string>
+    <string name="screens_cloudtodo_outcome_reload_text">إعادة التحميل من الخادم</string>
+    <string name="screens_cloudtodo_my_todos_title">مهامي (مرتبطة بالمالك)</string>
 </resources>

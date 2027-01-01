@@ -42,4 +42,11 @@
     <string name="screens_bills_list_mark_paid_cd">Marcar como pagada</string>
     <string name="screens_bills_list_paid_button">Pagada</string>
     <string name="screens_bills_list_reminders_disabled">Recordatorios desactivados</string>
+    <string name="screens_bills_list_select_cd">Seleccionar facturas</string>
+    <string name="screens_bills_list_select_bill_cd">Seleccionar %1$s</string>
+    <string name="screens_bills_list_selected_count">%1$d seleccionadas</string>
+    <string name="screens_bills_list_cancel_selection">Cancelar</string>
+    <string name="screens_bills_list_mark_selected_paid">Marcar como pagadas</string>
+    <string name="screens_bills_list_batch_paid_all">%1$d facturas marcadas como pagadas</string>
+    <string name="screens_bills_list_batch_paid_partial">%1$d de %2$d marcadas como pagadas</string>
 </resources>

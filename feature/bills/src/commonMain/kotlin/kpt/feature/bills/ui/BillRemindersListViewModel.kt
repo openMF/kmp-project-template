@@ -16,6 +16,8 @@ import kotlinx.coroutines.launch
 import kpt.core.base.store.screen.ScreenDataStream
 import kpt.core.base.store.screen.ScreenState
 import kpt.core.base.store.screen.combineContent
+import kpt.core.base.store.submit.BatchSubmitHandler
+import kpt.core.base.store.submit.BatchSubmitMode
 import kpt.core.base.ui.viewmodel.BaseViewModel
 import kpt.core.data.banking.BillReminderRepository
 import kpt.core.model.banking.BillReminder
@@ -34,12 +36,21 @@ import kotlin.time.Clock
  * [BillRemindersAction.ToggleEnabled]) hit the repository directly — the read-side state
  * re-emits as soon as Room propagates the change. Notifications are re-scheduled on
  * `MarkPaid` and cancelled on `Delete` so the OS state mirrors the user's intent.
+ *
+ * **Multi-select (the `batch-submit` capability showcase).** [BillRemindersAction.EnterSelection]
+ * flips the SCREEN into its `selecting` state — selection is UI state ([BillRemindersListUiState],
+ * exposed through [stateFlow]), never part of the data stream, which keeps `reminders` a pure
+ * read. [BillRemindersAction.MarkSelectedPaid] runs ONE [BatchSubmitHandler] in
+ * [BatchSubmitMode.Independent] over the selection: each bill is bumped and its reminder
+ * cancelled, a failing bill does not stop the others, and the aggregate lands as a single
+ * [BillRemindersEvent.BatchPaid] the screen turns into a toast. The ViewModel never formats the
+ * message itself — Compose resources need platform resources an Android host test does not have.
  */
 class BillRemindersListViewModel(
     private val repository: BillReminderRepository,
     private val scheduler: BillNotificationGateway,
     private val clock: Clock = Clock.System,
-) : BaseViewModel<Unit, Nothing, BillRemindersAction>(Unit) {
+) : BaseViewModel<BillRemindersListUiState, BillRemindersEvent, BillRemindersAction>(BillRemindersListUiState()) {
 
     private val upcomingTiles = combine(
         repository.observeUpcoming(UPCOMING_WINDOW_DAYS),
@@ -57,11 +68,23 @@ class BillRemindersListViewModel(
             BillRemindersUiState(all = all, upcoming = upcoming, totalUpcomingAmount = total)
         }
 
+    /** One handler for the whole screen — a batch is a sequence of independent per-bill writes. */
+    private val batchSubmit = BatchSubmitHandler<String>(mode = BatchSubmitMode.Independent)
+
     override fun handleAction(action: BillRemindersAction) {
         when (action) {
             is BillRemindersAction.MarkPaid -> viewModelScope.launch { markPaid(action.billId) }
             is BillRemindersAction.Delete -> viewModelScope.launch { delete(action.billId) }
             is BillRemindersAction.ToggleEnabled -> viewModelScope.launch { toggle(action.billId) }
+            is BillRemindersAction.EnterSelection -> updateState {
+                copy(selecting = true, selectedIds = setOfNotNull(action.preselect))
+            }
+            is BillRemindersAction.ToggleSelected -> updateState {
+                val id = action.billId
+                copy(selectedIds = if (id in selectedIds) selectedIds - id else selectedIds + id)
+            }
+            BillRemindersAction.ExitSelection -> updateState { BillRemindersListUiState() }
+            BillRemindersAction.MarkSelectedPaid -> viewModelScope.launch { markSelectedPaid() }
         }
     }
 
@@ -78,6 +101,26 @@ class BillRemindersListViewModel(
     /** Convenience emitter — see [onMarkPaid]. */
     fun onToggleEnabled(billId: String) {
         trySendAction(BillRemindersAction.ToggleEnabled(billId))
+    }
+
+    /** Enter multi-select mode, optionally with one bill already ticked (row long-press). */
+    fun onEnterSelection(preselect: String? = null) {
+        trySendAction(BillRemindersAction.EnterSelection(preselect))
+    }
+
+    /** Tick or untick one bill while selecting. */
+    fun onToggleSelected(billId: String) {
+        trySendAction(BillRemindersAction.ToggleSelected(billId))
+    }
+
+    /** Leave multi-select mode without writing anything. */
+    fun onExitSelection() {
+        trySendAction(BillRemindersAction.ExitSelection)
+    }
+
+    /** Mark every selected bill paid in one batch. */
+    fun onMarkSelectedPaid() {
+        trySendAction(BillRemindersAction.MarkSelectedPaid)
     }
 
     /**
@@ -107,6 +150,25 @@ class BillRemindersListViewModel(
         scheduler.cancel(billId)
     }
 
+    /**
+     * The batch: every selected bill through the same per-bill write as [markPaid], under ONE
+     * [BatchSubmitHandler]. Independent mode — a bill that fails to persist is recorded in the
+     * result and the rest still run. The outcome is one event; the selection is cleared whatever
+     * the outcome, because the user's intent ("these are paid") has been acted on.
+     */
+    private suspend fun markSelectedPaid() {
+        val ids = state.selectedIds.toList()
+        if (ids.isEmpty() || state.batchInFlight) return
+        updateState { copy(batchInFlight = true) }
+        val result = batchSubmit.submitBatch(ids) { _, billId, _ ->
+            val existing = loadOne(billId) ?: error("bill $billId no longer exists")
+            repository.upsert(existing.copy(updatedAtMs = clock.now().toEpochMilliseconds()))
+            scheduler.cancel(billId)
+        }
+        updateState { BillRemindersListUiState() }
+        sendEvent(BillRemindersEvent.BatchPaid(succeeded = result.succeeded, failed = result.failed))
+    }
+
     private suspend fun delete(billId: String) {
         repository.delete(billId)
         scheduler.cancel(billId)
@@ -127,7 +189,6 @@ class BillRemindersListViewModel(
     private companion object {
         const val UPCOMING_WINDOW_DAYS = 7
         const val TOTAL_WINDOW_DAYS = 30
-        const val STATE_TIMEOUT_MS = 5_000L
     }
 }
 
@@ -144,6 +205,32 @@ data class BillRemindersUiState(
     val upcoming: List<BillReminder>,
     val totalUpcomingAmount: Double,
 )
+
+/**
+ * The screen's own UI state — multi-select, kept apart from the data stream.
+ *
+ * @property selecting `true` renders the `selecting` state: checkboxes on every row, no FAB, the
+ *   bottom action bar.
+ * @property selectedIds The ticked bills.
+ * @property batchInFlight `true` while [BillRemindersAction.MarkSelectedPaid] runs — disables the
+ *   action and shows progress.
+ */
+data class BillRemindersListUiState(
+    val selecting: Boolean = false,
+    val selectedIds: Set<String> = emptySet(),
+    val batchInFlight: Boolean = false,
+)
+
+/** One-shot events the screen turns into user-visible feedback. */
+sealed interface BillRemindersEvent {
+    /**
+     * A batch mark-paid finished.
+     *
+     * @property succeeded bills written and un-scheduled.
+     * @property failed bills whose write threw (Independent mode kept going past them).
+     */
+    data class BatchPaid(val succeeded: Int, val failed: Int) : BillRemindersEvent
+}
 
 /** One-shot actions accepted by [BillRemindersListViewModel]. */
 sealed interface BillRemindersAction {
@@ -167,4 +254,24 @@ sealed interface BillRemindersAction {
      * @property billId which bill to enable or disable.
      */
     data class ToggleEnabled(val billId: String) : BillRemindersAction
+
+    /**
+     * Enter multi-select mode.
+     *
+     * @property preselect a bill to tick immediately (a long-pressed row), or null.
+     */
+    data class EnterSelection(val preselect: String? = null) : BillRemindersAction
+
+    /**
+     * Tick or untick one bill while selecting.
+     *
+     * @property billId the bill whose selection flips.
+     */
+    data class ToggleSelected(val billId: String) : BillRemindersAction
+
+    /** Leave multi-select mode; nothing is written. */
+    data object ExitSelection : BillRemindersAction
+
+    /** Mark every selected bill paid in one [BatchSubmitHandler] batch. */
+    data object MarkSelectedPaid : BillRemindersAction
 }

@@ -14,6 +14,7 @@
     <string name="feature_settings_title">Настройки</string>
     <string name="feature_settings_loading">Загрузка…</string>
     <string name="feature_settings_privacy_policy">Политика конфиденциальности</string>
+    <string name="feature_settings_privacy_system_settings">Открыть системные настройки</string>
     <string name="feature_settings_licenses">Лицензии</string>
     <string name="feature_settings_brand_guidelines">Руководство по бренду</string>
     <string name="feature_settings_feedback">Обратная связь</string>
@@ -75,4 +76,32 @@
     <!-- App lock (KMPPT-106) -->
     <string name="feature_settings_app_lock_row">Блокировка приложения</string>
     <string name="feature_settings_app_lock_row_description">Код-пароль и разблокировка биометрией</string>
+    <string name="feature_settings_privacy_integrity_title">Предупреждение о безопасности устройства</string>
+    <string name="feature_settings_privacy_device_compromised">Похоже, на этом устройстве есть root или jailbreak. Программы вне этого приложения могут прочитать то, что оно здесь хранит.</string>
+    <string name="feature_settings_privacy_debugger_attached">К этому приложению подключён отладчик. Всё, что вы вводите, может быть ему видно.</string>
+    <string name="feature_settings_devtools_title">Инструменты разработчика</string>
+    <string name="feature_settings_devtools_db_section">Локальная база данных</string>
+    <string name="feature_settings_devtools_db_integrity">Целостность</string>
+    <string name="feature_settings_devtools_db_integrity_ok">ОК</string>
+    <string name="feature_settings_devtools_db_integrity_bad">Найдены проблемы</string>
+    <string name="feature_settings_devtools_db_size">Размер на диске</string>
+    <string name="feature_settings_devtools_db_size_kb">%1$d КБ</string>
+    <string name="feature_settings_devtools_db_schema">Версия схемы</string>
+    <string name="feature_settings_devtools_db_inspect">Проверить</string>
+    <string name="feature_settings_devtools_db_optimize">Оптимизировать</string>
+    <string name="feature_settings_devtools_sandbox_section">Песочница Fineract</string>
+    <string name="feature_settings_devtools_sandbox_intro">Войдите в публичную песочницу. Возвращённый ключ становится заголовком Authorization в каждом последующем запросе.</string>
+    <string name="feature_settings_devtools_sandbox_username">Имя пользователя</string>
+    <string name="feature_settings_devtools_sandbox_password">Пароль</string>
+    <string name="feature_settings_devtools_sandbox_sign_in">Войти</string>
+    <string name="feature_settings_devtools_sandbox_sign_out">Выйти</string>
+    <string name="feature_settings_devtools_sandbox_signed_in">Вход как %1$s · %2$d офисов</string>
+    <string name="feature_settings_devtools_sandbox_office">Офис: %1$s</string>
+    <string name="feature_settings_devtools_working">Выполняется…</string>
+    <string name="feature_settings_devtools_server_section">Сервер</string>
+    <string name="feature_settings_devtools_server_intro">Направьте приложение на другой бэкенд. Изменение вступает в силу при следующем запросе, без пересборки.</string>
+    <string name="feature_settings_devtools_server_active">Активен</string>
+    <string name="feature_settings_devtools_server_use">Использовать</string>
+    <string name="feature_settings_devtools_server_reset">Сбросить до стандартного</string>
+    <string name="feature_settings_sync_drafts_open">Открыть</string>
 </resources>

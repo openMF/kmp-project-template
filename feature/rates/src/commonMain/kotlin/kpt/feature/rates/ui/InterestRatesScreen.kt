@@ -44,6 +44,7 @@ import kpt.core.base.designsystem.component.AppCard
 import kpt.core.base.store.freshness.FreshnessSignal
 import kpt.core.base.store.screen.ScreenState
 import kpt.core.base.ui.freshness.FreshnessIndicator
+import kpt.core.base.ui.screen.DataFreshnessIndicator
 import kpt.core.base.ui.screen.ScreenContent
 import kpt.core.common.format.formatDecimal
 import kpt.core.designsystem.chart.KptSparkline
@@ -64,9 +65,9 @@ import org.koin.compose.viewmodel.koinViewModel
  * **B7 Interest Rate Tracker** — list screen.
  *
  * Four independent rate rows, each rendering its own `ScreenContent` so a single
- * failed series doesn't blank the whole screen. The framework's `DataFreshness`
- * banner is rendered automatically by `ScreenContent` based on each row's
- * `Content.freshness` slot.
+ * failed series doesn't blank the whole screen. In-flight refresh is surfaced ONCE: the
+ * framework `DataFreshnessIndicator` at the top of the list reads the aggregate (worst-of-4)
+ * freshness signal, and each row suppresses its own `refreshingIndicator` slot.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -130,6 +131,12 @@ internal fun InterestRatesScreen(
                 .testTag(TestTags.Rates.RATES_SCROLL),
             verticalArrangement = Arrangement.spacedBy(sp.md),
         ) {
+            // Data-freshness-indicator showcase: ONE refreshing banner over the aggregate signal
+            // (worst-of-4). The per-card banners are suppressed in RateRowCard, so Refresh all
+            // shows a single "Refreshing · Last updated Xm ago" strip instead of four stacked ones.
+            Box(modifier = Modifier.testTag(TestTags.Rates.REFRESHING_BANNER)) {
+                DataFreshnessIndicator(signal = aggregateFreshness)
+            }
             // Each row is its own stream: one failed series renders its own error + retry while the
             // others keep their content.
             RateRowCard(
@@ -183,6 +190,8 @@ internal fun RateRowCard(
                 state = state,
                 onRetry = onRetry,
                 modifier = Modifier.fillMaxSize(),
+                // The screen renders one aggregate DataFreshnessIndicator above the rows.
+                refreshingIndicator = null,
                 error = { FredErrorContent(it, onRetry) },
             ) { series, _ ->
                 RateRowContent(

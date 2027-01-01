@@ -38,8 +38,11 @@
     <string name="screens_loans_addedit_draft_resume_resume">繼續編輯</string>
     <string name="screens_loans_addedit_draft_resume_discard">捨棄草稿</string>
     <string name="screens_loans_addedit_draft_resume_start_fresh">重新開始</string>
+    <string name="screens_loans_addedit_save_exit">儲存並離開</string>
+    <string name="screens_loans_addedit_draft_untitled">新貸款</string>
     <string name="screens_loans_detail_title">貸款詳情</string>
     <string name="screens_loans_detail_back_cd">返回</string>
+    <string name="screens_loans_detail_share_cd">分享此貸款</string>
     <string name="screens_loans_detail_delete_dialog_title">刪除貸款？</string>
     <string name="screens_loans_detail_delete_dialog_message">將刪除此貸款及其追蹤紀錄。</string>
     <string name="screens_loans_detail_delete_confirm">刪除</string>
@@ -60,6 +63,7 @@
     <string name="screens_loans_detail_schedule_button">還款計畫</string>
     <string name="screens_loans_detail_delete_button">刪除</string>
     <string name="screens_loans_list_title">個人貸款</string>
+    <string name="screens_loans_list_select_prompt">選擇一筆貸款以查看詳情</string>
     <string name="screens_loans_list_back_cd">返回</string>
     <string name="screens_loans_list_new_fab_text">新增貸款</string>
     <string name="screens_loans_list_delete_dialog_title">刪除貸款？</string>

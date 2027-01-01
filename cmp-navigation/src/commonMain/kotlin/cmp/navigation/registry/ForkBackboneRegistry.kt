@@ -19,6 +19,7 @@ import kpt.core.base.platform.review.AppReviewManager
 import kpt.core.base.ui.nav.popBackStackSafely
 import kpt.core.datastore.prefs.AppReviewPromptStore
 import kpt.core.platform.config.AppReviewConfig
+import kpt.feature.accounts.navigation.navigateToAccounts
 import kpt.feature.applock.navigateToSecurity
 import kpt.feature.applock.securityDestination
 import kpt.feature.bills.navigation.navigateToBills
@@ -29,13 +30,21 @@ import kpt.feature.calculators.navigation.navigateToLoanComparison
 import kpt.feature.crypto.navigation.navigateToCrypto
 import kpt.feature.currencyrates.navigation.navigateToCurrencyRates
 import kpt.feature.currencyrates.navigation.navigateToRateHistory
+import kpt.feature.debts.navigation.navigateToDebts
 import kpt.feature.emicalculator.navigation.navigateToEmiCalculator
+import kpt.feature.goals.navigation.navigateToGoals
 import kpt.feature.home.demo.HomeDashboard
+import kpt.feature.home.demo.ToolsNav
+import kpt.feature.household.navigation.navigateToHousehold
+import kpt.feature.insights.navigation.navigateToInsights
+import kpt.feature.investments.navigation.navigateToInvestments
 import kpt.feature.loans.navigation.navigateToLoans
 import kpt.feature.macro.navigation.navigateToMacroGraph
 import kpt.feature.profile.demo.ProfileDemoBody
 import kpt.feature.rates.navigation.navigateToRates
+import kpt.feature.security.navigation.navigateToSecurityCenter
 import kpt.feature.settings.demo.SettingsBody
+import kpt.feature.settings.developerToolsDestination
 import kpt.feature.settings.licensesDestination
 import kpt.feature.settings.navigateToLicenses
 import kpt.feature.settings.navigateToSettings
@@ -43,6 +52,8 @@ import kpt.feature.settings.navigateToSyncAndDrafts
 import kpt.feature.settings.notificationDestination
 import kpt.feature.settings.settingsDestination
 import kpt.feature.settings.syncAndDraftsDestination
+import kpt.feature.subscriptions.navigation.navigateToSubscriptions
+import kpt.feature.transactions.navigation.navigateToTransactions
 import org.koin.compose.koinInject
 
 /**
@@ -67,22 +78,34 @@ object ForkBackboneRegistry {
      * strips the fenced block below, leaving `{ }` — an empty backbone body for the fork to fill.
      */
     val homeBody: @Composable (NavController) -> Unit = { navController ->
-        // demo:begin — default demo dashboard body. Replace with your fork's home content.
+        // showcase:begin — default demo dashboard body. Replace with your fork's home content.
         HomeDashboard(
+            onNavigateToAccounts = { navController.navigateToAccounts() },
             onNavigateToLoans = { navController.navigateToLoans() },
             onNavigateToBills = { navController.navigateToBills() },
             onNavigateToRates = { navController.navigateToRates() },
             onNavigateToExchangeRates = { navController.navigateToCurrencyRates() },
-            onNavigateToRateHistory = { navController.navigateToRateHistory() },
-            onNavigateToMacro = { navController.navigateToMacroGraph() },
-            onNavigateToEmi = { navController.navigateToEmiCalculator() },
-            onNavigateToAffordability = { navController.navigateToAffordability() },
-            onNavigateToAmortization = { navController.navigateToAmortization() },
-            onNavigateToLoanComparison = { navController.navigateToLoanComparison() },
-            onNavigateToLoanCalcWizard = { navController.navigateToLoanCalcWizard() },
-            onNavigateToCrypto = { navController.navigateToCrypto() },
+            toolsNav = ToolsNav(
+                onNavigateToTransactions = { navController.navigateToTransactions() },
+                onNavigateToGoals = { navController.navigateToGoals() },
+                onNavigateToDebts = { navController.navigateToDebts() },
+                onNavigateToSubscriptions = { navController.navigateToSubscriptions() },
+                onNavigateToInvestments = { navController.navigateToInvestments() },
+                onNavigateToInsights = { navController.navigateToInsights() },
+                onNavigateToHousehold = { navController.navigateToHousehold() },
+                onNavigateToSecurityCenter = { navController.navigateToSecurityCenter() },
+                onNavigateToEmi = { navController.navigateToEmiCalculator() },
+                onNavigateToAffordability = { navController.navigateToAffordability() },
+                onNavigateToAmortization = { navController.navigateToAmortization() },
+                onNavigateToLoanComparison = { navController.navigateToLoanComparison() },
+                onNavigateToLoanCalcWizard = { navController.navigateToLoanCalcWizard() },
+                onNavigateToExchangeRates = { navController.navigateToCurrencyRates() },
+                onNavigateToRateHistory = { navController.navigateToRateHistory() },
+                onNavigateToMacro = { navController.navigateToMacroGraph() },
+                onNavigateToCrypto = { navController.navigateToCrypto() },
+            ),
         )
-        // demo:end
+        // showcase:end
     }
 
     /**
@@ -93,7 +116,7 @@ object ForkBackboneRegistry {
      * strips the fenced block, leaving `{ }` for the fork to fill (mirrors `homeBody`). WS01 / AC7.
      */
     val settingsBody: @Composable (NavController) -> Unit = { navController ->
-        // demo:begin — default demo settings body. Replace with your fork's settings content.
+        // showcase:begin — default demo settings body. Replace with your fork's settings content.
         val reviewManager = koinInject<AppReviewManager>()
         val promptStore = koinInject<AppReviewPromptStore>()
         val scope = rememberCoroutineScope()
@@ -126,7 +149,7 @@ object ForkBackboneRegistry {
                 null
             },
         )
-        // demo:end
+        // showcase:end
     }
 
     /**
@@ -136,9 +159,9 @@ object ForkBackboneRegistry {
      * `homeBody`). WS01 / AC7.
      */
     val profileBody: @Composable (NavController) -> Unit = { _ ->
-        // demo:begin — default demo profile body. Replace with your fork's profile content.
+        // showcase:begin — default demo profile body. Replace with your fork's profile content.
         ProfileDemoBody()
-        // demo:end
+        // showcase:end
     }
 
     /**
@@ -157,6 +180,8 @@ object ForkBackboneRegistry {
     val backboneDestinations: NavGraphBuilder.(NavController) -> Unit = { navController ->
         notificationDestination(onBackClick = { navController.popBackStackSafely() })
         syncAndDraftsDestination(onBackClick = { navController.popBackStackSafely() })
+        // Debug-only Developer tools (raw-SQL maintenance + Fineract sandbox); the dev menu is its only door.
+        developerToolsDestination(onBackClick = { navController.popBackStackSafely() })
         securityDestination(onBackClick = { navController.popBackStackSafely() })
         // Third-party licence notices. The list is exported into this module's resources on every build
         // (cmp-navigation/build.gradle.kts → exportLibraryDefinitions); keep this destination reachable.

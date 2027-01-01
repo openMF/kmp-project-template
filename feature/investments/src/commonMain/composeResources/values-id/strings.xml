@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_investments_card_qty">Jml %1$s</string>
+    <string name="screens_investments_card_no_price">—</string>
+    <string name="screens_investments_list_title">Investasi</string>
+    <string name="screens_investments_list_back_cd">Kembali</string>
+    <string name="screens_investments_list_new_fab_text">Tambah kepemilikan</string>
+    <string name="screens_investments_list_total_label">Nilai portofolio</string>
+    <string name="screens_investments_list_today">Hari ini %1$s</string>
+    <string name="screens_investments_list_stale">Harga per %1$s</string>
+    <string name="screens_investments_list_empty_cta">Belum ada kepemilikan. Ketuk "Tambah kepemilikan" untuk memulai portofolio.</string>
+    <string name="screens_investments_list_watchlist_title">Daftar pantau</string>
+    <string name="screens_investments_list_add_watch">Tambah</string>
+    <string name="screens_investments_detail_back_cd">Kembali</string>
+    <string name="screens_investments_detail_edit_cd">Edit kepemilikan</string>
+    <string name="screens_investments_detail_delete_cd">Hapus kepemilikan</string>
+    <string name="screens_investments_detail_market_value">Nilai pasar</string>
+    <string name="screens_investments_detail_price">%1$s hari ini %2$s</string>
+    <string name="screens_investments_detail_quantity">Jumlah</string>
+    <string name="screens_investments_detail_cost_basis">Biaya / unit</string>
+    <string name="screens_investments_detail_delete_title">Hapus kepemilikan?</string>
+    <string name="screens_investments_detail_delete_message">Ini menghapus kepemilikan dari portofolio Anda. Tindakan ini tidak dapat dibatalkan.</string>
+    <string name="screens_investments_detail_delete_confirm">Hapus</string>
+    <string name="screens_investments_detail_delete_cancel">Batal</string>
+    <string name="screens_investments_form_add_title">Tambah kepemilikan</string>
+    <string name="screens_investments_form_edit_title">Edit kepemilikan</string>
+    <string name="screens_investments_form_cancel_cd">Batal</string>
+    <string name="screens_investments_form_symbol_label">Simbol (mis. bitcoin)</string>
+    <string name="screens_investments_form_quantity_label">Jumlah</string>
+    <string name="screens_investments_form_cost_label">Biaya per unit</string>
+    <string name="screens_investments_form_save">Simpan</string>
+    <string name="screens_investments_watch_title">Tambah ke daftar pantau</string>
+    <string name="screens_investments_watch_cancel_cd">Batal</string>
+    <string name="screens_investments_watch_symbol_label">Cari simbol (mis. ethereum)</string>
+    <string name="screens_investments_watch_save">Tambah ke daftar pantau</string>
+</resources>

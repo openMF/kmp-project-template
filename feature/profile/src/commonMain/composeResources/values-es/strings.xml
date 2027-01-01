@@ -11,4 +11,7 @@
 <resources>
     <string name="screens_profile_local_title">Perfil local</string>
     <string name="screens_profile_local_message">%1$s funciona íntegramente en el dispositivo. No se requiere cuenta.</string>
+    <string name="screens_profile_demo_account_title">Cuenta de demostración</string>
+    <string name="screens_profile_demo_account_hint">Los almacenes por propietario leen solo esta cuenta. La demo de sincronización en la nube muestra sus elementos.</string>
+    <string name="screens_profile_demo_account_chip">Cuenta %1$d</string>
 </resources>

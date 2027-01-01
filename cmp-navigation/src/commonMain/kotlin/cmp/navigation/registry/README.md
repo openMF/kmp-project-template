@@ -101,10 +101,10 @@ What 9 of 21 forks used to change by editing the template's `ComposeApp.kt` / `S
 whole app, outside the theme) and `root` (default: `RootNavScreen`). Brand colours are not here — they
 live in `core/designsystem/.../theme/ForkTheme.kt`.
 
-## The `demo:begin` / `demo:end` fences and `--clean`
+## The `showcase:begin` / `showcase:end` fences and `--clean`
 
 The template ships each seam pre-populated with its **demo** set (the Money-Toolkit showcase) as a working
-default, fenced with `// demo:begin` / `// demo:end`. The customizer's `--clean` deletes the fork-owned
+default, fenced with `// showcase:begin` / `// showcase:end`. The customizer's `--clean` deletes the fork-owned
 `**/demo/**` packages and empties those fenced blocks together, leaving each seam as an empty default
 (`listOf()`, `{ }`) for a fork to fill — the backbone shells (home top bar, Home/Profile tabs, app entry
 points) survive unchanged.

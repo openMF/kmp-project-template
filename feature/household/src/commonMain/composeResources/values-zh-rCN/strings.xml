@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_household_home_title">家庭</string>
+    <string name="screens_household_home_back_cd">返回</string>
+    <string name="screens_household_home_fab">添加共享支出</string>
+    <string name="screens_household_invite">邀请成员</string>
+    <string name="screens_household_home_create">创建家庭</string>
+    <string name="screens_household_home_empty_title">暂无家庭</string>
+    <string name="screens_household_home_empty_subtitle">创建共享空间，与他人分摊支出。</string>
+    <string name="screens_household_balances_title">谁欠谁</string>
+    <string name="screens_household_activity_title">最近活动</string>
+    <string name="screens_household_activity_empty">暂无共享支出。</string>
+    <string name="screens_household_paid_by">由 %1$s 支付</string>
+    <string name="screens_household_sync_synced">已同步</string>
+    <string name="screens_household_sync_pending">%1$d 待处理</string>
+    <string name="screens_household_sync_conflict">%1$d 冲突</string>
+    <string name="screens_household_sync_off">同步关闭</string>
+    <string name="screens_household_role_owner">所有者</string>
+    <string name="screens_household_role_member">成员</string>
+    <string name="screens_household_expense_title">添加共享支出</string>
+    <string name="screens_household_expense_cancel_cd">取消</string>
+    <string name="screens_household_expense_amount">金额</string>
+    <string name="screens_household_expense_description">描述</string>
+    <string name="screens_household_expense_paidby">支付人</string>
+    <string name="screens_household_expense_split">分摊</string>
+    <string name="screens_household_split_equal">平均分摊</string>
+    <string name="screens_household_split_others">他们欠我</string>
+    <string name="screens_household_expense_save">添加</string>
+    <string name="screens_household_member_invite_title">邀请成员</string>
+    <string name="screens_household_member_invite_back_cd">返回</string>
+    <string name="screens_household_invite_code_label">邀请码</string>
+    <string name="screens_household_invite_share">分享</string>
+    <string name="screens_household_invite_howto">打开应用，选择加入家庭，然后输入此代码。</string>
+    <string name="screens_household_invite_add_member">添加成员</string>
+    <string name="screens_household_invite_new_member">成员 %1$d</string>
+    <string name="screens_household_invite_share_message">在 Money Toolkit 上加入我的家庭——使用代码 %1$s</string>
+    <string name="screens_household_members_list_title">成员</string>
+    <string name="screens_household_sync_title">云同步</string>
+    <string name="screens_household_sync_cancel_cd">取消</string>
+    <string name="screens_household_sync_toggle">云同步</string>
+    <string name="screens_household_sync_status">上次同步 %1$s · %2$d 待处理</string>
+    <string name="screens_household_sync_never">尚未同步</string>
+    <string name="screens_household_sync_now">立即同步</string>
+    <string name="screens_household_conflicts_title">冲突</string>
+    <string name="screens_household_conflict_mine">保留我的 (%1$s)</string>
+    <string name="screens_household_conflict_theirs">保留对方的 (%1$s)</string>
+    <string name="screens_household_sync_done">完成</string>
+</resources>

@@ -26,5 +26,17 @@ object TestTags {
 
         /** Per-row remove button. Suffix with the coinId. */
         const val REMOVE_PREFIX: String = "watchlist_remove_"
+
+        /** The progress indicator that replaces a row's star while its removal is in flight; suffixed with coinId. */
+        const val REMOVING_PREFIX: String = "watchlist_removing_"
+
+        /** Inline banner above the list when a removal failed. */
+        const val REMOVE_FAILED: String = "watchlist_remove_failed"
+
+        /** The banner's Retry action. */
+        const val REMOVE_RETRY: String = "watchlist_remove_retry"
+
+        /** The banner's Dismiss action. */
+        const val REMOVE_DISMISS: String = "watchlist_remove_dismiss"
     }
 }

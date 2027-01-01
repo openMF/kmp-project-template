@@ -42,4 +42,11 @@
     <string name="screens_bills_list_mark_paid_cd">Đánh dấu đã trả</string>
     <string name="screens_bills_list_paid_button">Đã trả</string>
     <string name="screens_bills_list_reminders_disabled">Đã tắt nhắc</string>
+    <string name="screens_bills_list_select_cd">Chọn hóa đơn</string>
+    <string name="screens_bills_list_select_bill_cd">Chọn %1$s</string>
+    <string name="screens_bills_list_selected_count">Đã chọn %1$d</string>
+    <string name="screens_bills_list_cancel_selection">Hủy</string>
+    <string name="screens_bills_list_mark_selected_paid">Đánh dấu đã thanh toán</string>
+    <string name="screens_bills_list_batch_paid_all">Đã đánh dấu %1$d hóa đơn là đã thanh toán</string>
+    <string name="screens_bills_list_batch_paid_partial">Đã đánh dấu %1$d/%2$d hóa đơn là đã thanh toán</string>
 </resources>

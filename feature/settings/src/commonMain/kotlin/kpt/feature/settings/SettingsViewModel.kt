@@ -15,6 +15,8 @@ import kotlinx.coroutines.launch
 import kpt.core.base.store.screen.ScreenDataStream
 import kpt.core.base.store.screen.mapContent
 import kpt.core.base.ui.viewmodel.BaseViewModel
+import kpt.core.data.security.DeviceIntegrity
+import kpt.core.data.security.DeviceIntegritySnapshot
 import kpt.core.data.user.UserDataRepository
 import kpt.core.model.user.DarkThemeConfig
 import kpt.core.model.user.LanguageConfig
@@ -41,7 +43,14 @@ import kpt.core.model.user.ThemeBrand
 class SettingsViewModel(
     private val settingsRepository: UserDataRepository,
     private val analyticsHelper: AnalyticsHelper,
+    deviceIntegrity: DeviceIntegrity,
 ) : BaseViewModel<Unit, Nothing, SettingsAction>(Unit) {
+
+    /**
+     * Tamper-detection showcase: what the platform found about this device (root / jailbreak, attached debugger),
+     * read once — the Privacy sheet shows it as a notice. Nothing here changes while the app runs.
+     */
+    val deviceIntegrity: DeviceIntegritySnapshot = deviceIntegrity.snapshot()
 
     /** The store-backed preferences read, projected to what the dialogs edit — they render this stream. */
     val settings: ScreenDataStream<UserEditableSettings> = settingsRepository.userDataStream(viewModelScope)

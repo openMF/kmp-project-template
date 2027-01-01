@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_subscriptions_kind_bill">فاتورة</string>
+    <string name="screens_subscriptions_kind_subscription">اشتراك</string>
+    <string name="screens_subscriptions_cadence_weekly">أسبوعي</string>
+    <string name="screens_subscriptions_cadence_monthly">شهري</string>
+    <string name="screens_subscriptions_cadence_yearly">سنوي</string>
+    <string name="screens_subscriptions_group_overdue">متأخرة</string>
+    <string name="screens_subscriptions_group_due_soon">تستحق قريبًا</string>
+    <string name="screens_subscriptions_group_upcoming">القادمة</string>
+    <string name="screens_subscriptions_card_next_due">الاستحقاق التالي %1$s</string>
+    <string name="screens_subscriptions_list_title">الفواتير والاشتراكات</string>
+    <string name="screens_subscriptions_list_back_cd">رجوع</string>
+    <string name="screens_subscriptions_list_new_fab_text">إضافة</string>
+    <string name="screens_subscriptions_list_month_label">التكلفة الشهرية</string>
+    <string name="screens_subscriptions_list_count">%1$d عنصر</string>
+    <string name="screens_subscriptions_detail_back_cd">رجوع</string>
+    <string name="screens_subscriptions_detail_edit_cd">تعديل</string>
+    <string name="screens_subscriptions_detail_delete_cd">حذف</string>
+    <string name="screens_subscriptions_detail_mark_paid">وضع علامة مدفوع</string>
+    <string name="screens_subscriptions_detail_payments_title">المدفوعات</string>
+    <string name="screens_subscriptions_detail_next_due">الاستحقاق التالي %1$s</string>
+    <string name="screens_subscriptions_detail_category">الفئة: %1$s</string>
+    <string name="screens_subscriptions_detail_delete_title">حذف العنصر؟</string>
+    <string name="screens_subscriptions_detail_delete_message">هذا يزيل العنصر وجميع مدفوعاته. لا يمكن التراجع عن ذلك.</string>
+    <string name="screens_subscriptions_detail_delete_confirm">حذف</string>
+    <string name="screens_subscriptions_detail_delete_cancel">إلغاء</string>
+    <string name="screens_subscriptions_form_add_title">إضافة عنصر</string>
+    <string name="screens_subscriptions_form_edit_title">تعديل العنصر</string>
+    <string name="screens_subscriptions_form_cancel_cd">إلغاء</string>
+    <string name="screens_subscriptions_form_name_label">الاسم</string>
+    <string name="screens_subscriptions_form_kind_label">النوع</string>
+    <string name="screens_subscriptions_form_amount_label">المبلغ</string>
+    <string name="screens_subscriptions_form_cadence_label">التكرار</string>
+    <string name="screens_subscriptions_form_due_label">تاريخ الاستحقاق التالي (YYYY-MM-DD، اختياري)</string>
+    <string name="screens_subscriptions_form_category_label">الفئة (اختياري)</string>
+    <string name="screens_subscriptions_form_save">حفظ</string>
+    <string name="screens_subscriptions_pay_title">وضع علامة مدفوع</string>
+    <string name="screens_subscriptions_pay_cancel_cd">إلغاء</string>
+    <string name="screens_subscriptions_pay_amount_label">المبلغ</string>
+    <string name="screens_subscriptions_pay_account_label">من الحساب (اختياري)</string>
+    <string name="screens_subscriptions_pay_account_none">لا شيء</string>
+    <string name="screens_subscriptions_pay_save">وضع علامة مدفوع</string>
+</resources>

@@ -36,6 +36,17 @@
     <string name="screens_cloudtodo_outcome_failed_rolled_back">%1$s — the optimistic local write was rolled back.</string>
     <string name="screens_cloudtodo_outcome_failed_kept">%1$s — local state kept.</string>
 
+    <!-- DeleteSync — local-first delete; the two outcomes are the whole contract -->
+    <string name="screens_cloudtodo_delete_text">Delete (local-first)</string>
+    <string name="screens_cloudtodo_outcome_deleted_synced_title">Deleted · synced</string>
+    <string name="screens_cloudtodo_outcome_deleted_synced_body">Gone from every local read at once; the server confirmed the delete. jsonplaceholder never persists, so a reload brings the demo row back.</string>
+    <string name="screens_cloudtodo_outcome_deleted_queued_title">Deleted · queued</string>
+    <string name="screens_cloudtodo_outcome_deleted_queued_body">Gone from every local read at once; the network delete is tombstoned and retries when connectivity returns.</string>
+    <string name="screens_cloudtodo_outcome_reload_text">Reload from server</string>
+
+    <!-- owner-scoped-store — the signed-in demo account's todos -->
+    <string name="screens_cloudtodo_my_todos_title">My todos (owner-scoped)</string>
+
     <!-- conflict-inbox -->
     <string name="screens_cloudtodo_conflicts_title">Sync conflicts</string>
     <string name="screens_cloudtodo_conflicts_empty_text">No unresolved conflicts.</string>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_subscriptions_kind_bill">Rachunek</string>
+    <string name="screens_subscriptions_kind_subscription">Subskrypcja</string>
+    <string name="screens_subscriptions_cadence_weekly">Co tydzień</string>
+    <string name="screens_subscriptions_cadence_monthly">Co miesiąc</string>
+    <string name="screens_subscriptions_cadence_yearly">Co rok</string>
+    <string name="screens_subscriptions_group_overdue">Zaległe</string>
+    <string name="screens_subscriptions_group_due_soon">Wkrótce do zapłaty</string>
+    <string name="screens_subscriptions_group_upcoming">Nadchodzące</string>
+    <string name="screens_subscriptions_card_next_due">Następny termin %1$s</string>
+    <string name="screens_subscriptions_list_title">Rachunki i subskrypcje</string>
+    <string name="screens_subscriptions_list_back_cd">Wstecz</string>
+    <string name="screens_subscriptions_list_new_fab_text">Dodaj</string>
+    <string name="screens_subscriptions_list_month_label">Koszt miesięczny</string>
+    <string name="screens_subscriptions_list_count">%1$d pozycji</string>
+    <string name="screens_subscriptions_detail_back_cd">Wstecz</string>
+    <string name="screens_subscriptions_detail_edit_cd">Edytuj</string>
+    <string name="screens_subscriptions_detail_delete_cd">Usuń</string>
+    <string name="screens_subscriptions_detail_mark_paid">Oznacz jako opłacone</string>
+    <string name="screens_subscriptions_detail_payments_title">Płatności</string>
+    <string name="screens_subscriptions_detail_next_due">Następny termin %1$s</string>
+    <string name="screens_subscriptions_detail_category">Kategoria: %1$s</string>
+    <string name="screens_subscriptions_detail_delete_title">Usunąć pozycję?</string>
+    <string name="screens_subscriptions_detail_delete_message">Spowoduje to usunięcie pozycji i wszystkich jej płatności. Nie można tego cofnąć.</string>
+    <string name="screens_subscriptions_detail_delete_confirm">Usuń</string>
+    <string name="screens_subscriptions_detail_delete_cancel">Anuluj</string>
+    <string name="screens_subscriptions_form_add_title">Dodaj pozycję</string>
+    <string name="screens_subscriptions_form_edit_title">Edytuj pozycję</string>
+    <string name="screens_subscriptions_form_cancel_cd">Anuluj</string>
+    <string name="screens_subscriptions_form_name_label">Nazwa</string>
+    <string name="screens_subscriptions_form_kind_label">Typ</string>
+    <string name="screens_subscriptions_form_amount_label">Kwota</string>
+    <string name="screens_subscriptions_form_cadence_label">Częstotliwość</string>
+    <string name="screens_subscriptions_form_due_label">Następny termin płatności (RRRR-MM-DD, opcjonalnie)</string>
+    <string name="screens_subscriptions_form_category_label">Kategoria (opcjonalnie)</string>
+    <string name="screens_subscriptions_form_save">Zapisz</string>
+    <string name="screens_subscriptions_pay_title">Oznacz jako opłacone</string>
+    <string name="screens_subscriptions_pay_cancel_cd">Anuluj</string>
+    <string name="screens_subscriptions_pay_amount_label">Kwota</string>
+    <string name="screens_subscriptions_pay_account_label">Z konta (opcjonalnie)</string>
+    <string name="screens_subscriptions_pay_account_none">Brak</string>
+    <string name="screens_subscriptions_pay_save">Oznacz jako opłacone</string>
+</resources>

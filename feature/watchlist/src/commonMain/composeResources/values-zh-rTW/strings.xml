@@ -13,4 +13,8 @@
     <string name="screens_watchlist_back_cd">返回</string>
     <string name="screens_watchlist_remove_cd">從自選移除</string>
     <string name="screens_watchlist_empty">您的自選清單是空的</string>
+    <string name="screens_watchlist_remove_failed">無法移除 %1$s</string>
+    <string name="screens_watchlist_remove_retry">重試</string>
+    <string name="screens_watchlist_remove_dismiss">關閉</string>
+    <string name="screens_watchlist_removing_cd">正在移除 %1$s</string>
 </resources>

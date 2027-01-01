@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_household_home_title">Casa</string>
+    <string name="screens_household_home_back_cd">Voltar</string>
+    <string name="screens_household_home_fab">Adicionar despesa compartilhada</string>
+    <string name="screens_household_invite">Convidar membro</string>
+    <string name="screens_household_home_create">Criar casa</string>
+    <string name="screens_household_home_empty_title">Ainda não há casa</string>
+    <string name="screens_household_home_empty_subtitle">Crie um espaço compartilhado para dividir despesas com outros.</string>
+    <string name="screens_household_balances_title">Quem deve a quem</string>
+    <string name="screens_household_activity_title">Atividade recente</string>
+    <string name="screens_household_activity_empty">Ainda não há despesas compartilhadas.</string>
+    <string name="screens_household_paid_by">Pago por %1$s</string>
+    <string name="screens_household_sync_synced">Sincronizado</string>
+    <string name="screens_household_sync_pending">%1$d pendentes</string>
+    <string name="screens_household_sync_conflict">%1$d conflito</string>
+    <string name="screens_household_sync_off">Sincronização desativada</string>
+    <string name="screens_household_role_owner">Proprietário</string>
+    <string name="screens_household_role_member">Membro</string>
+    <string name="screens_household_expense_title">Adicionar despesa compartilhada</string>
+    <string name="screens_household_expense_cancel_cd">Cancelar</string>
+    <string name="screens_household_expense_amount">Valor</string>
+    <string name="screens_household_expense_description">Descrição</string>
+    <string name="screens_household_expense_paidby">Pago por</string>
+    <string name="screens_household_expense_split">Dividir</string>
+    <string name="screens_household_split_equal">Dividir igualmente</string>
+    <string name="screens_household_split_others">Me devem</string>
+    <string name="screens_household_expense_save">Adicionar</string>
+    <string name="screens_household_member_invite_title">Convidar membro</string>
+    <string name="screens_household_member_invite_back_cd">Voltar</string>
+    <string name="screens_household_invite_code_label">Código de convite</string>
+    <string name="screens_household_invite_share">Compartilhar</string>
+    <string name="screens_household_invite_howto">Abra o app, escolha Entrar em uma casa e digite este código.</string>
+    <string name="screens_household_invite_add_member">Adicionar um membro</string>
+    <string name="screens_household_invite_new_member">Membro %1$d</string>
+    <string name="screens_household_invite_share_message">Entre na minha casa no Money Toolkit — use o código %1$s</string>
+    <string name="screens_household_members_list_title">Membros</string>
+    <string name="screens_household_sync_title">Sincronização na nuvem</string>
+    <string name="screens_household_sync_cancel_cd">Cancelar</string>
+    <string name="screens_household_sync_toggle">Sincronização na nuvem</string>
+    <string name="screens_household_sync_status">Última sincronização %1$s · %2$d pendentes</string>
+    <string name="screens_household_sync_never">Ainda não sincronizado</string>
+    <string name="screens_household_sync_now">Sincronizar agora</string>
+    <string name="screens_household_conflicts_title">Conflitos</string>
+    <string name="screens_household_conflict_mine">Manter o meu (%1$s)</string>
+    <string name="screens_household_conflict_theirs">Manter o deles (%1$s)</string>
+    <string name="screens_household_sync_done">Concluído</string>
+</resources>

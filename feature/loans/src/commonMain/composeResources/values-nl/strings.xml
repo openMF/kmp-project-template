@@ -38,8 +38,11 @@
     <string name="screens_loans_addedit_draft_resume_resume">Bewerken hervatten</string>
     <string name="screens_loans_addedit_draft_resume_discard">Concept verwijderen</string>
     <string name="screens_loans_addedit_draft_resume_start_fresh">Opnieuw beginnen</string>
+    <string name="screens_loans_addedit_save_exit">Opslaan en afsluiten</string>
+    <string name="screens_loans_addedit_draft_untitled">Nieuwe lening</string>
     <string name="screens_loans_detail_title">Leninggegevens</string>
     <string name="screens_loans_detail_back_cd">Terug</string>
+    <string name="screens_loans_detail_share_cd">Deze lening delen</string>
     <string name="screens_loans_detail_delete_dialog_title">Lening verwijderen?</string>
     <string name="screens_loans_detail_delete_dialog_message">Deze lening en de bijbehorende geschiedenis worden verwijderd.</string>
     <string name="screens_loans_detail_delete_confirm">Verwijderen</string>
@@ -60,6 +63,7 @@
     <string name="screens_loans_detail_schedule_button">Schema</string>
     <string name="screens_loans_detail_delete_button">Verwijderen</string>
     <string name="screens_loans_list_title">Persoonlijke leningen</string>
+    <string name="screens_loans_list_select_prompt">Selecteer een lening om de details te zien</string>
     <string name="screens_loans_list_back_cd">Terug</string>
     <string name="screens_loans_list_new_fab_text">Nieuwe lening</string>
     <string name="screens_loans_list_delete_dialog_title">Lening verwijderen?</string>

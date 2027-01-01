@@ -33,11 +33,15 @@ kotlin {
             implementation(libs.jb.compose.componentsResources)
 
             implementation(libs.kotlinx.datetime)
+            // ToastDispatcher: the batch mark-paid outcome is a one-shot ViewModel event the screen
+            // localizes and dispatches; the shell's KptToastHost renders it. CAPABILITIES.yaml#toast.
+            implementation(libs.cmp.toast)
         }
 
         commonTest.dependencies {
             implementation(libs.kotlin.test)
             implementation(libs.kotlinx.coroutines.test)
+            implementation(libs.turbine)
         }
     }
 }

@@ -20,6 +20,12 @@ object TestTags {
     object CountryMacro {
         /** Root scaffold — always rendered regardless of load state. */
         const val SCREEN: String = "country_macro_screen"
+
+        /**
+         * Per-card empty slot, suffixed with the card index (0 GDP · 1 Inflation · 2 Unemployment).
+         * Wraps the framework `DefaultEmptyContent` + its "Pick another country" `ScreenStateCta`.
+         */
+        const val EMPTY_PREFIX: String = "country_macro_empty_"
     }
 
     /** Tags for [CountryPickerScreen]. */

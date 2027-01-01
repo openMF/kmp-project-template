@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_transactions_category_food">อาหาร</string>
+    <string name="screens_transactions_category_groceries">ของชำ</string>
+    <string name="screens_transactions_category_transport">การเดินทาง</string>
+    <string name="screens_transactions_category_shopping">ช้อปปิ้ง</string>
+    <string name="screens_transactions_category_bills">บิล</string>
+    <string name="screens_transactions_category_entertainment">ความบันเทิง</string>
+    <string name="screens_transactions_category_health">สุขภาพ</string>
+    <string name="screens_transactions_category_salary">เงินเดือน</string>
+    <string name="screens_transactions_category_other">อื่น ๆ</string>
+    <string name="screens_transactions_list_title">ธุรกรรม</string>
+    <string name="screens_transactions_list_back_cd">ย้อนกลับ</string>
+    <string name="screens_transactions_list_budgets_action">งบประมาณ</string>
+    <string name="screens_transactions_list_new_fab_text">เพิ่มธุรกรรม</string>
+    <string name="screens_transactions_list_net_label">สุทธิเดือนนี้</string>
+    <string name="screens_transactions_list_income_label">รายรับ</string>
+    <string name="screens_transactions_list_expense_label">รายจ่าย</string>
+    <string name="screens_transactions_list_filter_all">ทั้งหมด</string>
+    <string name="screens_transactions_list_filter_income">รายรับ</string>
+    <string name="screens_transactions_list_filter_expense">รายจ่าย</string>
+    <string name="screens_transactions_detail_title">ธุรกรรม</string>
+    <string name="screens_transactions_detail_back_cd">ย้อนกลับ</string>
+    <string name="screens_transactions_detail_edit_cd">แก้ไขธุรกรรม</string>
+    <string name="screens_transactions_detail_delete_cd">ลบธุรกรรม</string>
+    <string name="screens_transactions_detail_account_label">บัญชี</string>
+    <string name="screens_transactions_detail_date_label">วันที่</string>
+    <string name="screens_transactions_detail_note_label">บันทึก</string>
+    <string name="screens_transactions_detail_no_account">ไม่มีบัญชีที่เชื่อมโยง</string>
+    <string name="screens_transactions_detail_type_income">รายรับ</string>
+    <string name="screens_transactions_detail_type_expense">รายจ่าย</string>
+    <string name="screens_transactions_detail_delete_title">ลบธุรกรรม?</string>
+    <string name="screens_transactions_detail_delete_message">การดำเนินการนี้จะลบธุรกรรมและคืนยอดคงเหลือของบัญชีที่เชื่อมโยง</string>
+    <string name="screens_transactions_detail_delete_confirm">ลบ</string>
+    <string name="screens_transactions_detail_delete_cancel">ยกเลิก</string>
+    <string name="screens_transactions_form_add_title">เพิ่มธุรกรรม</string>
+    <string name="screens_transactions_form_edit_title">แก้ไขธุรกรรม</string>
+    <string name="screens_transactions_form_cancel_cd">ยกเลิก</string>
+    <string name="screens_transactions_form_type_income">รายรับ</string>
+    <string name="screens_transactions_form_type_expense">รายจ่าย</string>
+    <string name="screens_transactions_form_amount_label">จำนวน</string>
+    <string name="screens_transactions_form_category_label">หมวดหมู่</string>
+    <string name="screens_transactions_form_account_label">บัญชี (ไม่บังคับ)</string>
+    <string name="screens_transactions_form_account_none">ไม่มี</string>
+    <string name="screens_transactions_form_note_label">บันทึก (ไม่บังคับ)</string>
+    <string name="screens_transactions_form_save">บันทึก</string>
+    <string name="screens_budgets_title">งบประมาณ</string>
+    <string name="screens_budgets_back_cd">ย้อนกลับ</string>
+    <string name="screens_budgets_new_fab_text">ตั้งงบประมาณ</string>
+    <string name="screens_budgets_spent_label">ใช้จ่ายเดือนนี้</string>
+    <string name="screens_budgets_summary_remaining">เหลือ %1$s</string>
+    <string name="screens_budgets_remaining">เหลือ %1$s</string>
+    <string name="screens_budgets_over_by">เกิน %1$s</string>
+    <string name="screens_budgets_no_budget">ยังไม่ได้ตั้งงบประมาณ</string>
+    <string name="screens_budgets_set_limit_hint">แตะเพื่อตั้งวงเงิน</string>
+    <string name="screens_budget_form_add_title">ตั้งงบประมาณ</string>
+    <string name="screens_budget_form_edit_title">แก้ไขงบประมาณ</string>
+    <string name="screens_budget_form_cancel_cd">ยกเลิก</string>
+    <string name="screens_budget_form_category_label">หมวดหมู่</string>
+    <string name="screens_budget_form_amount_label">วงเงินรายเดือน</string>
+    <string name="screens_budget_form_save">บันทึก</string>
+</resources>

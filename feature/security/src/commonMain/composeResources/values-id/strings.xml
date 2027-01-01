@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2026 Mifos Initiative
+
+    This Source Code Form is subject to the terms of the Mozilla Public
+    License, v. 2.0. If a copy of the MPL was not distributed with this
+    file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+    See https://github.com/openMF/kmp-project-template/blob/main/LICENSE
+-->
+<resources>
+    <string name="screens_vault_type_statement">Rekening koran</string>
+    <string name="screens_vault_type_receipt">Struk</string>
+    <string name="screens_vault_type_other">Lainnya</string>
+    <string name="screens_security_home_title">Keamanan</string>
+    <string name="screens_security_home_back_cd">Kembali</string>
+    <string name="screens_security_app_lock_title">Kunci aplikasi</string>
+    <string name="screens_security_app_lock_subtitle">Kode sandi &amp; buka kunci biometrik</string>
+    <string name="screens_security_analytics">Bagikan analitik anonim</string>
+    <string name="screens_security_vault_title">Brankas dokumen</string>
+    <string name="screens_security_vault_subtitle">%1$d dokumen · %2$s</string>
+    <string name="screens_security_data_title">Data Anda</string>
+    <string name="screens_security_export">Ekspor data saya</string>
+    <string name="screens_security_wipe">Hapus semua data</string>
+    <string name="screens_security_wipe_dialog_title">Hapus semua data?</string>
+    <string name="screens_security_wipe_dialog_message">Ini akan menghapus permanen semua dokumen dan pengaturan keamanan di perangkat ini. Tindakan ini tidak dapat dibatalkan.</string>
+    <string name="screens_security_wipe_confirm">Hapus</string>
+    <string name="screens_security_wipe_cancel">Batal</string>
+    <string name="screens_vault_title">Brankas dokumen</string>
+    <string name="screens_vault_back_cd">Kembali</string>
+    <string name="screens_vault_fab">Tambah dokumen</string>
+    <string name="screens_vault_empty">Belum ada dokumen. Tambahkan dokumen pertama Anda.</string>
+    <string name="screens_document_title_screen">Tambah dokumen</string>
+    <string name="screens_document_cancel_cd">Batal</string>
+    <string name="screens_document_pick">Pilih file atau foto</string>
+    <string name="screens_document_picked">Dipilih · %1$s</string>
+    <string name="screens_document_title_label">Judul</string>
+    <string name="screens_document_type_label">Jenis</string>
+    <string name="screens_document_save">Simpan</string>
+</resources>

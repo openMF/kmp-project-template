@@ -285,6 +285,12 @@ rules:
     owner: fork
   - glob: "app-profile/platforms/**/*.json"
     owner: fork
+  # fork-generated state ledgers under app-profile (docs-currency deferral lists, etc.) — whole-file
+  # fork-authored, no schema to evolve, same class as the fork-owned *.json above. Without this a
+  # fork's generated *.tsv falls to the catch-all (owner: template) and a strict-mirror sync HALTs
+  # `ownership-unclassified` on it (measured on mifos-x-field-officer-app: app-profile/docs-check-deferred.tsv).
+  - glob: "app-profile/**/*.tsv"
+    owner: fork
   - glob: "app-profile/README.md"
     owner: fork
   # feature backbone (E1 / F1) — home/profile/settings are the TEMPLATE-owned minimal SHELL every fork
